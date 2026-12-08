@@ -10,12 +10,54 @@
  "background_color": "#070b14",
  "theme_color": "#070b14",
  "icons": [
-  {"src": "icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any"},
-  {"src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any"},
-  {"src": "icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable"}
+  {
+   "src": "icon-192.png",
+   "sizes": "192x192",
+   "type": "image/png",
+   "purpose": "any"
+  },
+  {
+   "src": "icon-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "any"
+  },
+  {
+   "src": "icon-maskable-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "maskable"
+  }
  ],
  "shortcuts": [
-  {"name": "Progress", "url": "./#progress", "icons": [{"src": "icon-192.png", "sizes": "192x192"}]},
-  {"name": "Sunday", "url": "./#sunday", "icons": [{"src": "icon-192.png", "sizes": "192x192"}]}
- ]
+  {
+   "name": "Progress",
+   "url": "./#progress",
+   "icons": [
+    {
+     "src": "icon-192.png",
+     "sizes": "192x192"
+    }
+   ]
+  },
+  {
+   "name": "Sunday",
+   "url": "./#sunday",
+   "icons": [
+    {
+     "src": "icon-192.png",
+     "sizes": "192x192"
+    }
+   ]
+  }
+ ],
+ "share_target": {
+  "action": "./",
+  "method": "GET",
+  "params": {
+   "title": "st",
+   "text": "sx",
+   "url": "su"
+  }
+ }
 }

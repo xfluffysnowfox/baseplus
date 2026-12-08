@@ -364,6 +364,40 @@ body.noscroll{overflow:hidden}
 #setup ol{padding-left:20px;color:var(--mute);font-size:14px}
 #setup ol li{margin:6px 0}
 #setup .det{margin-left:0}
+
+/* edits: the reward after a +1 or +2 */
+#hype{position:fixed;inset:0;z-index:30;background:#000;color:var(--ink);display:flex;flex-direction:column;padding:calc(12px + env(safe-area-inset-top)) 0 calc(12px + env(safe-area-inset-bottom))}
+#hype[hidden]{display:none}
+#hype .hh{padding:0 18px 10px}
+#hype .hk{margin:0;font:500 14px/1.3 var(--fd);color:var(--mute)}
+#hype .hk b{color:var(--gold)}
+#hype .hn{margin:4px 0 0;font-size:15px;color:#cfd8e6}
+#hype .hn:empty{display:none}
+#hype .hv{flex:1;min-height:0;display:grid;place-items:center;overflow:hidden}
+#hype .hv>iframe,#hype .hv>#hy-p{width:100%;height:auto;aspect-ratio:16/9;max-height:100%;border:0;display:block}
+#hype .hv.tall>iframe,#hype .hv.tall>#hy-p{width:auto;height:100%;aspect-ratio:9/16;max-width:100%}
+#hype .hdone{display:grid;place-items:center;text-align:center;gap:10px;padding:20px}
+#hype .hdone b{font:700 clamp(34px,10vw,50px)/1.05 var(--fd);color:var(--gold);text-shadow:0 0 26px rgba(255,209,102,.45)}
+#hype .hdone span{font:700 16px/1 var(--fd);letter-spacing:.3em;text-transform:uppercase;color:var(--mute)}
+#hype .hb{padding:12px 18px 0;max-width:560px;width:100%;margin:0 auto}
+#hype .hq{margin:0 0 12px;font:700 19px/1.2 var(--fd);text-align:center}
+#hype .hr{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+#hype .hrb{min-height:88px;border-radius:14px;border:1px solid var(--ln);background:var(--p);color:var(--ink);font-size:30px;line-height:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;cursor:pointer}
+#hype .hrb small{font:700 13px/1 var(--fd)}
+#hype .hb .lnk{display:block;margin:8px auto 0}
+#why{position:fixed;inset:0;z-index:30;background:var(--bg);overflow:auto;padding:calc(22px + env(safe-area-inset-top)) max(20px,env(safe-area-inset-left)) calc(22px + env(safe-area-inset-bottom))}
+#why[hidden]{display:none}
+#why .wyb{max-width:520px;margin:0 auto}
+#why .rk{color:var(--mute);font:500 14px/1.3 var(--fd);margin:0}
+#why h2{font-size:30px;margin:6px 0 14px}
+#why .wl{padding:14px 16px;border-radius:12px;background:var(--p);border:1px solid var(--ln);border-left:3px solid var(--gold);line-height:1.6}
+#why .fl{margin-top:12px}
+#why input{margin-top:6px}
+.sw{display:flex;gap:12px;align-items:center;min-height:44px;font-size:15px}
+.list.ed li{grid-template-columns:64px minmax(0,1fr) auto}
+.list.ed img,.list.ed .igt{width:64px;height:36px;object-fit:cover;border-radius:6px;background:var(--p2)}
+.list.ed .igt{display:grid;place-items:center;font:700 12px/1 var(--fd);font-style:normal;color:var(--mute)}
+#read-why{display:block;margin-top:4px}
 </style>
 </head>
 <body>
@@ -397,6 +431,8 @@ body.noscroll{overflow:hidden}
   <div class="row"><button class="btn" id="sh-yes">OK</button><button class="btn ghost" id="sh-no">Cancel</button></div>
 </div></div>
 <div id="run" hidden role="dialog" aria-modal="true" aria-label="Flow run"><div class="rb"></div></div>
+<div id="hype" hidden role="dialog" aria-modal="true" aria-label="Your edit"><div class="hh"><p class="hk"></p><p class="hn"></p></div><div class="hv"></div><div class="hb"></div></div>
+<div id="why" hidden role="dialog" aria-modal="true" aria-labelledby="wy-t"><div class="wyb"></div></div>
 <div id="setup" hidden><div class="sb">
   <h1>Base+</h1>
   <p>Connect your private data repo once. The token stays on this phone and can only touch that one repo.</p>
@@ -420,7 +456,7 @@ const DEF={start:'2026-12-07',skips:2,
   skipCost:"Write one line on why, and tomorrow that track's Base comes first, before your phone",
   cue:{mind:'After breakfast, before the phone',body:'Exam days: right after waking · gap days: your gym slot',look:'Morning: sunscreen and the first minoxidil · Night: second minoxidil and finasteride, then the +1'},
   look:{b:{t:'Minoxidil morning and night, finasteride once, as prescribed. Morning: wash your face, sunscreen on face and neck. Tick Base once all three doses are in',in:'doses',doses:['Minoxidil, morning','Minoxidil, night','Finasteride']},p1:{t:'Night: Yoga, then wash your face and moisturise; brush and floss'},p2:{t:'+1, plus about 110 g protein (protein first at every meal) and 3 portions of fruit or veg'}}};
-const S={plan:{},log:{},set:{},sun:{},park:{items:[]},chg:{items:[]},runs:{}};
+const S={plan:{},log:{},set:{},sun:{},park:{items:[]},chg:{items:[]},runs:{},hlib:{on:true,items:[],hist:[]},hfind:{items:[]},hadd:{items:[]},hwhy:{},hsrc:{}};
 const LS='baseplus.v1';
 try{const c=JSON.parse(localStorage.getItem(LS)||'null');if(c)for(const k in S)if(c[k])S[k]=c[k]}catch(e){}
 const persist=()=>{try{localStorage.setItem(LS,JSON.stringify(S))}catch(e){}};
@@ -471,6 +507,11 @@ function applyFile(p,o){let m;
   else if(p==='meta/parking.json')S.park=o;
   else if(p==='meta/changes.json')S.chg=o;
   else if((m=p.match(/^runs\/(\d{4}-\d\d-\d\d)\.json$/)))S.runs[m[1]]=o;
+  else if(p==='hype/library.json')S.hlib=o;
+  else if(p==='hype/finds.json')S.hfind=o;
+  else if(p==='hype/add.json')S.hadd=o;
+  else if(p==='hype/why.json')S.hwhy=o;
+  else if(p==='hype/sources.json')S.hsrc=o;
   else return false;
   return true}
 function dropFile(p){let m;
@@ -480,7 +521,12 @@ function dropFile(p){let m;
   else if(p==='meta/settings.json')S.set={};
   else if(p==='meta/parking.json')S.park={items:[]};
   else if(p==='meta/changes.json')S.chg={items:[]};
-  else if((m=p.match(/^runs\/(.+)\.json$/)))delete S.runs[m[1]]}
+  else if((m=p.match(/^runs\/(.+)\.json$/)))delete S.runs[m[1]];
+  else if(p==='hype/library.json')S.hlib={on:true,items:[],hist:[]};
+  else if(p==='hype/finds.json')S.hfind={items:[]};
+  else if(p==='hype/add.json')S.hadd={items:[]};
+  else if(p==='hype/why.json')S.hwhy={};
+  else if(p==='hype/sources.json')S.hsrc={}}
 async function pushPending(){
   const paths=Object.keys(M.pend);if(!paths.length)return;
   const snap={};for(const p of paths)snap[p]=fileText(M.pend[p]);
@@ -496,7 +542,7 @@ async function pushPending(){
   const e=new Error('conflict');e.status=409;throw e}
 async function pull(){
   const t=await gh('GET','/git/trees/'+G.branch+'?recursive=1');
-  const files=(t.tree||[]).filter(x=>x.type==='blob'&&/^(plan|log|sunday|meta|runs)\/[^/]+\.json$/.test(x.path));
+  const files=(t.tree||[]).filter(x=>x.type==='blob'&&/^(plan|log|sunday|meta|runs|hype)\/[^/]+\.json$/.test(x.path));
   const seen=new Set(files.map(x=>x.path));
   const todo=files.filter(x=>M.shas[x.path]!==x.sha&&!M.pend[x.path]);
   let i=0;
@@ -510,7 +556,7 @@ async function sync(){
   if(syncing){schedule(1500);return}
   if(!navigator.onLine){sst='offline';status();return}
   syncing=true;sst='saving';status();
-  try{await pushPending();await pull();M.last=new Date().toISOString();saveMeta();sst='ok'}
+  try{await pushPending();await pull();mergeAdds();M.last=new Date().toISOString();saveMeta();sst='ok'}
   catch(e){sst=e.status===401||e.status===403?'auth':e.status===404?'norepo':navigator.onLine?'error':'offline';if(sst==='error'||sst==='offline')schedule(30000)}
   finally{syncing=false;status();render()}}
 function ago(iso){if(!iso)return 'never';const m=Math.round((Date.now()-new Date(iso))/6e4);return m<1?'just now':m<60?m+' min ago':m<1440?Math.round(m/60)+' h ago':fmtDM(key(new Date(iso)))}
@@ -615,7 +661,7 @@ function renderToday(){
   else if(!ed)b.push(['note',"Read-only. Days older than two days can't be changed."]);
   else b.push(['note','Logging '+fmtLong(k)+' after the fact.']);
   if(!P.has&&k>=c.start)b.push(['note','Only Base is loaded for this day. Ask Claude to load Base+ for the week.']);
-  let h=(k===t?statusHTML():'')+b.map(x=>`<div class="ban ${x[0]}">${esc(x[1])}</div>`).join('');
+  let h=(k===t?statusHTML():'')+b.map(x=>`<div class="ban ${x[0]}">${esc(x[1])}</div>`).join('')+(k===t&&st.miss>=1&&S.hwhy&&S.hwhy.letter?'<button class="lnk" id="read-why">Read your why</button>':'');
   if(k<=t)h+=`<label class="rough"><input type="checkbox" id="rough" ${L.rough?'checked':''} ${ed?'':'disabled'}> Slept under 5 h: rough day, Base only</label>`;
   for(const tr of T){
     const pt=P.tracks[tr.id],v=i.lv[tr.id]||0,sk=i.sk[tr.id];
@@ -721,6 +767,7 @@ function renderSunday(){
    <div class="row"><button class="btn" id="g-save">Save change</button><span class="ok" id="g-ok"></span></div>`:'<p class="mute">Opens on Sundays.</p>'}
    <ul class="list">${((S.chg&&S.chg.items)||[]).slice(0,6).map(x=>`<li><span>${esc((T.find(z=>z.id===x.track)||{}).n||x.track)} ${esc(LN[LV.indexOf(x.level)]||'')}: ${esc(x.text)}<small>${x.dir==='easier'?'Easier':'Harder'} · from ${esc(fmtLong(x.from))}</small></span>${x.from>t?`<button class="x" data-delchg="${esc(x.id)}" aria-label="Remove change">×</button>`:'<span></span>'}</li>`).join('')}</ul>
   </details>
+  ${editsBox()}
   <div class="box"><h2>Parking lot</h2><p class="fb" style="margin-top:0">New app ideas wait here. Nothing gets built before Jan 6.</p>
    <div class="row" style="flex-wrap:nowrap"><input id="p-in" type="text" placeholder="An idea for later"><button class="btn" id="p-add">Add</button></div>
    <ul class="list">${((S.park&&S.park.items)||[]).map((x,ix)=>`<li><span>${esc(x.t)}<small>${esc(x.at?fmtDM(x.at):'')}</small></span><button class="x" data-delpark="${ix}" aria-label="Remove idea">×</button></li>`).join('')}</ul></div>`;
@@ -758,18 +805,27 @@ $('#home').onclick=()=>{cur=todayKey();render();scrollTo(0,0)};
 const deb={};
 const later=(id,fn)=>{clearTimeout(deb[id]);deb[id]=setTimeout(fn,500)};
 $('#v-today').addEventListener('click',async e=>{
+  if(e.target.id==='read-why'){readWhy();return}
   const rb=e.target.closest('.runb');
   if(rb){const p=rb.dataset.run.split('|');openPre(p[0],p[1],+p[2]);return}
   const r=e.target.closest('.rung');
   if(r&&!r.disabled){const t=r.dataset.t,l=+r.dataset.l,k=cur,cv=(logOf(k).lv||{})[t]||0,nv=cv===l?l-1:l;
     if(nv===3&&cv<3&&k===todayKey()&&new Date().getHours()>=22){
       const ok=await ask({title:"+2 can't start after 10 pm",text:'Log it only if you finished it before 10. If not, it waits for tomorrow; sleep is the +2 now.',yes:'Finished before 10',no:'Not yet'});if(!ok)return}
+    const hy=logOf(k).hy||{},fresh=[];for(let x=Math.max(2,cv+1);x<=nv;x++)if(!hy[t+'.'+x])fresh.push(x);
+    const now=new Date(),want=nv>cv&&nv>=2&&k===todayKey()&&fresh.length>0&&hLib().on,late=want&&now.getHours()*60+now.getMinutes()>=HCUT;
+    let note=null;
+    if(want&&!late)note=await ask({title:T.find(x=>x.id===t).n+' '+LN[nv-1]+' done. What did you do?',text:'One line. It unlocks your edit and goes in your log.',input:'e.g. EMT L1, both runs, 24 of 31 right',yes:'Save and play',no:'Just tick'});
     try{navigator.vibrate&&navigator.vibrate(12)}catch(x){}
-    setLog(k,L=>{L.lv=L.lv||{};L.lv[t]=nv});return}
+    setLog(k,L=>{L.lv=L.lv||{};L.lv[t]=nv;if(note){L.did=L.did||{};L.did[t+'.'+nv]=note;L.hy=L.hy||{};for(const x of fresh)L.hy[t+'.'+x]=1}});
+    if(note){const lv2=logOf(k).lv||{};startHype(t,nv,T.every(tr=>(lv2[tr.id]||0)>=3),note)}
+    else if(late)toast('Edits rest after 10:30 pm. <b>Sleep is the reward now</b>');
+    return}
   const s=e.target.closest('[data-skip]');
   if(s){const t=s.dataset.skip,k=cur,n=T.find(x=>x.id===t).n,left=skipsLeft(k),c=cfg();
     if(left<1){await ask({title:'No skips left this week',text:'Both are used. The Base takes 5 minutes or less, so do that instead.',yes:'OK',no:null});return}
-    const why=await ask({title:'Skip '+n+' for '+(k===todayKey()?'today':fmtLong(k))+'?',text:left+' of '+c.skips+' skips left this week. The cost: '+c.skipCost+'.',input:'One line on why',yes:'Use the skip',no:'Do the Base instead'});
+    if(k===todayKey()){const w=await whyGate(t,k);if(w)setLog(k,L=>{L.skip=L.skip||{};L.skip[t]=w.why;L.woop=L.woop||{};L.woop[t]=w.lines});return}
+    const why=await ask({title:'Skip '+n+' for '+fmtLong(k)+'?',text:left+' of '+c.skips+' skips left this week. The cost: '+c.skipCost+'.',input:'One line on why',yes:'Use the skip',no:'Do the Base instead'});
     if(why)setLog(k,L=>{L.skip=L.skip||{};L.skip[t]=why});return}
   const dz=e.target.closest('[data-dose]');
   if(dz&&!dz.disabled){const[t,j]=dz.dataset.dose.split('|');try{navigator.vibrate&&navigator.vibrate(10)}catch(x){}
@@ -802,6 +858,11 @@ $('#v-sunday').addEventListener('click',async e=>{
     const dir=(document.querySelector('input[name=g-dir]:checked')||{}).value||'harder';
     const it={id:'c'+Date.now().toString(36),track:$('#g-track').value,level:$('#g-level').value,text:txt,dir,from:dir==='easier'?add(t,7):t,at:new Date().toISOString()};
     S.chg={items:[it].concat((S.chg&&S.chg.items)||[]).slice(0,40)};put('meta/changes',S.chg);openDet.add('d-chg');render();return}
+  if(id==='ed-add'){await addEdit();return}
+  if(id==='ed-all'){openDet.has('d-ed-all')?openDet.delete('d-ed-all'):openDet.add('d-ed-all');render();return}
+  if(id==='ed-wsave'){S.hwhy=Object.assign({},S.hwhy,{letter:$('#ed-why').value.trim(),at:new Date().toISOString()});put('hype/why',S.hwhy);flash('#ed-wok','Saved');return}
+  const dh=e.target.closest('[data-delhy]');
+  if(dh){const x=hLib().items.find(y=>y.id===dh.dataset.delhy);if(x){x.out=true;put('hype/library',hLib());render()}return}
   if(id==='p-add'){const v=$('#p-in').value.trim();if(!v)return;S.park={items:[{t:v,at:t}].concat((S.park&&S.park.items)||[]).slice(0,60)};put('meta/parking',S.park);render();return}
   const dp=e.target.closest('[data-delpark]');
   if(dp){const items=((S.park&&S.park.items)||[]).slice();items.splice(+dp.dataset.delpark,1);S.park={items};put('meta/parking',S.park);render();return}
@@ -1002,6 +1063,137 @@ $('#run').addEventListener('click',e=>{
     if(v&&dd){const r=dd.runs.find(x=>x.id===R.rid);if(r){r.next=v;put('runs/'+t,dd)}}closeRun()}});
 $('#run').addEventListener('change',e=>{const c=e.target.dataset&&e.target.dataset.chk;if(c!=null&&R){R.chk[+c]=e.target.checked?1:0;saveR();const g=$('#r-go');if(g)g.disabled=!R.chk.every(Boolean)}});
 document.addEventListener('visibilitychange',()=>{if(!document.hidden&&R&&R.phase==='live'){getLock();tickRun()}});
+
+
+/* EDITS: after each +1 and +2 ticked today (never Base), one line on what he did, then one power-fantasy edit plays.
+   No edits after 10:30 pm. Rotation favours his 🔥 edits, rests overplayed ones, and every 4th play is a new find he rates.
+   Files: hype/library.json (this app: his edits, ratings, plays), hype/add.json (Claude adds edits here; merged in once),
+   hype/finds.json (the daily finder and Claude's weekly search), hype/why.json (his letter, shown before any skip). */
+const HCUT=22*60+30,TAG={mind:'study',body:'gym',look:''},TAGN={gym:'Gym',study:'Study'};
+const WQ=['What do you want out of today?','What’s the best result if you do the Base now?','What’s actually stopping you right now?','If that happens again, then I will…'];
+let H=null,ytP=null,ytLoad=null,shareUrl='',shareTitle='';
+function hLib(){if(!S.hlib||typeof S.hlib!=='object')S.hlib={};const l=S.hlib;if(!Array.isArray(l.items))l.items=[];if(!Array.isArray(l.hist))l.hist=[];if(l.on===undefined)l.on=true;return l}
+function parseLink(s){s=String(s||'');
+  let m=s.match(/(?:youtube\.com\/(?:shorts\/|embed\/|live\/|watch\?(?:[^#\s]*&)?v=)|youtu\.be\/)([A-Za-z0-9_-]{11})/);
+  if(m)return{id:'yt:'+m[1],src:'yt',v:m[1],url:'https://www.youtube.com/watch?v='+m[1],tall:/\/shorts\//.test(s)};
+  m=s.match(/instagram\.com\/(?:[A-Za-z0-9_.]+\/)?(reels?|p|tv)\/([A-Za-z0-9_-]{5,})/);
+  if(m)return{id:'ig:'+m[2],src:'ig',v:m[2],url:'https://www.instagram.com/'+(m[1]==='p'?'p':'reel')+'/'+m[2]+'/',tall:true};
+  return null}
+function mergeAdds(){const l=hLib(),have=new Set(l.items.map(x=>x.id));let n=0;
+  for(const a of ((S.hadd&&S.hadd.items)||[])){if(!a)continue;const p=Object.assign({},a.url?parseLink(a.url):{},a);if(!p.id||!p.v||have.has(p.id))continue;
+    l.items.push(Object.assign({r:{f:0,m:0,s:0},plays:0,tags:[],from:'claude',at:new Date().toISOString()},p));have.add(p.id);n++}
+  if(n)put('hype/library',l);return n}
+function findsWaiting(){const have=new Set(hLib().items.map(x=>x.id));return((S.hfind&&S.hfind.items)||[]).filter(x=>x&&x.id&&x.v&&!have.has(x.id))}
+function hWeight(x,tag,recent,week){const r=x.r||{};
+  let w=x.from==='him'&&!(r.f||r.m)?2.5:1+2*(r.f||0)+.5*(r.m||0)-1.5*(r.s||0);
+  if(x.last==='f')w+=1;w=Math.max(.2,w);
+  if(tag&&x.tags&&x.tags.length)w*=x.tags.includes(tag)?2:.5;
+  if(recent.includes(x.id))w*=.15;
+  if((week[x.id]||0)>=3)w*=.33;
+  return w}
+function pickEdit(track,peak,not){
+  const l=hLib(),pool=l.items.filter(x=>!x.out&&!x.bad&&x.id!==not),fw=findsWaiting().filter(x=>x.id!==not);
+  const recent=l.hist.slice(-3).map(h=>h.id),lastId=recent[recent.length-1],from=add(todayKey(),-6),week={};
+  for(const h of l.hist)if(h.k>=from)week[h.id]=(week[h.id]||0)+1;
+  let cand=pool.filter(x=>x.id!==lastId);if(!cand.length)cand=pool;
+  if(peak&&cand.length)return cand.slice().sort((a,b)=>((b.r||{}).f||0)-((a.r||{}).f||0)||hWeight(b,'',recent,week)-hWeight(a,'',recent,week))[0];
+  if(fw.length&&(!cand.length||(l.hist.length+1)%4===0))return Object.assign({find:true},fw[0]);
+  if(!cand.length)return null;
+  const tag=TAG[track]||'',ws=cand.map(x=>hWeight(x,tag,recent,week)),tot=ws.reduce((a,b)=>a+b,0);
+  let r=Math.random()*tot;for(let i=0;i<cand.length;i++){r-=ws[i];if(r<=0)return cand[i]}
+  return cand[cand.length-1]}
+function libItem(it){const l=hLib();let x=l.items.find(y=>y.id===it.id);
+  if(!x){x=Object.assign({r:{f:0,m:0,s:0},plays:0,tags:[],from:it.find?'find':'him',at:new Date().toISOString()},it);delete x.find;l.items.push(x)}
+  return x}
+function loadYT(){if(window.YT&&YT.Player)return Promise.resolve();if(ytLoad)return ytLoad;
+  ytLoad=new Promise((res,rej)=>{const prev=window.onYouTubeIframeAPIReady;window.onYouTubeIframeAPIReady=()=>{try{prev&&prev()}catch(e){}res()};
+    const s=document.createElement('script');s.src='https://www.youtube.com/iframe_api';s.onerror=()=>{ytLoad=null;rej(new Error('yt'))};document.head.appendChild(s);
+    setTimeout(()=>{if(!(window.YT&&YT.Player)){ytLoad=null;rej(new Error('timeout'))}},12000)});
+  return ytLoad}
+function startHype(track,lv,peak,note){const it=pickEdit(track,peak);
+  if(!it){toast('No edits yet. Add some in <b>Sunday → Edits</b>');return}
+  H={it,track,lv,peak,note,k:todayKey(),tries:0,phase:'play',tall:!!it.tall||it.src==='ig'};drawHype();loadPlayer()}
+function drawHype(){const o=$('#hype');o.hidden=!H;document.body.classList.toggle('noscroll',!!(H||R));if(!H)return;
+  const it=H.it,tn=((T.find(x=>x.id===H.track)||{}).n||'')+' '+LN[H.lv-1];
+  o.querySelector('.hk').innerHTML=(H.peak?'<b>PEAK DAY</b> · all nine rungs':esc(tn)+' cleared')+(it.find?' · <b>new find</b>':'');
+  o.querySelector('.hn').textContent=H.note?'“'+H.note+'”':'';
+  o.querySelector('.hv').classList.toggle('tall',H.tall);
+  if(H.phase==='rate'){if(ytP){try{ytP.destroy()}catch(e){}ytP=null}
+    o.querySelector('.hv').innerHTML=`<div class="hdone"><b>${H.peak?'PEAK DAY':esc(tn)}</b><span>cleared</span></div>`}
+  o.querySelector('.hb').innerHTML=H.phase==='rate'
+    ?`<p class="hq">${it.find?'Keep this one?':'How hard did it hit?'}</p><div class="hr"><button class="hrb" data-rate="f">🔥<small>${it.find?'Keep':'Fire'}</small></button><button class="hrb" data-rate="m">😐<small>Meh</small></button><button class="hrb" data-rate="s">✕<small>${it.find?'Not for me':'Retire it'}</small></button></div><button class="lnk" id="h-close">${it.find?'Close (counts as meh)':'Close without rating'}</button>`
+    :`<div class="row" style="justify-content:space-between;margin-top:0"><button class="lnk" id="h-flip">${H.tall?'Wide':'Tall'} player</button><button class="btn ghost" id="h-done">Done</button></div>`}
+function loadPlayer(){const box=$('#hype .hv'),it=H.it;if(ytP){try{ytP.destroy()}catch(e){}ytP=null}
+  if(it.src==='ig'){box.innerHTML=`<iframe src="https://www.instagram.com/${it.url.includes('/p/')?'p':'reel'}/${encodeURIComponent(it.v)}/embed/" allow="autoplay; encrypted-media; fullscreen" title="Your edit"></iframe>`;return}
+  box.innerHTML='<div id="hy-p"></div>';
+  loadYT().then(()=>{if(!H||H.it!==it||H.phase!=='play')return;
+    ytP=new YT.Player('hy-p',{host:'https://www.youtube-nocookie.com',videoId:it.v,width:'100%',height:'100%',
+      playerVars:{autoplay:1,playsinline:1,rel:0,fs:1,iv_load_policy:3},
+      events:{onReady:e=>{try{e.target.playVideo()}catch(x){}},
+        onStateChange:e=>{if(e.data===0&&H&&H.phase==='play'){H.phase='rate';drawHype()}},
+        onError:()=>{if(!H||H.it!==it)return;const x=libItem(it);x.bad=true;if(it.find)x.out=true;put('hype/library',hLib());
+          if(++H.tries<3){const nx=pickEdit(H.track,H.peak,it.id);if(nx){H.it=nx;H.tall=!!nx.tall||nx.src==='ig';drawHype();loadPlayer();return}}
+          closeHype();toast("That edit won't play here, so it's out of rotation")}}})})
+  .catch(()=>{if(!H||H.it!==it)return;closeHype();toast(navigator.onLine?"Couldn't load the player this time":'Offline: no edit this time')})}
+function recordPlay(){if(!H||H.rec)return;H.rec=true;const l=hLib(),x=libItem(H.it);x.plays=(x.plays||0)+1;x.lp=new Date().toISOString();
+  l.hist.push({id:x.id,at:x.lp,k:H.k,t:H.track});l.hist=l.hist.slice(-80);put('hype/library',l)}
+function rateHype(r){const find=!!H.it.find,x=libItem(H.it);x.r=Object.assign({f:0,m:0,s:0},x.r);x.r[r]++;x.last=r;if(r==='s')x.out=true;
+  recordPlay();closeHype();if(r==='s')toast(find?'Dropped. The finder learns from that':'Retired from rotation');else if(r==='f'&&find)toast('Kept. <b>It’s in your rotation</b>')}
+function closeHype(){if(ytP){try{ytP.destroy()}catch(e){}ytP=null}const b=$('#hype .hv');if(b)b.innerHTML='';H=null;drawHype()}
+$('#hype').addEventListener('click',e=>{if(!H)return;const b=e.target.closest('button');if(!b)return;
+  if(b.id==='h-flip'){H.tall=!H.tall;drawHype();return}
+  if(b.id==='h-done'){H.phase='rate';drawHype();return}
+  if(b.dataset.rate){rateHype(b.dataset.rate);return}
+  if(b.id==='h-close'){if(H.it.find){rateHype('m');return}recordPlay();closeHype()}});
+/* before a skip on today: his letter, then four lines (wish, outcome, obstacle, plan) */
+function whyGate(t,k){return new Promise(res=>{const o=$('#why'),w=(S.hwhy&&S.hwhy.letter)||'',n=(T.find(x=>x.id===t)||{}).n,c=cfg(),left=skipsLeft(k);
+  o.querySelector('.wyb').innerHTML=`<p class="rk">Before you skip ${esc(n)}</p><h2 id="wy-t">Read this first.</h2>
+   ${w?`<div class="wl">${esc(w).replace(/\n/g,'<br>')}</div>`:'<p class="fb">Your letter isn’t written yet. Send Claude your 5 answers, or write it in Sunday → Edits.</p>'}
+   <h3 class="h3">Four lines, 60 seconds</h3>
+   ${WQ.map((q,i)=>`<label class="fl" for="wq${i}">${esc(q)}</label><input id="wq${i}" type="text" autocomplete="off">`).join('')}
+   <p class="fb">${left} of ${c.skips} skips left this week. A skip costs: ${esc(c.skipCost)}.</p>
+   <div class="row"><button class="btn" id="wy-base">Do the Base now</button><button class="btn ghost" id="wy-skip">Still skip</button></div>`;
+  o.hidden=false;document.body.classList.add('noscroll');o.scrollTop=0;
+  const done=v=>{o.hidden=true;document.body.classList.toggle('noscroll',!!(H||R));o.onclick=null;res(v)};
+  o.onclick=e=>{const id=e.target.id;
+    if(id==='wy-base'){done(false);toast('Good. <b>Five minutes, start now</b>')}
+    else if(id==='wy-skip'){const a=WQ.map((_,i)=>$('#wq'+i).value.trim()),miss=a.findIndex(x=>!x);if(miss>=0){$('#wq'+miss).focus();return}done({why:a[2],lines:a})}}})}
+function readWhy(){const o=$('#why'),w=(S.hwhy&&S.hwhy.letter)||'';
+  o.querySelector('.wyb').innerHTML=`<p class="rk">Your why</p><h2 id="wy-t">In your own words</h2><div class="wl">${esc(w).replace(/\n/g,'<br>')}</div><div class="row"><button class="btn" id="wy-close">Back to today</button></div>`;
+  o.hidden=false;document.body.classList.add('noscroll');o.scrollTop=0;
+  o.onclick=e=>{if(e.target.id==='wy-close'){o.hidden=true;document.body.classList.toggle('noscroll',!!(H||R));o.onclick=null}}}
+/* Sunday → Edits: add, tag, retire, letter. No play button: edits only play as rewards. */
+function editsBox(){const l=hLib(),items=l.items.filter(x=>!x.out),fw=findsWaiting(),w=(S.hwhy&&S.hwhy.letter)||'',all=openDet.has('d-ed-all');
+  const sc=x=>{const r=x.r||{};return(r.f||0)*2+(r.m||0)*.5-(r.s||0)};
+  const rows=items.slice().sort((a,b)=>sc(b)-sc(a)||(b.plays||0)-(a.plays||0)).slice(0,all?500:12);
+  return `<details class="box" id="d-ed" ${openDet.has('d-ed')||shareUrl?'open':''}><summary>Edits</summary>
+   <label class="sw"><input type="checkbox" id="ed-on" ${l.on?'checked':''}> Play an edit after each +1 and +2</label>
+   <p class="fb">${items.length} in rotation · ${fw.length} new find${fw.length===1?'':'s'} waiting · none after 10:30 pm. Edits only play as rewards, so there's no play button here.</p>
+   <div class="fg"><label class="fl" for="ed-url">Add an edit: YouTube, Shorts or Instagram link</label><input id="ed-url" type="text" inputmode="url" autocapitalize="off" spellcheck="false" value="${esc(shareUrl)}" placeholder="Paste a link, or Share → Base+ from YouTube"></div>
+   <div class="row" style="flex-wrap:nowrap"><select id="ed-tag" aria-label="Which tasks it plays after"><option value="">After any task</option><option value="gym">Gym (Body)</option><option value="study">Study (Mind)</option></select><button class="btn" id="ed-add">Add</button></div>
+   <p class="fb" id="ed-ok" role="status">${shareUrl?'Shared link ready: pick a tag and tap Add.':''}</p>
+   <ul class="list ed">${rows.map(x=>`<li>${x.src==='yt'?`<img src="https://i.ytimg.com/vi/${encodeURIComponent(x.v)}/mqdefault.jpg" alt="" loading="lazy">`:'<i class="igt">IG</i>'}<span>${esc(x.title||(x.src==='ig'?'Instagram reel':'YouTube edit'))}<small>${[x.tags&&x.tags[0]?TAGN[x.tags[0]]:'',x.r&&x.r.f?'🔥 '+x.r.f:'',x.plays?x.plays+' play'+(x.plays>1?'s':''):'not played yet',x.bad?"won't play here":''].filter(Boolean).join(' · ')}</small></span><button class="x" data-delhy="${esc(x.id)}" aria-label="Remove edit">×</button></li>`).join('')}</ul>
+   ${items.length>12?`<button class="lnk" id="ed-all">${all?'Show fewer':'Show all '+items.length}</button>`:''}
+   <div class="fg"><label class="fl" for="ed-why">Your why: shows before any skip</label><textarea id="ed-why" rows="6" placeholder="Send Claude your 5 answers, or write it yourself">${esc(w)}</textarea></div>
+   <div class="row"><button class="btn ghost" id="ed-wsave">Save letter</button><span class="ok" id="ed-wok"></span></div>
+  </details>`}
+async function ytTitle(x){try{const r=await fetch('https://www.youtube.com/oembed?format=json&url='+encodeURIComponent(x.url));
+  if(!r.ok){if(r.status===401||r.status===403)x.bad=true;return}const j=await r.json();if(j.title)x.title=j.title;if(j.author_name)x.ch=j.author_name}catch(e){}}
+async function addEdit(){const inp=$('#ed-url'),p=parseLink(inp.value),msg=m=>{const o=$('#ed-ok');if(o)o.textContent=m};
+  if(!p){msg("That isn't a YouTube or Instagram link.");inp.focus();return}
+  const l=hLib(),tag=$('#ed-tag').value;let x=l.items.find(y=>y.id===p.id);
+  if(x&&!x.out&&!x.bad){msg('Already in your edits.');return}
+  if(x){x.out=false;x.bad=false;if(tag)x.tags=[tag]}
+  else{x=Object.assign({r:{f:0,m:0,s:0},plays:0,from:'him',at:new Date().toISOString(),tags:tag?[tag]:[],title:shareTitle||''},p);l.items.push(x)}
+  shareUrl='';shareTitle='';put('hype/library',l);inp.value='';inp.blur();render();msg('Added.');
+  if(x.src==='yt'&&!x.title){await ytTitle(x);put('hype/library',hLib());render();if(x.bad)msg("Added, but YouTube blocks this one outside its own app. Look for a re-upload.");else msg('Added.')}}
+$('#v-sunday').addEventListener('change',e=>{if(e.target.id==='ed-on'){hLib().on=e.target.checked;put('hype/library',hLib())}});
+/* Share → Base+ from YouTube or Instagram lands here */
+{const q=new URLSearchParams(location.search);
+ if(q.has('su')||q.has('sx')||q.has('st')){const m=[q.get('su'),q.get('sx'),q.get('st')].filter(Boolean).join(' ').match(/https?:\/\/\S+/);
+  if(m){shareUrl=m[0];const tt=(q.get('st')||'').trim();shareTitle=/^https?:/.test(tt)?'':tt.slice(0,140);openDet.add('d-ed')}
+  history.replaceState(null,'',location.pathname+'#sunday')}}
+mergeAdds();
 
 route();
 
