@@ -300,8 +300,8 @@ const LV=['b','p1','p2'],LN=['Base','+1','+2'];
 const DEF={start:'2026-12-07',skips:2,
   treat:'One chapter of Lord of the Mysteries or one episode, guilt-free (before 11 pm)',
   skipCost:"Write one line on why, and tomorrow that track's Base comes first, before your phone",
-  cue:{mind:'After breakfast, before the phone',body:'Exam days: right after waking · gap days: your gym slot',look:'Base after brushing · +1 just before bed'},
-  look:{b:{t:'Morning: wash your face, sunscreen on face and neck, deodorant (2 min)'},p1:{t:'Night: Yoga, then wash your face and moisturise; brush and floss'},p2:{t:'+1, plus protein first at every meal and 3 portions of fruit or veg'}}};
+  cue:{mind:'After breakfast, before the phone',body:'Exam days: right after waking · gap days: your gym slot',look:'Base in the morning · +1 just before bed'},
+  look:{b:{t:'Morning: wash your face, sunscreen on face and neck. Minoxidil once today (your usual dose, dry scalp)'},p1:{t:'Night: Yoga, then wash your face and moisturise; brush and floss'},p2:{t:'+1, plus about 110 g protein (protein first at every meal) and 3 portions of fruit or veg'}}};
 const S={plan:{},log:{},set:{},sun:{},park:{items:[]},chg:{items:[]},runs:{}};
 const LS='baseplus.v1';
 try{const c=JSON.parse(localStorage.getItem(LS)||'null');if(c)for(const k in S)if(c[k])S[k]=c[k]}catch(e){}
@@ -562,8 +562,7 @@ function renderSunday(){
   <label>Chest, nipple line<input id="s-chest" type="number" inputmode="decimal" step="0.1" value="${esc(s.chest??'')}" placeholder="cm"></label></div>
   <div class="vt"><span class="num" id="vt">–</span><span class="mute">V-taper: waist ÷ chest. Lower is more V; about 0.70 rated best.</span></div>
   <div class="chk">
-   <label><input type="checkbox" id="s-photos" ${s.photos?'checked':''}> Photos: front, side, back, same light. Kept on your phone, never here. Profile photos: smile, look straight into the camera.</label>
-   <label><input type="checkbox" id="s-clothes" ${s.clothes?'checked':''}> Two outfits for the week washed, ironed and fitting</label>
+   <label><input type="checkbox" id="s-photos" ${s.photos?'checked':''}> Photos: front, side, back, same light. Kept on your phone, never here.</label>
    <label><input type="checkbox" id="s-shave" ${s.shave?'checked':''}> Shaved, edges clean</label>
    <label><input type="checkbox" id="s-nails" ${s.nails?'checked':''}> Nails</label>
    <label><input type="checkbox" id="s-hair" ${s.hair?'checked':''}> Haircut this week <small>${hair?'· last '+fmtDM(hair)+(ago(hair)>=35?', due':''):'· every 4 to 6 weeks'}</small></label>
@@ -650,7 +649,7 @@ $('#v-sunday').addEventListener('click',async e=>{
   if(id==='sy-token'){showSetup(true);return}
   if(id==='sy-install'&&installEvt){installEvt.prompt();installEvt.userChoice.finally(()=>{installEvt=null;render()});return}
   if(id==='s-save'){const sk=sunKey(),n=x=>{const v=parseFloat($(x).value);return isFinite(v)&&v>0?Math.round(v*10)/10:null};
-    const d={w:n('#s-w'),waist:n('#s-waist'),chest:n('#s-chest'),photos:$('#s-photos').checked,shave:$('#s-shave').checked,nails:$('#s-nails').checked,hair:$('#s-hair').checked,dental:$('#s-dental').checked,clothes:$('#s-clothes').checked,at:new Date().toISOString()};
+    const d={w:n('#s-w'),waist:n('#s-waist'),chest:n('#s-chest'),photos:$('#s-photos').checked,shave:$('#s-shave').checked,nails:$('#s-nails').checked,hair:$('#s-hair').checked,dental:$('#s-dental').checked,at:new Date().toISOString()};
     S.sun[sk]=d;put('sunday/'+sk,d);$('#sum').textContent=weekText(sk);flash('#s-ok','Saved');return}
   if(id==='copy'){const txt=$('#sum').textContent;try{await navigator.clipboard.writeText(txt);flash('#c-ok','Copied')}catch(x){const r=document.createRange();r.selectNodeContents($('#sum'));const sel=getSelection();sel.removeAllRanges();sel.addRange(r);flash('#c-ok','Selected: copy it from here')}return}
   if(id==='r-save'){const s=clone(S.set);s.treat=$('#r-treat').value.trim()||DEF.treat;s.skipCost=$('#r-cost').value.trim()||DEF.skipCost;s.cue={};for(const tr of T)s.cue[tr.id]=$('#r-cue-'+tr.id).value.trim();S.set=s;put('meta/settings',s);flash('#r-ok','Saved');return}
