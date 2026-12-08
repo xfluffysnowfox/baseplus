@@ -155,6 +155,66 @@ details.box>summary::-webkit-details-marker{display:none}
 #sheet p{margin:0 0 12px;color:var(--mute)}
 #lock{position:fixed;inset:0;z-index:30;background:#07080a;color:#e9ecf0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:24px}
 #lock[hidden]{display:none}
+/* flow runs */
+.rw{display:flex;gap:6px;align-items:stretch}
+.rw .rung{flex:1}
+.runb{flex:none;width:48px;border:1px solid var(--line);border-radius:12px;background:var(--bg);color:var(--c);display:grid;place-items:center;cursor:pointer}
+.tip{font-size:13px;margin:10px 2px 0;background:color-mix(in srgb,var(--c) 10%,var(--bg));padding:8px 10px;border-radius:10px}
+body.noscroll{overflow:hidden}
+#run{position:fixed;inset:0;z-index:28;background:#07080a;color:#eef0f3;overflow:auto;padding:calc(22px + env(safe-area-inset-top)) max(20px,env(safe-area-inset-left)) calc(22px + env(safe-area-inset-bottom))}
+#run[hidden]{display:none}
+#run .rb{max-width:520px;margin:0 auto;--c:#86a0ff}
+#run .rb[data-t=body]{--c:#ff8c50}
+#run .rk{color:#98a1ad;font-size:14px;margin:0}
+#run .rg{font-size:26px;line-height:1.2;margin:6px 0 10px;color:#fff}
+#run .rg.sm{font-size:17px;line-height:1.35;color:#cfd5dc;font-weight:600}
+#run .rf{color:#cfd5dc}
+#run .rc{display:grid;margin:12px 0}
+#run .rc label{display:flex;gap:12px;align-items:center;min-height:48px;font-size:16px;border-bottom:1px solid #22262c}
+#run .rc input{width:24px;height:24px;flex:none;accent-color:var(--c)}
+#run .rl{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0 14px}
+#run .chip{min-height:46px;min-width:46px;padding:0 16px;border-radius:999px;border:1px solid #2b3037;background:transparent;color:#eef0f3;font:inherit;font-weight:600;cursor:pointer}
+#run .chip.on{background:var(--c);border-color:var(--c);color:#07080a}
+#run .btn{background:#eef0f3;color:#07080a}
+#run .btn.ghost{background:transparent;color:#eef0f3;border:1px solid #2b3037}
+#run .btn.rgo{background:var(--c);color:#07080a;min-width:128px}
+#run .fb,#run .fl,#run .lnk{color:#98a1ad}
+#run .fl{display:block;margin:10px 0 0;font-size:14px}
+#run input[type=text]{background:#111418;border-color:#2b3037;color:#eef0f3;margin-top:6px}
+.ring{position:relative;width:min(62vw,250px);aspect-ratio:1;margin:6px auto 12px}
+.ring svg{width:100%;height:100%;transform:rotate(-90deg)}
+.ring circle{fill:none;stroke-width:7}
+.ring .rt{stroke:#1d2127}
+.ring .rp{stroke:var(--c);stroke-linecap:round;transition:stroke-dasharray 1s linear}
+.rtime{position:absolute;inset:0;display:grid;place-content:center;text-align:center}
+.rtime span{font:800 clamp(40px,13vw,56px)/1 system-ui,sans-serif;font-variant-numeric:tabular-nums;letter-spacing:-.02em}
+.rtime small{color:#98a1ad;font-size:13px;margin-top:4px}
+.acc{position:relative;height:10px;border-radius:5px;background:#1d2127;margin:4px 0 8px}
+.acc .band{position:absolute;left:75%;width:15%;top:0;bottom:0;background:color-mix(in srgb,var(--c) 55%,transparent);border-radius:3px}
+.acc i{position:absolute;top:-4px;width:4px;height:18px;margin-left:-2px;background:#fff;border-radius:2px}
+.acct{font-size:13px;color:#98a1ad;margin:0 0 12px;min-height:18px}
+.tal{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.tal.one{grid-template-columns:1fr}
+.big{min-height:104px;border-radius:18px;border:0;font:800 36px/1 system-ui,sans-serif;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;cursor:pointer}
+.big small{font-size:14px;font-weight:600;opacity:.85}
+.big.yes{background:var(--c);color:#07080a}
+.big.no{background:#1d2127;color:#eef0f3}
+.rfoot{display:flex;justify-content:space-between;margin-top:12px}
+.rover{position:fixed;left:0;right:0;bottom:0;background:#111418;border-top:1px solid #2b3037;padding:16px 20px calc(16px + env(safe-area-inset-bottom));text-align:center}
+.rover[hidden]{display:none}
+.rover p{margin:0 0 4px;font-weight:700}
+.rover .row{justify-content:center}
+.h3{font-size:15px;font-weight:700;margin:18px 0 8px}
+.fm{display:grid;grid-template-columns:24px repeat(3,minmax(0,1fr));gap:4px}
+.fh{font-size:12px;color:var(--mute);text-align:center}
+.fy{font-size:12px;color:var(--mute);display:grid;place-items:center}
+.fc{height:34px;border-radius:7px;background:color-mix(in srgb,var(--mind) var(--o),var(--card));display:grid;place-items:center;font-weight:700;font-size:13px}
+.fc.zone{outline:2px dashed var(--look);outline-offset:-2px}
+.wr{display:grid;grid-template-columns:7.2em minmax(0,1fr) 2em 3.8em;gap:8px;align-items:center;font-size:14px;margin:6px 0}
+.wr small{color:var(--mute);white-space:nowrap}
+.wb{height:10px;background:var(--card);border-radius:5px;overflow:hidden}
+.wb i{display:block;height:100%;background:var(--mute)}
+.wb i.best{background:var(--look)}
 #setup{position:fixed;inset:0;z-index:25;background:var(--bg);overflow:auto;padding:calc(28px + env(safe-area-inset-top)) max(20px,env(safe-area-inset-left)) 28px}
 #setup[hidden]{display:none}
 #setup .sb{max-width:480px;margin:0 auto}
@@ -193,6 +253,7 @@ details.box>summary::-webkit-details-marker{display:none}
   <input id="sh-in" type="text" hidden>
   <div class="row"><button class="btn" id="sh-yes">OK</button><button class="btn ghost" id="sh-no">Cancel</button></div>
 </div></div>
+<div id="run" hidden role="dialog" aria-modal="true" aria-label="Flow run"><div class="rb"></div></div>
 <div id="setup" hidden><div class="sb">
   <h1>Base+</h1>
   <p>Connect your private data repo once. The token stays on this phone and can only touch that one repo.</p>
@@ -216,7 +277,7 @@ const DEF={start:'2026-12-07',skips:2,
   skipCost:"Write one line on why, and tomorrow that track's Base comes first, before your phone",
   cue:{mind:'After breakfast, before the phone',body:'Exam days: right after waking · gap days: your gym slot',look:'Base after brushing · +1 just before bed'},
   look:{b:{t:'Morning: wash your face, then sunscreen on face and neck (2 min)'},p1:{t:'Night: Yoga, then wash your face and moisturise'},p2:{t:'+1, plus protein first at every meal and 3 portions of fruit or veg'}}};
-const S={plan:{},log:{},set:{},sun:{},park:{items:[]},chg:{items:[]}};
+const S={plan:{},log:{},set:{},sun:{},park:{items:[]},chg:{items:[]},runs:{}};
 const LS='baseplus.v1';
 try{const c=JSON.parse(localStorage.getItem(LS)||'null');if(c)for(const k in S)if(c[k])S[k]=c[k]}catch(e){}
 const persist=()=>{try{localStorage.setItem(LS,JSON.stringify(S))}catch(e){}};
@@ -266,6 +327,7 @@ function applyFile(p,o){let m;
   else if(p==='meta/settings.json')S.set=o;
   else if(p==='meta/parking.json')S.park=o;
   else if(p==='meta/changes.json')S.chg=o;
+  else if((m=p.match(/^runs\/(\d{4}-\d\d-\d\d)\.json$/)))S.runs[m[1]]=o;
   else return false;
   return true}
 function dropFile(p){let m;
@@ -274,7 +336,8 @@ function dropFile(p){let m;
   else if((m=p.match(/^sunday\/(.+)\.json$/)))delete S.sun[m[1]];
   else if(p==='meta/settings.json')S.set={};
   else if(p==='meta/parking.json')S.park={items:[]};
-  else if(p==='meta/changes.json')S.chg={items:[]}}
+  else if(p==='meta/changes.json')S.chg={items:[]};
+  else if((m=p.match(/^runs\/(.+)\.json$/)))delete S.runs[m[1]]}
 async function pushPending(){
   const paths=Object.keys(M.pend);if(!paths.length)return;
   const snap={};for(const p of paths)snap[p]=fileText(M.pend[p]);
@@ -290,7 +353,7 @@ async function pushPending(){
   const e=new Error('conflict');e.status=409;throw e}
 async function pull(){
   const t=await gh('GET','/git/trees/'+G.branch+'?recursive=1');
-  const files=(t.tree||[]).filter(x=>x.type==='blob'&&/^(plan|log|sunday|meta)\/[^/]+\.json$/.test(x.path));
+  const files=(t.tree||[]).filter(x=>x.type==='blob'&&/^(plan|log|sunday|meta|runs)\/[^/]+\.json$/.test(x.path));
   const seen=new Set(files.map(x=>x.path));
   const todo=files.filter(x=>M.shas[x.path]!==x.sha&&!M.pend[x.path]);
   let i=0;
@@ -415,11 +478,12 @@ function renderToday(){
         ?`<div class="inp"><input type="number" inputmode="decimal" min="0" max="100" id="in-${tr.id}" data-kind="pct" data-t="${tr.id}" value="${esc((L.pct||{})[tr.id]??'')}" placeholder="%" ${ed?'':'disabled'}><span>% ${esc(lv.inl||'blank sheet')}, any number counts</span></div>`
         :`<div class="inp"><input type="text" id="in-${tr.id}" data-kind="txt" data-t="${tr.id}" value="${esc((L.txt||{})[tr.id]??'')}" placeholder="${esc(lv.inl||'Notes')}" ${ed?'':'disabled'}></div>`;
       const det=lv.d?`<details class="det" id="${id}" ${openDet.has(id)?'open':''}><summary>Exercises and weights</summary><ul>${lv.d.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></details>`:'';
-      return `<div><button class="rung ${on?'on':''} ${lv.rest?'rest':''}" data-t="${tr.id}" data-l="${ix+1}" aria-pressed="${on}" ${(!ed||lv.rest||sk)?'disabled':''}><span class="tag">${LN[ix]}</span><span class="txt">${esc(lv.t)}</span><span class="tick"></span></button>${ex}${det}</div>`}).join('');
+      const canRun=k===t&&ed&&!lv.rest&&!sk&&(tr.id==='mind'||(tr.id==='body'&&ix>0));
+      return `<div><div class="rw"><button class="rung ${on?'on':''} ${lv.rest?'rest':''}" data-t="${tr.id}" data-l="${ix+1}" aria-pressed="${on}" ${(!ed||lv.rest||sk)?'disabled':''}><span class="tag">${LN[ix]}</span><span class="txt">${esc(lv.t)}</span><span class="tick"></span></button>${canRun?`<button class="runb" data-run="${tr.id}|${lk}|${ix}" aria-label="Start a flow run for ${tr.n} ${LN[ix]}"><svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M5 3.5v11l9-5.5z" fill="currentColor"/></svg></button>`:''}</div>${ex}${det}</div>`}).join('');
     let foot='';
     if(sk)foot=`<span>Skipped: “${esc(sk)}”</span>${ed?`<button class="lnk" data-unskip="${tr.id}">Undo skip</button>`:''}`;
     else if(ed&&v<1)foot=`<span>${v<1?'Base not in yet':''}</span><button class="lnk" data-skip="${tr.id}">Use a skip (${skipsLeft(k)} left)</button>`;
-    h+=`<article class="card ${tr.id}"><div class="ch"><h3>${tr.n}</h3><div class="meter" aria-label="${v} of 3 levels">${[1,2,3].map(n=>`<i class="${v>=n?'on':''}"></i>`).join('')}</div><div class="cue">${esc(c.cue[tr.id]||'')}</div></div><div class="rungs">${rows}</div>${pt.fb?'<p class="fb">+1 and +2 not loaded for this day.</p>':''}${foot?`<div class="cf">${foot}</div>`:''}</article>`}
+    h+=`<article class="card ${tr.id}"><div class="ch"><h3>${tr.n}</h3><div class="meter" aria-label="${v} of 3 levels">${[1,2,3].map(n=>`<i class="${v>=n?'on':''}"></i>`).join('')}</div><div class="cue">${esc(c.cue[tr.id]||'')}</div></div><div class="rungs">${rows}</div>${k===t?tipFor(tr.id):''}${pt.fb?'<p class="fb">+1 and +2 not loaded for this day.</p>':''}${foot?`<div class="cf">${foot}</div>`:''}</article>`}
   if(k<=t)h+=`<div class="nxt"><label for="nx">${k===t?"Tomorrow's first step":'Next day’s first step'}</label><input id="nx" type="text" value="${esc(L.next||'')}" placeholder="Stop mid-task and name where to restart, e.g. EMT Q7" ${ed?'':'disabled'}></div>`;
   $('#v-today').innerHTML=h}
 
@@ -442,7 +506,7 @@ function renderProgress(){
     h+=`<span class="wn">${ws>t||add(ws,6)<c.start?'':n+'/7'}</span></div>`}
   h+=`<div class="key"><span><b style="background:var(--mind)"></b>Mind</span><span><b style="background:var(--body)"></b>Body</span><span><b style="background:var(--look)"></b>Look</span><span>Taller bar = higher level</span><span><b style="border:2px solid var(--bad)"></b>Missed</span><span><b style="border:2px dashed var(--mute)"></b>Repaired</span><span><b style="background:repeating-linear-gradient(45deg,var(--mute) 0 2px,transparent 2px 4px)"></b>Skip</span></div>
   <p class="fb">Tap a day to open it.</p>
-  <h2>Body check</h2>`;
+  ${flowSection()}<h2>Body check</h2>`;
   const ks=Object.keys(S.sun||{}).filter(k=>S.sun[k]&&(S.sun[k].w||S.sun[k].waist)).sort().reverse();
   if(!ks.length)h+=`<p class="mute">No Sunday check yet. First one: ${fmtLong(sunKey())}.</p>`;
   else{
@@ -460,6 +524,7 @@ function weekText(sk){
   for(let j=0;j<7;j++){const k=add(ws,j);if(k<c.start||k>t)continue;const i=info(k);if(i.all)base++;for(const tr of T)if((i.lv[tr.id]||0)>=2)p[tr.id]++}
   const s=S.sun[sk]||{},L=[`Base+ · ${fmtDM(ws)} to ${fmtDM(sk)}${sk>=t?' (so far)':''}`,`Base days: ${base}/7 · streak ${st.run}${st.floor!=null?' · Floor '+st.floor:''}`,`+1 or better: Mind ${p.mind} · Body ${p.body} · Look ${p.look}`];
   if(s.waist)L.push(`Waist ${Number(s.waist).toFixed(1)} cm${s.chest?' · V-taper '+(s.waist/s.chest).toFixed(2):''}${s.w?' · '+Number(s.w).toFixed(1)+' kg':''}`);
+  const fl=flowLine(ws,sk);if(fl)L.push(fl);
   return L.join('\n')}
 function renderSunday(){
   const c=cfg(),t=todayKey(),sk=sunKey(),s=S.sun[sk]||{},isSun=parse(t).getDay()===0;
@@ -525,6 +590,8 @@ $('#mid').onclick=()=>{if(view==='today'){cur=todayKey();render()}};
 const deb={};
 const later=(id,fn)=>{clearTimeout(deb[id]);deb[id]=setTimeout(fn,500)};
 $('#v-today').addEventListener('click',async e=>{
+  const rb=e.target.closest('.runb');
+  if(rb){const p=rb.dataset.run.split('|');openPre(p[0],p[1],+p[2]);return}
   const r=e.target.closest('.rung');
   if(r&&!r.disabled){const t=r.dataset.t,l=+r.dataset.l,k=cur,cv=(logOf(k).lv||{})[t]||0,nv=cv===l?l-1:l;
     if(nv===3&&cv<3&&k===todayKey()&&new Date().getHours()>=22){
@@ -575,9 +642,121 @@ $('#v-sunday').addEventListener('keydown',e=>{if(e.target.id==='p-in'&&e.key==='
 setInterval(()=>{const t=todayKey(),lk=new Date().getHours()<5;if(t!==lastToday||lk!==!$('#lock').hidden)render()},30000);
 document.addEventListener('visibilitychange',()=>{if(!document.hidden)render()});
 
+/* FLOW RUNS: clear goal, instant feedback, challenge near the 85% sweet spot */
+const RK='baseplus.run';let R=null;try{R=JSON.parse(localStorage.getItem(RK)||'null')}catch(e){}
+const saveR=()=>{try{R?localStorage.setItem(RK,JSON.stringify(R)):localStorage.removeItem(RK)}catch(e){}};
+let wl=null,rtick=null;
+const CHK=['Do Not Disturb on','Paper and pen ready','Water nearby','Phone face down'];
+const runsOf=k=>(S.runs&&S.runs[k]&&S.runs[k].runs)||[];
+const allRuns=()=>Object.keys(S.runs||{}).sort().flatMap(k=>runsOf(k).map(r=>Object.assign({day:k},r)));
+const acc=r=>{const n=(r.right||0)+(r.wrong||0);return n?Math.round(100*(r.right||0)/n):null};
+const tname=t=>(T.find(x=>x.id===t)||{}).n||t;
+function tipFor(t){
+  const rs=allRuns().filter(r=>r.t===t).slice(-2);if(!rs.length)return '';
+  const last=rs[rs.length-1],la=acc(last),n=(last.right||0)+(last.wrong||0);
+  const easy=r=>r.ch==='easy'||(acc(r)!=null&&acc(r)>90&&(r.right||0)+(r.wrong||0)>=8);
+  if(rs.length===2&&rs.every(easy))return `<p class="tip">Last 2 runs felt easy${la!=null?' ('+la+'%)':''}. Make the +1 harder on Sunday (Change a task).</p>`;
+  if(last.ch==='hard'||(la!=null&&la<70&&n>=8))return `<p class="tip">Last run was too hard${la!=null?' ('+la+'%)':''}. Next run: open with a bridge, a smaller piece of the same skill.</p>`;
+  return ''}
+function firstStep(){const t=todayKey(),rs=runsOf(t).filter(r=>r.next);if(rs.length)return rs[rs.length-1].next;return logOf(add(t,-1)).next||''}
+function openPre(t,lk,ix){
+  const lv=(planFor(todayKey()).tracks[t]||{})[lk];if(!lv)return;
+  if(ix===2&&new Date().getHours()>=22){ask({title:"+2 can't start after 10 pm",text:'Sleep is the +2 now. A Base or +1 run is still fine.',yes:'OK',no:null});return}
+  R={phase:'pre',t,lk,ix,task:lv.t,min:t==='mind'&&ix===0?25:50,chk:[0,0,0,0]};saveR();showRun()}
+function showRun(){$('#run').hidden=!R;document.body.classList.toggle('noscroll',!!R);if(R)drawRun()}
+function closeRun(){R=null;saveR();clearInterval(rtick);rtick=null;relLock();showRun();render()}
+async function getLock(){try{if('wakeLock' in navigator&&document.visibilityState==='visible'&&!wl){wl=await navigator.wakeLock.request('screen');wl.addEventListener('release',()=>{wl=null})}}catch(e){wl=null}}
+function relLock(){try{wl&&wl.release()}catch(e){}wl=null}
+const elapsed=()=>R&&R.start?(Date.now()-R.start)/1000:0;
+const total=()=>R?(R.min+(R.ext||0))*60:0;
+function drawRun(){
+  const o=$('#run .rb');if(!R||!o)return;o.dataset.t=R.t;
+  if(R.phase==='pre'){const fs=firstStep();
+    o.innerHTML=`<p class="rk">${esc(tname(R.t))} · ${LN[R.ix]} · Flow Run</p><h2 class="rg">${esc(R.task)}</h2>
+    ${fs?`<p class="rf"><b>First step:</b> ${esc(fs)}</p>`:''}
+    <div class="rc">${CHK.map((c,i)=>`<label><input type="checkbox" data-chk="${i}" ${R.chk[i]?'checked':''}> ${c}</label>`).join('')}</div>
+    <div class="rl">${[25,50,90].map(m=>`<button class="chip ${R.min===m?'on':''}" data-min="${m}">${m} min</button>`).join('')}</div>
+    <div class="row"><button class="btn rgo" id="r-go" ${R.chk.every(Boolean)?'':'disabled'}>Go</button><button class="btn ghost" id="r-cancel">Cancel</button></div>
+    <p class="fb">Tick all four to start. A notification breaks focus even when you ignore it.</p>`;return}
+  if(R.phase==='live'){
+    const n=(R.right||0)+(R.wrong||0),a=n?Math.round(100*R.right/n):null;
+    const note=a==null?'Tap after every problem: right or wrong. Sweet spot 75–90%.':a+'% right · '+n+' done · '+(a>90&&n>=6?'too easy, go harder':a<75&&n>=6?'too hard: bridge or slow down':'in the zone');
+    o.innerHTML=`<p class="rk">${esc(tname(R.t))} · ${LN[R.ix]}</p><h2 class="rg sm">${esc(R.task)}</h2>
+    <div class="ring"><svg viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="52" class="rt"/><circle cx="60" cy="60" r="52" class="rp" id="rp" pathLength="100" stroke-dasharray="0 100"/></svg><div class="rtime"><span id="rclock">--:--</span><small id="rsub">left</small></div></div>
+    ${R.t==='mind'?`<div class="acc"><div class="band"></div>${a==null?'':`<i style="left:${a}%"></i>`}</div><p class="acct">${esc(note)}</p>
+    <div class="tal"><button class="big no" id="r-no">✗<small>Wrong · ${R.wrong||0}</small></button><button class="big yes" id="r-yes">✓<small>Right · ${R.right||0}</small></button></div>`
+    :`<p class="acct">Tap after every set.</p><div class="tal one"><button class="big yes" id="r-set">Set done<small>${R.sets||0} so far</small></button></div>`}
+    <div class="rfoot"><button class="lnk" id="r-lapse">Pulled away (${R.lapses||0})</button><button class="lnk" id="r-end">End run</button></div>
+    <div id="rover" class="rover" hidden><p>Time's up. In flow? Keep going.</p><div class="row"><button class="btn rgo" id="r-more">Keep going +10</button><button class="btn ghost" id="r-stop">Stop</button></div></div>`;
+    tickRun();return}
+  if(R.phase==='check'){
+    const m=Math.max(1,Math.round(((R.end||Date.now())-R.start)/60000)),a=acc(R);
+    o.innerHTML=`<p class="rk">${esc(tname(R.t))} · ${LN[R.ix]} · ${m} min${a!=null?' · '+a+'% right':''}</p><h2 class="rg">How was it?</h2>
+    <p class="fl">How absorbed were you?</p><div class="rl">${[1,2,3,4,5].map(v=>`<button class="chip ${R.abs===v?'on':''}" data-abs="${v}">${v}</button>`).join('')}</div>
+    <p class="fl">The challenge felt</p><div class="rl">${[['easy','Too easy'],['right','Just right'],['hard','Too hard']].map(c=>`<button class="chip ${R.ch===c[0]?'on':''}" data-ch="${c[0]}">${c[1]}</button>`).join('')}</div>
+    <p class="fl">Finished the task?</p><div class="rl">${[['y','Yes, tick it'],['n','Not yet']].map(c=>`<button class="chip ${R.fin===c[0]?'on':''}" data-fin="${c[0]}">${c[1]}</button>`).join('')}</div>
+    <div class="row"><button class="btn rgo" id="r-save" ${R.abs&&R.ch&&R.fin?'':'disabled'}>Save run</button></div>`;return}
+  if(R.phase==='break'){
+    o.innerHTML=`<p class="rk">Run saved</p><h2 class="rg">Break: 5 to 10 minutes</h2><p class="rf">Walk, water, look far away. No feed: it leaves part of your attention behind.</p>
+    <label class="fl" for="r-next">Where the next run starts</label><input id="r-next" type="text" placeholder="e.g. Q8, or Griffiths 2.12" value="${esc(R.next||'')}">
+    <div class="row"><button class="btn rgo" id="r-done">Done</button></div>`}}
+function tickRun(){
+  clearInterval(rtick);
+  const step=()=>{if(!R||R.phase!=='live'){clearInterval(rtick);return}
+    const left=total()-elapsed(),c=$('#rclock'),p=$('#rp'),sub=$('#rsub');if(!c)return;
+    const s=Math.abs(Math.round(left)),mm=Math.floor(s/60),ss=s%60;c.textContent=(left<0?'+':'')+mm+':'+pad(ss);
+    sub.textContent=left<0?'over':'left';p.setAttribute('stroke-dasharray',Math.min(100,100*elapsed()/total()).toFixed(2)+' 100');
+    if(left<=0&&!R.rang){R.rang=true;saveR();try{navigator.vibrate&&navigator.vibrate([300,150,300,150,300])}catch(e){}}
+    const ov=$('#rover');if(ov)ov.hidden=!(left<=0)};
+  step();rtick=setInterval(step,1000)}
+function saveRun(){
+  const t=todayKey(),st=new Date(R.start),m=Math.max(1,Math.round(((R.end||Date.now())-R.start)/60000));
+  const rec={id:'r'+Date.now().toString(36),t:R.t,lk:R.lk,ix:R.ix,task:R.task,start:st.toISOString(),hour:st.getHours(),min:m,planned:R.min+(R.ext||0),right:R.right||0,wrong:R.wrong||0,sets:R.sets||0,lapses:R.lapses||0,abs:R.abs,ch:R.ch,fin:R.fin==='y'};
+  const day={runs:runsOf(t).concat([rec])};S.runs[t]=day;put('runs/'+t,day);R.rid=rec.id;
+  if(R.fin==='y'&&((logOf(t).lv||{})[R.t]||0)<R.ix+1)setLog(t,L=>{L.lv=L.lv||{};L.lv[R.t]=R.ix+1},false)}
+function flowSection(){
+  const t=todayKey(),m=monday(t),all=allRuns(),wk=all.filter(r=>r.day>=m&&r.day<=t);
+  let h='<h2>Flow</h2>';
+  if(!all.length)return h+'<p class="mute">No runs yet. Tap the ▶ beside a Mind task to start one.</p>';
+  const mins=wk.reduce((s,r)=>s+(r.min||0),0),ab=wk.filter(r=>r.abs),avg=ab.length?(ab.reduce((s,r)=>s+r.abs,0)/ab.length).toFixed(1):'–',lp=wk.length?(wk.reduce((s,r)=>s+(r.lapses||0),0)/wk.length).toFixed(1):'–';
+  h+=`<div class="tiles"><div class="tile"><div class="num">${wk.length}</div><div class="lab">Runs this week</div></div><div class="tile"><div class="num">${(mins/60).toFixed(1)}</div><div class="lab">Hours in runs</div></div><div class="tile"><div class="num">${avg}</div><div class="lab">Absorption, of 5</div></div><div class="tile"><div class="num">${lp}</div><div class="lab">Lapses per run</div></div></div>`;
+  const cols=[['easy','Too easy'],['right','Just right'],['hard','Too hard']],cnt={};let mx=1;
+  for(const r of all){if(!r.abs||!r.ch)continue;const k=r.ch+r.abs;cnt[k]=(cnt[k]||0)+1;if(cnt[k]>mx)mx=cnt[k]}
+  h+=`<h3 class="h3">Flow map, every run</h3><div class="fm"><span></span>${cols.map(c=>`<span class="fh">${c[1]}</span>`).join('')}`;
+  for(let a=5;a>=1;a--){h+=`<span class="fy">${a}</span>`;for(const c of cols){const n=cnt[c[0]+a]||0;h+=`<span class="fc${c[0]==='right'&&a>=4?' zone':''}" style="--o:${n?Math.round(25+75*n/mx):0}%">${n||''}</span>`}}
+  h+='</div><p class="fb">Rows are how absorbed you were (5 at the top). Flow lives in the dashed boxes: just right, 4 or 5.</p>';
+  const W=[['Early morning',4,8],['Morning',8,12],['Afternoon',12,16],['Evening',16,20],['Night',20,24],['Late night',0,4]];
+  const rows=W.map(w=>{const rs=all.filter(r=>r.abs&&r.hour>=w[1]&&r.hour<w[2]);return{n:w[0],c:rs.length,a:rs.length?rs.reduce((s,r)=>s+r.abs,0)/rs.length:0}}).filter(x=>x.c);
+  const best=rows.slice().sort((a,b)=>b.a-a.a)[0];
+  h+='<h3 class="h3">Best flow window</h3>'+(all.length<10?`<p class="fb">Fair after 10 runs (${all.length} so far). Early read:</p>`:'');
+  h+=rows.map(x=>`<div class="wr"><span>${x.n}</span><div class="wb"><i class="${all.length>=10&&x===best?'best':''}" style="width:${Math.round(x.a/5*100)}%"></i></div><b>${x.a.toFixed(1)}</b><small>${x.c} run${x.c>1?'s':''}</small></div>`).join('');
+  return h}
+function flowLine(ws,sk){const fr=allRuns().filter(r=>r.day>=ws&&r.day<=sk);if(!fr.length)return '';
+  const mins=fr.reduce((s,r)=>s+(r.min||0),0),ab=fr.filter(r=>r.abs);
+  return `Flow: ${fr.length} run${fr.length>1?'s':''}, ${(mins/60).toFixed(1)} h${ab.length?', absorption '+(ab.reduce((s,r)=>s+r.abs,0)/ab.length).toFixed(1)+'/5':''}`}
+$('#run').addEventListener('click',e=>{
+  if(!R)return;const b=e.target.closest('button');if(!b)return;const id=b.id,d=b.dataset;
+  if(d.min){R.min=+d.min;saveR();drawRun();return}
+  if(id==='r-cancel'){closeRun();return}
+  if(id==='r-go'){Object.assign(R,{phase:'live',start:Date.now(),right:0,wrong:0,sets:0,lapses:0,ext:0,rang:false});saveR();getLock();drawRun();return}
+  if(id==='r-yes'||id==='r-no'||id==='r-set'){if(id==='r-yes')R.right++;else if(id==='r-no')R.wrong++;else R.sets++;try{navigator.vibrate&&navigator.vibrate(10)}catch(x){}saveR();drawRun();return}
+  if(id==='r-lapse'){R.lapses++;saveR();drawRun();return}
+  if(id==='r-more'){R.ext=(R.ext||0)+10;R.rang=false;saveR();drawRun();return}
+  if(id==='r-stop'||id==='r-end'){R.end=Date.now();R.phase='check';clearInterval(rtick);relLock();saveR();drawRun();return}
+  if(d.abs){R.abs=+d.abs;saveR();drawRun();return}
+  if(d.ch){R.ch=d.ch;saveR();drawRun();return}
+  if(d.fin){R.fin=d.fin;saveR();drawRun();return}
+  if(id==='r-save'){saveRun();R.phase='break';saveR();drawRun();return}
+  if(id==='r-done'){const v=(($('#r-next')||{}).value||'').trim(),t=todayKey(),dd=S.runs[t];
+    if(v&&dd){const r=dd.runs.find(x=>x.id===R.rid);if(r){r.next=v;put('runs/'+t,dd)}}closeRun()}});
+$('#run').addEventListener('change',e=>{const c=e.target.dataset&&e.target.dataset.chk;if(c!=null&&R){R.chk[+c]=e.target.checked?1:0;saveR();const g=$('#r-go');if(g)g.disabled=!R.chk.every(Boolean)}});
+document.addEventListener('visibilitychange',()=>{if(!document.hidden&&R&&R.phase==='live'){getLock();tickRun()}});
+
 route();
 
 /* boot */
+if(R)showRun();
+if(R&&R.phase==='live')getLock();
 $('#tk-save').onclick=connect;
 $('#tk-cancel').onclick=()=>{if(G.token||G.skip)showSetup(false);else $('#tk-msg').textContent='Connect, or use it without syncing for now.'};
 $('#tk-skip').onclick=()=>{G.skip=true;saveCfg();showSetup(false);status()};
