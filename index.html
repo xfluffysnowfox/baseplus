@@ -813,7 +813,7 @@ $('#v-today').addEventListener('click',async e=>{
     if(nv===3&&cv<3&&k===todayKey()&&new Date().getHours()>=22){
       const ok=await ask({title:"+2 can't start after 10 pm",text:'Log it only if you finished it before 10. If not, it waits for tomorrow; sleep is the +2 now.',yes:'Finished before 10',no:'Not yet'});if(!ok)return}
     const hy=logOf(k).hy||{},fresh=[];for(let x=Math.max(2,cv+1);x<=nv;x++)if(!hy[t+'.'+x])fresh.push(x);
-    const now=new Date(),want=nv>cv&&nv>=2&&k===todayKey()&&fresh.length>0&&hLib().on,late=want&&now.getHours()*60+now.getMinutes()>=HCUT;
+    const now=new Date(),want=nv>cv&&nv>=2&&k===todayKey()&&fresh.length>0&&hLib().on&&edReady(),late=want&&now.getHours()*60+now.getMinutes()>=HCUT;
     let note=null;
     if(want&&!late)note=await ask({title:T.find(x=>x.id===t).n+' '+LN[nv-1]+' done. What did you do?',text:'One line. It unlocks your edit and goes in your log.',input:'e.g. EMT L1, both runs, 24 of 31 right',yes:'Save and play',no:'Just tick'});
     try{navigator.vibrate&&navigator.vibrate(12)}catch(x){}
@@ -1083,6 +1083,7 @@ function mergeAdds(){const l=hLib(),have=new Set(l.items.map(x=>x.id));let n=0;
   for(const a of ((S.hadd&&S.hadd.items)||[])){if(!a)continue;const p=Object.assign({},a.url?parseLink(a.url):{},a);if(!p.id||!p.v||have.has(p.id))continue;
     l.items.push(Object.assign({r:{f:0,m:0,s:0},plays:0,tags:[],from:'claude',at:new Date().toISOString()},p));have.add(p.id);n++}
   if(n)put('hype/library',l);return n}
+function edReady(){return hLib().items.some(x=>!x.out&&!x.bad)||findsWaiting().length>0}
 function findsWaiting(){const have=new Set(hLib().items.map(x=>x.id));return((S.hfind&&S.hfind.items)||[]).filter(x=>x&&x.id&&x.v&&!have.has(x.id))}
 function hWeight(x,tag,recent,week){const r=x.r||{};
   let w=x.from==='him'&&!(r.f||r.m)?2.5:1+2*(r.f||0)+.5*(r.m||0)-1.5*(r.s||0);
