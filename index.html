@@ -146,8 +146,48 @@ details.box>summary::-webkit-details-marker{display:none}
 /* bottom tabs, sheet, night lock */
 .tabs{position:fixed;left:0;right:0;bottom:0;z-index:6;background:var(--bg);border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom)}
 .tabs div{max-width:560px;margin:0 auto;display:grid;grid-template-columns:repeat(3,1fr)}
-.tabs a{display:flex;align-items:center;justify-content:center;height:58px;color:var(--mute);text-decoration:none;font-weight:600;font-size:15px;border-top:3px solid transparent}
+.tabs a{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;height:62px;color:var(--mute);text-decoration:none;font-weight:600;font-size:12.5px;border-top:3px solid transparent}
+.tabs a svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 .tabs a.on{color:var(--ink);border-top-color:var(--ink)}
+.tabs a.on svg{stroke-width:2.4}
+.home{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(74px + env(safe-area-inset-bottom));z-index:6;min-height:44px;padding:0 18px;border-radius:999px;border:0;background:var(--ink);color:var(--bg);font-weight:700;box-shadow:0 6px 18px rgba(0,0,0,.25);cursor:pointer}
+.home[hidden]{display:none}
+/* belts: rank from the Base */
+.belt{display:block;overflow:visible}
+.mc-belt{grid-column:1/-1;display:flex;align-items:center;gap:10px;margin-top:12px;padding-top:12px;border-top:1px solid rgba(255,255,255,.08)}
+.mc-bt{min-width:0}
+.mc-bt b{display:block;font-weight:800;font-size:15px;color:#fff;line-height:1.25}
+.mc-bt small{display:block;font-size:13px;color:#98a1ad;line-height:1.3}
+.mc-bt small b{display:inline;font-size:13px;color:#fff}
+.mc-belt svg{width:86px;height:17px;flex:none;filter:drop-shadow(0 2px 6px rgba(0,0,0,.45))}
+.toast{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(76px + env(safe-area-inset-bottom));z-index:27;display:flex;align-items:center;gap:10px;padding:10px 16px;border-radius:999px;background:#0c0e13;color:#fff;font-weight:700;font-size:14px;box-shadow:0 8px 24px rgba(0,0,0,.35);animation:tin .35s ease-out;white-space:nowrap}
+.toast[hidden]{display:none}
+.toast svg{width:58px;height:12px}
+@keyframes tin{from{transform:translate(-50%,16px);opacity:0}}
+#promo{position:fixed;inset:0;z-index:29;display:grid;place-items:center;padding:24px;color:#fff;text-align:center;background:radial-gradient(60% 45% at 50% 42%,color-mix(in srgb,var(--bc) 38%,transparent),transparent 70%),#07080a}
+#promo[hidden]{display:none}
+#promo .pb{max-width:420px}
+#promo .pk{margin:0;font-weight:800;letter-spacing:.18em;text-transform:uppercase;font-size:13px;color:#cfd5dc}
+#promo .pbelt{margin:22px auto 18px;width:min(78vw,300px);animation:bin .7s cubic-bezier(.2,1.4,.4,1) both}
+#promo .pbelt svg{width:100%;height:auto;filter:drop-shadow(0 10px 30px color-mix(in srgb,var(--bc) 60%,transparent))}
+#promo h1{font-size:clamp(36px,11vw,52px);line-height:1.05}
+#promo p{color:#cfd5dc;margin:12px 0 0}
+#promo .btn{margin-top:26px;background:#fff;color:#07080a;min-width:200px}
+@keyframes bin{from{transform:scale(.4) rotate(-8deg);opacity:0}}
+.bcard{margin-top:14px;padding:16px;border-radius:16px;background:var(--card)}
+.bh{display:grid;grid-template-columns:120px minmax(0,1fr);gap:14px;align-items:center}
+.bh svg{width:120px;height:auto}
+.bn{font:800 22px/1.1 system-ui,sans-serif}
+.bs{font-size:14px;color:var(--mute);margin-top:3px}
+.bpath{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:4px;margin-top:14px}
+.bp{text-align:center;font-size:11px;color:var(--mute);font-variant-numeric:tabular-nums}
+.bp i{display:block;height:10px;border-radius:3px;box-shadow:inset 0 0 0 1px rgba(127,127,127,.35);opacity:.3;margin-bottom:4px}
+.bp.done i{opacity:1}
+.bp.now i{opacity:1;outline:2px solid var(--ink);outline-offset:2px}
+.bp.now{color:var(--ink);font-weight:700}
+.words{margin:6px 0 0;font-size:14px}
+.words dt{font-weight:700;margin-top:8px}
+.words dd{margin:0;color:var(--mute)}
 #sheet{position:fixed;inset:0;z-index:20;background:color-mix(in srgb,#000 45%,transparent);display:flex;align-items:flex-end;justify-content:center}
 #sheet[hidden]{display:none}
 #sheet .sh{width:100%;max-width:560px;background:var(--bg);border-radius:18px 18px 0 0;padding:20px 18px calc(18px + env(safe-area-inset-bottom))}
@@ -179,7 +219,8 @@ details.box>summary::-webkit-details-marker{display:none}
 @keyframes mcpop{0%{transform:translateY(12px);opacity:0}20%{opacity:1}100%{transform:translateY(-34px);opacity:0}}
 .mc-num.bump{animation:mcbump .55s ease-out}
 @keyframes mcbump{40%{transform:scale(1.08)}}
-.mc-l.mark .mc-next{color:#ffd3bd}
+.mc-next b{color:#fff}
+.mc-ring .mc-dot{fill:rgba(255,255,255,.55);stroke:none}
 /* flow runs */
 .rw{display:flex;gap:6px;align-items:stretch}
 .rw .rung{flex:1}
@@ -268,11 +309,18 @@ body.noscroll{overflow:hidden}
     <section id="v-sunday" hidden></section>
   </main>
 </div>
+<button class="home" id="home" hidden>Back to today</button>
+<div class="toast" id="toast" hidden role="status"></div>
 <nav class="tabs" aria-label="Sections"><div>
-  <a href="#today" id="t-today">Today</a>
-  <a href="#progress" id="t-progress">Progress</a>
-  <a href="#sunday" id="t-sunday">Sunday</a>
+  <a href="#today" id="t-today"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M8 12.5l2.7 2.7L16.2 9.5"/></svg>Today</a>
+  <a href="#progress" id="t-progress"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 20V14M12 20V9M19 20V4M3 20h18"/></svg>Progress</a>
+  <a href="#sunday" id="t-sunday"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15.5" rx="2.5"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg>Sunday</a>
 </div></nav>
+<div id="promo" hidden role="dialog" aria-modal="true" aria-labelledby="pr-t"><div class="pb">
+  <p class="pk">Promoted</p><div class="pbelt" id="pr-belt"></div>
+  <h1 id="pr-t"></h1><p id="pr-p"></p><p id="pr-n"></p>
+  <button class="btn" id="pr-ok">Keep climbing</button>
+</div></div>
 <div id="sheet" hidden role="dialog" aria-modal="true" aria-labelledby="sh-t"><div class="sh">
   <h3 id="sh-t"></h3><p id="sh-p"></p>
   <input id="sh-in" type="text" hidden>
@@ -449,9 +497,9 @@ function info(k){const L=logOf(k),lv=L.lv||{},sk=L.skip||{};let all=true,cov=tru
   return{all,cov,lv,sk,L}}
 function skipsLeft(k){const m=monday(k);let used=0;for(let j=0;j<7;j++)used+=Object.keys(logOf(add(m,j)).skip||{}).length;return Math.max(0,cfg().skips-used)}
 function stats(){
-  const c=cfg(),t=todayKey(),st=c.start,status={};let run=0,best=0,miss=0,life=0,rep=0;
+  const c=cfg(),t=todayKey(),st=c.start,status={};let run=0,best=0,miss=0,life=0,rep=0,peak=0;
   for(let k=st;k<=t;k=add(k,1)){
-    const i=info(k);if(i.all)life++;
+    const i=info(k);if(i.all)life++;if(T.every(tr=>(i.lv[tr.id]||0)>=3))peak++;
     if(k===t&&!i.cov){status[k]='today';break}
     if(i.cov){if(miss===1){rep++;status[add(k,-1)]='rep'}run++;miss=0;status[k]=i.all?'base':'skip'}
     else{miss++;status[k]='miss';if(miss>=2)run=0}
@@ -460,7 +508,7 @@ function stats(){
   for(let w=monday(st);add(w,6)<t;w=add(w,7)){let n=0;for(let j=0;j<7;j++){const k=add(w,j);if(k>=st&&info(k).all)n++}wk.push(n)}
   const l4=wk.slice(-4);
   const day=Math.round((parse(t)-parse(st))/864e5)+1;
-  return{run,best,miss,life,rep,status,floor:l4.length?Math.min(...l4):null,day,left:skipsLeft(t)}}
+  return{run,best,miss,life,rep,peak,status,floor:l4.length?Math.min(...l4):null,day,left:skipsLeft(t)}}
 
 /* bottom sheet instead of browser dialogs */
 function ask(o){return new Promise(res=>{
@@ -478,15 +526,17 @@ function editable(k){const t=todayKey();return k<=t&&k>=add(t,-2)&&k>=cfg().star
 function renderToday(){
   const k=cur,t=todayKey(),c=cfg(),P=planFor(k),i=info(k),L=i.L,st=stats(),ed=editable(k);
   $('#dname').textContent=k===t?'Today · '+fmtLong(k).slice(4):fmtLong(k);
-  $('#dlabel').textContent=P.label||(k===t?'Streak '+st.run:'');
+  $('#dlabel').textContent=k===t?'Chain '+st.run+(P.label?' · '+P.label:' · '+rankOf(baseTotals().tot).n+' belt'):(P.label||'');
+  $('#home').hidden=k===t;
   $('#prev').disabled=k<=c.start;$('#next').disabled=k>=add(t,7);
   const b=[],prev=logOf(add(k,-1));
   if(prev.next)b.push(['res','Resume: '+prev.next]);
   if(k===t){
     if(i.cov&&st.status[add(k,-1)]==='rep')b.push(['win','Chain repaired. Treat earned: '+c.treat]);
-    else if(i.all)b.push(['win','All three Bases are in. Streak '+st.run+'.']);
+    else if(T.every(tr=>(i.lv[tr.id]||0)>=3))b.push(['win','Peak day: all nine rungs. That is as high as a day goes. Chain '+st.run+'.']);
+    else if(i.all)b.push(['win','Full day: all three Bases are in. Chain '+st.run+'.']);
     else if(st.miss===1)b.push(['kind',"Yesterday's gone. One miss barely dents a habit; two in a row is what breaks it. Today's three Bases repair the chain, and then: "+c.treat]);
-    else if(st.miss>=2)b.push(['kind','Fresh run starts today. Your lifetime total stays: '+st.life+' Base days. Just the three Bases.']);
+    else if(st.miss>=2)b.push(['kind','New chain starts today. Nothing earned is lost: Base '+baseTotals().tot+', '+rankOf(baseTotals().tot).label+', '+st.life+' full days. Just the three Bases.']);
   }else if(k>t)b.push(['note','Preview. Logging opens on the day.']);
   else if(!ed)b.push(['note',"Read-only. Days older than two days can't be changed."]);
   else b.push(['note','Logging '+fmtLong(k)+' after the fact.']);
@@ -516,10 +566,10 @@ function renderToday(){
 function renderProgress(){
   const st=stats(),c=cfg(),t=todayKey();
   const m0=add(monday(t),-21)<monday(c.start)?monday(c.start):add(monday(t),-21),nw=Math.round((parse(monday(t))-parse(m0))/6048e5)+1;
-  let h=`<div class="tiles">
-  <div class="tile"><div class="num">${st.run}</div><div class="lab">Streak</div><div class="s">${st.miss===1?'At risk: repair it today':'Best '+st.best+' · repaired '+st.rep}</div></div>
-  <div class="tile"><div class="num">${st.floor==null?'–':st.floor}</div><div class="lab">Floor</div><div class="s">${st.floor==null?'Appears after your first full week':'Fewest Base days in a week, last 4'}</div></div>
-  <div class="tile"><div class="num">${st.life}</div><div class="lab">Full Base days</div><div class="s">All three Bases · never resets</div></div>
+  let h=`${beltCard()}<div class="tiles">
+  <div class="tile"><div class="num">${st.run}</div><div class="lab">Chain</div><div class="s">${st.miss===1?'At risk: repair it today':'Best '+st.best+' · repaired '+st.rep}</div></div>
+  <div class="tile"><div class="num">${st.floor==null?'–':st.floor}</div><div class="lab">Floor</div><div class="s">${st.floor==null?'Appears after your first full week':'Fewest Full days in a week, last 4'}</div></div>
+  <div class="tile"><div class="num">${st.life}</div><div class="lab">Full days</div><div class="s">All three Bases · ${st.peak} Peak day${st.peak===1?'':'s'}</div></div>
   <div class="tile"><div class="num">${st.left}</div><div class="lab">Skips left</div><div class="s">This week, of ${c.skips}</div></div></div>
   <p class="clock">Day ${st.day} of a months-long build. A gym habit takes about six months to set; one missed day barely changes that.</p>
   <h2>${nw<4?'Weeks so far':'Last 4 weeks'}</h2>
@@ -547,7 +597,7 @@ function lastDone(f){const ks=Object.keys(S.sun||{}).filter(k=>S.sun[k]&&S.sun[k
 function weekText(sk){
   const c=cfg(),ws=add(sk,-6),t=todayKey(),st=stats();let base=0;const p={mind:0,body:0,look:0};
   for(let j=0;j<7;j++){const k=add(ws,j);if(k<c.start||k>t)continue;const i=info(k);if(i.all)base++;for(const tr of T)if((i.lv[tr.id]||0)>=2)p[tr.id]++}
-  const s=S.sun[sk]||{},L=[`Base+ · ${fmtDM(ws)} to ${fmtDM(sk)}${sk>=t?' (so far)':''}`,`Base days: ${base}/7 · streak ${st.run}${st.floor!=null?' · Floor '+st.floor:''}`,`+1 or better: Mind ${p.mind} · Body ${p.body} · Look ${p.look}`];
+  const s=S.sun[sk]||{},L=[`Base+ · ${fmtDM(ws)} to ${fmtDM(sk)}${sk>=t?' (so far)':''}`,`Full days: ${base}/7 · chain ${st.run}${st.floor!=null?' · Floor '+st.floor:''}`,`+1 or better: Mind ${p.mind} · Body ${p.body} · Look ${p.look}`];
   if(s.waist)L.push(`Waist ${Number(s.waist).toFixed(1)} cm${s.chest?' · V-taper '+(s.waist/s.chest).toFixed(2):''}${s.w?' · '+Number(s.w).toFixed(1)+' kg':''}`);
   L.splice(1,0,weekBase(ws,sk));
   const fl=flowLine(ws,sk);if(fl)L.push(fl);
@@ -577,6 +627,15 @@ function renderSunday(){
    ${T.map(tr=>`<div class="fg"><label class="fl" for="r-cue-${tr.id}">${tr.n} cue</label><input id="r-cue-${tr.id}" type="text" value="${esc(c.cue[tr.id]||'')}" ${isSun?'':'disabled'}></div>`).join('')}
    <div class="row">${isSun?'<button class="btn" id="r-save">Save rules</button><span class="ok" id="r-ok"></span>':'<span class="mute">Editable on Sundays.</span>'}</div>
    <p class="fb">Night rules: +2 can't start after 10 pm. From midnight to 5 am the app only says to sleep. Rough-day switch: Base only.</p>
+   <h3 class="h3">Words</h3><dl class="words">
+    <dt>Rung</dt><dd>One level of a track: Base, +1 or +2. Nine a day.</dd>
+    <dt>Base (the number)</dt><dd>Every rung you have ever ticked. It only goes up.</dd>
+    <dt>Stripe, Belt</dt><dd>Your rank from the Base: 4 stripes, then the next belt. White, Yellow, Orange, Green, Blue, Purple, Brown, Black, then degrees.</dd>
+    <dt>Full day</dt><dd>All three Bases in.</dd>
+    <dt>Peak day</dt><dd>All nine rungs.</dd>
+    <dt>Chain</dt><dd>Days in a row covered (Full day or a skip). One miss can be repaired the next day; two in a row starts a new chain. Belts never drop.</dd>
+    <dt>Floor</dt><dd>Fewest Full days in any of the last 4 weeks: the worst week you still showed up for.</dd>
+   </dl>
   </details>
   <details class="box" id="d-chg" ${openDet.has('d-chg')?'open':''}><summary>Change a task</summary>
    <p class="fb">Harder applies today. Easier waits 7 days.</p>
@@ -602,7 +661,7 @@ function render(){
   for(const v of ['today','progress','sunday']){$('#v-'+v).hidden=v!==view;$('#t-'+v).classList.toggle('on',v===view)}
   const top=$('#top');top.classList.toggle('plain',view!=='today');$('#prev').hidden=$('#next').hidden=view!=='today';
   if(view==='today')renderToday();
-  else{$('#dname').textContent=view==='progress'?'Progress':'Sunday';$('#dlabel').textContent=view==='progress'?'Streak, Floor and the last 4 weeks':'Weekly check, summary and rules';
+  else{$('#dname').textContent=view==='progress'?'Progress':'Sunday';$('#dlabel').textContent=view==='progress'?'Belt, Chain, Floor and the last 4 weeks':'Weekly check, summary and rules';$('#home').hidden=true;
     if(view==='progress')renderProgress();else renderSunday()}}
 function route(){const hsh=location.hash.slice(1);view=['today','progress','sunday'].includes(hsh)?hsh:'today';render();scrollTo(0,0)}
 addEventListener('hashchange',route);
@@ -611,6 +670,12 @@ document.addEventListener('toggle',e=>{const d=e.target;if(d.id){d.open?openDet.
 $('#prev').onclick=()=>{cur=add(cur,-1);render()};
 $('#next').onclick=()=>{cur=add(cur,1);render()};
 $('#mid').onclick=()=>{if(view==='today'){cur=todayKey();render()}};
+$('#home').onclick=()=>{cur=todayKey();render();scrollTo(0,0)};
+/* swipe left or right on the day to change days, so the thumb never has to reach the top bar */
+{let sx=0,sy=0,s0=0;const vt0=$('#v-today');
+ vt0.addEventListener('touchstart',e=>{const p=e.touches[0];sx=p.clientX;sy=p.clientY;s0=Date.now()},{passive:true});
+ vt0.addEventListener('touchend',e=>{const p=e.changedTouches[0],dx=p.clientX-sx,dy=p.clientY-sy;
+  if(Date.now()-s0<600&&Math.abs(dx)>70&&Math.abs(dy)<45&&!e.target.closest('input,textarea')){const b=dx<0?$('#next'):$('#prev');if(!b.disabled)b.click()}},{passive:true})}
 
 /* today events */
 const deb={};
@@ -668,40 +733,85 @@ $('#v-sunday').addEventListener('keydown',e=>{if(e.target.id==='p-in'&&e.key==='
 setInterval(()=>{const t=todayKey(),lk=new Date().getHours()<5;if(t!==lastToday||lk!==!$('#lock').hidden)render()},30000);
 document.addEventListener('visibilitychange',()=>{if(!document.hidden)render()});
 
-/* BASE METER: every rung ticked (Base, +1 or +2, any track) raises the Base by 1, for good */
-const MARKS=[10,25,50,100,150,200,300,400,500,650,800,1000,1250,1500,2000,2500,3000,4000,5000];
+/* BASE METER: every rung ticked (Base, +1 or +2, any track) raises the Base by 1, for good.
+   The Base sets a belt rank: 4 stripes per belt, then the next belt. Close goals pull harder
+   (goal-gradient), and a tier below makes the one above feel earned (status tiers). */
+const BELTS=[['White',0,'#eceff1'],['Yellow',20,'#f5c518'],['Orange',50,'#ff8a1f'],['Green',100,'#2fb344'],['Blue',175,'#3b7bf0'],['Purple',275,'#8b5cf6'],['Brown',400,'#8d5a2b'],['Black',600,'#1b1d22']];
+const ord=n=>n+(n%10===1&&n%100!==11?'st':n%10===2&&n%100!==12?'nd':n%10===3&&n%100!==13?'rd':'th');
+const danAt=d=>{let v=600;for(let i=1;i<=d;i++)v+=200+50*i;return v};
+function rankOf(v){
+  let i=0;BELTS.forEach((b,j)=>{if(v>=b[1])i=j});
+  const[n,at,c]=BELTS[i];
+  if(i<BELTS.length-1){const nx=BELTS[i+1][1],st=[1,2,3,4].map(q=>at+Math.round((nx-at)*q/5)),s=st.filter(x=>v>=x).length;
+    return{i,n,c,bar:'#111',at,next:nx,nextName:BELTS[i+1][0]+' belt',nc:BELTS[i+1][2],s,st,nextStripe:s<4?st[s]:nx,step:i*5+s,deg:0,
+      label:n+' belt'+(s?' · '+s+' stripe'+(s>1?'s':''):'')}}
+  let d=0;while(v>=danAt(d+1))d++;
+  return{i,n,c,bar:'#d4332f',at:danAt(d),next:danAt(d+1),nextName:'Black belt, '+ord(d+1)+' degree',nc:'#ff5a4e',s:Math.min(d,6),st:[],nextStripe:danAt(d+1),step:35+d,deg:d,
+    label:'Black belt'+(d?' · '+ord(d)+' degree':'')}}
+function beltSVG(r,cls){
+  const dark=r.i>=6,stripes=Array.from({length:r.s},(_,j)=>`<rect x="${85+j*5.2}" y="4" width="2.6" height="14" fill="#fff"/>`).join('');
+  return `<svg class="belt ${cls||''}" viewBox="0 0 120 22" aria-hidden="true"><rect x="1" y="3" width="118" height="16" rx="3" fill="${r.c}" stroke="${dark?'rgba(255,255,255,.35)':'rgba(0,0,0,.22)'}" stroke-width="1"/><path d="M4 7.5H116M4 14.5H116" stroke="${dark?'rgba(255,255,255,.16)':'rgba(0,0,0,.16)'}" stroke-width=".8" stroke-dasharray="2 1.6"/><rect x="1" y="3" width="118" height="5" rx="3" fill="rgba(255,255,255,.2)"/><rect x="82" y="3" width="${r.deg?36:28}" height="16" fill="${r.bar}"/>${stripes}</svg>`}
 let shownBase=null;
 function baseTotals(){const c=cfg(),t=todayKey(),daily=[];let tot=0;
   for(let k=c.start;k<=t;k=add(k,1)){const lv=logOf(k).lv||{},n=T.reduce((s,tr)=>s+Math.max(0,Math.min(3,lv[tr.id]||0)),0);tot+=n;daily.push([k,n,tot])}
   return{tot,daily}}
-function markAround(v){let prev=0;for(const m of MARKS)if(m<=v)prev=m;const next=MARKS.find(m=>m>v)||(Math.floor(v/1000)+1)*1000;return[prev,next]}
 const RING=2*Math.PI*46;
-const ringDash=v=>{const[p,n]=markAround(v);return(RING*(v-p)/(n-p)).toFixed(1)+' '+RING.toFixed(1)};
+const ringDash=v=>{const r=rankOf(v);return(RING*Math.min(1,(v-r.at)/(r.next-r.at))).toFixed(1)+' '+RING.toFixed(1)};
+const setRing=(el,v)=>{if(!el)return;const r=rankOf(v);el.setAttribute('stroke-dasharray',ringDash(v));el.style.strokeOpacity=v>r.at?1:0};
+function nextLine(r,tot){return r.i<7&&r.s<4?`Next stripe in <b>${r.nextStripe-tot}</b> · ${r.nextName} at ${r.next}`:`<b>${r.next-tot}</b> to ${r.nextName}`}
 function meterHTML(){
-  const{tot,daily}=baseTotals(),t=todayKey(),today=daily.length?daily[daily.length-1][1]:0,next=markAround(tot)[1],lv=logOf(t).lv||{};
-  const from=shownBase!=null&&shownBase<tot?shownBase:tot;
+  const{tot,daily}=baseTotals(),t=todayKey(),today=daily.length?daily[daily.length-1][1]:0,lv=logOf(t).lv||{},r=rankOf(tot);
+  const from=shownBase!=null&&shownBase<tot?shownBase:tot,fr=rankOf(from),ringFrom=fr.i===r.i&&fr.deg===r.deg?from:r.at;
   const grid=T.map(tr=>[1,2,3].map(n=>`<i class="g ${tr.id}${(lv[tr.id]||0)>=n?' on':''}"></i>`).join('')).join('');
+  const dots=r.st.map(x=>{const a=2*Math.PI*(x-r.at)/(r.next-r.at);return `<circle class="mc-dot" cx="${(55+46*Math.cos(a)).toFixed(1)}" cy="${(55+46*Math.sin(a)).toFixed(1)}" r="2.4"/>`}).join('');
   const pts=daily.slice(-21),W=300,H=46;let spark='';
   if(pts.length>1){const lo=pts[0][2]-pts[0][1],hi=Math.max(lo+1,pts[pts.length-1][2]);
     const X=i=>(i/(pts.length-1)*W).toFixed(1),Y=v=>(H-3-(v-lo)/(hi-lo)*(H-10)).toFixed(1);
     const line=pts.map((p,i)=>(i?'L':'M')+X(i)+' '+Y(p[2])).join(' ');
     spark=`<svg class="mc-spark" viewBox="0 0 ${W} ${H}" preserveAspectRatio="none" aria-hidden="true"><defs><linearGradient id="mcs" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#86a0ff" stop-opacity=".5"/><stop offset="1" stop-color="#86a0ff" stop-opacity="0"/></linearGradient></defs><path d="${line} L${W} ${H} L0 ${H} Z" fill="url(#mcs)"/><path d="${line}" fill="none" stroke="#a9bbff" stroke-width="2" vector-effect="non-scaling-stroke"/></svg>`}
-  return `<section class="mc${spark?'':' nospark'}" aria-label="Base meter, ${tot}">
-  <div class="mc-l"><div class="mc-lab">Base</div><div class="mc-num" id="mcnum">${from}</div><div class="mc-sub">${today?'+'+today+' today':'Every rung you tick adds 1'}</div><div class="mc-next">Next mark <b>${next}</b> · ${next-tot} to go</div></div>
-  <div class="mc-r"><svg viewBox="0 0 110 110" class="mc-ring" aria-hidden="true"><defs><linearGradient id="mcg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#86a0ff"/><stop offset=".55" stop-color="#ff8c50"/><stop offset="1" stop-color="#45d6a0"/></linearGradient></defs><circle cx="55" cy="55" r="46" class="mc-t"/><circle cx="55" cy="55" r="46" class="mc-p" id="mcp" stroke="url(#mcg)" stroke-dasharray="${ringDash(from)}"/></svg><div class="mc-grid" title="Today: rows Mind, Body, Look; columns Base, +1, +2">${grid}</div></div>
+  const c0=r.i===7?'#e7e9ee':r.c;
+  return `<section class="mc${spark?'':' nospark'}" aria-label="Base ${tot}, ${r.label}">
+  <div class="mc-l"><div class="mc-lab">Base</div><div class="mc-num" id="mcnum">${from}</div><div class="mc-sub">${today?'+'+today+' today':'Each rung adds 1'}</div></div>
+  <div class="mc-r"><svg viewBox="0 0 110 110" class="mc-ring" aria-hidden="true"><defs><linearGradient id="mcg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="${c0}"/><stop offset="1" stop-color="${r.nc}"/></linearGradient></defs><circle cx="55" cy="55" r="46" class="mc-t"/><circle cx="55" cy="55" r="46" class="mc-p" id="mcp" stroke="url(#mcg)" stroke-dasharray="${ringDash(ringFrom)}" style="stroke-opacity:${ringFrom>r.at?1:0}"/>${dots}</svg><div class="mc-grid" title="Today: rows Mind, Body, Look; columns Base, +1, +2">${grid}</div></div>
+  <div class="mc-belt">${beltSVG(r)}<div class="mc-bt"><b>${esc(r.label)}</b><small>${nextLine(r,tot)}</small></div></div>
   ${spark}</section>`}
+/* rank changes: a stripe gets a small toast, a new belt gets the promotion screen */
+const RKK='baseplus.rank';
+let toastT=null;
+function toast(html){const o=$('#toast');o.innerHTML=html;o.hidden=false;clearTimeout(toastT);toastT=setTimeout(()=>{o.hidden=true},2800)}
+function promote(r,tot){
+  const p=$('#promo');p.style.setProperty('--bc',r.i===7?'#d4332f':r.c);
+  $('#pr-belt').innerHTML=beltSVG(r);$('#pr-t').textContent=r.label;
+  $('#pr-p').textContent='Base '+tot+'. Every rung you ticked got you here, and a missed day can break the chain but never takes a belt.';
+  $('#pr-n').textContent=r.i<7?'Next: first stripe at '+r.st[0]+', '+r.nextName+' at '+r.next+'.':'Next: '+r.nextName+' at '+r.next+'.';
+  p.hidden=false;document.body.classList.add('noscroll');
+  try{navigator.vibrate&&navigator.vibrate([30,60,30,60,120])}catch(x){}
+  setTimeout(()=>$('#pr-ok').focus(),50)}
+$('#pr-ok').onclick=()=>{$('#promo').hidden=true;document.body.classList.toggle('noscroll',!!R)};
+function checkRank(tot,delay){
+  const r=rankOf(tot);let seen=null;try{seen=JSON.parse(localStorage.getItem(RKK)||'null')}catch(e){}
+  try{localStorage.setItem(RKK,JSON.stringify(r.step))}catch(e){}
+  if(seen==null||r.step<=seen)return;
+  const seenBelt=seen>=35?7:Math.floor(seen/5),newBelt=r.i>seenBelt||(r.i===7&&r.deg>0);
+  setTimeout(()=>{if(newBelt)promote(r,tot);
+    else{toast(`${beltSVG(r)}<span>Stripe ${r.s} · ${esc(r.n)} belt</span>`);try{navigator.vibrate&&navigator.vibrate([15,40,15])}catch(x){}}},delay)}
 function animateBase(){
   const{tot}=baseTotals(),el=$('#mcnum'),ring=$('#mcp');if(!el)return;
   const calm=matchMedia('(prefers-reduced-motion: reduce)').matches;
   if(shownBase!=null&&tot>shownBase&&!calm){
-    const from=shownBase,d=tot-from,st=performance.now(),pop=document.createElement('span');
+    const from=+el.textContent,d=tot-shownBase,st=performance.now(),pop=document.createElement('span');
     pop.className='mc-pop';pop.textContent='+'+d;el.parentNode.appendChild(pop);el.classList.add('bump');
-    requestAnimationFrame(()=>requestAnimationFrame(()=>{if(ring)ring.setAttribute('stroke-dasharray',ringDash(tot))}));
-    const f=now=>{const p=Math.min(1,(now-st)/650);el.textContent=Math.round(from+d*(1-Math.pow(1-p,3)));if(p<1)requestAnimationFrame(f)};requestAnimationFrame(f);
-    if(markAround(from)[1]<=tot){try{navigator.vibrate&&navigator.vibrate([20,40,20,40,60])}catch(x){}el.parentNode.classList.add('mark')}}
-  else{el.textContent=tot;if(ring)ring.setAttribute('stroke-dasharray',ringDash(tot))}
+    requestAnimationFrame(()=>requestAnimationFrame(()=>setRing(ring,tot)));
+    const f=now=>{const p=Math.min(1,(now-st)/650);el.textContent=Math.round(from+(tot-from)*(1-Math.pow(1-p,3)));if(p<1)requestAnimationFrame(f)};requestAnimationFrame(f)}
+  else{el.textContent=tot;setRing(ring,tot)}
+  checkRank(tot,shownBase!=null&&tot>shownBase&&!calm?750:250);
   shownBase=tot}
-function weekBase(ws,sk){const{tot,daily}=baseTotals();const w=daily.filter(d=>d[0]>=ws&&d[0]<=sk).reduce((s,d)=>s+d[1],0);return `Base ${tot} (+${w} this week)`}
+function weekBase(ws,sk){const{tot,daily}=baseTotals();const w=daily.filter(d=>d[0]>=ws&&d[0]<=sk).reduce((s,d)=>s+d[1],0);return `Base ${tot} (+${w} this week) · ${rankOf(tot).label}`}
+function beltCard(){
+  const{tot}=baseTotals(),r=rankOf(tot);
+  return `<section class="bcard" aria-label="Belt"><div class="bh">${beltSVG(r)}<div><div class="bn">${esc(r.label)}</div><div class="bs">Base ${tot} · ${nextLine(r,tot).replace(/<\/?b>/g,'')}</div></div></div>
+  <div class="bpath">${BELTS.map((b,j)=>`<div class="bp ${j<r.i?'done':j===r.i?'now':''}"><i style="background:${b[2]}"></i>${b[1]}</div>`).join('')}</div>
+  <p class="fb">Every rung adds 1 to the Base. 4 stripes, then the next belt. Belts never drop.</p></section>`}
 
 /* FLOW RUNS: clear goal, instant feedback, challenge near the 85% sweet spot */
 const RK='baseplus.run';let R=null;try{R=JSON.parse(localStorage.getItem(RK)||'null')}catch(e){}
