@@ -1123,7 +1123,7 @@ function drawHype(){const o=$('#hype');o.hidden=!H;document.body.classList.toggl
     o.querySelector('.hv').innerHTML=`<div class="hdone"><b>${H.peak?'PEAK DAY':esc(tn)}</b><span>cleared</span></div>`}
   o.querySelector('.hb').innerHTML=H.phase==='rate'
     ?`<p class="hq">${it.find?'Keep this one?':'How hard did it hit?'}</p><div class="hr"><button class="hrb" data-rate="f">🔥<small>${it.find?'Keep':'Fire'}</small></button><button class="hrb" data-rate="m">😐<small>Meh</small></button><button class="hrb" data-rate="s">✕<small>${it.find?'Not for me':'Retire it'}</small></button></div><button class="lnk" id="h-close">${it.find?'Close (counts as meh)':'Close without rating'}</button>`
-    :`<div class="row" style="justify-content:space-between;margin-top:0"><button class="lnk" id="h-flip">${H.tall?'Wide':'Tall'} player</button><button class="btn ghost" id="h-done">Done</button></div>`}
+    :`<div class="row" style="justify-content:space-between;margin-top:0"><button class="lnk" id="h-flip">${H.tall?'Wide':'Tall'} player</button>${it.src==='ig'?'<button class="lnk" id="h-bad">Won’t play</button>':''}<button class="btn ghost" id="h-done">Done</button></div>`}
 function loadPlayer(){const box=$('#hype .hv'),it=H.it;if(ytP){try{ytP.destroy()}catch(e){}ytP=null}
   if(it.src==='ig'){box.innerHTML=`<iframe src="https://www.instagram.com/${it.url.includes('/p/')?'p':'reel'}/${encodeURIComponent(it.v)}/embed/" allow="autoplay; encrypted-media; fullscreen" title="Your edit"></iframe>`;return}
   box.innerHTML='<div id="hy-p"></div>';
@@ -1144,6 +1144,8 @@ function closeHype(){if(ytP){try{ytP.destroy()}catch(e){}ytP=null}const b=$('#hy
 $('#hype').addEventListener('click',e=>{if(!H)return;const b=e.target.closest('button');if(!b)return;
   if(b.id==='h-flip'){H.tall=!H.tall;drawHype();return}
   if(b.id==='h-done'){H.phase='rate';drawHype();return}
+  if(b.id==='h-bad'){const it=H.it,x=libItem(it);x.bad=true;put('hype/library',hLib());const nx=pickEdit(H.track,H.peak,it.id);
+    if(nx&&++H.tries<4){H.it=nx;H.tall=!!nx.tall||nx.src==='ig';drawHype();loadPlayer();return}closeHype();toast('Marked. Claude will look for it on YouTube');return}
   if(b.dataset.rate){rateHype(b.dataset.rate);return}
   if(b.id==='h-close'){if(H.it.find){rateHype('m');return}recordPlay();closeHype()}});
 /* before a skip on today: his letter, then four lines (wish, outcome, obstacle, plan) */
