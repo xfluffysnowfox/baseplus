@@ -87,14 +87,30 @@ input:disabled{opacity:.45;cursor:default}
 .st-bar i.full{background:linear-gradient(90deg,#ffb020,var(--gold));box-shadow:0 0 12px var(--gold)}
 .st-xpt{display:flex;justify-content:space-between;gap:10px;margin-top:6px;font-size:13px;color:var(--mute)}
 .st-xpt b{font-family:var(--fd);color:var(--ink);font-variant-numeric:tabular-nums}
-.st-stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin-top:14px}
+.st-stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin-top:14px}
+.st-base{position:relative;display:grid;grid-template-columns:96px minmax(0,1fr);gap:4px 16px;align-items:center;margin-top:14px;padding-top:14px;border-top:1px solid rgba(94,200,255,.18)}
+.sb-ring{position:relative;width:96px;height:96px}
+.sb-ring svg{width:96px;height:96px;transform:rotate(-90deg)}
+.sb-ring circle{fill:none;stroke-width:7}
+.sb-t{stroke:rgba(94,200,255,.12)}
+.sb-p{stroke-linecap:round;transition:stroke-dasharray .9s cubic-bezier(.2,.8,.2,1);filter:drop-shadow(0 0 4px rgba(94,200,255,.55))}
+.sb-grid{position:absolute;inset:0;display:grid;grid-template-columns:repeat(3,10px);grid-auto-rows:10px;gap:6px;place-content:center}
+.g{border-radius:2px;background:rgba(94,200,255,.13);transition:background .3s,box-shadow .3s}
+.g.on.mind{background:var(--mind);box-shadow:0 0 8px var(--mind)}
+.g.on.body{background:var(--body);box-shadow:0 0 8px var(--body)}
+.g.on.look{background:var(--look);box-shadow:0 0 8px var(--look)}
+.sb-num{display:inline-block;font:700 clamp(46px,14vw,56px)/1 var(--fd);margin-top:4px;background:linear-gradient(100deg,#fff 35%,#9fd8ff 72%,var(--gold));-webkit-background-clip:text;background-clip:text;color:transparent;font-variant-numeric:tabular-nums;transform-origin:left bottom}
+.sb-num.bump{animation:stbump .55s ease-out}
+.sb-sub{display:block;font-weight:700;font-size:14px;color:var(--gold);margin-top:5px}
+.sb-sub.zero{color:var(--mute);font-weight:600}
+.sb-spark{grid-column:1/-1;display:block;width:100%;height:38px;margin-top:6px}
+.st-base .st-pop{right:6px;top:22px}
 .sv{padding:8px 4px;border:1px solid var(--ln);border-radius:4px;background:rgba(7,11,20,.5);text-align:center}
 .sv span{display:block;font:500 12px/1 var(--fd);color:var(--c,var(--mute))}
 .sv b{display:block;font:700 22px/1.1 var(--fd);margin-top:4px;font-variant-numeric:tabular-nums}
 .sv.mind{--c:var(--mind)}.sv.body{--c:var(--body)}.sv.look{--c:var(--look)}
-.sv.today b{color:var(--gold)}
-.st-q{display:flex;align-items:center;gap:6px;margin-top:12px;padding-top:12px;border-top:1px solid rgba(94,200,255,.18);font-size:14px}
-.st-qt{font:700 14px/1 var(--fd);margin-right:auto}
+.st-q{display:flex;align-items:center;gap:5px;margin-top:12px;padding-top:12px;border-top:1px solid rgba(94,200,255,.18);font-size:14px}
+.st-qt{font:700 14px/1 var(--fd);margin-right:auto;white-space:nowrap}
 .qd{display:inline-flex;align-items:center;gap:5px;padding:5px 9px;border-radius:999px;border:1px solid var(--ln);color:var(--mute);font-size:13px;font-weight:600}
 .qd::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--ln)}
 .qd.on{color:var(--ink);border-color:color-mix(in srgb,var(--c) 55%,transparent)}
@@ -809,17 +825,26 @@ let shownXP=null;
 function baseTotals(){const c=cfg(),t=todayKey(),daily=[],by={mind:0,body:0,look:0};let tot=0;
   for(let k=c.start;k<=t;k=add(k,1)){const lv=logOf(k).lv||{};let n=0;for(const tr of T){const v=Math.max(0,Math.min(3,lv[tr.id]||0));by[tr.id]+=v;n+=v}tot+=n;daily.push([k,n,tot])}
   return{tot,daily,by}}
+const RING=2*Math.PI*46,ringDash=n=>(RING*Math.min(9,n)/9).toFixed(1)+' '+RING.toFixed(1);
 const pctIn=(xp,L)=>Math.max(0,Math.min(100,100*(xp-L.at)/(L.next-L.at)));
 function statusHTML(){
   const{tot,daily,by}=baseTotals(),t=todayKey(),today=daily.length?daily[daily.length-1][1]:0,i=info(t);
   const from=shownXP!=null&&shownXP<tot?shownXP:tot,Lf=levelOf(from),L=levelOf(tot),r=rankOf(L.l);
   const done=T.filter(tr=>(i.lv[tr.id]||0)>=1||i.sk[tr.id]).length,clear=done===3;
+  const tFrom=Math.max(0,today-(tot-from)),grid=T.map(tr=>[1,2,3].map(n=>`<i class="g ${tr.id}${(i.lv[tr.id]||0)>=n?' on':''}"></i>`).join('')).join('');
+  const pts=daily.slice(-21),W=300,H=42;let spark='';
+  if(pts.length>1){const lo=pts[0][2]-pts[0][1],hi=Math.max(lo+1,pts[pts.length-1][2]);
+    const X=j=>(j/(pts.length-1)*W).toFixed(1),Y=v=>(H-3-(v-lo)/(hi-lo)*(H-8)).toFixed(1);
+    const line=pts.map((p,j)=>(j?'L':'M')+X(j)+' '+Y(p[2])).join(' ');
+    spark=`<svg class="sb-spark" viewBox="0 0 ${W} ${H}" preserveAspectRatio="none" aria-hidden="true"><defs><linearGradient id="sbs" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5ec8ff" stop-opacity=".35"/><stop offset="1" stop-color="#5ec8ff" stop-opacity="0"/></linearGradient></defs><path d="${line} L${W} ${H} L0 ${H} Z" fill="url(#sbs)"/><path d="${line}" fill="none" stroke="#9fd8ff" stroke-width="2" vector-effect="non-scaling-stroke"/></svg>`}
   return `<section class="st${clear?' clear':''}" aria-label="Level ${L.l}, rank ${r.n}, ${tot} XP">
   <div class="st-top"><div class="st-lv"><span class="st-k">Level</span><b id="stlv">${Lf.l}</b></div><div class="st-rk" style="--rk:${r.c}"><span class="st-k">Rank</span><b>${r.n}</b></div></div>
   <div class="st-xp"><div class="st-bar"><i id="stbar" style="width:${Lf.l===L.l?pctIn(from,L):0}%"></i></div>
-   <div class="st-xpt"><span><b id="stxp">${tot-L.at}</b> / ${L.next-L.at} XP to level ${L.l+1}</span><span>${tot} XP total</span></div></div>
-  <div class="st-stats">${T.map(tr=>`<div class="sv ${tr.id}"><span>${STAT[tr.id]}</span><b>${by[tr.id]}</b></div>`).join('')}<div class="sv today"><span>Today</span><b>+${today}</b></div></div>
-  <div class="st-q"><span class="st-qt">Daily quest</span>${T.map(tr=>{const on=(i.lv[tr.id]||0)>=1,sk=!on&&i.sk[tr.id];return `<span class="qd ${tr.id}${on||sk?' on':''}${sk?' sk':''}">${tr.n}</span>`}).join('')}<b class="st-qn">${clear?'Cleared':done+'/3'}</b></div>
+   <div class="st-xpt"><span><b id="stxp">${tot-L.at}</b> / ${L.next-L.at} XP to level ${L.l+1}</span><span>${L.next-tot} to go</span></div></div>
+  <div class="st-base"><div class="sb-ring" title="Today: rows Mind, Body, Look; columns Base, +1, +2"><svg viewBox="0 0 110 110" aria-hidden="true"><defs><linearGradient id="sbg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#5ec8ff"/><stop offset="1" stop-color="#ffd166"/></linearGradient></defs><circle cx="55" cy="55" r="46" class="sb-t"/><circle cx="55" cy="55" r="46" class="sb-p" id="sbp" stroke="url(#sbg)" stroke-dasharray="${ringDash(tFrom)}" style="stroke-opacity:${tFrom?1:0}"/></svg><div class="sb-grid">${grid}</div></div>
+   <div><span class="st-k">Base</span><b class="sb-num" id="sbnum">${from}</b><span class="sb-sub${today?'':' zero'}">${today?'+'+today+' today, '+today+' of 9 rungs':'Each rung adds 1'}</span></div>${spark}</div>
+  <div class="st-stats">${T.map(tr=>`<div class="sv ${tr.id}"><span>${STAT[tr.id]}</span><b>${by[tr.id]}</b></div>`).join('')}</div>
+  <div class="st-q"><span class="st-qt">Daily quest</span>${T.map(tr=>{const on=(i.lv[tr.id]||0)>=1,sk=!on&&i.sk[tr.id];return `<span class="qd ${tr.id}${on||sk?' on':''}${sk?' sk':''}">${tr.n}</span>`}).join('')}<b class="st-qn"${clear?' title="Daily quest cleared"':''}>${done}/3</b></div>
   </section>`}
 const LVK='baseplus.lvl';
 let toastT=null;
@@ -840,16 +865,20 @@ function checkLevel(tot,delay){
   setTimeout(()=>{if(r.i>rankOf(seen).i)rankUp(L,r,tot);
     else{toast(`Level up <b>${L.l}</b>`);try{navigator.vibrate&&navigator.vibrate([15,40,15])}catch(x){}}},delay)}
 function animateBase(){
-  const{tot}=baseTotals(),lv=$('#stlv'),bar=$('#stbar');if(!lv)return;
+  const{tot,daily}=baseTotals(),lv=$('#stlv'),bar=$('#stbar'),num=$('#sbnum'),ring=$('#sbp');if(!lv)return;
+  const today=daily.length?daily[daily.length-1][1]:0,setR=()=>{if(ring){ring.setAttribute('stroke-dasharray',ringDash(today));ring.style.strokeOpacity=today?1:0}};
   const calm=matchMedia('(prefers-reduced-motion: reduce)').matches,L=levelOf(tot),grew=shownXP!=null&&tot>shownXP&&!calm;
   if(grew){
-    const pop=document.createElement('span');pop.className='st-pop';pop.textContent='+'+(tot-shownXP)+' XP';lv.closest('.st').appendChild(pop);
+    const pop=document.createElement('span');pop.className='st-pop';pop.textContent='+'+(tot-shownXP);(num.closest('.st-base')||lv.closest('.st')).appendChild(pop);
+    num.classList.add('bump');const f0=shownXP,d=tot-f0,t0=performance.now();
+    const cu=now=>{const q=Math.min(1,(now-t0)/650);num.textContent=Math.round(f0+d*(1-Math.pow(1-q,3)));if(q<1)requestAnimationFrame(cu)};requestAnimationFrame(cu);
+    requestAnimationFrame(()=>requestAnimationFrame(setR));
     const up=levelOf(shownXP).l<L.l;
     requestAnimationFrame(()=>requestAnimationFrame(()=>{
       if(up){bar.classList.add('full');bar.style.width='100%';setTimeout(()=>{bar.style.transition='none';bar.style.width='0%';bar.classList.remove('full');lv.textContent=L.l;lv.classList.add('bump');
         requestAnimationFrame(()=>requestAnimationFrame(()=>{bar.style.transition='';bar.style.width=pctIn(tot,L)+'%'}))},850)}
       else bar.style.width=pctIn(tot,L)+'%'}))}
-  else{lv.textContent=L.l;bar.style.width=pctIn(tot,L)+'%'}
+  else{lv.textContent=L.l;bar.style.width=pctIn(tot,L)+'%';if(num)num.textContent=tot;setR()}
   checkLevel(tot,grew?1400:250);
   shownXP=tot}
 function weekBase(ws,sk){const{tot,daily}=baseTotals();const w=daily.filter(d=>d[0]>=ws&&d[0]<=sk).reduce((s,d)=>s+d[1],0),L=levelOf(tot);return `XP ${tot} (+${w} this week) · level ${L.l}, rank ${rankOf(L.l).n}`}
