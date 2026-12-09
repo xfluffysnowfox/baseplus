@@ -2768,7 +2768,8 @@ function shWin(title,inner,cls,id){return `<div class="sys ${cls||''}"${id?` id=
 function renderShadow(){const C=pc();const body=$('#shadow-body');if(!C){body.innerHTML='<p class="fb">Shadow panel content is loading. Pull to sync.</p>';return}
   pHero('shadow');const Sh=C.shadow,st=shS(),t=todayKey(),by=baseTotals().by,ri=HRANK.indexOf(st.rank||'E');
   const next=(Sh.ranks||[]).find(x=>HRANK.indexOf(x.r)>HRANK.indexOf(st.hunter||st.rank||'E')&&x.d&&x.d>=t),streak=bodyStreak(),f=shHud()||shFight(),pen=shPen();
-  const nx=next?`<div class="nx"><i></i><span>Next test · Rank ${esc(next.r)} · ${esc(fmtDM(next.d))} · <em>${pWhen(pDays(t,next.d))}</em></span></div>`:'';
+  const hi=HRANK.indexOf(st.hunter||st.rank||'E'),due=(Sh.ranks||[]).find(x=>HRANK.indexOf(x.r)===hi+1),miss=due&&due.d&&due.d<t?due:null;
+  const nx=(miss?`<div class="nx held"><i></i><span>Rank ${esc(miss.r)} test missed (${esc(fmtDM(miss.d))}) · set a new date in a training chat</span></div>`:'')+(next?`<div class="nx"><i></i><span>Next test · Rank ${esc(next.r)} · ${esc(fmtDM(next.d))} · <em>${pWhen(pDays(t,next.d))}</em></span></div>`:'');
   let h=`<div class="idc"><div class="ph">${pImg(Sh.photo)}<b>${esc(st.rank||'E')}</b></div><div><div class="k">Hunter license · ${esc(st.job||'No class yet')}</div><div class="sts"><div><b>${by.body}</b><span>STR XP</span></div><div><b>${by.look}</b><span>CHA XP</span></div><div><b>${streak}</b><span>Streak</span></div></div>${nx}${mrI(st.mindR)<mrI(st.hunter)?`<div class="nx held"><i></i><span>Hunter test passed at ${esc(st.hunter)} · held at ${esc(st.rank)} by your Mind rank</span></div>`:''}</div></div>`;
   if(pen)h+=`<div class="sys pen" role="alert"><div class="syh">[ Warning ] Penalty Zone</div><p>Yesterday was a zero day. Clear the 5-minute minimum ${new Date().getHours()<12?'this morning, before phone or food':'now'}. Until then: no Shorts or Instagram.</p></div>`;
   // FIGHT
