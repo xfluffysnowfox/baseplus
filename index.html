@@ -718,6 +718,86 @@ body.pv-mind .card,body.pv-shadow .card{background:var(--pcard);border-color:var
 @media (prefers-reduced-motion:reduce){
  #t-today .orb::before,.shard .im,.shard.lead::before,.arena.intro .shard,.arena.intro .shard img.ld,.sys.pop,.sys.pen,.gate.on,.pv.enter{animation:none!important}
 }
+/* Shadow, Phase 2 */
+.stg{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 14px;margin-top:12px}
+.sv{display:grid;grid-template-columns:38px 30px 1fr;align-items:center;gap:6px}
+.sv span{font:700 12px/1 var(--fd);letter-spacing:.14em;color:#9fd8ff}
+.sv b{font:700 17px/1 var(--fd);color:#fff;text-align:right;font-variant-numeric:tabular-nums}
+.sv i{height:6px;border-radius:3px;background:rgba(94,200,255,.12);overflow:hidden}
+.sv u{display:block;height:100%;width:var(--p);background:linear-gradient(90deg,#5ec8ff,#b07cff);box-shadow:0 0 8px rgba(94,200,255,.6)}
+.sv small{grid-column:1/-1;margin-top:-2px;font-size:11px;color:var(--mute)}
+.spow{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin-top:14px;padding-top:12px;border-top:1px solid rgba(94,200,255,.2)}
+.spow b{display:block;font:700 19px/1 var(--fd);color:#fff;font-variant-numeric:tabular-nums}
+.spow div:first-child b{color:var(--gold);text-shadow:0 0 12px rgba(255,209,102,.45)}
+.spow span{display:block;margin-top:4px;font:600 9.5px/1.25 var(--fd);letter-spacing:.12em;text-transform:uppercase;color:var(--mute)}
+.snote{margin:10px 2px 0;font-size:12.5px;line-height:1.45;color:var(--mute)}
+.ladder{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:6px;margin-top:14px}
+.rg{display:grid;justify-items:center;gap:5px;padding:10px 0 8px;border-radius:8px;border:1px solid rgba(94,200,255,.18);background:rgba(94,200,255,.04)}
+.rg b{font:700 20px/1 var(--fd);color:#5f7896}
+.rg span{font:600 9.5px/1 var(--fd);color:var(--mute);white-space:nowrap}
+.rg.done{border-color:rgba(255,209,102,.4)}.rg.done b{color:var(--gold)}
+.rg.cur{border-color:var(--gold);background:rgba(255,209,102,.1);box-shadow:0 0 16px rgba(255,209,102,.25)}.rg.cur b{color:#fff;text-shadow:0 0 12px rgba(255,209,102,.8)}
+.rg.missed b{color:#8a5a63;text-decoration:line-through}
+.rnext{margin:12px 2px 0;font-size:13.5px;line-height:1.45;color:#d7e7f5}
+.rnext em{font-style:normal;color:#c9a6ff}
+.army{margin-top:18px;border-radius:14px;overflow:hidden;background:#0b0816;border:1px solid rgba(176,124,255,.3)}
+.ahd{position:relative;min-height:132px;display:flex;align-items:flex-end;isolation:isolate}
+.ahd img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 30%;opacity:0;transition:opacity .5s;z-index:-1}.ahd img.ld{opacity:.85}
+.ahd::before{content:'';position:absolute;inset:0;z-index:-1;background:linear-gradient(0deg,#0b0816 6%,rgba(11,8,22,.35) 70%,rgba(11,8,22,.1))}
+.ahd>div{padding:14px 14px 10px}
+.ahd small{font:700 10px/1 var(--fd);letter-spacing:.3em;text-transform:uppercase;color:#c9a6ff}
+.ahd h3{margin:6px 0 3px;font:700 21px/1 var(--fd);letter-spacing:.05em;color:#fff;text-shadow:0 0 16px rgba(176,124,255,.6)}
+.ahd p{margin:0;font-size:13px;color:#d8cdf0}
+.agrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;padding:10px}
+.sh{position:relative;aspect-ratio:3/4;border-radius:10px;overflow:hidden;background:linear-gradient(180deg,#120d20,#08060f);border:1px solid rgba(176,124,255,.14);isolation:isolate}
+.sh img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .5s;z-index:-1}.sh img.ld{opacity:1}
+.sh .sil{position:absolute;left:50%;top:12%;width:56%;transform:translateX(-50%);fill:rgba(176,124,255,.13)}
+.sh.up{border-color:rgba(176,124,255,.6);box-shadow:0 0 14px rgba(176,124,255,.25)}
+.sh.up .sil{fill:rgba(176,124,255,.55);filter:drop-shadow(0 0 8px rgba(176,124,255,.8))}
+.sht{position:absolute;left:0;right:0;bottom:0;padding:18px 7px 7px;background:linear-gradient(0deg,rgba(6,4,12,.95) 45%,transparent)}
+.sht b{display:block;font:700 12px/1.1 var(--fd);letter-spacing:.06em;color:#e9defc}
+.sh:not(.up) .sht b{color:#7b6d98}
+.sht span{display:block;margin-top:2px;font-size:10.5px;line-height:1.2;color:#cfc4e6}
+.sht small{display:block;margin-top:2px;font-size:9.5px;line-height:1.2;color:#7d7495}
+.bst{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:12px}
+.bst b{display:block;font:700 22px/1 var(--fd);color:#fff}
+.bst span{display:block;margin-top:5px;font:600 10px/1.2 var(--fd);letter-spacing:.1em;text-transform:uppercase;color:var(--mute)}
+.bst em{font-style:normal;margin-left:3px}.bst em.dn{color:#3fe0a8}.bst em.up{color:#ff8a8a}
+.goal{display:flex;justify-content:space-between;align-items:baseline;margin-top:14px;padding:11px 12px;border-radius:10px;background:rgba(176,124,255,.08);border:1px solid rgba(176,124,255,.25)}
+.goal span{font:600 13px/1.3 var(--fd);color:#e6dcfa}.goal b{font:700 17px/1 var(--fd);color:#c9a6ff}
+.bchk{display:flex;justify-content:center;margin-top:12px;text-decoration:none}
+.why{margin-top:18px;border-radius:14px;background:var(--pcard);border:1px solid var(--pline);padding:0 14px}
+.why summary{list-style:none;cursor:pointer;padding:14px 0}.why summary::-webkit-details-marker{display:none}
+.why summary small{display:block;font:700 10px/1 var(--fd);letter-spacing:.3em;text-transform:uppercase;color:var(--pa)}
+.why summary span{display:block;margin-top:8px;font:600 15px/1.45 var(--fd);color:#efe9fb}
+.why .let{margin:0 0 14px;padding-top:12px;border-top:1px solid var(--pline);white-space:pre-wrap;font-size:14.5px;line-height:1.6;color:#d9d2e8}
+.vols{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:10px}
+.vol{padding:12px 10px;border-radius:10px;background:repeating-linear-gradient(135deg,rgba(255,255,255,.025) 0 6px,transparent 6px 12px),#0d0a14;border:1px solid rgba(201,166,255,.18)}
+.vol b{display:block;font:700 15px/1 var(--fd);color:#9c90b4}.vol span{display:block;margin-top:5px;font-size:11px;line-height:1.25;color:#7d7495}
+.vol.open{background:#17102a;border-color:rgba(255,209,102,.5);box-shadow:0 0 14px rgba(255,209,102,.18)}.vol.open b{color:var(--gold)}
+/* scenes */
+#ax{position:fixed;inset:0;z-index:45;display:grid;place-content:center;justify-items:center;gap:10px;text-align:center;background:rgba(3,2,8,.94);color:#fff;overflow:hidden;animation:axin .35s ease-out both;padding:24px}
+#ax.out{animation:axout .45s ease-in both}
+@keyframes axin{from{opacity:0}to{opacity:1}}@keyframes axout{to{opacity:0}}
+#ax .axc{position:relative;width:min(46vw,200px);aspect-ratio:3/4;border-radius:14px;overflow:hidden;background:#0d0818;border:1px solid rgba(176,124,255,.6);box-shadow:0 0 40px rgba(176,124,255,.45)}
+#ax .axc img{width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .4s}#ax .axc img.ld{opacity:1}
+#ax .axc .sil{width:70%;margin:18% auto 0;display:block;fill:rgba(176,124,255,.7)}
+#ax h2{margin:8px 0 0;font:700 44px/1 var(--fd);letter-spacing:.32em;padding-left:.32em}
+#ax p{margin:0;font:600 16px/1.35 var(--fd);color:#e4dcf6}#ax small{color:#a89bc6;font-size:13px}
+#ax .axtap{position:absolute;left:0;right:0;bottom:calc(30px + env(safe-area-inset-bottom));font:600 10.5px/1 var(--fd);letter-spacing:.3em;text-transform:uppercase;color:rgba(255,255,255,.45);opacity:0;transition:opacity .4s}#ax .axtap.on{opacity:1}
+#ax.arise .smoke{position:absolute;inset:-20% -20% 0;z-index:-1;background:radial-gradient(40% 30% at 30% 100%,rgba(124,58,237,.55),transparent 70%),radial-gradient(40% 30% at 70% 100%,rgba(176,124,255,.45),transparent 70%),radial-gradient(60% 40% at 50% 100%,rgba(70,20,140,.6),transparent 75%);filter:blur(18px);animation:smoke 2.4s ease-out both}
+@keyframes smoke{from{transform:translateY(40%);opacity:0}to{transform:translateY(0);opacity:1}}
+#ax.arise .axc{animation:rise 1.1s cubic-bezier(.2,.9,.3,1) .35s both}
+@keyframes rise{from{transform:translateY(60px) scale(.9);opacity:0;filter:brightness(0)}to{transform:none;opacity:1;filter:none}}
+#ax.arise h2{color:#e9dcff;text-shadow:0 0 18px rgba(176,124,255,.95),0 0 40px rgba(124,58,237,.8);animation:arw .9s ease-out .9s both}
+@keyframes arw{from{opacity:0;letter-spacing:.8em}to{opacity:1}}
+#ax.rankup .rays{position:absolute;inset:-50%;z-index:-1;background:repeating-conic-gradient(from 0deg,rgba(255,209,102,.12) 0 6deg,transparent 6deg 18deg);animation:orbspin 30s linear infinite;mask:radial-gradient(circle,#000 10%,transparent 60%);-webkit-mask:radial-gradient(circle,#000 10%,transparent 60%)}
+#ax.rankup .axc.rk{display:grid;place-items:center;width:140px;height:140px;aspect-ratio:auto;border-radius:20px;border:2px solid var(--gold);font:700 84px/1 var(--fd);color:var(--gold);text-shadow:0 0 26px rgba(255,209,102,.9);box-shadow:0 0 50px rgba(255,209,102,.4);animation:slam .5s cubic-bezier(.3,1.6,.5,1) .2s both}
+@keyframes slam{0%{transform:scale(2.4);opacity:0}70%{transform:scale(.94);opacity:1}85%{transform:scale(1.04) translateX(-3px)}100%{transform:none}}
+#ax.rankup h2{font-size:30px;letter-spacing:.14em;padding:0;color:var(--gold)}
+#ax.gatec .axc.gc{width:min(80vw,340px);aspect-ratio:16/10;border-color:rgba(255,59,78,.6);box-shadow:0 0 40px rgba(255,59,78,.4)}
+#ax.gatec h2{font-size:30px;letter-spacing:.16em;padding:0}
+@media (prefers-reduced-motion:reduce){#ax,#ax *{animation:none!important}}
 
 </style>
 </head>
@@ -786,7 +866,7 @@ const DEF={start:'2026-12-07',skips:2,
   skipCost:"Write one line on why, and tomorrow that track's Base comes first, before your phone",
   cue:{mind:'After breakfast, before the phone',body:'Exam days: right after waking · gap days: your gym slot',look:'Morning: sunscreen and the first minoxidil · Night: second minoxidil and finasteride, then the +1'},
   look:{b:{t:'Minoxidil morning and night, finasteride once, as prescribed. Morning: wash your face, sunscreen on face and neck. Tick Base once all three doses are in',in:'doses',doses:['Minoxidil, morning','Minoxidil, night','Finasteride']},p1:{t:'Night: Yoga, then wash your face and moisturise; brush and floss'},p2:{t:'+1, plus about 110 g protein (protein first at every meal) and 3 portions of fruit or veg'}}};
-const S={plan:{},log:{},set:{},sun:{},park:{items:[]},chg:{items:[]},runs:{},hlib:{on:true,items:[],hist:[]},hfind:{items:[]},hadd:{items:[]},hwhy:{},hsrc:{},qc:{},qs:{},pc:{},ps:{}};
+const S={plan:{},log:{},set:{},sun:{},park:{items:[]},chg:{items:[]},runs:{},hlib:{on:true,items:[],hist:[]},hfind:{items:[]},hadd:{items:[]},hwhy:{},hsrc:{},qc:{},qs:{},pc:{},ps:{},sh:{}};
 const LS='baseplus.v1';
 try{const c=JSON.parse(localStorage.getItem(LS)||'null');if(c)for(const k in S)if(c[k])S[k]=c[k]}catch(e){}
 const persist=()=>{try{localStorage.setItem(LS,JSON.stringify(S))}catch(e){}};
@@ -844,6 +924,7 @@ function applyFile(p,o){let m;
   else if(p==='hype/sources.json')S.hsrc=o;
   else if(p==='panels/content.json')S.pc=o;
   else if(p==='panels/state.json')S.ps=o;
+  else if(p==='shadow/state.json')S.sh=o;
   else if(p==='quests/content.json')S.qc=o;
   else if(p==='quests/state.json')S.qs=o;
   else return false;
@@ -863,6 +944,7 @@ function dropFile(p){let m;
   else if(p==='hype/sources.json')S.hsrc={};
   else if(p==='panels/content.json')S.pc={};
   else if(p==='panels/state.json')S.ps={};
+  else if(p==='shadow/state.json')S.sh={};
   else if(p==='quests/content.json')S.qc={};
   else if(p==='quests/state.json')S.qs={}}
 async function pushPending(){
@@ -880,7 +962,7 @@ async function pushPending(){
   const e=new Error('conflict');e.status=409;throw e}
 async function pull(){
   const t=await gh('GET','/git/trees/'+G.branch+'?recursive=1');
-  const files=(t.tree||[]).filter(x=>x.type==='blob'&&/^(plan|log|sunday|meta|runs|hype|quests|panels)\/[^/]+\.json$/.test(x.path));
+  const files=(t.tree||[]).filter(x=>x.type==='blob'&&/^(plan|log|sunday|meta|runs|hype|quests|panels|shadow)\/[^/]+\.json$/.test(x.path));
   const seen=new Set(files.map(x=>x.path)),im={};
   for(const x of t.tree||[])if(x.type==='blob'&&/^(quests\/img\/[^/]+\.webp|panels\/(img|vid)\/.+\.(webp|mp4))$/.test(x.path))im[x.path]=x.sha;
   if(!t.truncated||Object.keys(im).length)M.img=im;
@@ -1138,7 +1220,7 @@ function render(){
   else{const qh=view==='quests'?qHead():null;$('#dname').textContent=qh?qh[0]:view==='progress'?'Progress':'Sunday and settings';$('#dlabel').textContent=qh?qh[1]:view==='progress'?'Rank, stats, Chain and the last 4 weeks':'Weekly check, rules, task changes and edits';$('#home').hidden=true;
     if(view==='progress')renderProgress();else if(view==='quests')renderQuests();else renderSunday()}}
 function route(){const hsh=location.hash.slice(1).split('/'),nv=['today','mind','shadow','progress','sunday','quests'].includes(hsh[0])?hsh[0]:'today';
-  const go=()=>{view=nv;qPath=nv==='quests'?hsh.slice(1).filter(Boolean):[];render();scrollTo(0,0)};
+  const go=()=>{if(view!==nv)pPopped.clear();view=nv;qPath=nv==='quests'?hsh.slice(1).filter(Boolean):[];render();scrollTo(0,0)};
   if((nv==='mind'||nv==='shadow')&&lastView!==nv&&opPlay(nv,go)){lastView=nv;return}
   if(OP)opEnd();lastView=nv;go()}
 addEventListener('hashchange',route);
@@ -2027,7 +2109,8 @@ document.addEventListener('visibilitychange',pHeroes);
 function pDays(a,b){return Math.round((parse(b)-parse(a))/864e5)}
 function pWhen(n){return n===0?'today':n===1?'tomorrow':'in '+n+' days'}
 function pTracks(ids){const k=todayKey(),t=k,c=cfg(),P=planFor(k),i=info(k),L=i.L,ed=editable(k);return ids.map(id=>trackCard(T.find(x=>x.id===id),k,P,i,L,c,ed,t)).join('')}
-function pPop(root){if(PCALM()||!('IntersectionObserver' in window))return;const io=new IntersectionObserver(es=>{for(const e of es)if(e.isIntersecting){e.target.classList.add('pop');io.unobserve(e.target)}},{threshold:.15});root.querySelectorAll('.sys:not(.pen)').forEach(x=>io.observe(x))}
+const pPopped=new Set();
+function pPop(root){if(PCALM()||!('IntersectionObserver' in window))return;const io=new IntersectionObserver(es=>{for(const e of es)if(e.isIntersecting){e.target.classList.add('pop');pPopped.add(e.target.dataset.k);io.unobserve(e.target)}},{threshold:.15});root.querySelectorAll('.sys:not(.pen)').forEach(x=>{x.dataset.k=x.querySelector('.syh').textContent;if(!pPopped.has(x.dataset.k))io.observe(x)})}
 
 /* ---- Mind ---- */
 function renderMind(){const C=pc();const body=$('#mind-body');if(!C){body.innerHTML='<p class="fb">Mind panel content is loading. Pull to sync.</p>';return}
@@ -2042,18 +2125,68 @@ function renderMind(){const C=pc();const body=$('#mind-body');if(!C){body.innerH
   body.innerHTML=h;pHydrate(body)}
 
 /* ---- Shadow ---- */
+const HRANK='EDCBAS';
+function shS(){return S.sh&&S.sh.v?S.sh:{rank:'E',stats:{},arise:{},names:{},gates:{},vols:[],chapters:0,elixirs:0}}
+function pst(){S.ps=S.ps&&typeof S.ps==='object'?S.ps:{};return S.ps}
 function bodyStreak(){let n=0,k=todayKey();const cv=d=>{const L=logOf(d);return((L.lv||{}).body||0)>=1||!!(L.skip||{}).body};if(!cv(k))k=add(k,-1);while(k>=cfg().start&&cv(k)){n++;k=add(k,-1)}return n}
+function shWin(title,inner,cls){return `<div class="sys ${cls||''}"><div class="syh">[ ${title} ]</div>${inner}</div>`}
 function renderShadow(){const C=pc();const body=$('#shadow-body');if(!C){body.innerHTML='<p class="fb">Shadow panel content is loading. Pull to sync.</p>';return}
-  pHero('shadow');const Sh=C.shadow,t=todayKey(),by=baseTotals().by,nt=(Sh.tests||[]).find(x=>x.d>=t);
-  const nx=nt?`<div class="nx"><i></i><span>Next test · Rank ${esc(nt.r)} · ${esc(fmtDM(nt.d))} · <em>${pWhen(pDays(t,nt.d))}</em></span></div>`:'';
-  let h=`<div class="idc"><div class="ph">${pImg(Sh.photo)}${Sh.rank?`<b>${esc(Sh.rank)}</b>`:''}</div><div><div class="k">Hunter license · Shadow</div><div class="sts"><div><b>${by.body}</b><span>STR</span></div><div><b>${by.look}</b><span>CHA</span></div><div><b>${bodyStreak()}</b><span>Streak</span></div></div>${nx}</div></div>`;
+  pHero('shadow');const Sh=C.shadow,st=shS(),t=todayKey(),by=baseTotals().by,ri=HRANK.indexOf(st.rank||'E');
+  const next=(Sh.ranks||[]).find(x=>HRANK.indexOf(x.r)>ri&&x.d&&x.d>=t),streak=bodyStreak();
+  const nx=next?`<div class="nx"><i></i><span>Next test · Rank ${esc(next.r)} · ${esc(fmtDM(next.d))} · <em>${pWhen(pDays(t,next.d))}</em></span></div>`:'';
+  let h=`<div class="idc"><div class="ph">${pImg(Sh.photo)}<b>${esc(st.rank||'E')}</b></div><div><div class="k">Hunter license · ${esc(st.job||'No class yet')}</div><div class="sts"><div><b>${by.body}</b><span>STR rungs</span></div><div><b>${by.look}</b><span>CHA rungs</span></div><div><b>${streak}</b><span>Streak</span></div></div>${nx}</div></div>`;
   const y=add(t,-1),Ly=logOf(y),zero=y>=cfg().start&&!((Ly.lv||{}).body>=1)&&!(Ly.skip||{}).body&&!(planFor(y).tracks.body.b||{}).rest,todayB=((logOf(t).lv||{}).body||0)>=1;
   if(zero&&!todayB)h+=`<div class="sys pen" role="alert"><div class="syh">[ Warning ] Penalty Zone</div><p>Yesterday was a zero day. Clear the 5-minute minimum ${new Date().getHours()<12?'this morning, before phone or food':'now'}. Until then: no Shorts or Instagram.</p></div>`;
-  h+=`<div class="sys"><div class="syh">[ Daily Quest ]</div>${pTracks(['body','look'])}</div>`;
-  const g=(Sh.gates||[]).find(x=>x.to>=t);
-  if(g){const on=g.from<=t,tot=pDays(g.from,g.to)+1,done=on?Math.min(tot,pDays(g.from,t)+1):0,gc=g.id==='red'?'#ff3b4e':'#b07cff';
-    h+=`<div class="gate ${g.id}${on?' on':''}" style="--gc:${gc}">${pImg(g.img)}<div class="gt"><small>${on?'Gate open':'Next gate'}</small><h3>${esc(g.name)}</h3><p>${esc(g.line)}</p>${on?`<div class="gb"><i style="--p:${Math.round(100*done/tot)}%"></i></div><div class="gd">Day ${done} of ${tot} · ends ${esc(fmtDM(g.to))}</div>`:`<div class="gd">Opens ${esc(fmtDM(g.from))} · ${pWhen(pDays(t,g.from))}</div>`}</div></div>`}
-  body.innerHTML=h;pHydrate(body);pPop(body)}
+  h+=shWin('Daily Quest',pTracks(['body','look']));
+  // Status
+  const keys=Object.keys(Sh.stats||{}),sv=keys.map(k=>+((st.stats||{})[k])||10),pow=sv.reduce((a,b)=>a+b,0),mx=Math.max(30,...sv);
+  const ti=(Sh.titles||[]).filter(x=>streak>=x[0]).pop(),nt=(Sh.titles||[]).find(x=>streak<x[0]);
+  h+=shWin('Status',`<div class="stg">${keys.map((k,i)=>`<div class="sv"><span>${k}</span><b>${sv[i]}</b><i><u style="--p:${Math.round(100*sv[i]/mx)}%"></u></i><small>${esc(Sh.stats[k])}</small></div>`).join('')}</div>
+    <div class="spow"><div><b>${pow}</b><span>Shadow Power</span></div><div><b>${streak}</b><span>Streak${ti?' · '+esc(ti[1]):''}</span></div><div><b>${+st.elixirs||0}</b><span>Elixirs</span></div><div><b>${+st.chapters||0}</b><span>Chapters</span></div></div>
+    <p class="snote">${nt?`${nt[0]-streak} more day${nt[0]-streak===1?'':'s'} in a row for “${esc(nt[1])}” and ${nt[2]} chapters. `:''}Stats as of ${esc(fmtDM(st.asOf||t))}; your training chat updates them after each session.</p>`);
+  // Hunter Rank ladder
+  h+=shWin('Hunter Rank',`<div class="ladder">${(Sh.ranks||[]).map(x=>{const xi=HRANK.indexOf(x.r),state=xi<ri?'done':xi===ri?'cur':(x.d&&x.d<t?'missed':'');
+      return `<div class="rg ${state}"><b>${x.r}</b><span>${x.d?esc(fmtDM(x.d)):'6 months'}</span></div>`}).join('')}</div>
+    ${next?`<p class="rnext"><b>Rank ${esc(next.r)} on ${esc(fmtDM(next.d))}</b> · ${esc(next.pass)}${next.job?` · Job Change: <em>${esc(next.job)}</em>`:''}</p>`:''}
+    ${(Sh.ranks||[]).some(x=>HRANK.indexOf(x.r)>ri&&x.d&&x.d<t)?'<p class="snote">A missed test holds the rank; you can climb more than one rank at the next.</p>':''}`);
+  // Gates
+  for(const g of (Sh.gates||[]).filter(x=>x.to>=t).slice(0,2)){const on=g.from<=t,tot=pDays(g.from,g.to)+1,done=on?Math.min(tot,pDays(g.from,t)+1):0,gc=g.id==='red'?'#ff3b4e':'#b07cff',fl=g.floors?+(((st.gates||{})[g.id]||{}).floor||0):null;
+    h+=`<div class="gate ${g.id}${on?' on':''}" style="--gc:${gc}">${pImg(g.img)}<div class="gt"><small>${on?'Gate open':'Next gate'}</small><h3>${esc(g.name)}</h3><p>${esc(g.line)}</p>${on?`<div class="gb"><i style="--p:${Math.round(100*(fl!=null?fl/g.floors:done/tot))}%"></i></div><div class="gd">${fl!=null?`Floor ${fl} of ${g.floors} · `:`Day ${done} of ${tot} · `}ends ${esc(fmtDM(g.to))}</div>`:`<div class="gd">Opens ${esc(fmtDM(g.from))} · ${pWhen(pDays(t,g.from))}</div>`}</div></div>`}
+  // Shadow Army
+  const risen=Object.keys(st.arise||{}).length,art=(Sh.art||{}).shadows||{};
+  h+=`<div class="army"><div class="ahd">${pImg((Sh.art||{}).army)}<div><small>Shadow Army</small><h3>${risen} of ${(Sh.army||[]).length} risen</h3><p>Master a skill and its shadow answers: ARISE.</p></div></div><div class="agrid">${(Sh.army||[]).map(a=>{const up=(st.arise||{})[a.n],nm=a.sh||(st.names||{})[a.n]||'',key=nm.toLowerCase();
+      return `<div class="sh${up?' up':''}">${up&&art[key]?pImg(art[key]):`<svg class="sil" viewBox="0 0 60 80" aria-hidden="true"><path d="M30 8c6 0 10 5 10 11s-4 11-10 11-10-5-10-11 4-11 10-11zm-17 66c1-16 7-26 17-26s16 10 17 26z"/></svg>`}<div class="sht"><b>${esc(up?(nm||'Unnamed'):(a.sh||'?'))}</b><span>${esc(a.m)}</span><small>${up?'Risen '+esc(fmtDM(up)):esc(a.p)} · ${esc(a.s)}</small></div></div>`}).join('')}</div></div>`;
+  // Body and goal
+  const sk=Object.keys(S.sun||{}).filter(k=>S.sun[k]&&(S.sun[k].w||S.sun[k].waist)).sort(),ls=sk.length?S.sun[sk[sk.length-1]]:null,ps=sk.length>1?S.sun[sk[sk.length-2]]:null,g=Sh.goal||{},isSun=parse(t).getDay()===0;
+  const vt=ls&&ls.waist&&ls.chest?(ls.waist/ls.chest).toFixed(2):'–',dl=(a,b,u)=>a!=null&&b!=null&&a!==''&&b!==''?`<em class="${+a<=+b?'dn':'up'}">${(+a-+b>0?'+':'')+(+a-+b).toFixed(1)}${u}</em>`:'';
+  h+=shWin('Body',`<div class="bst"><div><b>${ls&&ls.w?esc(ls.w):'–'}</b><span>kg ${ps?dl(ls.w,ps.w,''):''}</span></div><div><b>${ls&&ls.waist?esc(ls.waist):'–'}</b><span>waist cm ${ps?dl(ls.waist,ps.waist,''):''}</span></div><div><b>${vt}</b><span>V-taper</span></div></div>
+    <div class="goal"><span>${esc(g.t||'Goal')} by March 2027</span><b>${g.d?pDays(t,g.d):'–'} days</b></div>
+    <a class="btn ${isSun?'':'ghost'} bchk" href="#sunday">${isSun?'Sunday check is due today':'Sunday check'}</a>`);
+  // Why
+  const w=(S.hwhy&&S.hwhy.letter)||'';
+  h+=`<details class="why" id="sh-why" ${openDet.has('sh-why')?'open':''}><summary><small>Why you train in the shadows</small><span>${(Sh.motives||[]).map(esc).join(' ')}</span></summary>${w?`<p class="let">${esc(w)}</p>`:'<p class="let">Your letter appears here once it is written (Sunday page → Edits).</p>'}</details>`;
+  // Sealed Artifacts
+  const vols=new Set((st.vols||[]).map(Number));
+  h+=`<div class="psec">Sealed Artifacts · Lord of the Mysteries</div><div class="vols">${(Sh.volumes||[]).map(v=>`<div class="vol${vols.has(v.v)?' open':''}"><b>Vol. ${v.v}</b><span>${vols.has(v.v)?'Unsealed':esc(v.by)}</span></div>`).join('')}</div><p class="snote">${+st.chapters||0} chapters banked. Volume numbers only, no spoilers.</p>`;
+  body.innerHTML=h;pHydrate(body);pPop(body);setTimeout(shCheck,OP?2600:400)}
+/* ARISE, rank-up and Gate cleared: each plays once */
+function shCheck(){if(view!=='shadow'||OP||document.getElementById('ax'))return;const C=pc(),st=shS(),ps=pst();if(!C||!S.sh||!S.sh.v)return;
+  if(!ps.seen){ps.seen={rank:st.rank,arise:Object.keys(st.arise||{}),gates:Object.keys(st.gates||{}).filter(k=>st.gates[k].cleared)};put('panels/state',ps);return}
+  const sn=ps.seen,Sh=C.shadow;
+  const newA=Object.keys(st.arise||{}).find(n=>!(sn.arise||[]).includes(n));
+  if(newA){const a=(Sh.army||[]).find(x=>String(x.n)===String(newA));sn.arise=(sn.arise||[]).concat(newA);put('panels/state',ps);if(a)shArise(a);return}
+  if(HRANK.indexOf(st.rank)>HRANK.indexOf(sn.rank||'E')){sn.rank=st.rank;put('panels/state',ps);shRank(st.rank,st.job);return}
+  const gc=Object.keys(st.gates||{}).find(k=>st.gates[k].cleared&&!(sn.gates||[]).includes(k));
+  if(gc){sn.gates=(sn.gates||[]).concat(gc);put('panels/state',ps);const g=(Sh.gates||[]).find(x=>x.id===gc);shGate(g)}}
+function shScene(cls,html,ed){const x=document.createElement('div');x.id='ax';x.className=cls;x.setAttribute('role','dialog');x.setAttribute('aria-modal','true');x.innerHTML=html+'<div class="axtap">Tap to continue</div>';document.body.appendChild(x);
+  let gone=false;const close=()=>{if(gone)return;gone=true;x.classList.add('out');setTimeout(()=>x.remove(),450)};
+  const go=()=>{if(gone)return;const e=ed&&qCanEdit()&&!PCALM()?ed:null;if(e){gone=true;qPlay(e,x.querySelector('.axc')||x).then(()=>{x.classList.add('out');setTimeout(()=>x.remove(),450)})}else close()};
+  x.addEventListener('click',go);setTimeout(()=>x.querySelector('.axtap').classList.add('on'),1400);setTimeout(go,PCALM()?1500:3200);try{navigator.vibrate&&navigator.vibrate([20,60,30])}catch(e){}}
+function shArise(a){const C=pc(),st=shS(),nm=a.sh||(st.names||{})[a.n]||'',art=((C.shadow.art||{}).shadows||{})[nm.toLowerCase()];
+  shScene('arise',`<div class="smoke"></div><div class="axc">${art?pImg(art):'<svg class="sil" viewBox="0 0 60 80"><path d="M30 8c6 0 10 5 10 11s-4 11-10 11-10-5-10-11 4-11 10-11zm-17 66c1-16 7-26 17-26s16 10 17 26z"/></svg>'}</div><h2>ARISE</h2><p><b>${esc(nm||'A new shadow')}</b> joins your army</p><small>${esc(a.m)} mastered · +3 ${esc(a.s)}</small>`,C.shadow.edits.arise);
+  pHydrate($('#ax'))}
+function shRank(r,job){const C=pc();shScene('rankup',`<div class="rays"></div><div class="axc rk">${esc(r)}</div><h2>Hunter Rank ${esc(r)}</h2><p>${job?'Job Change: <b>'+esc(job)+'</b>':'Re-awakening passed'}</p>`,C.shadow.edits.rankup)}
+function shGate(g){const C=pc();if(!g)return;shScene('gatec',`<div class="axc gc">${pImg(g.img)}</div><h2>Gate cleared</h2><p><b>${esc(g.name)}</b></p>`,C.shadow.edits.gate);pHydrate($('#ax'))}
 function pDebug(){return{media:Object.keys(pURL).length,view,cur,op:!!OP,arenaPlayed}}
 
 mergeAdds();
