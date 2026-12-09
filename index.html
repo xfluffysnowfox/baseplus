@@ -1293,6 +1293,8 @@ body.pv-progress{background:#060911}
 body.zz *,body.zz *::before,body.zz *::after{animation-play-state:paused!important}
 .arena.still *,.arena.still *::before,.arena.still *::after{animation-play-state:paused!important}
 
+.rung .tag .rx{display:block;font:600 9.5px/1 var(--fd);font-style:normal;letter-spacing:.02em;opacity:.8;margin-top:4px;color:var(--ink)}
+.rung.on .tag .rx{opacity:.5}
 </style>
 </head>
 <body>
@@ -1598,7 +1600,7 @@ function trackCard(tr,k,P,i,L,c,ed,t){
         :`<div class="inp"><input type="text" id="in-${tr.id}" data-kind="txt" data-t="${tr.id}" value="${esc((L.txt||{})[tr.id]??'')}" placeholder="${esc(lv.inl||'Notes')}" ${ed?'':'disabled'}></div>`;
       const det=lv.d?`<details class="det" id="${id}" ${openDet.has(id)?'open':''}><summary>${tr.id==='body'?'Exercises and weights':'Steps'}</summary><ul>${lv.d.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></details>`:'';
       const canRun=k===t&&ed&&!lv.rest&&!sk&&(tr.id==='mind'||(tr.id==='body'&&ix>0));
-      return `<div class="rr"><div class="rw"><button class="rung ${on?'on':''} ${lv.rest?'rest':''}" data-t="${tr.id}" data-l="${ix+1}" aria-pressed="${on}" ${(!ed||lv.rest||sk)?'disabled':''}><span class="tag">${LN[ix]}</span><span class="txt">${esc(lv.t)}</span><span class="tick"></span></button>${canRun?`<button class="runb" data-run="${tr.id}|${lk}|${ix}" aria-label="Start a flow run for ${tr.n} ${LN[ix]}"><svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M5 3.5v11l9-5.5z" fill="currentColor"/></svg></button>`:''}</div>${ex}${det}</div>`}).join('');
+      return `<div class="rr"><div class="rw"><button class="rung ${on?'on':''} ${lv.rest?'rest':''}" data-t="${tr.id}" data-l="${ix+1}" aria-pressed="${on}" ${(!ed||lv.rest||sk)?'disabled':''}><span class="tag">${LN[ix]}<i class="rx">${xpOfLv(lv,ix)} XP</i></span><span class="txt">${esc(lv.t)}</span><span class="tick"></span></button>${canRun?`<button class="runb" data-run="${tr.id}|${lk}|${ix}" aria-label="Start a flow run for ${tr.n} ${LN[ix]}"><svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M5 3.5v11l9-5.5z" fill="currentColor"/></svg></button>`:''}</div>${ex}${det}</div>`}).join('');
     let foot='';
     if(sk)foot=`<span>Skipped: “${esc(sk)}”</span>${ed?`<button class="lnk" data-unskip="${tr.id}">Undo skip</button>`:''}`;
     else if(ed&&v<1)foot=`<span>${v<1?'Base not in yet':''}</span><button class="lnk" data-skip="${tr.id}">Use a skip (${skipsLeft(k)} left)</button>`;
@@ -1786,18 +1788,21 @@ document.addEventListener('visibilitychange',()=>{if(!document.hidden)render()})
    XP sets the level (small, close goals pull hardest); levels set the rank, E to S (tiers below make the one above feel earned).
    Stats: INT = Mind rungs, STR = Body rungs, CHA = Look rungs. Daily quest = all three Bases. */
 const STAT={mind:'INT',body:'STR',look:'CHA'};
-const lvCost=l=>3+Math.ceil(.7*l);
+const lvCost=l=>Math.min(48,4+Math.ceil(5.4*(l-1)));
 function levelOf(xp){let l=1,at=0;while(xp>=at+lvCost(l)){at+=lvCost(l);l++}return{l,at,next:at+lvCost(l)}}
 const RANKS=[['E',1,'#8fa3bf'],['D',10,'#3fe0a8'],['C',20,'#5ec8ff'],['B',30,'#a58bff'],['A',40,'#ffb020'],['S',50,'#ff4f6d']];
 function rankOf(l){let i=0;RANKS.forEach((r,j)=>{if(l>=r[1])i=j});return{i,n:RANKS[i][0],c:RANKS[i][2],next:RANKS[i+1]||null}}
 let shownXP=null;
+/* XP by stakes: Base is always 1 XP; a +1 or +2 is worth its plan's xp (1 to 4, default 1) */
+const xpOfLv=(lv,ix)=>ix===0?1:Math.max(1,Math.min(4,Math.round(+(lv&&lv.xp)||1)));
+function trackXP(k,id,v){if(v<2)return Math.max(0,v);const pt=planFor(k).tracks[id]||{};let x=0;for(let j=0;j<Math.min(3,v);j++)x+=xpOfLv(pt[LV[j]],j);return x}
 function baseTotals(){const c=cfg(),t=todayKey(),daily=[],by={mind:0,body:0,look:0};let tot=0;
-  for(let k=c.start;k<=t;k=add(k,1)){const lv=logOf(k).lv||{};let n=0;for(const tr of T){const v=Math.max(0,Math.min(3,lv[tr.id]||0));by[tr.id]+=v;n+=v}tot+=n;daily.push([k,n,tot])}
+  for(let k=c.start;k<=t;k=add(k,1)){const lv=logOf(k).lv||{},dt={};let n=0,r=0;for(const tr of T){const v=Math.max(0,Math.min(3,lv[tr.id]||0)),x=trackXP(k,tr.id,v);by[tr.id]+=x;dt[tr.id]=x;n+=x;r+=v}tot+=n;daily.push([k,n,tot,r,dt])}
   return{tot,daily,by}}
 const RING=2*Math.PI*46,ringDash=n=>(RING*Math.min(9,n)/9).toFixed(1)+' '+RING.toFixed(1);
 const pctIn=(xp,L)=>Math.max(0,Math.min(100,100*(xp-L.at)/(L.next-L.at)));
 function statusHTML(){
-  const{tot,daily,by}=baseTotals(),t=todayKey(),today=daily.length?daily[daily.length-1][1]:0,i=info(t);
+  const{tot,daily,by}=baseTotals(),t=todayKey(),today=daily.length?daily[daily.length-1][1]:0,todayR=daily.length?daily[daily.length-1][3]:0,i=info(t);
   const from=shownXP!=null&&shownXP<tot?shownXP:tot,Lf=levelOf(from),L=levelOf(tot),r=rankOf(L.l);
   const done=T.filter(tr=>(i.lv[tr.id]||0)>=1||i.sk[tr.id]).length,clear=done===3;
   const tFrom=Math.max(0,today-(tot-from)),grid=T.map(tr=>[1,2,3].map(n=>`<i class="g ${tr.id}${(i.lv[tr.id]||0)>=n?' on':''}"></i>`).join('')).join('');
@@ -1810,8 +1815,8 @@ function statusHTML(){
   <div class="st-top"><div class="st-lv"><span class="st-k">Level</span><b id="stlv">${Lf.l}</b></div><div class="st-rk" style="--rk:${r.c}"><span class="st-k">Rank</span><b>${r.n}</b></div></div>
   <div class="st-xp"><div class="st-bar"><i id="stbar" style="width:${Lf.l===L.l?pctIn(from,L):0}%"></i></div>
    <div class="st-xpt"><span><b id="stxp">${tot-L.at}</b> / ${L.next-L.at} XP to level ${L.l+1}</span><span>${L.next-tot} to go</span></div></div>
-  <div class="st-base"><div class="sb-ring" title="Today: rows Mind, Body, Look; columns Base, +1, +2"><svg viewBox="0 0 110 110" aria-hidden="true"><defs><linearGradient id="sbg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#5ec8ff"/><stop offset="1" stop-color="#ffd166"/></linearGradient></defs><circle cx="55" cy="55" r="46" class="sb-t"/><circle cx="55" cy="55" r="46" class="sb-p" id="sbp" stroke="url(#sbg)" stroke-dasharray="${ringDash(tFrom)}" style="stroke-opacity:${tFrom?1:0}"/></svg><div class="sb-grid">${grid}</div></div>
-   <div><span class="st-k">Base</span><b class="sb-num" id="sbnum">${from}</b><span class="sb-sub${today?'':' zero'}">${today?'+'+today+' today, '+today+' of 9 rungs':'Each rung adds 1'}</span></div>${spark}</div>
+  <div class="st-base"><div class="sb-ring" title="Today: rows Mind, Body, Look; columns Base, +1, +2"><svg viewBox="0 0 110 110" aria-hidden="true"><defs><linearGradient id="sbg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#5ec8ff"/><stop offset="1" stop-color="#ffd166"/></linearGradient></defs><circle cx="55" cy="55" r="46" class="sb-t"/><circle cx="55" cy="55" r="46" class="sb-p" id="sbp" stroke="url(#sbg)" stroke-dasharray="${ringDash(from<tot?Math.max(0,todayR-1):todayR)}" style="stroke-opacity:${(from<tot?todayR-1:todayR)>0?1:0}"/></svg><div class="sb-grid">${grid}</div></div>
+   <div><span class="st-k">Base</span><b class="sb-num" id="sbnum">${from}</b><span class="sb-sub${today?'':' zero'}">${today?'+'+today+' XP today, '+todayR+' of 9 rungs':'Each rung shows its XP'}</span></div>${spark}</div>
   <div class="st-stats">${T.map(tr=>`<div class="sv ${tr.id}"><span>${STAT[tr.id]}</span><b>${by[tr.id]}</b></div>`).join('')}</div>
   <div class="st-q"><span class="st-qt">Daily quest</span>${T.map(tr=>{const on=(i.lv[tr.id]||0)>=1,sk=!on&&i.sk[tr.id];return `<span class="qd ${tr.id}${on||sk?' on':''}${sk?' sk':''}">${tr.n}</span>`}).join('')}<b class="st-qn"${clear?' title="Daily quest cleared"':''}>${done}/3</b></div>
   </section>`}
@@ -1836,7 +1841,7 @@ function checkLevel(tot,delay){
     else{toast(`Level up <b>${L.l}</b>`);try{navigator.vibrate&&navigator.vibrate([15,40,15])}catch(x){}}},delay)}
 function animateBase(){
   const{tot,daily}=baseTotals(),lv=$('#stlv'),bar=$('#stbar'),num=$('#sbnum'),ring=$('#sbp');if(!lv)return;
-  const today=daily.length?daily[daily.length-1][1]:0,setR=()=>{if(ring){ring.setAttribute('stroke-dasharray',ringDash(today));ring.style.strokeOpacity=today?1:0}};
+  const today=daily.length?daily[daily.length-1][1]:0,todayR=daily.length?daily[daily.length-1][3]:0,setR=()=>{if(ring){ring.setAttribute('stroke-dasharray',ringDash(todayR));ring.style.strokeOpacity=todayR?1:0}};
   const calm=matchMedia('(prefers-reduced-motion: reduce)').matches,L=levelOf(tot),grew=shownXP!=null&&tot>shownXP&&!calm;
   if(grew){
     const pop=document.createElement('span');pop.className='st-pop';pop.textContent='+'+(tot-shownXP);(num.closest('.st-base')||lv.closest('.st')).appendChild(pop);
@@ -2291,9 +2296,10 @@ function renderProgress(){
     <div class="pgsb">${T.map((tr,j)=>`<div class="pgsr ${tr.id}"><span>${STAT[tr.id]}<small>${tr.n}</small></span><b>${vals[j]}</b><i><u style="width:${Math.round(100*vals[j]/sum)}%"></u></i><em>${Math.round(100*vals[j]/sum)}%</em></div>`).join('')}</div></div></section>`;
   // XP per day, 28 days, stacked by track
   const s0=add(t,-27)>c.start?add(t,-27):c.start,nd=Math.max(7,Math.round((parse(t)-parse(s0))/864e5)+1),ds=Array.from({length:nd},(_,j)=>add(s0,j)),W=336,H=96,bw=Math.min(28,Math.max(6,(W*.72)/nd)),gap=nd>1?(W-nd*bw)/(nd-1):0;let bars='';
-  ds.forEach((k,j)=>{const x=j*(bw+gap),lv=logOf(k).lv||{};let y=H;if(parse(k).getDay()===1&&j)bars+=`<line x1="${(x-gap/2).toFixed(1)}" y1="0" x2="${(x-gap/2).toFixed(1)}" y2="${H}" class="wk"/>`;
+  const DX={};for(const d of daily)DX[d[0]]=d[4]||{};const mxD=Math.max(9,...daily.slice(-nd).map(d=>d[1]));
+  ds.forEach((k,j)=>{const x=j*(bw+gap),dx=DX[k]||{};let y=H;if(parse(k).getDay()===1&&j)bars+=`<line x1="${(x-gap/2).toFixed(1)}" y1="0" x2="${(x-gap/2).toFixed(1)}" y2="${H}" class="wk"/>`;
     if(k<c.start||k>t){bars+=`<rect x="${x.toFixed(1)}" y="${H-2}" width="${bw}" height="2" class="pre"/>`;return}
-    let any=false;for(const tr of T){const v=Math.min(3,lv[tr.id]||0);if(!v)continue;any=true;const hh=v/9*(H-4);y-=hh;bars+=`<rect x="${x.toFixed(1)}" y="${y.toFixed(1)}" width="${bw}" height="${(hh-1).toFixed(1)}" rx="1.5" class="${tr.id}"/>`}
+    let any=false;for(const tr of T){const v=dx[tr.id]||0;if(!v)continue;any=true;const hh=v/mxD*(H-4);y-=hh;bars+=`<rect x="${x.toFixed(1)}" y="${y.toFixed(1)}" width="${bw}" height="${(hh-1).toFixed(1)}" rx="1.5" class="${tr.id}"/>`}
     if(!any)bars+=`<rect x="${x.toFixed(1)}" y="${H-2}" width="${bw}" height="2" class="zero"/>`;
     if(k===t)bars+=`<circle cx="${(x+bw/2).toFixed(1)}" cy="${Math.max(4,y-7).toFixed(1)}" r="2.6" class="now"/>`});
   const d7=daily.slice(-7).reduce((a,x)=>a+x[1],0),d14=daily.slice(-14,-7).reduce((a,x)=>a+x[1],0);
@@ -2680,7 +2686,7 @@ function renderShadow(){const C=pc();const body=$('#shadow-body');if(!C){body.in
   pHero('shadow');const Sh=C.shadow,st=shS(),t=todayKey(),by=baseTotals().by,ri=HRANK.indexOf(st.rank||'E');
   const next=(Sh.ranks||[]).find(x=>HRANK.indexOf(x.r)>ri&&x.d&&x.d>=t),streak=bodyStreak(),f=shHud()||shFight(),pen=shPen();
   const nx=next?`<div class="nx"><i></i><span>Next test · Rank ${esc(next.r)} · ${esc(fmtDM(next.d))} · <em>${pWhen(pDays(t,next.d))}</em></span></div>`:'';
-  let h=`<div class="idc"><div class="ph">${pImg(Sh.photo)}<b>${esc(st.rank||'E')}</b></div><div><div class="k">Hunter license · ${esc(st.job||'No class yet')}</div><div class="sts"><div><b>${by.body}</b><span>STR rungs</span></div><div><b>${by.look}</b><span>CHA rungs</span></div><div><b>${streak}</b><span>Streak</span></div></div>${nx}</div></div>`;
+  let h=`<div class="idc"><div class="ph">${pImg(Sh.photo)}<b>${esc(st.rank||'E')}</b></div><div><div class="k">Hunter license · ${esc(st.job||'No class yet')}</div><div class="sts"><div><b>${by.body}</b><span>STR XP</span></div><div><b>${by.look}</b><span>CHA XP</span></div><div><b>${streak}</b><span>Streak</span></div></div>${nx}</div></div>`;
   if(pen)h+=`<div class="sys pen" role="alert"><div class="syh">[ Warning ] Penalty Zone</div><p>Yesterday was a zero day. Clear the 5-minute minimum ${new Date().getHours()<12?'this morning, before phone or food':'now'}. Until then: no Shorts or Instagram.</p></div>`;
   // FIGHT
   h+=`<div class="psec" id="sf-fight">Fight · ${esc(f.gate)}</div>`;
