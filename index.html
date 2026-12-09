@@ -398,6 +398,198 @@ body.noscroll{overflow:hidden}
 .list.ed img,.list.ed .igt{width:64px;height:36px;object-fit:cover;border-radius:6px;background:var(--p2)}
 .list.ed .igt{display:grid;place-items:center;font:700 12px/1 var(--fd);font-style:normal;color:var(--mute)}
 #read-why{display:block;margin-top:4px}
+/* QUESTS */
+.tabs.q4 div{grid-template-columns:repeat(4,1fr)}
+#t-quests[hidden]{display:none}
+.qback{display:inline-flex;align-items:center;gap:6px;min-height:40px;margin-top:10px;color:var(--mute);text-decoration:none;font-size:14px;font-weight:600}
+.qh2{display:flex;align-items:baseline;justify-content:space-between;gap:10px;font-size:18px;margin:24px 0 8px}
+.qh2 small{font:600 13px/1.2 system-ui,sans-serif;color:var(--mute)}
+.qmd{margin:6px 0 0;font-size:15px;line-height:1.55}
+.qmute{color:var(--mute);font-size:13px}
+/* pictures: cover, or contain over a blurred copy when the shape doesn't fit the box */
+.qp{position:relative;overflow:hidden;background:radial-gradient(80% 70% at 50% 30%,color-mix(in srgb,var(--qc,#5ec8ff) 38%,#0c1424),#070b14)}
+.qp img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .35s}
+.qp img.ld{opacity:1}
+.qp .qb{filter:blur(18px) saturate(1.25) brightness(.7);transform:scale(1.15);display:none}
+.qp.fitc .qb{display:block}
+.qp.fitc .qf{object-fit:contain}
+/* rank badges */
+.qrb{--rk:#8fa3bf;position:relative;isolation:isolate;display:inline-grid;place-items:center;flex:none;width:34px;height:34px;font:700 18px/1 var(--fd);color:var(--rk);background:var(--rk);clip-path:polygon(7px 0,100% 0,100% calc(100% - 7px),calc(100% - 7px) 100%,0 100%,0 7px)}
+.qrb::before{content:"";position:absolute;inset:2px;z-index:-1;background:color-mix(in srgb,var(--rk) 16%,#070b14);clip-path:inherit}
+.qrb.dim{opacity:.42;box-shadow:none}
+.qrb.lit{box-shadow:0 0 12px var(--rk);color:#fff;text-shadow:0 0 10px var(--rk)}
+.qrb.lit::before{background:color-mix(in srgb,var(--rk) 42%,#070b14)}
+.qrb.qbig{width:64px;height:64px;font-size:36px}
+.qladder{display:flex;gap:6px;align-items:center}
+.qladder .qrb{width:26px;height:26px;font-size:13px}
+/* bars */
+.qbar{position:relative;height:8px;border-radius:2px;background:#0a1222;border:1px solid var(--ln);overflow:hidden}
+.qbar i{position:absolute;left:0;top:0;bottom:0;width:var(--w,0%);background:linear-gradient(90deg,color-mix(in srgb,var(--qc,#5ec8ff) 55%,#1b3d7a),var(--qc,#5ec8ff));box-shadow:0 0 10px var(--qc,#5ec8ff);transition:width .9s cubic-bezier(.2,.8,.2,1)}
+.qbt{display:flex;justify-content:space-between;gap:8px;margin-top:5px;font-size:12.5px;color:var(--mute)}
+.qbt b{color:var(--ink);font-family:var(--fd)}
+/* character cards */
+.qgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:12px}
+.qcard{--qc:#5ec8ff;position:relative;display:block;width:100%;padding:0;border:0;border-radius:14px;overflow:hidden;background:#0c1424;aspect-ratio:3/4.6;cursor:pointer;text-align:left;color:var(--ink);box-shadow:inset 0 0 0 1px rgba(255,255,255,.08)}
+.qcard .qp{position:absolute;inset:0}
+.qcard::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 42%,rgba(4,7,14,.55) 62%,rgba(4,7,14,.96));pointer-events:none}
+.qcard .qci{position:absolute;left:0;right:0;bottom:0;z-index:2;padding:12px}
+.qcard .qcn{display:block;font:700 clamp(20px,6vw,25px)/1.05 var(--fd);text-shadow:0 2px 12px rgba(0,0,0,.6)}
+.qcard .qct{display:block;margin-top:3px;font:600 11px/1.2 var(--fd);letter-spacing:.12em;text-transform:uppercase;color:var(--qc)}
+.qcard .qbar{margin-top:9px;height:6px}
+.qcard .qbt{font-size:11.5px;margin-top:4px}
+.qcard.on{box-shadow:0 0 0 2px var(--qc),0 0 22px color-mix(in srgb,var(--qc) 45%,transparent)}
+.qcard .qtag{position:absolute;top:10px;left:10px;z-index:2;padding:4px 8px;border-radius:4px;font:700 11px/1 var(--fd);letter-spacing:.08em;background:rgba(4,7,14,.72);color:var(--qc);border:1px solid color-mix(in srgb,var(--qc) 60%,transparent)}
+.qcard .qtag.sug{color:var(--gold);border-color:rgba(255,209,102,.6)}
+.qcard.lock .qp{filter:grayscale(1) brightness(.42)}
+.qcard.lock .qct,.qcard.lock .qbar i{filter:grayscale(1)}
+.qcard .qlk{position:absolute;top:30%;left:50%;z-index:2;transform:translate(-50%,-50%);width:46px;height:46px;opacity:.9}
+.qcard .qlk path,.qcard .qlk rect{fill:none;stroke:#cfd8e6;stroke-width:2;stroke-linecap:round}
+.qcard .qlr{display:block;margin-top:6px;font-size:11.5px;line-height:1.3;color:#cfd8e6}
+.qcard.mast{box-shadow:0 0 0 2px var(--gold),0 0 22px rgba(255,209,102,.35)}
+.qcard.mast .qtag{color:var(--gold);border-color:rgba(255,209,102,.6)}
+.qcard:disabled{cursor:default}
+/* board */
+.qchars{display:grid;grid-template-columns:repeat(var(--n,1),minmax(0,1fr));gap:10px;margin-top:14px}
+.qmini{--qc:#5ec8ff;position:relative;display:grid;grid-template-columns:52px minmax(0,1fr);gap:10px;align-items:center;padding:8px;border-radius:12px;background:var(--p);border:1px solid color-mix(in srgb,var(--qc) 45%,var(--ln));text-decoration:none;color:var(--ink)}
+.qmini .qp{width:52px;height:64px;border-radius:8px}
+.qmini b{display:block;font:700 16px/1.1 var(--fd)}
+.qmini small{display:block;font:600 10.5px/1.2 var(--fd);letter-spacing:.1em;text-transform:uppercase;color:var(--qc);margin:2px 0 6px}
+.qmini .qbar{height:5px}
+.qmini .qbt{font-size:11px;margin-top:3px}
+.qline{--qc:#5ec8ff;position:relative;display:block;margin-top:12px;border-radius:14px;overflow:hidden;background:var(--p);border:1px solid var(--ln);text-decoration:none;color:var(--ink)}
+.qline .qp{height:118px}
+.qline .qp::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(4,7,14,.1),rgba(4,7,14,.25) 45%,rgba(12,20,36,.98))}
+.qline .qlt{position:absolute;left:12px;right:12px;top:66px;z-index:2}
+.qline .qlt span{display:block;font:600 11px/1 var(--fd);letter-spacing:.12em;text-transform:uppercase;color:var(--qc)}
+.qline .qlt b{display:block;margin-top:4px;font:700 19px/1.15 var(--fd);text-shadow:0 2px 10px rgba(0,0,0,.7)}
+.qline .qlb{padding:8px 12px 12px}
+.qline .qlr{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.qline .qln{font-size:13.5px;color:#cfd8e6;margin:8px 0 6px}
+.qline.act{border-color:color-mix(in srgb,var(--qc) 55%,var(--ln));box-shadow:0 0 18px color-mix(in srgb,var(--qc) 18%,transparent)}
+.qline.parked .qp,.qline.done .qp{filter:saturate(.6) brightness(.8)}
+.qline .qst{font:700 11px/1 var(--fd);letter-spacing:.08em;text-transform:uppercase;padding:4px 7px;border-radius:4px;border:1px solid var(--ln);color:var(--mute);white-space:nowrap}
+.qline .qst.go{color:var(--qc);border-color:color-mix(in srgb,var(--qc) 55%,transparent)}
+.qline .qst.done{color:var(--gold);border-color:rgba(255,209,102,.5)}
+.qdraw .qline,.qdraw .qmini{animation:qin .55s cubic-bezier(.2,.8,.2,1) both}
+@keyframes qin{from{opacity:0;transform:translateY(18px) scale(.98)}}
+/* line page */
+.qhero{--qc:#5ec8ff;position:relative;margin:10px -16px 0;height:210px}
+.qhero .qp{position:absolute;inset:0}
+.qhero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(7,11,20,.0) 30%,rgba(7,11,20,.92) 88%,var(--bg))}
+.qhero .qht{position:absolute;left:16px;right:16px;bottom:10px;z-index:2}
+.qhero .qht span{display:block;font:600 12px/1 var(--fd);letter-spacing:.14em;text-transform:uppercase;color:var(--qc)}
+.qhero .qht h2{margin:6px 0 0;font-size:26px;line-height:1.1;text-shadow:0 2px 14px rgba(0,0,0,.7)}
+.qtree{position:relative;margin-top:16px;padding-left:4px}
+.qtree::before{content:"";position:absolute;left:21px;top:22px;bottom:22px;width:2px;background:var(--ln)}
+.qtree .qrail{position:absolute;left:21px;top:22px;width:2px;height:var(--h,0);background:linear-gradient(180deg,var(--qc),color-mix(in srgb,var(--qc) 60%,#fff));box-shadow:0 0 10px var(--qc);transition:height 1s cubic-bezier(.2,.8,.2,1)}
+.qnode{position:relative;display:grid;grid-template-columns:36px minmax(0,1fr) auto;gap:12px;align-items:center;padding:10px 0;text-decoration:none;color:var(--ink)}
+.qnode .qrb{width:36px;height:36px}
+.qnode b{display:block;font:700 15.5px/1.25 var(--fd)}
+.qnode small{display:block;font-size:12.5px;color:var(--mute);margin-top:2px}
+.qnode .qs{font-size:12px;font-weight:700;color:var(--mute);text-align:right;white-space:nowrap}
+.qnode .qs.go{color:var(--qc)}.qnode .qs.ok{color:var(--look)}.qnode .qs.due{color:var(--gold)}.qnode .qs.re{color:var(--bad)}
+.qnode.lk b{color:#7d8fab}
+/* level page */
+.qlvh{display:flex;gap:14px;align-items:center;margin-top:12px}
+.qlvh h2{margin:0;font-size:22px;line-height:1.15}
+.qlvh div>span{display:block;margin-top:3px;font-size:13px;color:var(--mute)}
+.qsec{margin-top:16px;padding:14px;border-radius:14px;background:var(--p);border:1px solid var(--ln)}
+.qsec h3{font-size:13px;letter-spacing:.12em;text-transform:uppercase;color:var(--mute);margin:0 0 4px}
+.qsec.pass{border-color:color-mix(in srgb,var(--qc) 40%,var(--ln))}
+.qsec .qbar{margin-top:12px}
+.qsec .row .btn{flex:1}
+.qwhy{margin-top:12px}
+.qwhy summary{cursor:pointer;min-height:40px;display:flex;align-items:center;font:700 14px/1 var(--fd);color:var(--mute)}
+.qwhy p{margin:4px 0 0;font-size:14px;line-height:1.55;color:#c3cfe0}
+.qfc{list-style:none;margin:10px 0 0;padding:0}
+.qfc li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;align-items:center;padding:8px 0;border-top:1px solid var(--ln);font-size:14px}
+.qfc li small{display:block;color:var(--mute);font-size:12px}
+.qfc .qyn{display:flex;gap:6px}
+.qfc .qyn button{min-width:44px;min-height:38px;border-radius:8px;border:1px solid var(--ln);background:#0a1120;font-weight:700;cursor:pointer}
+.qfc .r1{color:var(--look)}.qfc .r0{color:var(--bad)}
+.qtries{list-style:none;margin:8px 0 0;padding:0;font-size:13px;color:var(--mute)}
+.qtries li{padding:6px 0;border-top:1px solid var(--ln)}
+.qtries b{color:var(--ink)}
+.qban{margin-top:12px;padding:11px 14px;border-radius:10px;background:var(--p);border:1px solid var(--ln);border-left:3px solid var(--qc,var(--sys));font-size:14.5px}
+.qban.lock{border-left-color:#3a4d6b;color:#a9b8cf}
+.qban.due{border-left-color:var(--gold);background:linear-gradient(90deg,rgba(255,209,102,.1),var(--p) 70%)}
+.qban.re{border-left-color:var(--bad)}
+.qban a{color:inherit}
+/* today card */
+.qtoday{margin-top:14px;padding:12px 14px 6px;border-radius:16px;background:linear-gradient(135deg,rgba(160,123,255,.09),transparent 55%),var(--p);border:1px solid var(--ln)}
+.qtoday h3{display:flex;justify-content:space-between;align-items:baseline;font-size:15px;margin:0 0 4px}
+.qtoday h3 a{font:600 12.5px/1 system-ui,sans-serif;color:var(--mute)}
+.qtr{--qc:#5ec8ff;display:grid;grid-template-columns:30px minmax(0,1fr) auto;gap:10px;align-items:center;padding:8px 0;border-top:1px solid var(--ln)}
+.qtr:first-of-type{border-top:0}
+.qtr .qrb{width:30px;height:30px;font-size:15px}
+.qtr a{color:var(--ink);text-decoration:none;font-size:14px;font-weight:600;line-height:1.25}
+.qtr a small{display:block;font-weight:500;color:var(--mute);font-size:12px}
+.qtr .qbar{height:5px;margin-top:5px}
+.qplus{min-width:48px;min-height:40px;border-radius:10px;border:1px solid color-mix(in srgb,var(--qc) 55%,var(--ln));background:color-mix(in srgb,var(--qc) 10%,#0a1120);color:var(--ink);font:700 15px/1 var(--fd);cursor:pointer}
+/* attempt panel */
+#qa{position:fixed;inset:0;z-index:31;overflow-y:auto;background:var(--bg);padding:calc(16px + env(safe-area-inset-top)) 16px calc(24px + env(safe-area-inset-bottom))}
+#qa[hidden]{display:none}
+#qa .qab{max-width:560px;margin:0 auto}
+#qa h2{margin:6px 0 4px;font-size:24px}
+.qc{margin-top:12px;padding:12px;border-radius:12px;background:var(--p);border:1px solid var(--ln)}
+.qc.ok{border-color:rgba(63,224,168,.5)}.qc.no{border-color:rgba(255,92,108,.5)}
+.qc .qcl{display:flex;justify-content:space-between;gap:10px;font-weight:600;font-size:14.5px}
+.qc .qcl i{font-style:normal;font-weight:700}
+.qc.ok .qcl i{color:var(--look)}.qc.no .qcl i{color:var(--bad)}
+.qc .qin{display:grid;grid-template-columns:repeat(var(--k,1),minmax(0,1fr));gap:8px;margin-top:8px}
+.qc .qin label{font-size:12px;color:var(--mute)}
+.qc .qin input{margin-top:3px;padding:9px 10px}
+.qc .qres{margin-top:6px;font-size:13px;color:var(--mute)}
+.qc.y label.qyl{display:flex;gap:12px;align-items:center;font-size:14.5px;font-weight:600}
+.qor{margin:12px 0 0;font:700 12px/1 var(--fd);letter-spacing:.14em;color:var(--mute);text-transform:uppercase}
+/* video stage */
+#qv{position:fixed;inset:0;z-index:40;background:#000;opacity:0;transition:opacity .4s ease;display:grid;place-items:center}
+#qv[hidden]{display:none}
+#qv.on{opacity:1}
+#qv.out{transition-duration:var(--qo,.5s)}
+#qv .qvv{width:100%;aspect-ratio:16/9;max-height:100%;opacity:0;transition:opacity var(--qf,.5s) ease;pointer-events:none}
+#qv .qvv.tall{width:auto;height:100%;aspect-ratio:9/16;max-width:100%}
+#qv .qvv.live{opacity:1}
+#qv .qvv iframe,#qv .qvv>div{width:100%;height:100%;border:0;display:block;pointer-events:none}
+#qv .qvs{position:absolute;right:14px;top:calc(14px + env(safe-area-inset-top));min-height:40px;padding:0 16px;border-radius:999px;border:1px solid rgba(255,255,255,.25);background:rgba(0,0,0,.45);color:#fff;font:700 14px/1 var(--fd);letter-spacing:.06em;opacity:0;transition:opacity .4s;cursor:pointer}
+#qv.on .qvs{opacity:.85}
+.qzoom{position:fixed;z-index:39;overflow:hidden;border-radius:14px;transition:left .38s cubic-bezier(.2,.8,.2,1),top .38s cubic-bezier(.2,.8,.2,1),width .38s cubic-bezier(.2,.8,.2,1),height .38s cubic-bezier(.2,.8,.2,1),border-radius .38s;pointer-events:none}
+.qzoom .qp{position:absolute;inset:0}
+/* scenes */
+#qx{position:fixed;inset:0;z-index:35;background:var(--bg);color:var(--ink);overflow:hidden}
+#qx[hidden]{display:none}
+#qx>.qp{position:absolute;inset:0}
+#qx .qshade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(4,7,14,.15),rgba(4,7,14,.35) 40%,rgba(4,7,14,.94) 78%)}
+#qx .qxb{position:absolute;left:0;right:0;bottom:0;padding:20px 20px calc(22px + env(safe-area-inset-bottom));max-width:560px;margin:0 auto;text-align:center}
+#qx .qxk{margin:0;font:700 13px/1 var(--fd);letter-spacing:.22em;text-transform:uppercase;color:var(--qc,var(--gold))}
+#qx h1{margin:10px 0 0;font-size:clamp(40px,13vw,60px);line-height:1;text-shadow:0 4px 24px rgba(0,0,0,.7)}
+#qx .qxt{margin:8px 0 0;font:600 14px/1.2 var(--fd);letter-spacing:.16em;text-transform:uppercase;color:var(--qc,var(--gold))}
+#qx p{margin:12px 0 0;color:#c3cfe0;font-size:15px}
+#qx .row{justify-content:center}
+#qx .btn{min-width:180px}
+#qx .btn.qcol{background:var(--qc,var(--sys))}
+#qx .qsync{margin:16px auto 0;max-width:320px;text-align:left}
+#qx .qsync .qbar{height:10px}
+#qx .qxl{list-style:none;margin:12px 0 0;padding:0;font-size:14px;color:#c3cfe0}
+#qx .qxl li{padding:3px 0}
+#qx.center .qxb{top:50%;bottom:auto;transform:translateY(-50%)}
+.qstamp{display:inline-block;animation:qstamp .7s cubic-bezier(.2,1.4,.4,1) both}
+@keyframes qstamp{0%{transform:scale(2.8) rotate(-8deg);opacity:0}55%{opacity:1}100%{transform:scale(1) rotate(-2deg);opacity:1}}
+.qshake{animation:qshake .35s .45s both}
+@keyframes qshake{20%{transform:translate(-4px,2px)}40%{transform:translate(4px,-2px)}60%{transform:translate(-3px,1px)}80%{transform:translate(2px,0)}}
+.qreveal{animation:qreveal 1.6s cubic-bezier(.2,.8,.2,1) both}
+@keyframes qreveal{from{filter:blur(22px) brightness(.2);transform:scale(1.12)}}
+.qfade{animation:qfade .6s ease both}
+@keyframes qfade{from{opacity:0;transform:translateY(10px)}}
+.qchain{display:block;width:150px;height:76px;margin:0 auto}
+.qchain .l,.qchain .r{fill:none;stroke:var(--qc,var(--gold));stroke-width:7;stroke-linecap:round;filter:drop-shadow(0 0 6px var(--qc,var(--gold)))}
+.qchain .l{animation:qcl .8s .25s cubic-bezier(.2,.8,.2,1) both}
+.qchain .r{animation:qcr .8s .25s cubic-bezier(.2,.8,.2,1) both}
+.qchain .sp{fill:#fff;opacity:0;animation:qsp .5s .3s ease-out both}
+@keyframes qcl{to{transform:translate(-34px,12px) rotate(-24deg);opacity:0}}
+@keyframes qcr{to{transform:translate(34px,12px) rotate(24deg);opacity:0}}
+@keyframes qsp{30%{opacity:1}to{opacity:0;transform:scale(2.2)}}
+.qchain .l{transform-origin:62px 38px}.qchain .r{transform-origin:88px 38px}.qchain .sp{transform-origin:75px 38px}
 </style>
 </head>
 <body>
@@ -410,6 +602,7 @@ body.noscroll{overflow:hidden}
   <main>
     <section id="v-today"></section>
     <section id="v-progress" hidden></section>
+    <section id="v-quests" hidden></section>
     <section id="v-sunday" hidden></section>
   </main>
 </div>
@@ -418,6 +611,7 @@ body.noscroll{overflow:hidden}
 <nav class="tabs" aria-label="Sections"><div>
   <a href="#today" id="t-today"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M8 12.5l2.7 2.7L16.2 9.5"/></svg>Today</a>
   <a href="#progress" id="t-progress"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 20V14M12 20V9M19 20V4M3 20h18"/></svg>Progress</a>
+  <a href="#quests" id="t-quests" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14.5 17.5L3 6V3h3l11.5 11.5M13 19l6-6M16 16l4 4M19 21l2-2"/></svg>Quests</a>
   <a href="#sunday" id="t-sunday"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15.5" rx="2.5"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg>Sunday</a>
 </div></nav>
 <div id="promo" hidden role="dialog" aria-modal="true" aria-labelledby="pr-t"><div class="pb">
@@ -433,6 +627,9 @@ body.noscroll{overflow:hidden}
 <div id="run" hidden role="dialog" aria-modal="true" aria-label="Flow run"><div class="rb"></div></div>
 <div id="hype" hidden role="dialog" aria-modal="true" aria-label="Your edit"><div class="hh"><p class="hk"></p><p class="hn"></p></div><div class="hv"></div><div class="hb"></div></div>
 <div id="why" hidden role="dialog" aria-modal="true" aria-labelledby="wy-t"><div class="wyb"></div></div>
+<div id="qa" hidden role="dialog" aria-modal="true" aria-label="Attempt Pass"><div class="qab"></div></div>
+<div id="qx" hidden role="dialog" aria-modal="true" aria-label="Quest"></div>
+<div id="qv" hidden aria-label="Edit"><div class="qvv"></div><button class="qvs">Skip</button></div>
 <div id="setup" hidden><div class="sb">
   <h1>Base+</h1>
   <p>Connect your private data repo once. The token stays on this phone and can only touch that one repo.</p>
@@ -456,7 +653,7 @@ const DEF={start:'2026-12-07',skips:2,
   skipCost:"Write one line on why, and tomorrow that track's Base comes first, before your phone",
   cue:{mind:'After breakfast, before the phone',body:'Exam days: right after waking · gap days: your gym slot',look:'Morning: sunscreen and the first minoxidil · Night: second minoxidil and finasteride, then the +1'},
   look:{b:{t:'Minoxidil morning and night, finasteride once, as prescribed. Morning: wash your face, sunscreen on face and neck. Tick Base once all three doses are in',in:'doses',doses:['Minoxidil, morning','Minoxidil, night','Finasteride']},p1:{t:'Night: Yoga, then wash your face and moisturise; brush and floss'},p2:{t:'+1, plus about 110 g protein (protein first at every meal) and 3 portions of fruit or veg'}}};
-const S={plan:{},log:{},set:{},sun:{},park:{items:[]},chg:{items:[]},runs:{},hlib:{on:true,items:[],hist:[]},hfind:{items:[]},hadd:{items:[]},hwhy:{},hsrc:{}};
+const S={plan:{},log:{},set:{},sun:{},park:{items:[]},chg:{items:[]},runs:{},hlib:{on:true,items:[],hist:[]},hfind:{items:[]},hadd:{items:[]},hwhy:{},hsrc:{},qc:{},qs:{}};
 const LS='baseplus.v1';
 try{const c=JSON.parse(localStorage.getItem(LS)||'null');if(c)for(const k in S)if(c[k])S[k]=c[k]}catch(e){}
 const persist=()=>{try{localStorage.setItem(LS,JSON.stringify(S))}catch(e){}};
@@ -512,6 +709,8 @@ function applyFile(p,o){let m;
   else if(p==='hype/add.json')S.hadd=o;
   else if(p==='hype/why.json')S.hwhy=o;
   else if(p==='hype/sources.json')S.hsrc=o;
+  else if(p==='quests/content.json')S.qc=o;
+  else if(p==='quests/state.json')S.qs=o;
   else return false;
   return true}
 function dropFile(p){let m;
@@ -526,7 +725,9 @@ function dropFile(p){let m;
   else if(p==='hype/finds.json')S.hfind={items:[]};
   else if(p==='hype/add.json')S.hadd={items:[]};
   else if(p==='hype/why.json')S.hwhy={};
-  else if(p==='hype/sources.json')S.hsrc={}}
+  else if(p==='hype/sources.json')S.hsrc={};
+  else if(p==='quests/content.json')S.qc={};
+  else if(p==='quests/state.json')S.qs={}}
 async function pushPending(){
   const paths=Object.keys(M.pend);if(!paths.length)return;
   const snap={};for(const p of paths)snap[p]=fileText(M.pend[p]);
@@ -542,8 +743,10 @@ async function pushPending(){
   const e=new Error('conflict');e.status=409;throw e}
 async function pull(){
   const t=await gh('GET','/git/trees/'+G.branch+'?recursive=1');
-  const files=(t.tree||[]).filter(x=>x.type==='blob'&&/^(plan|log|sunday|meta|runs|hype)\/[^/]+\.json$/.test(x.path));
-  const seen=new Set(files.map(x=>x.path));
+  const files=(t.tree||[]).filter(x=>x.type==='blob'&&/^(plan|log|sunday|meta|runs|hype|quests)\/[^/]+\.json$/.test(x.path));
+  const seen=new Set(files.map(x=>x.path)),im={};
+  for(const x of t.tree||[])if(x.type==='blob'&&/^quests\/img\/[^/]+\.webp$/.test(x.path))im[x.path]=x.sha;
+  if(!t.truncated||Object.keys(im).length)M.img=im;
   const todo=files.filter(x=>M.shas[x.path]!==x.sha&&!M.pend[x.path]);
   let i=0;
   const worker=async()=>{while(i<todo.length){const x=todo[i++];
@@ -680,6 +883,7 @@ function renderToday(){
     if(sk)foot=`<span>Skipped: “${esc(sk)}”</span>${ed?`<button class="lnk" data-unskip="${tr.id}">Undo skip</button>`:''}`;
     else if(ed&&v<1)foot=`<span>${v<1?'Base not in yet':''}</span><button class="lnk" data-skip="${tr.id}">Use a skip (${skipsLeft(k)} left)</button>`;
     h+=`<article class="card ${tr.id}"><div class="ch"><h3>${tr.n}<small>${STAT[tr.id]}</small></h3><div class="meter" aria-label="${v} of 3 levels">${[1,2,3].map(n=>`<i class="${v>=n?'on':''}"></i>`).join('')}</div><div class="cue">${esc(c.cue[tr.id]||'')}</div></div><div class="rungs">${rows}</div>${k===t?tipFor(tr.id):''}${pt.fb?'<p class="fb">+1 and +2 not loaded for this day.</p>':''}${foot?`<div class="cf">${foot}</div>`:''}</article>`}
+  if(k===t)h+=qTodayCard();
   if(k<=t)h+=`<div class="nxt"><label for="nx">${k===t?"Tomorrow's first step":'Next day’s first step'}</label><input id="nx" type="text" value="${esc(L.next||'')}" placeholder="Stop mid-task and name where to restart, e.g. EMT Q7" ${ed?'':'disabled'}></div>`;
   $('#v-today').innerHTML=h;if(k===t)animateBase()}
 
@@ -767,6 +971,7 @@ function renderSunday(){
    <div class="row"><button class="btn" id="g-save">Save change</button><span class="ok" id="g-ok"></span></div>`:'<p class="mute">Opens on Sundays.</p>'}
    <ul class="list">${((S.chg&&S.chg.items)||[]).slice(0,6).map(x=>`<li><span>${esc((T.find(z=>z.id===x.track)||{}).n||x.track)} ${esc(LN[LV.indexOf(x.level)]||'')}: ${esc(x.text)}<small>${x.dir==='easier'?'Easier':'Harder'} · from ${esc(fmtLong(x.from))}</small></span>${x.from>t?`<button class="x" data-delchg="${esc(x.id)}" aria-label="Remove change">×</button>`:'<span></span>'}</li>`).join('')}</ul>
   </details>
+  ${questsBox()}
   ${editsBox()}
   <div class="box"><h2>Parking lot</h2><p class="fb" style="margin-top:0">New app ideas wait here. Nothing gets built before Jan 6.</p>
    <div class="row" style="flex-wrap:nowrap"><input id="p-in" type="text" placeholder="An idea for later"><button class="btn" id="p-add">Add</button></div>
@@ -781,12 +986,14 @@ function render(){
   pending=false;const t=todayKey();
   if(t!==lastToday){if(cur===lastToday)cur=t;lastToday=t}
   $('#lock').hidden=new Date().getHours()>=5;
-  for(const v of ['today','progress','sunday']){$('#v-'+v).hidden=v!==view;$('#t-'+v).classList.toggle('on',v===view)}
+  const qo=qOn();if(view==='quests'&&!qo)view='today';
+  $('#t-quests').hidden=!qo;document.querySelector('.tabs').classList.toggle('q4',qo);
+  for(const v of ['today','progress','quests','sunday']){$('#v-'+v).hidden=v!==view;$('#t-'+v).classList.toggle('on',v===view)}
   $('#wk').hidden=$('#chain').hidden=view!=='today';
   if(view==='today')renderToday();
-  else{$('#dname').textContent=view==='progress'?'Progress':'Sunday';$('#dlabel').textContent=view==='progress'?'Rank, stats, Chain and the last 4 weeks':'Weekly check, summary and rules';$('#home').hidden=true;
-    if(view==='progress')renderProgress();else renderSunday()}}
-function route(){const hsh=location.hash.slice(1);view=['today','progress','sunday'].includes(hsh)?hsh:'today';render();scrollTo(0,0)}
+  else{const qh=view==='quests'?qHead():null;$('#dname').textContent=qh?qh[0]:view==='progress'?'Progress':'Sunday';$('#dlabel').textContent=qh?qh[1]:view==='progress'?'Rank, stats, Chain and the last 4 weeks':'Weekly check, summary and rules';$('#home').hidden=true;
+    if(view==='progress')renderProgress();else if(view==='quests')renderQuests();else renderSunday()}}
+function route(){const hsh=location.hash.slice(1).split('/');view=['today','progress','sunday','quests'].includes(hsh[0])?hsh[0]:'today';qPath=view==='quests'?hsh.slice(1).filter(Boolean):[];render();scrollTo(0,0)}
 addEventListener('hashchange',route);
 document.addEventListener('focusout',()=>setTimeout(()=>{if(pending)render()},0));
 document.addEventListener('toggle',e=>{const d=e.target;if(d.id){d.open?openDet.add(d.id):openDet.delete(d.id)}},true);
@@ -915,6 +1122,7 @@ function rankUp(L,r,tot){
   $('#pr-badge').textContent=r.n;$('#pr-t').textContent='Rank '+r.n;
   $('#pr-p').textContent='Level '+L.l+', '+tot+' XP. Every rung you ticked got you here. A missed day can break the chain, but never takes a rank or a level.';
   $('#pr-n').textContent=r.next?'Next: Rank '+r.next[0]+' at level '+r.next[1]+'.':'Top rank. Levels keep climbing.';
+  {const qn=qRankNote(r.n);if(qn)$('#pr-n').textContent+=' '+qn}
   p.hidden=false;document.body.classList.add('noscroll');
   try{navigator.vibrate&&navigator.vibrate([30,60,30,60,120])}catch(x){}
   setTimeout(()=>$('#pr-ok').focus(),50)}
@@ -1196,6 +1404,387 @@ $('#v-sunday').addEventListener('change',e=>{if(e.target.id==='ed-on'){hLib().on
  if(q.has('su')||q.has('sx')||q.has('st')){const m=[q.get('su'),q.get('sx'),q.get('st')].filter(Boolean).join(' ').match(/https?:\/\/\S+/);
   if(m){shareUrl=m[0];const tt=(q.get('st')||'').trim();shareTitle=/^https?:/.test(tt)?'':tt.slice(0,140);openDet.add('d-ed')}
   history.replaceState(null,'',location.pathname+'#sunday')}}
+/* QUESTS: levelled side quest lines from the Side Quests doc.
+   quests/content.json (Claude-owned) holds characters, lines, levels, Pass rules and edits; quests/state.json (app-owned) holds his progress.
+   Slots grow with rank (1 character and 1 line at E). A level opens only when the one before it is passed. */
+const QR='EDCBAS',QRC={E:'#8fa3bf',D:'#3fe0a8',C:'#5ec8ff',B:'#a58bff',A:'#ffb020',S:'#ff4f6d'};
+const QLOCK='<svg class="qlk" viewBox="0 0 48 48" aria-hidden="true"><rect x="11" y="21" width="26" height="19" rx="3"/><path d="M16 21v-5a8 8 0 0116 0v5M24 29v4"/></svg>';
+let qPath=[],qDraw=false,QA=null,QP=null,QX={};
+const qURL={},qWait={},qDim={};
+const qc=()=>S.qc&&Array.isArray(S.qc.lines)&&Array.isArray(S.qc.chars)?S.qc:null;
+function qs(){if(!S.qs||typeof S.qs!=='object')S.qs={};const s=S.qs;if(s.on===undefined)s.on=true;
+  for(const k of ['chars','hall','rel','log'])if(!Array.isArray(s[k]))s[k]=[];
+  if(!s.lines||typeof s.lines!=='object')s.lines={};if(!s.plays||typeof s.plays!=='object')s.plays={};return s}
+const qOn=()=>qs().on!==false;
+const qSave=()=>put('quests/state',qs());
+const qLog=(e,o)=>{const s=qs();s.log.push(Object.assign({at:new Date().toISOString(),e},o||{}));s.log=s.log.slice(-200)};
+const qChar=id=>((qc()||{}).chars||[]).find(c=>c.id===id);
+const qLine=n=>((qc()||{}).lines||[]).find(l=>l.n===+n);
+const qL=n=>qs().lines[n];
+const qV=(n,i)=>{const L=qL(n);return(L&&L.lv&&L.lv[i])||{}};
+function qVw(n,i){const s=qs(),L=s.lines[n]||(s.lines[n]={st:'new',lv:{}});if(!L.lv)L.lv={};return L.lv[i]||(L.lv[i]={})}
+const qFmt=x=>String(Math.round(x*10)/10);
+const qBadge=(r,cls)=>`<span class="qrb ${cls||''}" style="--rk:${QRC[r]||'#8fa3bf'}">${r}</span>`;
+const qRank=()=>rankOf(levelOf(baseTotals().tot).l).n;
+function qSlotsAt(kind,rk){const t=((qc()||{}).rules||{})[kind]||{},r=QR.indexOf(rk);let v=1;for(const k in t)if(QR.indexOf(k)<=r)v=Math.max(v,t[k]);return v}
+const qSlots=kind=>qSlotsAt(kind,qRank());
+const qPts=r=>(((qc()||{}).rules||{}).points||{})[r]||0;
+const qCanEdit=()=>{const d=new Date(),m=d.getHours()*60+d.getMinutes();return m<HCUT&&d.getHours()>=5};
+const qActive=()=>qs().chars.map(c=>c.id).filter(id=>qChar(id));
+const qHas=(cid,n)=>{const c=qChar(cid);return!!c&&(c.own.includes(+n)||(c.shared||[]).includes(+n))};
+const qReach=n=>qActive().some(id=>qHas(id,n));
+function qVia(n){const L=qLine(n),a=qActive();if(a.includes(L.owner))return L.owner;return a.find(id=>qHas(id,n))||(qL(n)||{}).via||L.owner}
+const qAvail=n=>{const L=qL(n);return qReach(n)||!!(L&&L.st&&L.st!=='new')};
+const qIsBoss=(n,i)=>i===qLine(n).levels.length-1;
+const qInHall=cid=>qs().hall.some(h=>h.id===cid);
+const qActiveLines=()=>Object.keys(qs().lines).filter(n=>qs().lines[n].st==='active'&&qLine(n));
+function qUnlocked(n,i){if(!qAvail(n))return false;if(i===0)return true;const p=qV(n,i-1);if(!p.ok||p.redo)return false;
+  if(qIsBoss(n,i))return qLine(n).levels.slice(0,-1).every((_,j)=>{const v=qV(n,j);return v.ok&&!v.re&&!v.redo});return true}
+function qStatus(n,i){const v=qV(n,i);
+  if(v.ok&&v.re)return 're';
+  if(v.ok)return v.redo||(v.ret&&v.ret<=todayKey())?'due':'ok';
+  if(!qUnlocked(n,i))return 'lk';
+  return v.s?'go':'ready'}
+function qCur(n){const L=qLine(n);for(let i=0;i<L.levels.length;i++){const st=qStatus(n,i);if(st==='go'||st==='ready')return i}
+  for(let i=0;i<L.levels.length;i++)if(qStatus(n,i)==='lk')return i;return L.levels.length-1}
+function qFlags(n){const L=qLine(n),o=[];L.levels.forEach((lv,i)=>{const st=qStatus(n,i);if(st==='due')o.push(qV(n,i).redo?'Redo '+lv.id:lv.id+' retention check due');else if(st==='re')o.push('Re-pass '+lv.id)});return o.join(' · ')}
+function qProg(n,i){const lv=qLine(n).levels[i],v=qV(n,i);return lv.fc?(v.fc||[]).filter(f=>f.o!=null).length:(v.p||0)}
+function qSync(cid){const c=qChar(cid);let got=0,tot=0;if(c)for(const n of c.own){const L=qLine(n);if(!L)continue;L.levels.forEach((lv,i)=>{const p=qPts(lv.r);tot+=p;if(qV(n,i).ok)got+=p})}
+  return{got,tot,pct:tot?Math.round(100*got/tot):0}}
+const qMastered=cid=>{const c=qChar(cid);return!!c&&c.own.every(n=>{const L=qLine(n);return L&&!!qV(n,L.levels.length-1).ok})};
+const qBrier=fc=>fc.reduce((a,f)=>a+Math.pow(f.p/100-f.o,2),0)/fc.length;
+function qLockWhy(act,slots){const names=act.map(id=>qChar(id).name).join(' or ');return slots<2?'Opens at rank D, or when you master '+names:'Opens when you master '+names}
+function qOpensWhen(n,i){const L=qLine(n);
+  if(!qAvail(n)){const who=[L.owner].concat(qc().chars.filter(c=>(c.shared||[]).includes(+n)).map(c=>c.id)).map(id=>qChar(id).name);return 'Opens when you choose '+who.join(' or ')}
+  if(qIsBoss(n,i)){const j=L.levels.slice(0,-1).findIndex((_,k)=>{const v=qV(n,k);return!v.ok||v.re||v.redo});if(j>=0){const v=qV(n,j),x=L.levels[j];return(v.re?'Opens when you re-pass ':v.redo?'Opens when you redo the Pass of ':'Opens when you pass ')+x.id+' · '+x.name}}
+  const p=L.levels[i-1],pv=qV(n,i-1);return(pv.redo?'Opens when you redo the Pass of ':'Opens when you pass ')+p.id+' · '+p.name}
+function qRankNote(rk){if(!qOn()||!qc())return '';const prev=QR[Math.max(0,QR.indexOf(rk)-1)],o=[];
+  if(qSlotsAt('charSlots',rk)>qSlotsAt('charSlots',prev))o.push('a second character slot');if(qSlotsAt('lineSlots',rk)>qSlotsAt('lineSlots',prev))o.push('quest line slot '+qSlotsAt('lineSlots',rk));
+  return o.length?'Quests: '+o.join(' and ')+' just opened.':''}
+/* which edit plays: the owner's edit for that Boss; through a sharing character, the one of theirs played least */
+function qEdit(n,kind){const L=qLine(n),via=(qL(n)||{}).via||qVia(n),c=qChar(via);if(!c||!c.edits)return null;const m=c.edits[kind]||{};
+  if(via===L.owner&&m[n])return m[n];const pool=Object.values(m).filter(Boolean),pl=qs().plays;if(!pool.length)return null;
+  return pool.slice().sort((a,b)=>(pl[a.v]||0)-(pl[b.v]||0))[0]}
+
+/* pictures live in the private data repo: fetched once with the token, then kept in the browser cache */
+async function qImg(name){if(qURL[name])return qURL[name];if(qWait[name])return qWait[name];
+  const p='quests/img/'+name+'.webp',sha=(M.img||{})[p];
+  return qWait[name]=(async()=>{try{
+    let c=null;try{c=await caches.open('bp-qimg')}catch(e){}
+    const k='https://baseplus.cache/'+(sha||p),kp='https://baseplus.cache/'+p;let r=c&&sha?await c.match(k):null;
+    if(!r&&sha&&G.token&&navigator.onLine){
+      const res=await fetch('https://api.github.com/repos/'+encodeURIComponent(G.owner)+'/'+encodeURIComponent(G.repo)+'/git/blobs/'+sha,{headers:{'Accept':'application/vnd.github.raw+json','Authorization':'Bearer '+G.token,'X-GitHub-Api-Version':'2022-11-28'}});
+      if(res.ok){const b=await res.blob();r=new Response(b,{headers:{'Content-Type':'image/webp'}});if(c){await c.put(k,r.clone());await c.put(kp,r.clone())}}}
+    if(!r&&c)r=await c.match(kp);
+    if(!r)return '';const u=URL.createObjectURL(await r.blob());qURL[name]=u;return u}catch(e){return ''}finally{delete qWait[name]}})()}
+function qPic(name,cls,pos,ba){const u=qURL[name]||'',d=qDim[name];let fit='';if(d&&ba){const r=(d[0]/d[1])/ba;if(r<.45||r>2)fit=' fitc'}
+  const st=pos?` style="object-position:${esc(pos)}"`:'';
+  return `<div class="qp ${cls||''}${fit}" data-qimg="${esc(name)}"><img class="qb${u&&d?' ld':''}" alt=""${u?` src="${u}"`:''}><img class="qf${u&&d?' ld':''}" alt=""${u?` src="${u}"`:''}${st}></div>`}
+function qHydrate(root){root.querySelectorAll('.qp[data-qimg]').forEach(el=>{const name=el.dataset.qimg,f=el.querySelector('.qf');
+  const fit=()=>{if(!f.naturalWidth)return;qDim[name]=[f.naturalWidth,f.naturalHeight];const bw=el.clientWidth,bh=el.clientHeight;
+    if(bw&&bh){const r=(f.naturalWidth/f.naturalHeight)/(bw/bh);el.classList.toggle('fitc',r<.45||r>2)}el.querySelectorAll('img').forEach(im=>im.classList.add('ld'))};
+  const apply=u=>{if(!u||!el.isConnected)return;el.querySelectorAll('img').forEach(im=>{if(im.getAttribute('src')!==u)im.src=u});if(f.complete&&f.naturalWidth)fit();else f.onload=fit};
+  if(qURL[name])apply(qURL[name]);else qImg(name).then(apply)})}
+
+/* Today: the started levels and checks that are due */
+function qTodayCard(){if(!qOn()||!qc())return '';const rows=[];
+  for(const n of qActiveLines()){const L=qLine(n),col=qChar(L.owner).c;L.levels.forEach((lv,i)=>{const st=qStatus(n,i);if(st!=='go'&&st!=='due'&&st!=='re')return;
+    const p=qProg(n,i),pc=Math.min(100,Math.round(100*p/lv.u.n));
+    const sub=st==='go'?`${p} / ${lv.u.n} ${esc(lv.u.l)}`:st==='due'?(qV(n,i).redo?'Redo the Pass first':'Retention check: redo the Pass, cold'):'Reopened: pass it again before the Boss';
+    rows.push(`<div class="qtr" style="--qc:${col}">${qBadge(lv.r,st==='go'?'':'lit')}<a href="#quests/${n}/${i}">Line ${n} · ${esc(lv.id==='Boss'?'Boss':lv.id)} · ${esc(lv.name)}<small>${sub}</small>${st==='go'?`<div class="qbar"><i style="--w:${pc}%"></i></div>`:''}</a>${st==='go'&&!lv.fc?`<button class="qplus" data-qlog="${n}|${i}" aria-label="Log one ${esc(lv.u.l)}">+1</button>`:'<span></span>'}</div>`)})}
+  if(!rows.length)return '';
+  return `<section class="qtoday" aria-label="Side quests"><h3>Side quests <a href="#quests">Quests ›</a></h3>${rows.join('')}</section>`}
+
+/* screens */
+function qHead(){if(!qc())return['Quests','Side quest lines'];const a=qPath[0];
+  if(a&&qLine(a))return['Quests','Line '+a+' · '+qLine(a).name];
+  const act=qActive();return['Quests',a==='pick'?'Characters':act.length?act.map(id=>qChar(id).name).join(' · '):'Choose your character']}
+function renderQuests(){const o=$('#v-quests');
+  if(!qc()){o.innerHTML=`<div class="qban">The quests load from your data repo. ${G.token?'Syncing…':'Connect it in Sunday → Sync first.'}</div>`;return}
+  const s=qs(),[a,b]=qPath,fresh=!s.chars.length&&!s.hall.length&&!Object.keys(s.lines).some(n=>(s.lines[n].st||'new')!=='new');
+  if(a==='pick'||(!a&&fresh))o.innerHTML=qPickHTML();
+  else if(a&&qLine(a)&&b!=null&&qLine(a).levels[+b])o.innerHTML=qLevelHTML(+a,+b);
+  else if(a&&qLine(a))o.innerHTML=qLineHTML(+a);
+  else o.innerHTML=qBoardHTML();
+  qHydrate(o);
+  if(qDraw){qDraw=false;o.classList.remove('qdraw');void o.offsetWidth;o.classList.add('qdraw');setTimeout(()=>o.classList.remove('qdraw'),1600)}
+  const tr=o.querySelector('.qtree');if(tr){const lit=[...tr.querySelectorAll('.qnode.done')].pop(),rail=tr.querySelector('.qrail');
+    const h=lit?lit.offsetTop+lit.offsetHeight/2-22:0;requestAnimationFrame(()=>requestAnimationFrame(()=>rail.style.setProperty('--h',Math.max(0,h)+'px')))}
+  if(qCanEdit())loadYT().catch(()=>{});
+  if(a&&b!=null&&qLine(a)&&qIsBoss(+a,+b)&&qV(+a,+b).entry==='pending'&&qCanEdit()&&!QP)setTimeout(()=>qEntry(+a,+b,null),60)}
+function qPickHTML(){const C=qc(),s=qs(),act=qActive(),slots=qSlots('charSlots'),full=act.length>=slots,sug=(C.rules.suggest||{}).char,sun=parse(todayKey()).getDay()===0;
+  let h=(act.length||s.hall.length?'<a class="qback" href="#quests">‹ Quests</a>':'')+`<h2 class="qh2">${act.length?'Characters':'Choose your character'}<small>${act.length} of ${slots} slot${slots>1?'s':''}</small></h2>
+  <p class="qmute">${act.length?'':'Each character opens their own quest lines. '}${slots<2?'Rank D opens a second character slot.':'Master a character to free their slot.'}</p><div class="qgrid">`;
+  for(const c of C.chars){const on=act.includes(c.id),mast=qInHall(c.id),sy=qSync(c.id);let cls='',tag='',sub='';
+    if(mast){cls='mast';tag='<span class="qtag">MASTERED</span>'}
+    else if(on){cls='on';tag='<span class="qtag">ACTIVE</span>'}
+    else if(full){cls='lock';sub=`<span class="qlr">${esc(qLockWhy(act,slots))}</span>`}
+    else if(c.id===sug&&!act.length)tag='<span class="qtag sug">START HERE</span>';
+    h+=`<button class="qcard ${cls}" data-qchar="${esc(c.id)}" style="--qc:${c.c}" aria-label="${esc(c.name+', '+c.title+(cls==='lock'?', locked':''))}">${qPic(c.mastery&&mast?c.mastery:c.img,'',c.pos,.65)}${tag}${cls==='lock'?QLOCK:''}<span class="qci"><span class="qcn">${esc(c.name)}</span><span class="qct">${esc(c.title)}</span><span class="qbar"><i style="--w:${sy.pct}%"></i></span><span class="qbt"><span>Sync</span><b>${sy.pct}%</b></span>${sub}</span></button>`}
+  h+='</div>';
+  if(sun&&act.length)h+=`<div class="qsec"><h3>Release (Sundays only)</h3><p class="qmd">Only if a path has become impossible, such as no real event to run a Boss on. Progress and Sync are kept, and lines nobody else opens are parked.</p><div class="row">${act.map(id=>`<button class="btn ghost" data-qrel="${esc(id)}">Release ${esc(qChar(id).name)}</button>`).join('')}</div></div>`;
+  return h}
+function qHallHTML(){const s=qs();if(!s.hall.length)return '';
+  return `<h2 class="qh2">Hall<small>Mastered</small></h2><div class="qgrid">${s.hall.map(x=>{const c=qChar(x.id);if(!c)return '';
+    return `<div class="qcard mast" style="--qc:${c.c}">${qPic(c.mastery||c.img,'',c.pos,.65)}<span class="qtag">MASTERED</span><span class="qci"><span class="qcn">${esc(c.name)}</span><span class="qct">${esc(c.title)}</span><span class="qbt"><span>${esc(fmtLong(x.at))}</span><b>100%</b></span></span></div>`}).join('')}</div>`}
+function qBoardHTML(){const C=qc(),s=qs(),act=qActive(),ls=qSlots('lineSlots'),used=qActiveLines().length,sugL=(C.rules.suggest||{}).line;
+  let h=act.length?`<div class="qchars" style="--n:${act.length}">${act.map(id=>{const c=qChar(id),sy=qSync(id);return `<a class="qmini" href="#quests/pick" style="--qc:${c.c}">${qPic(c.img,'',c.pos,.8)}<div><b>${esc(c.name)}</b><small>${esc(c.title)}</small><div class="qbar"><i style="--w:${sy.pct}%"></i></div><div class="qbt"><span>Sync</span><b>${sy.pct}%</b></div></div></a>`}).join('')}</div>`:'';
+  h+=`<a class="qback" href="#quests/pick">${act.length<qSlots('charSlots')?'+ Choose '+(act.length?'a second':'a')+' character':'Characters ›'}</a>`;
+  const due=[];for(const n of qActiveLines())qLine(n).levels.forEach((lv,i)=>{const st=qStatus(n,i);if(st==='due')due.push(`<div class="qban due" style="--qc:${qChar(qLine(n).owner).c}"><a href="#quests/${n}/${i}">${qV(n,i).redo?'Redo the Pass':'Retention check due'}: Line ${n} · ${esc(lv.id)} · ${esc(lv.name)} ›</a></div>`)});
+  h+=due.join('');
+  const avail=C.lines.filter(L=>qAvail(L.n)),g={active:[],ready:[],parked:[],done:[]};
+  for(const L of avail){const st=(qL(L.n)||{}).st;g[st==='active'?'active':st==='parked'?'parked':st==='done'?'done':'ready'].push(L)}
+  g.ready.sort((x,y)=>(y.n===sugL)-(x.n===sugL)||x.n-y.n);
+  const none=!Object.keys(s.lines).some(n=>(s.lines[n].st||'new')!=='new');
+  h+=`<h2 class="qh2">Quest lines<small>${used} of ${ls} slot${ls>1?'s':''} in use</small></h2>`;
+  if(!avail.length)h+='<div class="qban">Choose a character to open their quest lines.</div>';
+  else if(!g.active.length)h+=`<div class="qban">${none&&g.ready.some(L=>L.n===sugL)?'Start with Line '+sugL+', '+esc(qLine(sugL).name)+'. It feeds straight into your exams.':'No line running. Pick one below.'}${ls<3?' Rank '+(ls<2?'D':'C')+' opens another line slot.':''}</div>`;
+  let j=0;h+=g.active.map(L=>qLineCard(L,j++)).join('');
+  if(g.ready.length)h+=`<h2 class="qh2">Ready to start<small>${used>=ls?'Slots full':'Starting one uses a slot'}</small></h2>`+g.ready.map(L=>qLineCard(L,j++,none&&L.n===sugL)).join('');
+  if(g.parked.length)h+='<h2 class="qh2">Parked<small>Progress kept</small></h2>'+g.parked.map(L=>qLineCard(L,j++)).join('');
+  if(g.done.length)h+='<h2 class="qh2">Cleared</h2>'+g.done.map(L=>qLineCard(L,j++)).join('');
+  return h+qHallHTML()}
+function qLineCard(L,j,sug){const st=(qL(L.n)||{}).st||'new',c=qChar(L.owner),cur=qCur(L.n),lv=L.levels[cur],sti=qStatus(L.n,cur),p=qProg(L.n,cur),fl=st==='active'?qFlags(L.n):'';
+  const pill=st==='active'?'<span class="qst go">Active</span>':st==='parked'?'<span class="qst">Parked</span>':st==='done'?'<span class="qst done">Cleared</span>':sug?'<span class="qst go">Start here</span>':'<span class="qst">Ready</span>';
+  const ladder=`<div class="qladder" aria-label="Ranks">${L.levels.map((x,i)=>qBadge(x.r,qV(L.n,i).ok?'lit':'dim')).join('')}</div>`;
+  const line=st==='done'?'Title earned: <b>'+esc(L.levels[L.levels.length-1].title)+'</b>':(st==='active'&&sti==='go'?`${esc(lv.id)} · ${esc(lv.name)}: ${p} / ${lv.u.n} ${esc(lv.u.l)}`:`${esc(lv.id)} · ${esc(lv.name)}${lv.time?' · '+esc(lv.time):''}`);
+  return `<a class="qline ${st==='active'?'act':st}" href="#quests/${L.n}" style="--qc:${c.c};animation-delay:${j*70}ms">${qPic(L.img,'',null,3)}<div class="qlt"><span>Line ${L.n} · ${esc(c.name)}</span><b>${esc(L.name)}</b></div><div class="qlb"><div class="qlr">${ladder}${pill}</div><div class="qln">${line}${fl?' · <b style="color:var(--gold)">'+esc(fl)+'</b>':''}</div>${st==='active'&&sti==='go'?`<div class="qbar"><i style="--w:${Math.min(100,Math.round(100*p/lv.u.n))}%"></i></div>`:''}</div></a>`}
+function qLineHTML(n){const L=qLine(n),c=qChar(L.owner),st=(qL(n)||{}).st||'new',via=qVia(n),boss=L.levels.length-1;
+  let h=`<a class="qback" href="#quests">‹ Quests</a><div class="qhero" style="--qc:${c.c}">${qPic(L.img,'',null,2)}<div class="qht"><span>Line ${n} · ${esc(c.name)}${via!==L.owner&&st!=='done'?' · through '+esc(qChar(via).name):''}</span><h2>${esc(L.name)}</h2></div></div>`;
+  h+=`<p class="qmd"><b>Trains:</b> ${esc(L.trains)}</p><details class="qwhy" id="qd-ab-${n}" ${openDet.has('qd-ab-'+n)?'open':''}><summary>End state and score</summary><p><b>End state:</b> ${esc(L.end)}</p><p><b>Score:</b> ${esc(L.score)}</p></details>`;
+  h+=`<div class="qtree" style="--qc:${c.c}"><i class="qrail"></i>${L.levels.map((lv,i)=>qNode(n,i)).join('')}</div>`;
+  if(!qAvail(n))h+=`<div class="qban lock">${esc(qOpensWhen(n,0))}.</div>`;
+  if(st==='active'&&L.levels.some((_,i)=>qV(n,i).ok)&&!qV(n,boss).ok)h+=`<div class="row"><button class="btn ghost" data-qpark="${n}">Park this line</button></div><p class="qmute">Parking frees its slot. When you come back, you redo the last Pass first.</p>`;
+  if(st==='parked')h+=`<div class="row"><button class="btn" data-qresume="${n}">Resume this line</button></div><p class="qmute">Uses a slot (${qActiveLines().length} of ${qSlots('lineSlots')} in use). You redo the last Pass first.</p>`;
+  return h}
+function qNode(n,i){const L=qLine(n),lv=L.levels[i],st=qStatus(n,i),v=qV(n,i),boss=lv.id==='Boss';
+  const S2={ok:['ok','Passed'],due:['due',v.redo?'Redo':'Check due'],re:['re','Reopened'],go:['go',qProg(n,i)+' / '+lv.u.n],ready:['go','Ready'],lk:['','Locked']}[st];
+  return `<a class="qnode${st==='lk'?' lk':''}${v.ok?' done':''}" href="#quests/${n}/${i}">${qBadge(lv.r,st==='lk'?'dim':v.ok?'lit':'')}<span><b>${esc(boss?'Boss · '+lv.name:lv.id+' · '+lv.name)}</b><small>${esc(boss?(v.ok?'Title: '+lv.title:'A real event · picture hidden until cleared'):(lv.time||''))}${lv.stars?' · '+'★'.repeat(lv.stars):''}</small></span><span class="qs ${S2[0]}">${esc(S2[1])}</span></a>`}
+function qLevelHTML(n,i){const L=qLine(n),lv=L.levels[i],c=qChar(L.owner),st=qStatus(n,i),v=qV(n,i),boss=lv.id==='Boss',ls=(qL(n)||{}).st||'new';
+  let h=`<a class="qback" href="#quests/${n}">‹ Line ${n} · ${esc(L.name)}</a>`;
+  if(boss&&v.ok)h+=`<div class="qhero" style="--qc:${c.c};height:320px">${qPic(lv.img,'',null,1.3)}<div class="qht"><span>Boss cleared · ${esc(fmtLong(v.ok))}</span><h2>${esc(lv.title)}</h2></div></div>`;
+  h+=`<div class="qlvh">${qBadge(lv.r,(v.ok?'lit ':st==='lk'?'dim ':'')+'qbig')}<div><h2>${esc(boss?'Boss · '+lv.name:lv.id+' · '+lv.name)}</h2><span>${esc(lv.time||'A real event')}${lv.stars?' · '+'★'.repeat(lv.stars)+(lv.guide?' (guide only)':''):''} · ${qPts(lv.r)} Sync</span></div></div>`;
+  if(st==='lk')h+=`<div class="qban lock">Locked. ${esc(qOpensWhen(n,i))}.</div>`;
+  else if(st==='due')h+=`<div class="qban due">${v.redo?'Back from parking: redo this Pass once before going on.':'Retention check due: redo this Pass once, cold, with no warm-up.'}</div>`;
+  else if(st==='re')h+=`<div class="qban re">Reopened after a retention check. Pass it again before this line's Boss. Your Sync stays.</div>`;
+  else if(st==='ok')h+=`<div class="qban" style="--qc:var(--look)">Passed ${esc(fmtLong(v.ok))}${v.ret?'. Retention check on '+esc(fmtLong(v.ret)):v.rk?'. Retention check passed '+esc(fmtLong(v.rk)):''}.</div>`;
+  h+=`<div class="qsec"><h3>Mission</h3><p class="qmd">${esc(lv.mission)}</p></div><div class="qsec pass" style="--qc:${c.c}"><h3>Pass</h3><p class="qmd">${esc(lv.pass)}</p>`;
+  if(v.s&&!v.ok){const p=qProg(n,i),pc=Math.min(100,Math.round(100*p/lv.u.n));
+    if(lv.fc){const all=v.fc||[],res=all.filter(f=>f.o!=null),open=all.filter(f=>f.o==null),br=res.length?qBrier(res):null;
+      h+=`<div class="qbar"><i style="--w:${pc}%"></i></div><div class="qbt"><span>${p} / ${lv.u.n} ${esc(lv.u.l)}</span><b>${br==null?'':'Brier '+br.toFixed(2)}</b></div>
+      <div class="row" style="flex-wrap:nowrap"><input id="qf-t" type="text" placeholder="A forecast, e.g. roommate gyms 3+ times this week" aria-label="Forecast"><input id="qf-p" type="number" inputmode="numeric" min="0" max="100" placeholder="%" aria-label="Probability" style="width:74px;flex:none"><button class="btn" data-qfadd="${n}|${i}" style="flex:none;padding:0 14px">Add</button></div>
+      <ul class="qfc">${open.map(f=>`<li><span>${esc(f.t)}<small>${f.p}% · ${esc(fmtDM(f.k))}</small></span><span class="qyn"><button data-qfr="${n}|${i}|${esc(f.id)}|1" aria-label="It happened">✓</button><button data-qfr="${n}|${i}|${esc(f.id)}|0" aria-label="It didn't happen">✗</button></span></li>`).join('')}
+      ${res.slice(-5).reverse().map(f=>`<li><span>${esc(f.t)}<small>${f.p}% · ${f.o?'happened':"didn't happen"}</small></span><button class="lnk" data-qfu="${n}|${i}|${esc(f.id)}">Undo</button></li>`).join('')}</ul>`}
+    else h+=`<div class="qbar"><i style="--w:${pc}%"></i></div><div class="qbt"><span>${p} / ${lv.u.n} ${esc(lv.u.l)}</span><b>${pc}%</b></div>
+      <div class="row"><button class="btn ghost" data-qlog="${n}|${i}">+1</button><button class="btn ghost" data-qlogn="${n}|${i}">Log several</button></div>${v.pl&&v.pl.length?`<button class="lnk" data-qundo="${n}|${i}">Undo the last log</button>`:''}`}
+  const acts=[];
+  if(st==='ready')acts.push(`<button class="btn qcol" style="background:${c.c}" data-qstart="${n}|${i}">${boss?'Start the Boss':'Start'}</button>`);
+  if(st==='go'||st==='re')acts.push(`<button class="btn" data-qtry="${n}|${i}">Attempt Pass</button>`);
+  if(st==='due')acts.push(`<button class="btn" data-qtry="${n}|${i}|r">${v.redo?'Redo the Pass':'Take the retention check'}</button>`);
+  if(acts.length)h+=`<div class="row">${acts.join('')}</div>`;
+  if(st==='ready'&&ls!=='active')h+=`<p class="fb">${ls==='parked'?'Resuming':'Starting'} this line uses a slot: ${qActiveLines().length} of ${qSlots('lineSlots')} in use.</p>`;
+  if(st==='go')h+=`<p class="fb">It sits on your Today screen until you pass. No XP and no change to Base, +1 or +2.</p>`;
+  h+=`</div><details class="qwhy" id="qd-why-${n}-${i}" ${openDet.has('qd-why-'+n+'-'+i)?'open':''}><summary>Why${lv.stars?' '+'★'.repeat(lv.stars):''}</summary><p>${esc(lv.why)}</p></details>`;
+  if(v.tries&&v.tries.length)h+=`<h2 class="qh2">Attempts</h2><ul class="qtries">${v.tries.slice().reverse().slice(0,6).map(t=>`<li><b>${t.ok?'Passed':'Not yet'}</b>${t.ret?' (check)':''} · ${esc(fmtLong(t.k))}${t.sum?' · '+esc(t.sum):''}${t.ch?'<br>Change: '+esc(t.ch):''}</li>`).join('')}</ul>`;
+  return h}
+
+/* actions */
+function qSlotsFull(){const used=qActiveLines().length,sl=qSlots('lineSlots');if(used<sl)return false;
+  ask({title:'Quest slots full',text:`${used} of ${sl} line${sl>1?'s are':' is'} running. Finish or park one first.${sl<3?' Rank '+(sl<2?'D':'C')+' opens another slot.':''}`,yes:'OK',no:null});return true}
+async function qStart(n,i,el){const s=qs(),L=qLine(n),boss=qIsBoss(n,i);if(qStatus(n,i)!=='ready')return;
+  const Ls=s.lines[n]||(s.lines[n]={st:'new',lv:{}});
+  if(Ls.st!=='active'){if(qSlotsFull())return;Ls.st='active';Ls.at=Ls.at||todayKey();Ls.via=qVia(n)}
+  const v=qVw(n,i);v.s=todayKey();qLog('start',{l:+n,lv:L.levels[i].id,name:L.levels[i].name});
+  if(boss&&qEdit(n,'entry')){v.entry='pending';qSave();if(qCanEdit()){await qEntry(n,i,el);return}toast('Boss started. <b>Its edit plays when you next open it</b>');render();return}
+  qSave();render();toast(boss?'Boss started':'Started. <b>It’s on your Today screen</b>')}
+async function qEntry(n,i,el){const v=qVw(n,i),ed=qEdit(n,'entry');v.entry='done';qSave();if(ed)await qPlay(ed,el,()=>render());else render()}
+function qProgAdd(n,i,d,note){const v=qVw(n,i),lv=qLine(n).levels[i];if(!v.s||v.ok)return;const was=v.p||0;v.p=Math.max(0,was+d);
+  v.pl=(v.pl||[]).concat({k:todayKey(),d}).slice(-40);if(note)v.pl[v.pl.length-1].note=note;qSave();try{navigator.vibrate&&navigator.vibrate(10)}catch(x){}
+  if(was<lv.u.n&&v.p>=lv.u.n)toast('Target reached. <b>Attempt the Pass when you’re ready</b>');render()}
+function qUndo(n,i){const v=qVw(n,i);if(!v.pl||!v.pl.length)return;const x=v.pl.pop();v.p=Math.max(0,(v.p||0)-x.d);qSave();render()}
+async function qPark(n){const ok=await ask({title:'Park Line '+n+'?',text:'It frees the slot and keeps every level you passed. When you come back, you redo the last Pass first.',yes:'Park it',no:'Keep running'});if(!ok)return;
+  qs().lines[n].st='parked';qLog('park',{l:+n});qSave();render()}
+function qResume(n){if(qSlotsFull())return;const s=qs(),Ls=s.lines[n],L=qLine(n);let last=-1;L.levels.forEach((_,i)=>{if(qV(n,i).ok)last=i});
+  Ls.st='active';Ls.via=qVia(n);if(last>=0&&last<L.levels.length-1)qVw(n,last).redo=true;qLog('resume',{l:+n});qSave();render()}
+async function qRelease(cid){if(parse(todayKey()).getDay()!==0)return;const c=qChar(cid);
+  const ok=await ask({title:'Release '+c.name+'?',text:'Only if a path has become impossible. Progress and Sync are kept, and lines nobody else opens are parked. Their slot opens now.',yes:'Release',no:'Keep'});if(!ok)return;
+  const s=qs();s.chars=s.chars.filter(x=>x.id!==cid);s.rel.push({id:cid,at:todayKey()});
+  for(const n of Object.keys(s.lines))if(s.lines[n].st==='active'&&!qReach(n))s.lines[n].st='parked';
+  qLog('release',{c:cid});qSave();render()}
+async function qChoose(cid,el){const c=qChar(cid),act=qActive(),slots=qSlots('charSlots');if(!c)return;
+  if(qInHall(cid)){toast(esc(c.name)+' is mastered. <b>In the Hall</b>');return}
+  if(act.includes(cid)){location.hash='quests';return}
+  if(act.length>=slots){toast(esc(qLockWhy(act,slots)));return}
+  const ed=c.edits&&c.edits.choose,scene=()=>qConfirm(cid);
+  if(ed&&qCanEdit())await qPlay(ed,el,scene);else scene()}
+function qConfirm(cid){const c=qChar(cid),slots=qSlots('charSlots'),act=qActive(),nm=n=>'Line '+n+' · '+qLine(n).name;
+  QX={ok:()=>{const s=qs();if(qActive().length>=qSlots('charSlots')||qActive().includes(cid)){qSceneClose();return}
+    s.chars.push({id:cid,at:todayKey()});qLog('choose',{c:cid});qSave();try{navigator.vibrate&&navigator.vibrate([20,40,60])}catch(x){}
+    $('#qx .qxb').innerHTML=`<p class="qxk qfade">Character chosen</p><h1 class="qstamp qshake">${esc(c.name.toUpperCase())}</h1><p class="qxt qfade">${esc(c.title)}</p>`;
+    setTimeout(()=>{qDraw=true;qSceneClose(true);if(location.hash!=='#quests')location.hash='quests';else{qPath=[];render()}},1500)},alt:()=>qSceneClose(true)};
+  qScene(`<p class="qxk">${esc(c.title)}</p><h1>${esc(c.name)}</h1><ul class="qxl">${c.own.map(n=>`<li>${esc(nm(n))}</li>`).join('')}${(c.shared||[]).map(n=>`<li class="qmute">Shares ${esc(nm(n))}</li>`).join('')}</ul>
+   <p>Uses ${act.length?'your second':slots>1?'one of your two':'your one'} character slot. Each line's first level opens; starting a line uses a line slot. Release is Sundays only, if a path becomes impossible.</p>
+   <div class="row"><button class="btn qcol" id="qx-ok">Choose ${esc(c.name)}</button><button class="btn ghost" id="qx-alt">Not now</button></div>`,{pic:c.img,pos:c.pos,qc:c.c})}
+function qTry(n,i,ret){const lv=qLine(n).levels[i];
+  const go=()=>{QA={n,i,ret:!!ret,vals:{},res:null};qDrawTry()};
+  if(!lv.test){go();return}
+  ask({title:'Slept 6 hours or more last night?',text:'Asked before every skill test.',yes:'Yes',no:'No'}).then(ok=>{if(ok)go();
+    else ask({title:'Test after a full night',text:'Short sleep drags down attention and memory, so this attempt would measure tiredness, not the skill. Take it after a night of 6 hours or more. No penalty.',yes:'OK',no:null})})}
+function qCondHTML(c,id){
+  if(c.t==='any')return c.of.map((g,k)=>`<p class="qor">${k?'Or':'Either'}</p>`+g.map((cc,j)=>qCondHTML(cc,id+'.'+k+'.'+j)).join('')).join('');
+  const val=f=>QA.vals[id+'|'+f]??'',inp=(f,l,pre)=>`<label>${esc(l)}<input type="number" inputmode="decimal" step="any" data-qc="${id}" data-f="${f}" value="${esc(val(f)!==''?val(f):(pre??''))}"></label>`;
+  if(c.t==='y')return `<div class="qc y" data-qcb="${id}"><label class="qyl"><input type="checkbox" data-qc="${id}" data-f="y"${QA.vals[id+'|y']?' checked':''}> ${esc(c.l)}</label><div class="qres"></div></div>`;
+  let b='',k=1;
+  if(c.t==='n')b=inp('v','Number');
+  else if(c.t==='gap'||c.t==='imp'||c.t==='within'){k=2;let pre='';if(c.t==='within'&&c.ref){const r=((qL(QA.n)||{}).ref||{})[c.ref];if(r&&r.a)pre=qFmt(r.a/(c.div||1))}b=inp('a',c.a,pre)+inp('b',c.b)}
+  else if(c.t==='pct'){k=2;b=inp('h','Right')+inp('o','Out of')}
+  else if(c.t==='wl'){k=2;b=inp('w','Wins')+inp('l','Losses')}
+  else if(c.t==='deals'){k=3;for(let d=0;d<c.k;d++)b+=inp('w'+d,'Deal '+(d+1)+': walk-away')+inp('t'+d,'Target')+inp('f'+d,'Final')}
+  return `<div class="qc" data-qcb="${id}"><div class="qcl"><span>${esc(c.l)}</span><i></i></div>${b?`<div class="qin" style="--k:${k}">${b}</div>`:''}<div class="qres"></div></div>`}
+function qEval(c,id){const g=f=>{const x=QA.vals[id+'|'+f];if(x==null||x==='')return null;const v=Number(x);return isFinite(v)?v:null};
+  switch(c.t){
+  case 'y':return{ok:!!QA.vals[id+'|y'],txt:QA.vals[id+'|y']?'':'Tick it once it’s true',s:QA.vals[id+'|y']?'yes':'no'};
+  case 'n':{const x=g('v');let t=c.rec?'Just record it':c.min!=null&&c.max!=null?`Need ${c.min} to ${c.max}`:c.min!=null?`Need ${c.min} or more`:c.max!=null?(c.max===0?'Need 0':`Need ${c.max} or less`):c.lt!=null?`Need under ${c.lt}`:'';
+    if(x==null)return{ok:null,txt:t};let ok=true;t=qFmt(x)+' · '+t;if(!c.rec){if(c.min!=null&&x<c.min)ok=false;if(c.max!=null&&x>c.max)ok=false;if(c.lt!=null&&!(x<c.lt))ok=false}return{ok,txt:t,s:qFmt(x),v:x}}
+  case 'gap':{const a=g('a'),b=g('b'),ref=c.half?((qL(QA.n)||{}).ref||{})[c.half]:null;
+    const t=c.rec?'Just record it':`Need ${c.max}% or less${ref&&ref.g>0?' or half your L1 gap ('+qFmt(ref.g/2)+'% or less)':''}`;
+    if(a==null||b==null)return{ok:null,txt:t};if(a<=0)return{ok:false,txt:'The first number must be above 0'};
+    const gp=100*(a-b)/a;return{ok:c.rec||gp<=c.max+1e-9||!!(ref&&ref.g>0&&gp<=ref.g/2+1e-9),txt:`Choke gap ${qFmt(Math.max(0,gp))}% · ${t}`,s:'gap '+qFmt(Math.max(0,gp))+'%',v:{a,b,g:gp}}}
+  case 'imp':{const a=g('a'),b=g('b'),p=[];if(c.rel!=null)p.push(`${c.b} at least ${c.rel}% above ${c.a}`);if(c.pts!=null)p.push(`${c.b} at least ${c.pts} points above ${c.a}`);if(c.drop!=null)p.push(`${c.b} at least ${c.drop} points below ${c.a}`);
+    if(c.orMin!=null)p.push(`or ${c.b} at ${c.orMin} or more`);if(c.orMax!=null)p.push(`or ${c.b} at ${c.orMax} or less`);const t='Need '+p.join(' ');
+    if(a==null||b==null)return{ok:null,txt:t};let m=true;if(c.rel!=null)m=m&&a>0&&b>=a*(1+c.rel/100)-1e-9;if(c.pts!=null)m=m&&b-a>=c.pts-1e-9;if(c.drop!=null)m=m&&a-b>=c.drop-1e-9;
+    const ok=m||(c.orMin!=null&&b>=c.orMin)||(c.orMax!=null&&b<=c.orMax),d=c.rel!=null&&a>0?(b>=a?'+':'')+qFmt(100*(b-a)/a)+'%':(b>=a?'+':'')+qFmt(b-a);
+    return{ok,txt:`Change ${d} · ${t}`,s:qFmt(a)+' → '+qFmt(b)}}
+  case 'pct':{const h=g('h'),o=g('o'),t=`Need ${c.min}% or more`;if(h==null||o==null)return{ok:null,txt:t};if(o<=0)return{ok:false,txt:'“Out of” must be above 0'};const p=100*h/o;return{ok:p>=c.min-1e-9,txt:`${qFmt(p)}% · ${t}`,s:qFmt(p)+'%'}}
+  case 'within':{const a=g('a'),b=g('b'),t=`Need ${c.b.toLowerCase()} within ${c.pct}% of ${c.a.toLowerCase()}`;if(a==null||b==null)return{ok:null,txt:t};if(a<=0)return{ok:false,txt:'The first number must be above 0'};
+    const d=100*(a-b)/a;return{ok:b>=a*(1-c.pct/100)-1e-9,txt:`${d>0?qFmt(d)+'% below':'At or above'} · ${t}`,s:qFmt(b)+' vs '+qFmt(a)}}
+  case 'wl':{const w=g('w'),l=g('l'),t=`Need +${c.min} or more`;if(w==null||l==null)return{ok:null,txt:t};const d=w-l;return{ok:d>=c.min,txt:`${d>=0?'+':''}${d} · ${t}`,s:(d>=0?'+':'')+d}}
+  case 'deals':{let miss=false,hit=0;const parts=[];for(let d=0;d<c.k;d++){const W=g('w'+d),T=g('t'+d),F=g('f'+d);if(W==null||T==null||F==null){miss=true;continue}
+      if(T===W){parts.push(`Deal ${d+1}: target equals walk-away`);continue}const pos=(F-W)/(T-W);if(pos>=c.at-1e-9)hit++;parts.push(`Deal ${d+1}: ${Math.round(pos*100)}%`)}
+    const t=`Need ${c.need} of ${c.k} ${c.at>=1?'at your target or beyond':c.at>.5?'past halfway':'at halfway or past'} (0% walk-away, 100% target)`;
+    return{ok:miss?null:hit>=c.need,txt:(parts.length?parts.join(' · ')+' · ':'')+t,s:hit+' of '+c.k}}
+  case 'brier':{const fc=(qV(QA.n,QA.i).fc||[]).filter(f=>f.o!=null),t=`Need ${c.k} resolved and a Brier score of ${c.max.toFixed(2)} or lower`;
+    if(!fc.length)return{ok:false,txt:'No resolved forecasts yet · '+t,s:'none resolved'};const b=qBrier(fc);return{ok:fc.length>=c.k&&b<=c.max+1e-9,txt:`${fc.length} resolved, Brier ${b.toFixed(2)} · ${t}`,s:'Brier '+b.toFixed(2)+' on '+fc.length}}
+  case 'any':{const rs=c.of.map((gr,k)=>gr.map((cc,j)=>qEval(cc,id+'.'+k+'.'+j))),ok=rs.some(gr=>gr.every(r=>r.ok===true));
+    return{ok:ok?true:rs.some(gr=>gr.some(r=>r.ok===null))?null:false,txt:'',sub:rs,s:ok?'met':'not met'}}}
+  return{ok:null,txt:''}}
+function qMark(cs,pre,rs){cs.forEach((c,j)=>{const id=pre+j,r=rs[j];
+  if(c.t==='any'){c.of.forEach((gr,k)=>qMark(gr,id+'.'+k+'.',r.sub[k]));return}
+  const el=document.querySelector(`#qa [data-qcb="${id}"]`);if(!el)return;el.classList.toggle('ok',r.ok===true);el.classList.toggle('no',r.ok===false&&c.t!=='y');
+  const i=el.querySelector('.qcl i');if(i)i.textContent=r.ok===true?'✓':r.ok===false?'✗':'';el.querySelector('.qres').textContent=r.txt||''})}
+function qEvalAll(){if(!QA)return;const lv=qLine(QA.n).levels[QA.i],rs=lv.c.map((c,j)=>qEval(c,''+j));qMark(lv.c,'',rs);const b=$('#qa-go');if(b)b.disabled=rs.some(r=>r.ok===null);return rs}
+function qDrawTry(){const o=$('#qa');if(!QA){o.hidden=true;o.querySelector('.qab').innerHTML='';document.body.classList.toggle('noscroll',!!(H||R)||!$('#qx').hidden);return}
+  const{n,i,ret}=QA,L=qLine(n),lv=L.levels[i],c=qChar(L.owner);o.style.setProperty('--qc',c.c);
+  o.querySelector('.qab').innerHTML=`<p class="rk" style="color:${c.c};margin:0;font:700 13px/1 var(--fd);letter-spacing:.14em;text-transform:uppercase">${ret?(qV(n,i).redo?'Redo the Pass':'Retention check'):'Attempt Pass'} · Line ${n}</p>
+   <h2>${esc(lv.id==='Boss'?'Boss · '+lv.name:lv.id+' · '+lv.name)}</h2><p class="qmute" style="font-size:14px">${esc(lv.pass)}</p>
+   <div id="qa-c">${lv.c.map((cc,j)=>qCondHTML(cc,''+j)).join('')}</div><div id="qa-r"></div>
+   <div class="row" id="qa-btns"><button class="btn" id="qa-go" disabled>Check</button><button class="btn ghost" id="qa-x">Cancel</button></div>`;
+  o.hidden=false;document.body.classList.add('noscroll');o.scrollTop=0;qEvalAll()}
+function qSummary(lv,rs){return lv.c.map((c,j)=>rs[j]&&rs[j].s?(c.l.length>34?c.l.slice(0,32)+'…':c.l)+': '+rs[j].s:'').filter(Boolean).join('; ')}
+function qCheck(){const rs=qEvalAll();if(!rs||rs.some(r=>r.ok===null))return;const{n,i,ret}=QA,L=qLine(n),lv=L.levels[i],ok=rs.every(r=>r.ok===true),sum=qSummary(lv,rs);
+  if(ok){qPassed(rs,sum);return}
+  const v=qV(n,i),redo=!!v.redo,misses=[];lv.c.forEach((c,j)=>{if(rs[j].ok!==true)misses.push(c.l+(rs[j].txt?': '+rs[j].txt:''))});
+  QA.sum=sum;$('#qa-c').querySelectorAll('input').forEach(x=>x.disabled=true);
+  $('#qa-r').innerHTML=`<div class="qban re"><b>${ret&&!redo?'It slipped.':'Not yet.'}</b> ${ret&&!redo?'The level reopens: pass it again before this line’s Boss. Your Sync stays.':'No penalty. Same level, one change.'}<ul style="margin:6px 0 0;padding-left:18px">${misses.map(m=>`<li>${esc(m)}</li>`).join('')}</ul></div>
+   <label class="fl" for="qa-ch" style="display:block;margin-top:14px;font-weight:600">One change for your next attempt</label><input id="qa-ch" type="text" placeholder="e.g. practise with the clock running" style="margin-top:6px">`;
+  $('#qa-btns').innerHTML='<button class="btn" id="qa-save">Save</button><button class="btn ghost" id="qa-back">Change the numbers</button>';setTimeout(()=>$('#qa-ch').focus(),60)}
+function qFailSave(){const ch=$('#qa-ch').value.trim();if(!ch){$('#qa-ch').focus();return}const{n,i,ret}=QA,lv=qLine(n).levels[i],v=qVw(n,i);
+  v.tries=(v.tries||[]).concat({k:todayKey(),ok:false,ret:ret||undefined,sum:QA.sum,ch}).slice(-10);
+  if(ret&&!v.redo){v.re=true;delete v.ret;qLog('retention-fail',{l:+n,lv:lv.id,name:lv.name,sum:QA.sum,ch});toast('Reopened. <b>Your Sync stays</b>')}
+  else{qLog('fail',{l:+n,lv:lv.id,name:lv.name,sum:QA.sum,ch});toast('Logged. <b>Next attempt: '+esc(ch)+'</b>')}
+  QA=null;qDrawTry();qSave();render()}
+function qPassed(rs,sum){const{n,i,ret}=QA,L=qLine(n),lv=L.levels[i],s=qs(),Ls=s.lines[n],v=qVw(n,i),boss=lv.id==='Boss',t=todayKey(),first=!v.ok,before=qSync(L.owner).pct,wasRe=!!v.re,wasRedo=!!v.redo;
+  v.tries=(v.tries||[]).concat({k:t,ok:true,ret:ret||undefined,sum}).slice(-10);
+  if(first)v.ok=t;delete v.re;delete v.redo;
+  if(ret&&!wasRedo){delete v.ret;v.rk=t}else if(lv.test&&!boss)v.ret=add(t,((qc().rules||{}).retentionDays)||24);
+  Ls.ref=Ls.ref||{};lv.c.forEach((c,j)=>{if(c.save&&rs[j].v!=null)Ls.ref[c.save]=rs[j].v});
+  if(boss)Ls.st='done';
+  qLog(ret?(wasRedo?'redo-pass':'retention-pass'):'pass',{l:+n,lv:lv.id,name:lv.name,sum});
+  QA=null;qDrawTry();qSave();
+  if(!first){render();toast(ret&&!wasRedo?'Retention check passed. <b>It stuck</b>':wasRe?'Cleared again. <b>The Boss path is open</b>':'Passed. <b>Back on track</b>');return}
+  if(boss)qBossClear(n,before);else qPassScene(n,i,before)}
+function qJump(from,to){const bar=$('#qx .qsync .qbar i'),num=$('#qx-pct');if(!bar)return;setTimeout(()=>{bar.style.setProperty('--w',to+'%');const t0=performance.now();
+  const f=now=>{const q=Math.min(1,(now-t0)/900);if(num)num.textContent=Math.round(from+(to-from)*(1-Math.pow(1-q,3)))+'%';if(q<1)requestAnimationFrame(f)};requestAnimationFrame(f)},850)}
+function qSyncHTML(c,from,pts){return `<div class="qsync qfade" style="animation-delay:.6s"><div class="qbt"><span>${esc(c.name)} Sync</span><b>+${pts}</b></div><div class="qbar" style="--qc:${c.c}"><i style="--w:${from}%"></i></div><div class="qbt"><span></span><b id="qx-pct">${from}%</b></div></div>`}
+function qPassScene(n,i,before){const L=qLine(n),lv=L.levels[i],c=qChar(L.owner),next=L.levels[i+1],v=qV(n,i);
+  QX={ok:()=>{qSceneClose(true);render()}};
+  qScene(`<svg class="qchain" viewBox="0 0 150 76" aria-hidden="true"><path class="l" d="M71 26H46a12 12 0 000 24h25"/><path class="r" d="M79 26h25a12 12 0 010 24H79"/><circle class="sp" cx="75" cy="38" r="8"/></svg>
+   <div class="qstamp" style="animation-delay:.55s">${qBadge(lv.r,'lit qbig')}</div><p class="qxk qfade" style="margin-top:14px;animation-delay:.5s">Level passed</p><h1 class="qfade" style="font-size:clamp(30px,9vw,40px);animation-delay:.5s">${esc(lv.id+' · '+lv.name)}</h1>
+   ${qSyncHTML(c,before,qPts(lv.r))}${next?`<p class="qfade" style="animation-delay:.9s">Open now: ${esc(next.id==='Boss'?'the Boss, '+next.name:next.id+' · '+next.name)}.</p>`:''}${v.ret?`<p class="qmute qfade" style="animation-delay:.9s">Retention check booked for ${esc(fmtLong(v.ret))}.</p>`:''}
+   <div class="row qfade" style="animation-delay:1s"><button class="btn qcol" id="qx-ok">Continue</button></div>`,{qc:c.c,center:true});
+  try{navigator.vibrate&&navigator.vibrate([25,50,90])}catch(x){}qJump(before,qSync(L.owner).pct)}
+async function qBossClear(n,before){const ed=qEdit(n,'clear'),scene=()=>qTitleScene(n,before);if(ed&&qCanEdit())await qPlay(ed,null,scene);else scene()}
+function qTitleScene(n,before){const L=qLine(n),lv=L.levels[L.levels.length-1],c=qChar(L.owner);
+  QX={ok:()=>{if(qMastered(L.owner)&&!qInHall(L.owner)){qMastery(L.owner);return}qSceneClose(true);render()}};
+  qScene(`<p class="qxk qfade" style="animation-delay:1.2s">Boss cleared · Line ${n}</p><h1 class="qstamp qshake" style="animation-delay:1.3s">${esc(lv.title)}</h1><p class="qxt qfade" style="animation-delay:1.6s">Title earned</p>
+   ${qSyncHTML(c,before,qPts('S'))}<div class="row qfade" style="animation-delay:1.9s"><button class="btn qcol" id="qx-ok">Continue</button></div>`,{pic:lv.img,qc:c.c,reveal:true});
+  try{navigator.vibrate&&navigator.vibrate([40,60,40,60,160])}catch(x){}setTimeout(()=>qJump(before,qSync(L.owner).pct),900)}
+async function qMastery(cid){const s=qs(),c=qChar(cid);if(!qInHall(cid))s.hall.push({id:cid,at:todayKey()});s.chars=s.chars.filter(x=>x.id!==cid);qLog('mastery',{c:cid});qSave();
+  const ed=c.edits&&(c.edits.mastery||c.edits.choose),titles=c.own.map(n=>{const L=qLine(n);return L.levels[L.levels.length-1].title});
+  QX={ok:()=>{qSceneClose(true);location.hash='quests/pick'},alt:()=>{qSceneClose(true);render()}};
+  const scene=()=>qScene(`<p class="qxk qfade">Sync 100%</p><h1 class="qstamp qshake" style="animation-delay:.3s">MASTERED</h1><p class="qxt qfade" style="animation-delay:.7s">${esc(c.name)} · ${esc(c.title)}</p>
+    <ul class="qxl qfade" style="animation-delay:.9s">${titles.map(t=>`<li>${esc(t)}</li>`).join('')}</ul><p class="qfade" style="animation-delay:1s">${esc(c.name)} moves to the Hall, and the slot is free.</p>
+    <div class="row qfade" style="animation-delay:1.2s"><button class="btn qcol" id="qx-ok">Pick a replacement</button><button class="btn ghost" id="qx-alt">Later</button></div>`,{pic:c.mastery||c.img,pos:c.pos,qc:c.c,reveal:true});
+  if(ed&&qCanEdit())await qPlay(ed,null,scene);else scene()}
+function qScene(html,o){o=o||{};const x=$('#qx');x.style.setProperty('--qc',o.qc||'var(--gold)');x.className=o.center?'center':'';x.style.opacity='';x.style.transition='';
+  x.innerHTML=(o.pic?qPic(o.pic,o.reveal?'qreveal':'',o.pos,innerWidth/Math.max(1,innerHeight))+'<div class="qshade"></div>':'')+`<div class="qxb">${html}</div>`;
+  x.hidden=false;document.body.classList.add('noscroll');qHydrate(x)}
+function qSceneClose(fade){const x=$('#qx');const done=()=>{x.hidden=true;x.innerHTML='';x.style.opacity='';QX={};document.body.classList.toggle('noscroll',!!(H||R)||!$('#qa').hidden)};
+  if(fade&&!x.hidden){x.style.transition='opacity .35s';x.style.opacity='0';setTimeout(done,360)}else done()}
+/* the edit player: card zooms, screen fades to black, the edit fades in only once it is really playing, and fades back out a second before the end */
+function qPlay(ed,fromEl,scene){return new Promise(res=>{if(QP){scene&&scene();res();return}
+  const o=$('#qv'),box=o.querySelector('.qvv');let done=false,started=false,poll=null,tmo=null,ramp=null,player=null,vol=0,zoom=null;
+  const end=dur=>{if(done)return;done=true;clearTimeout(tmo);clearInterval(poll);clearInterval(ramp);box.style.setProperty('--qf',dur+'s');box.classList.remove('live');
+    if(player&&started){const v0=vol,t0=performance.now();ramp=setInterval(()=>{const q=Math.min(1,(performance.now()-t0)/Math.max(1,dur*1000));try{player.setVolume(Math.round(v0*(1-q)))}catch(e){}if(q>=1)clearInterval(ramp)},40)}
+    setTimeout(()=>{clearInterval(ramp);try{player&&player.destroy()}catch(e){}box.innerHTML='';if(zoom){zoom.remove();zoom=null}
+      try{scene&&scene()}catch(e){console.error(e)}
+      o.classList.add('out');o.classList.remove('on');
+      setTimeout(()=>{o.hidden=true;o.classList.remove('out');QP=null;document.body.classList.toggle('noscroll',!$('#qx').hidden||!$('#qa').hidden||!!(H||R));res()},520)},dur*1000+40)};
+  QP={end};
+  o.hidden=false;document.body.classList.add('noscroll');box.className='qvv'+(ed.tall?' tall':'');box.innerHTML='<div id="qv-p"></div>';
+  const src=fromEl&&(fromEl.querySelector('.qp')||(fromEl.classList.contains('qp')?fromEl:null));
+  if(fromEl){const r=fromEl.getBoundingClientRect();zoom=document.createElement('div');zoom.className='qzoom';zoom.style.cssText=`left:${r.left}px;top:${r.top}px;width:${r.width}px;height:${r.height}px`;
+    if(src)zoom.appendChild(src.cloneNode(true));else zoom.style.background=getComputedStyle(fromEl).backgroundColor||'#0c1424';document.body.appendChild(zoom);
+    requestAnimationFrame(()=>requestAnimationFrame(()=>{zoom.style.cssText='left:0;top:0;width:100vw;height:100vh;border-radius:0'}))}
+  setTimeout(()=>o.classList.add('on'),fromEl?300:20);
+  tmo=setTimeout(()=>{if(!started)end(0)},3400);
+  loadYT().then(()=>{if(done)return;
+    player=new YT.Player('qv-p',{host:'https://www.youtube-nocookie.com',videoId:ed.v,width:'100%',height:'100%',
+      playerVars:{autoplay:1,playsinline:1,controls:0,rel:0,fs:0,disablekb:1,iv_load_policy:3,modestbranding:1},
+      events:{onReady:e=>{try{e.target.setVolume(0);e.target.playVideo()}catch(x){}},
+        onStateChange:e=>{if(done)return;
+          if(e.data===1&&!started){started=true;clearTimeout(tmo);
+            setTimeout(()=>{if(done)return;box.style.setProperty('--qf','.5s');box.classList.add('live');const t0=performance.now();
+              ramp=setInterval(()=>{const q=Math.min(1,(performance.now()-t0)/800);vol=Math.round(100*q);try{player.setVolume(vol)}catch(x){}if(q>=1)clearInterval(ramp)},40)},150);
+            poll=setInterval(()=>{try{const d=player.getDuration(),c=player.getCurrentTime();if(d>2&&d-c<=1.05)end(.9)}catch(x){}},150);
+            const s=qs();s.plays[ed.v]=(s.plays[ed.v]||0)+1;qSave()}
+          if(e.data===0)end(.3)},
+        onError:()=>end(0)}})}).catch(()=>end(0))})}
+$('#qv .qvs').onclick=()=>{if(QP)QP.end(.25)};
+$('#qx').addEventListener('click',e=>{const id=e.target.id;if(id==='qx-ok'&&QX.ok)QX.ok();else if(id==='qx-alt'&&QX.alt)QX.alt()});
+$('#qa').addEventListener('input',e=>{const el=e.target;if(!QA||!el.dataset.qc)return;QA.vals[el.dataset.qc+'|'+el.dataset.f]=el.type==='checkbox'?el.checked:el.value;qEvalAll()});
+$('#qa').addEventListener('click',e=>{const id=e.target.id;if(!QA)return;
+  if(id==='qa-x'){QA=null;qDrawTry()}else if(id==='qa-go')qCheck();else if(id==='qa-save')qFailSave();else if(id==='qa-back')qDrawTry()});
+$('#qa').addEventListener('keydown',e=>{if(e.target.id==='qa-ch'&&e.key==='Enter'){e.preventDefault();qFailSave()}});
+$('#v-quests').addEventListener('click',async e=>{const b=e.target.closest('[data-qchar],[data-qstart],[data-qtry],[data-qlog],[data-qlogn],[data-qundo],[data-qfadd],[data-qfr],[data-qfu],[data-qpark],[data-qresume],[data-qrel]');if(!b)return;const d=b.dataset;
+  if(d.qchar){qChoose(d.qchar,b);return}
+  const[n,i,x]=(d.qstart||d.qtry||d.qlog||d.qlogn||d.qundo||d.qfadd||d.qfr||d.qfu||'').split('|');
+  if(d.qstart){qStart(+n,+i,b.closest('.qsec')||b);return}
+  if(d.qtry){qTry(+n,+i,x==='r');return}
+  if(d.qlog){qProgAdd(+n,+i,1);return}
+  if(d.qlogn){const lv=qLine(n).levels[+i],k=await ask({title:'How many '+lv.u.l+'?',text:'Adds to this level’s progress.',input:'e.g. 30',yes:'Add',no:'Cancel'});const v=parseInt(k,10);if(v>0)qProgAdd(+n,+i,Math.min(v,999));return}
+  if(d.qundo){qUndo(+n,+i);return}
+  if(d.qfadd){const t=$('#qf-t').value.trim(),p=parseFloat($('#qf-p').value);if(!t){$('#qf-t').focus();return}if(!(p>=0&&p<=100)){$('#qf-p').focus();return}
+    const v=qVw(+n,+i);v.fc=(v.fc||[]).concat({id:'f'+Date.now().toString(36),t,p:Math.round(p),k:todayKey()});$('#qf-t').value='';$('#qf-p').value='';document.activeElement&&document.activeElement.blur();qSave();render();return}
+  if(d.qfr){const v=qVw(+n,+i),f=(v.fc||[]).find(z=>z.id===x);if(f){const was=qProg(+n,+i);f.o=+d.qfr.split('|')[3];f.r=todayKey();qSave();const lv=qLine(n).levels[+i];if(was<lv.u.n&&qProg(+n,+i)>=lv.u.n)toast('Target reached. <b>Attempt the Pass when you’re ready</b>');render()}return}
+  if(d.qfu){const v=qVw(+n,+i),f=(v.fc||[]).find(z=>z.id===x);if(f){delete f.o;delete f.r;qSave();render()}return}
+  if(d.qpark){qPark(+d.qpark);return}
+  if(d.qresume){qResume(+d.qresume);return}
+  if(d.qrel)qRelease(d.qrel)});
+$('#v-today').addEventListener('click',e=>{const b=e.target.closest('[data-qlog]');if(b){const[n,i]=b.dataset.qlog.split('|');qProgAdd(+n,+i,1)}});
+$('#v-sunday').addEventListener('change',e=>{if(e.target.id==='q-on'){qs().on=e.target.checked;qSave();render()}});
+function questsBox(){return `<div class="box"><h2>Quests</h2><label class="sw"><input type="checkbox" id="q-on" ${qOn()?'checked':''}> Show the Quests tab</label><p class="fb">Side quest lines with characters, ranks and edits. Off hides the tab and its Today card; all progress is kept.</p></div>`}
+
 mergeAdds();
 
 route();
