@@ -204,8 +204,10 @@ function statusHTML(){
   <div class="st-q"><span class="st-qt">Daily quest</span>${T.map(tr=>{const on=(i.lv[tr.id]||0)>=1,sk=!on&&i.sk[tr.id];return `<span class="qd ${tr.id}${on||sk?' on':''}${sk?' sk':''}">${tr.n}</span>`}).join('')}<b class="st-qn"${clear?' title="Daily quest cleared"':''}>${done}/3</b></div>
   </section>`}
 /* level up, rank up, rank adjusted (the rank badge follows the hold, levels follow Rank XP) */
+/* the best rank reached, saved once when it rises: the nightly planner's rank watch reads panels/state.json xrank */
+function rPeakSave(X){try{if(!(M.last||G.skip))return;const ps=pst(),o=ps.xrank||{},have=o.r?RANKS.findIndex(r=>r[0]===o.r):-1;if(X.peak<=have)return;ps.xrank={r:RANKS[X.peak][0],at:todayKey()};put('panels/state',ps)}catch(e){}}
 function checkLevel(tot,delay){
-  const X=rust(),L=levelOf(tot),ri=X.rank;let seen=null;try{seen=JSON.parse(localStorage.getItem(LVK)||'null')}catch(e){}
+  const X=rust(),L=levelOf(tot),ri=X.rank;let seen=null;rPeakSave(X);try{seen=JSON.parse(localStorage.getItem(LVK)||'null')}catch(e){}
   try{localStorage.setItem(LVK,JSON.stringify({l:L.l,r:ri}))}catch(e){}
   if(X.holdLeft>0)rTone('hold','hold');
   if(seen==null)return;

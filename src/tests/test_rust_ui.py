@@ -28,6 +28,9 @@ with sync_playwright() as p:
     check('Progress has the rust sections',all(x in pt for x in ['Lifetime and Rank XP','Rust by week','Unlocks stay']),[x for x in ['Lifetime and Rank XP','Rust by week','Unlocks stay'] if x not in pt])
     pg.goto(f'http://127.0.0.1:{PORT}/#sunday'); pg.wait_for_timeout(2500)
     check('the Sunday page opens with the rust report',J(pg,"/Rust report/i.test(document.body.textContent)"),'')
+    xr=J(pg,"pst().xrank||null"); pg.wait_for_timeout(3500)
+    saved=json.loads(repo.files['panels/state.json']).get('xrank')
+    check('the best rank reached is saved once for the planner (panels/state.json xrank)',xr=={'r':'E','at':'2026-12-12'} and saved==xr,[xr,saved])
     e=[x for x in errs if 'vibrate' not in x]; check('no errors on Dec 12',not e,e); b.close()
     # Dec 14: an EM unit ticked on Dec 8 and not reviewed since is fading (R 0.83); a tap logs the review
     r2=Repo(DATA); ps=json.loads(r2.files['panels/state.json']); ps.setdefault('syl',{}).setdefault('em',{})['1']='2026-12-08'
