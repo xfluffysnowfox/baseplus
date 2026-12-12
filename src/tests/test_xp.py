@@ -10,8 +10,8 @@ with sync_playwright() as p:
     pg.goto(f'http://127.0.0.1:{PORT}/#today'); pg.wait_for_timeout(4500)
     t=J(pg,"(()=>{const x=baseTotals();return {tot:x.tot,by:x.by,last:x.daily[x.daily.length-1]}})()")
     print('totals',t)
-    # expected: Dec 7 mind1=1; Dec 9 look3=3 (no xp, old); Dec 10 mind 1+3+3=7, body 1+3=4, look 1 => 12 ; total 16
-    assert t['tot']==1+3+12, t
+    # expected: Dec 7 mind1=1; Dec 9 look3=3 (no xp, old); Dec 10 mind 1+3+3=7, body 1+2=3 (its +1 is 2 XP in the plan now), look 1 => 11 ; total 15
+    assert t['tot']==1+3+11, t
     print('level', J(pg,"levelOf(baseTotals().tot)"))
     th=J(pg,"(()=>{const o={};let x=0;for(let i=0;i<60;i++){const L=levelOf(x);o[L.l]=L.at;x=L.next}return o})()")
     print('thresholds', {k:th[str(k)] for k in (2,3,5,10,20,30,40,50)})
@@ -36,7 +36,7 @@ with sync_playwright() as p:
     ta=pg.locator('#sheet textarea, #sheet input[type=text]').first
     ta.fill('Did the walk'); pg.locator('#sheet button.btn').last.click(); pg.wait_for_timeout(1200)
     if pg.locator('#hype:not([hidden])').count(): pg.locator('#h-done').click(); pg.wait_for_timeout(300); pg.locator('#h-close').click(); pg.wait_for_timeout(500)
-    after=J(pg,"baseTotals().tot"); print('body +2 adds', after-before); assert after-before==1
+    after=J(pg,"baseTotals().tot"); p2=json.load(open(DATA+'/plan/2026-12-10.json'))['body']['p2'].get('xp',1); print('body +2 adds', after-before,'(plan says',p2,')'); assert after-before==p2
     pg.click('#t-progress'); pg.wait_for_timeout(2500); shot('progress',True)
     print('xp bars', J(pg,"document.querySelectorAll('.pgbars rect.mind,.pgbars rect.body,.pgbars rect.look').length"))
     pg.goto(f'http://127.0.0.1:{PORT}/#today'); pg.wait_for_timeout(2500)

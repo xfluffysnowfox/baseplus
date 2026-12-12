@@ -16,6 +16,8 @@ for nlv in (2,3):
     for t in wr['ladder']['traits'][:nlv]: t['lv']=1
     repo=Repo(D)
     for k,v in {'panels/state.json':ps,'quests/state.json':qs,'mind/results.json':res,'mind/whiteroom.json':wr,'shadow/state.json':sh}.items(): repo.files[k]=json.dumps(v).encode()
+    # since Dec 12 coverage counts lectures still remembered: review every unit the day before
+    repo.files['log/2026-12-19.json']=json.dumps({'lv':{'mind':1},'rv':{s['id']+'|'+u[0]:1 for s in pc['mind']['syllabus'] for u in s['u']}}).encode()
     with sync_playwright() as p:
         b,ctx,pg,errs=open_app(p,repo,fixed='2026-12-20T21:00:00+05:30')
         pg.goto(f'http://127.0.0.1:{PORT}/#today'); pg.wait_for_timeout(4500)

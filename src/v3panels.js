@@ -16,6 +16,8 @@ function renderMind(){const C=pc();const body=$('#mind-body');if(!C){body.innerH
   chip.hidden=!ex;chip.innerHTML=ex?`<small>Next paper</small><b>${esc(ex.n)}</b><span>${pWhen(pDays(t,ex.d))}</span>`:'';
   let h=`<div class="oaa"><div class="ph">${pImg(M2.photo)}<b>${grade(O.ov)}</b></div><div class="ot"><div class="k">OAA · Advanced Nurturing High School</div>
     <div class="on"><span>Overall ability</span><b>${grade(O.ov)}</b><em>${O.ov}</em></div>${O.rows.map(r=>`<div class="or"><span>${r[0]}</span><i><u style="--p:${Math.max(3,r[1])}%"></u></i><b>${grade(r[1])}</b><em>${r[1]}</em></div>`).join('')}</div></div>`+mrkHTML();
+  {const pz=rPZone().filter(x=>x==='mind');if(pz.length){h+=`<div class="sys pen" role="alert"><div class="syh">[ Warning ] Penalty Zone</div><p>${esc(rPZText(pz))}</p></div>`;rTone('pzm','pzone')}}
+  h+=rSkillHTML();
   h+=`<div class="psec" id="mf-today">Today</div>`+pTracks(['mind'])+focusHTML();
   h+=`<div class="psec" id="mf-exams">Exam board</div>`+examHTML();
   h+=`<div class="psec" id="mf-syl">Syllabus</div><div id="msyl">${sylHTML()}</div>`;
@@ -30,15 +32,20 @@ function renderMind(){const C=pc();const body=$('#mind-body');if(!C){body.innerH
 const HRANK='EDCBAS';
 function shS(){const o=S.sh&&S.sh.v?S.sh:{rank:'E',stats:{},arise:{},names:{},gates:{},vols:[],chapters:0,elixirs:0},L=linkedRank();return Object.assign({},o,{hunter:L.h,mindR:L.m,rank:L.e})}
 function pst(){S.ps=S.ps&&typeof S.ps==='object'?S.ps:{};return S.ps}
-function bodyStreak(){let n=0,k=todayKey();const cv=d=>{const L=logOf(d);return((L.lv||{}).body||0)>=1||!!(L.skip||{}).body};if(!cv(k))k=add(k,-1);while(k>=cfg().start&&cv(k)){n++;k=add(k,-1)}return n}
+function bodyStreak(){const RS=RC().start,RD={};for(const d of rust().days)RD[d.k]=d;
+  const cv=k=>{const d=RD[k];if(k>=RS&&d)return rCovered(d,'body');const L=logOf(k);return((L.lv||{}).body||0)>=1||!!(L.skip||{}).body};
+  let n=0,k=todayKey(),prev=false;const sw={};if(!cv(k))k=add(k,-1);
+  while(k>=cfg().start){if(cv(k)){n++;prev=false}else{if(k<RS||prev)break;const w=monday(k);if(sw[w])break;sw[w]=1;prev=true}k=add(k,-1)}return n}
 function shWin(title,inner,cls,id){return `<div class="sys ${cls||''}"${id?` id="${id}"`:''}><div class="syh">[ ${title} ]</div>${inner}</div>`}
 function renderShadow(){const C=pc();const body=$('#shadow-body');if(!C){body.innerHTML='<p class="fb">Shadow panel content is loading. Pull to sync.</p>';return}
   pHero('shadow');const Sh=C.shadow,st=shS(),t=todayKey(),by=baseTotals().by,ri=HRANK.indexOf(st.rank||'E');
   const next=(Sh.ranks||[]).find(x=>HRANK.indexOf(x.r)>HRANK.indexOf(st.hunter||st.rank||'E')&&x.d&&x.d>=t),streak=bodyStreak(),f=shHud()||shFight(),pen=shPen();
   const hi=HRANK.indexOf(st.hunter||st.rank||'E'),due=(Sh.ranks||[]).find(x=>HRANK.indexOf(x.r)===hi+1),miss=due&&due.d&&due.d<t?due:null;
   const nx=(miss?`<div class="nx held"><i></i><span>Rank ${esc(miss.r)} test missed (${esc(fmtDM(miss.d))}) · set a new date in a training chat</span></div>`:'')+(next?`<div class="nx"><i></i><span>Next test · Rank ${esc(next.r)} · ${esc(fmtDM(next.d))} · <em>${pWhen(pDays(t,next.d))}</em></span></div>`:'');
-  let h=`<div class="idc"><div class="ph">${pImg(Sh.photo)}<b>${esc(st.rank||'E')}</b></div><div><div class="k">Hunter license · ${esc(st.job||'No class yet')}</div><div class="sts"><div><b>${by.body}</b><span>STR XP</span></div><div><b>${by.look}</b><span>CHA XP</span></div><div><b>${streak}</b><span>Streak</span></div></div>${nx}${mrI(st.mindR)<mrI(st.hunter)?`<div class="nx held"><i></i><span>Hunter test passed at ${esc(st.hunter)} · held at ${esc(st.rank)} by your Mind rank</span></div>`:''}</div></div>`;
-  if(pen)h+=`<div class="sys pen" role="alert"><div class="syh">[ Warning ] Penalty Zone</div><p>Yesterday was a zero day. Clear the 5-minute minimum ${new Date().getHours()<12?'this morning, before phone or food':'now'}. Until then: no Shorts or Instagram.</p></div>`;
+  let h=`<div class="idc"><div class="ph">${pImg(Sh.photo)}<b>${esc(st.rank||'E')}</b></div><div><div class="k">Hunter license · ${esc(st.job||'No class yet')}</div><div class="sts"><div><b>${by.body}</b><span>STR XP</span></div><div><b>${by.look}</b><span>CHA XP</span></div><div><b>${streak}</b><span>Streak</span></div></div>${rLicHTML()}${nx}${mrI(st.mindR)<mrI(st.hunter)?`<div class="nx held"><i></i><span>Hunter test passed at ${esc(st.hunter)} · held at ${esc(st.rank)} by your Mind rank</span></div>`:''}</div></div>`;
+  {const pz=rPZone().filter(x=>x!=='mind');if(pz.length){h+=`<div class="sys pen" role="alert"><div class="syh">[ Warning ] Penalty Zone</div><p>${esc(rPZText(pz))} Clear it ${new Date().getHours()<12?'this morning, before phone or food':'now'}.</p></div>`;rTone('pzs','pzone')}}
+  for(const x of rSickBan())h+=`<div class="ban ${x[0]}">${esc(x[1])}</div>`;
+  h+=rSickHTML();
   // FIGHT
   h+=`<div class="psec" id="sf-fight">Fight · ${esc(f.gate)}</div>`;
   h+=shWin('Daily Quest',`<div class="dqh"><span>${f.done} of ${f.avail} hits</span><span>${f.won?(f.perfect?'PERFECT':'K.O. · day won'):'Both Bases = K.O.'}</span></div>`+pTracks(['body','look']),f.won?'won':'');
@@ -49,11 +56,11 @@ function renderShadow(){const C=pc();const body=$('#shadow-body');if(!C){body.in
     h+=`<div class="gate ${g.id}${on?' on':''}" style="--gc:${gc}">${pImg(g.img)}<div class="gt"><small>${on?'Gate open':'Next gate'}</small><h3>${esc(g.name)}</h3><p>${esc(g.line)}</p>${on?`<div class="gb"><i style="--p:${Math.round(100*(fl!=null?fl/g.floors:done/tot))}%"></i></div><div class="gd">${fl!=null?`Floor ${fl} of ${g.floors} · `:`Day ${done} of ${tot} · `}ends ${esc(fmtDM(g.to))}</div>`:`<div class="gd">Opens ${esc(fmtDM(g.from))} · ${pWhen(pDays(t,g.from))}</div>`}
       ${g.floors?`<div class="tower" aria-label="${fl||0} of ${g.floors} floors">${Array.from({length:g.floors},(_,j)=>`<i class="${j<(fl||0)?'on':j===(fl||0)&&on?'cur':''}"></i>`).join('')}</div>`:''}</div></div>`}
   // STATUS
-  const keys=Object.keys(Sh.stats||{}),sv=keys.map(k=>+((st.stats||{})[k])||10),pow=sv.reduce((a,b)=>a+b,0),mx=Math.max(30,...sv);
+  const keys=Object.keys(Sh.stats||{}),se=keys.map(k=>+((st.stats||{})[k])||10),sv=keys.map((k,j)=>rStatShown(k,se[j])),pow=Math.round(sv.reduce((a,b)=>a+b,0)*10)/10,mx=Math.max(30,...se);
   h+=`<div class="psec" id="sf-status">Status</div>`;
-  h+=shWin('Status',`<div class="stw">${radar(keys,sv,mx)}</div><div class="stg">${keys.map((k,i)=>`<div class="sv"><span>${k}</span><b>${sv[i]}</b><small>${esc(Sh.stats[k])}</small></div>`).join('')}</div>
+  h+=shWin('Status',`<div class="stw">${radar(keys,sv,mx)}</div><div class="stg">${keys.map((k,i)=>rStatCell(k,se[i],Sh.stats[k])).join('')}</div>
     <div class="spow"><div><b>${pow}</b><span>Shadow Power</span></div><div><b>${streak}</b><span>Streak${prevT?' · '+esc(prevT[1]):''}</span></div><div><b>${+st.elixirs||0}</b><span>Elixirs</span></div><div><b>${+st.chapters||0}</b><span>Chapters</span></div></div>
-    <p class="snote">Stats as of ${esc(fmtDM(st.asOf||t))}; your training chat updates them after each session.</p>`);
+    <p class="snote">Stats as of ${esc(fmtDM(st.asOf||t))}; your training chat updates them after each session. A stat you stop training rusts after its grace period and comes back twice as fast.</p>`);
   h+=shWin('Hunter Rank',`<div class="ladder">${(Sh.ranks||[]).map(x=>{const xi=HRANK.indexOf(x.r),state=xi<ri?'done':xi===ri?'cur':(x.d&&x.d<t?'missed':'');
       return `<div class="rg ${state}"><b>${x.r}</b><span>${x.d?esc(fmtDM(x.d)):'6 months'}</span></div>`}).join('')}</div>
     ${next?`<p class="rnext"><b>Rank ${esc(next.r)} on ${esc(fmtDM(next.d))}</b> · ${esc(next.pass)}${next.job?` · Job Change: <em>${esc(next.job)}</em>`:''}</p>`:''}
@@ -61,6 +68,7 @@ function renderShadow(){const C=pc();const body=$('#shadow-body');if(!C){body.in
   // BODY
   const bl=bodyLoad();
   h+=`<div class="psec" id="sf-body">Body</div>`;
+  h+=rLookHTML();
   h+=shWin('Trained this week',`${bodyMap(bl.sum)}<div class="bses">${bl.days.length?bl.days.map(d=>`<div><span>${DN[parse(d[0]).getDay()]}</span><b>${esc(d[1])}</b></div>`).join(''):'<p class="snote">No +1 session logged in the last 7 days. Each one lights up what it trained.</p>'}</div>`);
   const sk=Object.keys(S.sun||{}).filter(k=>S.sun[k]&&(S.sun[k].w||S.sun[k].waist)).sort(),ls=sk.length?S.sun[sk[sk.length-1]]:null,ps=sk.length>1?S.sun[sk[sk.length-2]]:null,g=Sh.goal||{},isSun=parse(t).getDay()===0;
   const vt=ls&&ls.waist&&ls.chest?(ls.waist/ls.chest).toFixed(2):'–',dl=(a,b,u)=>a!=null&&b!=null&&a!==''&&b!==''?`<em class="${+a<=+b?'dn':'up'}">${(+a-+b>0?'+':'')+(+a-+b).toFixed(1)}${u}</em>`:'';

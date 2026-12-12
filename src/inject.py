@@ -6,8 +6,8 @@ P = REPO+'/index.html'
 subprocess.run(['git', '-C', REPO, 'show', '068c2ae:index.html'], check=True, stdout=open(REPO+'/index.html','w'))
 subprocess.run(['git', '-C', REPO, 'show', '068c2ae:sw.js'], check=True, stdout=open(REPO+'/sw.js','w'))
 s = open(P).read()
-css = open(SRC+'/panels.css').read() + '\n' + open(SRC+'/v3.css').read() + '\n' + open(SRC+'/v4.css').read()
-js = open(SRC+'/panels_v3.js').read() + '\n' + open(SRC+'/v3.js').read() + '\n' + open(SRC+'/v4mind.js').read()
+css = open(SRC+'/panels.css').read() + '\n' + open(SRC+'/v3.css').read() + '\n' + open(SRC+'/v4.css').read() + '\n' + open(SRC+'/v5.css').read()
+js = open(SRC+'/panels_v3.js').read() + '\n' + open(SRC+'/v3.js').read() + '\n' + open(SRC+'/v4mind.js').read() + '\n' + open(SRC+'/v5rust.js').read()
 
 def rep(old, new, count=1):
     global s
@@ -135,14 +135,44 @@ rep("const today=daily.length?daily[daily.length-1][1]:0,setR=()=>{if(ring){ring
 rep('<span class="tag">${LN[ix]}</span>', '<span class="tag">${LN[ix]}<i class="rx">${xpOfLv(lv,ix)} XP</i></span>')
 rep('</style>', '.rung .tag .rx{display:block;font:600 9.5px/1 var(--fd);font-style:normal;letter-spacing:.02em;opacity:.8;margin-top:4px;color:var(--ink)}\n.rung.on .tag .rx{opacity:.5}\n</style>')
 # ===== V4: Mind rank =====
-rep("pending=false;const t=todayKey();", "pending=false;MRC=null;const t=todayKey();")
+rep("pending=false;const t=todayKey();", "pending=false;MRC=null;RUST=null;const t=todayKey();")
+# ===== V5: rust (Dec 12, 2026). New versions of these live in v5rust.js; the originals stay as *0 =====
+rep("function stats(){", "function stats0(){")
+rep("function statusHTML(){", "function statusHTML0(){")
+rep("function checkLevel(tot,delay){", "function checkLevel0(tot,delay){")
+rep("function weekBase(ws,sk){", "function weekBase0(ws,sk){")
+rep("function qStatus(n,i){", "function qStatus0(n,i){")
+rep("const qRank=()=>rankOf(levelOf(baseTotals().tot).l).n;", "const qRank=()=>rust().peakL;")
+rep("const{tot,daily}=baseTotals(),lv=$('#stlv')", "const{daily}=baseTotals(),tot=Math.round(rust().rx),lv=$('#stlv')")
+rep("Every rung you ticked got you here. A missed day can break the chain, but never takes a rank or a level.", "Every rung you ticked got you here. Keep training and it stays yours; if you stop, it rusts, and it comes back twice as fast.")
+rep("""    else if(st.miss===1)b.push(['kind',"Yesterday's quest was missed. One miss barely dents a habit; two in a row is what breaks it. Clear today's three Bases to repair the chain, and then: "+c.treat]);""",
+    """    else if(st.miss===1)b.push(['kind',"Yesterday's quest was missed. One slip a week barely dents a habit; a second slip this week breaks the chain. Clear today's three Bases to repair it, and then: "+c.treat]);""")
+rep("""    else if(st.miss>=2){const x=baseTotals().tot,Lx=levelOf(x);b.push(['kind','New chain starts today. Nothing earned is lost: level '+Lx.l+', rank '+rankOf(Lx.l).n+', '+x+' XP. Just the three Bases.'])}""",
+    """    else if(st.miss>=2)b.push(['kind','New chain starts today. Lifetime XP keeps every rung you earned, and anything that rusted comes back twice as fast. Just the three Bases.']);""")
+rep("""\n  }else if(k>t)b.push(['note','Preview. Logging opens on the day.']);""",
+    """\n    {const pz=rPZone();if(pz.length){b.unshift(['pz','[ Penalty Zone ] '+rPZText(pz)]);rTone('pz','pzone')}for(const x of rSickBan())b.push(x)}\n  }else if(k>t)b.push(['note','Preview. Logging opens on the day.']);""")
+rep("L.splice(1,0,weekBase(ws,sk));", "L.splice(1,0,weekBase(ws,sk));{const w=rWeek(ws);L.splice(2,0,`Rust −${Math.round(w.rust*10)/10} · won back +${Math.round(w.rep*10)/10} · missed Bases ${Math.round(w.miss*10)/10} · sun marks ${w.sun}`)}")
+rep("""  let h=`<div class="box"><h2>Sunday check · ${fmtLong(sk)}</h2>""", """  let h=rReportHTML(monday(sk))+`<div class="box"><h2>Sunday check · ${fmtLong(sk)}</h2>""")
+rep("""    <dt>XP</dt><dd>Every rung you have ever ticked, 1 each. It only goes up.</dd>
+    <dt>Level and rank</dt><dd>XP sets your level; early levels come fast, later ones take longer. Rank goes E, D, C, B, A, S at levels 1, 10, 20, 30, 40 and 50.</dd>""",
+"""    <dt>Lifetime XP</dt><dd>Every XP you have ever earned. It never drops.</dd>
+    <dt>Rank XP</dt><dd>Lifetime XP minus rust, missed-Base costs and sun marks. It never goes below 0, and your level, XP bar and rank use it.</dd>
+    <dt>Level and rank</dt><dd>Rank XP sets your level; early levels come fast, later ones take longer. Rank goes E, D, C, B, A, S at levels 1, 10, 20, 30, 40 and 50. Below your rank’s line, a 7-day hold starts; then the rank drops one letter, at most one a week, and comes back the moment you are over the line again.</dd>
+    <dt>Rust</dt><dd>Each stat and skill fades when you stop training it, after a grace period and on the timetable research measured: strength holds 3 weeks, stamina 1, skin reacts the next night. Part of it never fades. Every XP you earn in a rusted area wins back 1 XP of what was lost, so it comes back twice as fast.</dd>
+    <dt>Missed Base</dt><dd>A Base missed without a skip, rest day, sick day or paper: 2 XP the first time in a week (it comes back with that track’s next XP), then 4, then 6, which stay lost.</dd>
+    <dt>Sun mark</dt><dd>A day without sunscreen, except sick days: 0.25 Rank XP for good.</dd>
+    <dt>Penalty Zone</dt><dd>Yesterday’s Base missed in a track: until you do today’s Base there, no Shorts or Instagram.</dd>
+    <dt>Sick day</dt><dd>Declared on the day (yesterday once, the next morning). Every clock freezes; at most 10 in a row and 14 in 8 weeks.</dd>""")
+rep("<dt>Chain</dt><dd>Days in a row with the quest cleared. One miss can be repaired the next day; two in a row starts a new chain. Levels and ranks never drop.</dd>",
+    "<dt>Chain</dt><dd>Days in a row with the quest cleared. One slip a week can be repaired the next day; a second slip that week, or two in a row, starts a new chain.</dd>")
+
 # 11. JS module before boot
 rep('mergeAdds();\n\nroute();', js + '\nmergeAdds();\n\nroute();')
 open(P, 'w').write(s)
 
 sw = open(REPO+'/sw.js').read()
 assert "'baseplus-v10'" in sw
-open(REPO+'/sw.js', 'w').write(sw.replace("'baseplus-v10'", "'baseplus-v19'"))
+open(REPO+'/sw.js', 'w').write(sw.replace("'baseplus-v10'", "'baseplus-v20'"))
 
 js_all = '\n'.join(re.findall(r'<script>(.*?)</script>', s, re.S))
 open('/tmp/app.js', 'w').write(js_all)

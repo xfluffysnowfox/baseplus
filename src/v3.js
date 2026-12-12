@@ -25,7 +25,12 @@ const SFX=(()=>{let ctx=null,out=null,idle=0;
     alarm:t=>{for(let i=0;i<2;i++){tone(392,t+i*.36,.24,{v:.04,type:'triangle'});tone(311.1,t+i*.36+.15,.22,{v:.036,type:'triangle'})}},
     rstart:t=>{tone(660,t,.24,{v:.05});tone(990,t+.12,.5,{v:.05})},
     rwarn:t=>{tone(1046.5,t,.07,{v:.022})},
-    rend:t=>{[990,784,523.3].forEach((f,i)=>tone(f,t+i*.15,.5,{v:.045}))}};
+    rend:t=>{[990,784,523.3].forEach((f,i)=>tone(f,t+i*.15,.5,{v:.045}))},
+    rust:t=>{tone(220,t,.6,{v:.028,a:.06});tone(196,t+.2,.8,{v:.024,a:.08})},
+    pzone:t=>{tone(329.6,t,.5,{v:.03,a:.05});tone(261.6,t+.24,.7,{v:.026,a:.06})},
+    hold:t=>{[392,329.6,261.6].forEach((f,i)=>tone(f,t+i*.2,.6,{v:.026,a:.05}))},
+    drop:t=>{tone(174.6,t,1.4,{v:.03,a:.12})},
+    clear:t=>{[523.3,659.3,784].forEach((f,i)=>tone(f,t+i*.12,.6,{v:.026,a:.04}))}};
   function play(n){if(!on()||!P[n])return;const c=init();if(!c)return;if(c.state==='suspended')c.resume().catch(()=>{});try{P[n](c.currentTime+.03)}catch(e){}
     clearTimeout(idle);idle=setTimeout(()=>{if(ctx&&ctx.state==='running')ctx.suspend().catch(()=>{})},5000)}
   return{play,on,set:v=>{try{localStorage.setItem('baseplus.snd',v?'1':'0')}catch(e){}}}})();
@@ -130,7 +135,7 @@ function shFight(){const t=todayKey(),i=info(t),P=planFor(t),L=i.L,hits=[];
   const C=pc(),g=((C&&C.shadow.gates)||[]).find(x=>x.from<=t&&x.to>=t);
   return{hits,done,avail:hits.length,won,perfect,pips,hp,gate:g?g.name:'Today',gid:g?g.id:'day',combo:bodyStreak()}}
 function gateHP(f){if(f.won)return f.avail?Math.round(100*f.done/f.avail):100;const b=f.hits.filter(x=>x.ix===0),bd=b.filter(x=>x.done).length;return b.length?Math.round(100*(1-bd/b.length)):100}
-function shPen(){const t=todayKey(),y=add(t,-1),Ly=logOf(y);return y>=cfg().start&&!((Ly.lv||{}).body>=1)&&!(Ly.skip||{}).body&&!(planFor(y).tracks.body.b||{}).rest&&!(((logOf(t).lv||{}).body||0)>=1)}
+function shPen(){return rPZone().some(x=>x!=='mind')}
 function shHud(){const box=$('#hero-shadow');if(!box||view!=='shadow')return;const f=shFight(),pen=shPen();let h=box.querySelector('.fhud');
   if(!h){h=document.createElement('div');h.className='fhud';h.innerHTML=`<div class="hxb hxy"><span class="hxn">YOU</span><div class="hxbar"><i class="hxc"></i><i class="hxf"></i></div></div><div class="hxm"><b class="hxt"></b><span>LEFT TODAY</span><div class="hxp"></div></div><div class="hxb hxg"><span class="hxn"></span><div class="hxbar"><i class="hxc"></i><i class="hxf"></i></div></div><div class="hxk"><b></b><span>DAY<br>COMBO</span></div>`;box.appendChild(h)}
   const hp=Math.round(f.hp*100),ghp=gateHP(f);
@@ -241,10 +246,11 @@ function sylDone(){const C=pc(),out={};if(!C||!C.mind.syllabus)return out;const 
   return out}
 let sylPick=null;
 function sylHTML(){const C=pc(),t=todayKey(),L=(C.mind.syllabus||[]).filter(s=>s.exam>=t);if(!L.length)return '<p class="snote">No syllabus loaded for the next papers.</p>';
-  const s=L.find(x=>x.id===sylPick)||L[0],dn=sylDone()[s.id]||{},nd=s.u.filter(u=>dn[u[0]]).length,nx=s.u.findIndex(u=>!dn[u[0]]);
+  const s=L.find(x=>x.id===sylPick)||L[0],dn=sylDone()[s.id]||{},nd=s.u.filter(u=>dn[u[0]]).length,nx=s.u.findIndex(u=>!dn[u[0]]),MM=rMem(),rem=s.u.filter(u=>dn[u[0]]&&MM[s.id+'|'+u[0]]&&MM[s.id+'|'+u[0]].st==='fresh').length;
   return `<div class="sylc">${L.map(x=>`<button class="sch${x.id===s.id?' on':''}" data-syl="${esc(x.id)}">${esc(x.n)} · ${esc(fmtDM(x.exam))}</button>`).join('')}</div>
-   <div class="syl"><div class="sylh"><b>${nd} of ${s.u.length}</b><span>covered · paper ${pWhen(pDays(t,s.exam))}</span></div>
-   ${s.u.map((u,j)=>`<button class="sn${dn[u[0]]?' done':''}${j===nx?' next':''}" data-sylu="${esc(s.id)}|${esc(u[0])}" style="--o:${[0,26,40,26,0,-26,-40,-26][j%8]}px" aria-pressed="${!!dn[u[0]]}"><i>${esc(s.kind==='L'?'L'+u[0].replace('L',''):u[0])}</i><span><b>${esc(u[1])}</b><small>${dn[u[0]]?'Covered':j===nx?'Next up':'Tap when covered'}</small></span></button>`).join('')}
+   <div class="syl"><div class="sylh"><b>${nd} of ${s.u.length}</b><span>covered · ${rem} remembered · paper ${pWhen(pDays(t,s.exam))}</span></div>
+   ${s.u.map((u,j)=>{const mm=MM[s.id+'|'+u[0]],ms=dn[u[0]]&&mm?mm.st:'',lab=!dn[u[0]]?(j===nx?'Next up':'Tap when covered'):ms==='fading'?'Fading · tap after you review it':ms==='faded'?'Faded · review it, then tap':'Covered · remembered';
+     return `<button class="sn${dn[u[0]]?' done':''}${ms?' '+ms:''}${j===nx?' next':''}" data-sylu="${esc(s.id)}|${esc(u[0])}" style="--o:${[0,26,40,26,0,-26,-40,-26][j%8]}px" aria-pressed="${!!dn[u[0]]}"><i>${esc(s.kind==='L'?'L'+u[0].replace('L',''):u[0])}</i><span><b>${esc(u[1])}</b><small>${lab}</small></span></button>`}).join('')}
    <div class="sn exam"><i>✦</i><span><b>${esc(s.n)} paper</b><small>${esc(fmtLong(s.exam))}</small></span></div></div>`}
 function heatHTML(){const t=todayKey(),end=add(monday(t),6),W=12,start=add(monday(t),-(W-1)*7);let cells='';
   for(let w=0;w<W;w++)for(let d=0;d<7;d++){const k=add(start,w*7+d);if(k>t||k<cfg().start){cells+=`<i class="e" style="grid-column:${w+1};grid-row:${d+1}"></i>`;continue}
@@ -283,7 +289,9 @@ $('#v-mind').addEventListener('click',e=>{const w=e.target.closest('[data-wr]');
   const ns=e.target.closest('[data-wrn]');if(ns){wrSaveNote(ns);return}
   const ne=e.target.closest('[data-wrne]');if(ne){wrEdit=ne.dataset.wrne;render();setTimeout(()=>{const i=document.querySelector(`[data-wrn-in="${CSS.escape(wrEdit)}"]`);if(i)i.focus({preventScroll:true})},60);return}
   const c=e.target.closest('[data-syl]');if(c){sylPick=c.dataset.syl;const x=$('#msyl');if(x)x.innerHTML=sylHTML();SFX.play('hit');return}
-  const u=e.target.closest('[data-sylu]');if(u){const[sid,un]=u.dataset.sylu.split('|'),ps=pst();ps.syl=ps.syl||{};ps.syl[sid]=ps.syl[sid]||{};const was=!!(sylDone()[sid]||{})[un];ps.syl[sid][un]=!was;put('panels/state',ps);sylPick=sid;const x=$('#msyl');if(x)x.innerHTML=sylHTML();SFX.play(was?'hit':'base')}});
+  const u=e.target.closest('[data-sylu]');if(u){const[sid,un]=u.dataset.sylu.split('|'),id=sid+'|'+un,was=!!(sylDone()[sid]||{})[un],mm=rMem()[id];sylPick=sid;
+    if(was&&mm&&mm.st!=='fresh'){setLog(todayKey(),L=>{L.rv=L.rv||{};L.rv[id]=1},false);RUST=null;MRC=null;const x=$('#msyl');if(x)x.innerHTML=sylHTML();SFX.play('clear');toast('Review logged · <b>'+esc(un)+'</b> remembered again');return}
+    const ps=pst();ps.syl=ps.syl||{};ps.syl[sid]=ps.syl[sid]||{};ps.syl[sid][un]=was?false:todayKey();put('panels/state',ps);RUST=null;MRC=null;const x=$('#msyl');if(x)x.innerHTML=sylHTML();SFX.play(was?'hit':'base')}});
 function wrSaveNote(b){const[id,d]=b.dataset.wrn.split('|'),i=document.querySelector(`[data-wrn-in="${CSS.escape(id)}"]`),v=((i&&i.value)||'').replace(/\s+/g,' ').trim().slice(0,240);wrEdit=null;
   setLog(d,L=>{if(v){L.wrn=L.wrn||{};L.wrn[id]=v}else if(L.wrn){delete L.wrn[id];if(!Object.keys(L.wrn).length)delete L.wrn}});SFX.play('sys');if(v)toast('Saved. The Saturday research reads it.')}
 $('#v-mind').addEventListener('keydown',e=>{const i=e.target.closest&&e.target.closest('[data-wrn-in]');if(i&&e.key==='Enter'){e.preventDefault();const b=i.parentNode.querySelector('[data-wrn]');if(b)wrSaveNote(b)}});

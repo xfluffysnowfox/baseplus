@@ -1,15 +1,15 @@
-function pgUnlock(letter){const C=qc();if(!C||!C.rules)return '';const R=C.rules,cur=rankOf(levelOf(baseTotals().tot).l).n,o=[];
+function pgUnlock(letter){const C=qc();if(!C||!C.rules)return '';const R=C.rules,cur=rust().peakL,o=[];
   const at=(tab,rk)=>{let v=1;for(const k in tab||{})if(QR.indexOf(k)<=QR.indexOf(rk))v=Math.max(v,tab[k]);return v};
   const ord=n=>n+(n===2?'nd':n===3?'rd':'th');
   const cs=at(R.charSlots,letter),ls=at(R.lineSlots,letter);if(cs>at(R.charSlots,cur))o.push('a '+ord(cs)+' character slot');if(ls>at(R.lineSlots,cur))o.push('a '+ord(ls)+' quest line slot');
   return o.length?'opens '+o.join(' and '):''}
 function renderProgress(){
-  const st=stats(),c=cfg(),t=todayKey(),{tot,daily,by}=baseTotals(),L=levelOf(tot),r=rankOf(L.l),into=tot-L.at,need=L.next-L.at,fr=need?Math.min(1,into/need):0,nx=r.next;
+  const st=stats(),c=cfg(),t=todayKey(),{daily,by}=baseTotals(),X=rust(),tot=Math.round(X.rx),L=levelOf(tot),rq=RANKS[X.rank],r={i:X.rank,n:rq[0],c:rq[2],next:RANKS[X.rank+1]||null},into=tot-L.at,need=L.next-L.at,fr=need?Math.min(1,into/need):0,nx=r.next;
   const C2=2*Math.PI*84,un=nx?pgUnlock(nx[0]):'';
   let h=`<section class="pgh" style="--rk:${r.c}"><div class="pgk"><span>Progress</span><span>Day ${st.day} of the build</span></div>
     <div class="pgem"><svg viewBox="0 0 200 200" aria-hidden="true"><circle cx="100" cy="100" r="84" class="tr"/>${Array.from({length:need>0&&need<=24?need:0},(_,j)=>{const a=-Math.PI/2+j*2*Math.PI/need;return `<line x1="${(100+76*Math.cos(a)).toFixed(1)}" y1="${(100+76*Math.sin(a)).toFixed(1)}" x2="${(100+70*Math.cos(a)).toFixed(1)}" y2="${(100+70*Math.sin(a)).toFixed(1)}" class="tk${j<into?' on':''}"/>`}).join('')}<circle cx="100" cy="100" r="84" class="pr" style="stroke-dasharray:${C2.toFixed(1)};stroke-dashoffset:${(C2*(1-fr)).toFixed(1)}"/></svg>
       <div class="pgb"><b>${r.n}</b><span>Rank</span></div></div>
-    <div class="pgl"><b>Level ${L.l}</b><span>${into} of ${need} XP to level ${L.l+1}</span><em>${tot} XP in all</em></div></section>`;
+    <div class="pgl"><b>Level ${L.l}</b><span>${into} of ${need} Rank XP to level ${L.l+1}</span><em>${tot} Rank XP · ${Math.round(X.life)} lifetime${X.holdLeft?` · rank ${esc(r.n)} on hold, ${X.holdLeft} day${X.holdLeft===1?'':'s'} left`:''}</em></div></section>`+rProgHTML();
   // rank road
   const R=RANKS;let p=1;for(let j=0;j<R.length-1;j++)if(L.l<R[j+1][1]){p=(j+(L.l-R[j][1])/(R[j+1][1]-R[j][1]))/(R.length-1);break}
   h+=`<section class="pgs pgroad"><div class="pgt"><small>Rank road</small><b>${nx?`Rank ${nx[0]} at level ${nx[1]}`:'Top rank reached'}</b>${nx?`<span>${nx[1]-L.l} level${nx[1]-L.l===1?'':'s'} to go${un?' · '+un:''}</span>`:''}</div>

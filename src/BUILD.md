@@ -23,7 +23,10 @@ Before every release, bump the cache name in `src/inject.py` (search for `basepl
 | `v3.js`, `v3.css` | Mind panel: exams with score boxes, syllabus path, White Room (reading, challenges with outcome notes, Trait ladder) |
 | `v4mind.js`, `v4.css` | Mind rank (quests, bosses, coverage, trait levels), its link with the Hunter Rank, White Room and ladder styles |
 | `v3q.js`, `v3prog.js` | Quests screens and the Progress screen |
+| `v5rust.js`, `v5.css` | Rust and penalties (Dec 12, 2026): the rust ledger replayed from the logs (pools, lecture memory, missed-Base costs, sun marks, rank hold, Hunter licence, sick days), Rank XP, the one-slip-a-week chain, Penalty Zone, the Rust report and every rust screen. Every number comes from `rust` in the data repo's `meta/settings.json`; the rules are in the data README, "Rust and penalties" |
 
 ## Test
 
 `src/tests/` holds Playwright checks. Set `APP` and `DATA` at the top of `tests/harness.py` to your clones of this repo and of `baseplus-data`, then run a test, for example `python3 src/tests/test_lad.py`. Each prints what it expected next to what it got, plus any console errors. The tests use fixed dates, so they keep working after those dates pass.
+
+The rust tests: `test_rust_parity.py` replays 91 days through the app and through `rust_model.py` (the reference model from the Dec 12 simulation) and must report 0 mismatched days; `test_rust_rules.py` runs the rules one by one (grace, half-life, double-speed repayment, missed-Base costs, sun marks, chain, rank hold, licence, sick caps); `test_rust_ui.py` drives every rust screen on the live data. In tests, read app state through function declarations (`rust()`, `info(day).L`, `sylDone()`): top-level `const` helpers such as `$`, `logOf` and `todayKey` are not visible to `page.evaluate`.
