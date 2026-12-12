@@ -16,17 +16,20 @@ function RC(){const r=(cfg().rust)||{};return Object.assign({},RDEF,r,{pools:Obj
 const RBODYP=['STR','AGI','VIT','FLX','TEC','SEN'];
 const RNAME={STR:'Strength',AGI:'Agility',VIT:'Stamina',FLX:'Flexibility',TEC:'Technique',SEN:'Senses',course:'Lectures',code:'Code',build:'Build',talk:'Talk',focus:'Focus',wr:'White Room',skin:'Skin',face:'Face',hair:'Hair'};
 // untagged rungs: Body Base -> FLX, TEC; Look Base -> Hair; Look +1 -> Skin, Face; Look +2 -> none; study rungs -> Course.
-// Body +1/+2 and Mind +2 without tags are read from their text.
+// Body +1/+2 and every Mind level without tags are read from their text: study first, then every skill it names (XP split evenly).
 const RBODY=[[/sprint|broad jump|\bjumps?\b|plyo|parkour|vault|agility|speed|power/i,'AGI'],[/\brun\b|running|jog|cardio|\brounds?\b|skipping|rope|interval|\bwalk|cycl|swim/i,'VIT'],
   [/stretch|flexib|mobility|toe-touch|split|yoga|posture/i,'FLX'],[/box|shadow|kick|footwork|\bjab|1–2|1-2|slip|combo|punch|\bbag\b|spar/i,'TEC'],
   [/ball drop|reaction|juggl|coordination|balance/i,'SEN'],[/squat|push-up|press|deadlift|pull|\brow|bridge|lunge|plank|core|curl|\bdip|chin|hang|strength|weights?/i,'STR']];
 const RMIND=[[/codeforces|leetcode|\bcode\b|coding|program|python|c\+\+|algorithm|\bdsa\b/i,'code'],[/drone|solder|circuit|arduino|esp32|electronics|breadboard|\bpcb\b|sensor|motor/i,'build'],
   [/\btalk|speak|conversation|social|people|pitch|presentation|debate|stranger/i,'talk'],[/deep work|focus block|meditat/i,'focus']];
+// a Mind level that names a syllabus course or is plainly exam study counts as lectures, whatever else it says ("EM 6: equivalent circuit" is not Build)
+const RSTUDY=/\blectures?\b|\bL\d+\b|numericals?|formula|compre|midsem|quiz|\bpaper\b|tutorial|debrief|blank sheet|syllabus|\bexams?\b|mock/i;
+function rStudy(tx){if(RSTUDY.test(tx))return true;const C=pc();return(((C&&C.mind)||{}).syllabus||[]).some(s=>s.tag&&new RegExp('\\b'+s.tag+'\\b').test(tx))}
 function rTags(id,ix,lv){const P=RC().pools;if(lv&&Array.isArray(lv.sk)&&lv.sk.length)return lv.sk.filter(x=>P[x]);
   const tx=(lv&&lv.t)||'';
   if(id==='look')return ix===0?['hair']:ix===1?['skin','face']:[];
   if(id==='body'){if(ix===0)return['FLX','TEC'];const o=[];for(const[re,p]of RBODY)if(re.test(tx)&&!o.includes(p))o.push(p);return o.length?o:['STR']}
-  if(id==='mind'){if(ix===2)for(const[re,p]of RMIND)if(re.test(tx))return[p];return['course']}
+  if(id==='mind'){if(rStudy(tx))return['course'];const o=[];for(const[re,p]of RMIND)if(re.test(tx)&&!o.includes(p))o.push(p);return o.length?o:['course']}
   return[]}
 const rIdx=k=>Math.round((parse(k)-parse(cfg().start))/864e5);
 const rKey=i=>add(cfg().start,i);

@@ -28,6 +28,8 @@ with sync_playwright() as p:
     check('Progress has the rust sections',all(x in pt for x in ['Lifetime and Rank XP','Rust by week','Unlocks stay']),[x for x in ['Lifetime and Rank XP','Rust by week','Unlocks stay'] if x not in pt])
     pg.goto(f'http://127.0.0.1:{PORT}/#sunday'); pg.wait_for_timeout(2500)
     check('the Sunday page opens with the rust report',J(pg,"/Rust report/i.test(document.body.textContent)"),'')
+    tg=J(pg,"""[['Trace one code sample from the Guide by hand',0],['Project Drone session (45 min), then coding (45 min): one Guide section typed, one CSES problem, one log line',1],['+1, plus the focus sit with 5 pages of Deep Work and the speaking card: one 2-minute talk, filmed and checked',2],['EM 6 (transformer: equivalent circuit, regulation, efficiency, OC/SC tests) to level 3',1],['EM 7-13: DC motor numericals',2],['EMT L2 (Biot-Savart, Ampere) finished, DEBRIEF sent',2]].map(([t,i])=>rTags('mind',i,{t}).join('+'))""")
+    check('untagged Mind levels go to the skill they name, study to lectures',tg==['code','code+build','talk+focus','course','course','course'],tg)
     xr=J(pg,"pst().xrank||null"); pg.wait_for_timeout(3500)
     saved=json.loads(repo.files['panels/state.json']).get('xrank')
     check('the best rank reached is saved once for the planner (panels/state.json xrank)',xr=={'r':'E','at':'2026-12-12'} and saved==xr,[xr,saved])
