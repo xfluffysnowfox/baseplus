@@ -61,6 +61,10 @@ POOLS = {
 }
 SUN_MARK = 0.25
 
+# pay back a third (added Dec 12 after the Build): after a gap a session resets the timer only as far as it covers
+# PAY_F x the XP the plan offered that pool on the missed days (at least PAY_S XP per grace period of missed days)
+PAY_F, PAY_S, PAY_SKIP = 1/3, 1.5, {'course', 'skin', 'face', 'hair'}
+
 class Pool:
     def __init__(self, name):
         self.name = name
@@ -74,11 +78,12 @@ class Pool:
         self.B_ref = 0.0        # best recent built value (cap for debt)
         self.repaid_today = 0.0
         self.rust_today = 0.0
+        self.miss = 0.0         # XP the plan offered on days missed since the timer last fully reset
 
     def built(self, day):
         return sum(x for d, x in self.hist if day - self.W < d <= day)
 
-    def step(self, day, xp, frozen=False, grace_override=None):
+    def step(self, day, xp, frozen=False, grace_override=None, offered=0.0):
         self.repaid_today = 0.0
         self.rust_today = 0.0
         G = grace_override if grace_override is not None else self.G
@@ -88,9 +93,20 @@ class Pool:
             rep = min(self.debt, xp)
             self.debt -= rep
             self.repaid_today = rep
-            self.last = day
-            self.stop_rust = 0.0
-            self.B_stop = None
+            cov = 1.0
+            if PAY_F > 0 and self.name not in PAY_SKIP and self.last is not None:
+                t = day - self.last
+                need = max(PAY_F * self.miss, PAY_S * max(0, t - 1) / max(1, G))
+                if need > 1e-9:
+                    cov = min(1.0, xp / need)
+                if cov < 1:
+                    self.last = day - t * (1 - cov)
+                    self.miss *= 1 - cov
+            if cov >= 1:
+                self.last = day
+                self.stop_rust = 0.0
+                self.B_stop = None
+                self.miss = 0.0
             self.B_ref = max(self.B_ref * 0.995, self.built(day))
             return
         if self.last is None:
@@ -98,6 +114,8 @@ class Pool:
         if frozen:
             self.last += 1      # clock does not run on a frozen day
             return
+        if PAY_F > 0 and self.name not in PAY_SKIP:
+            self.miss += offered
         d = day - self.last
         if d > G:
             if self.B_stop is None:
@@ -220,6 +238,12 @@ def run_day(st, day, wd, done, kind='normal', sick=False, paper=False, wr=True, 
     plan = plan_for(wd, kind, wr)
     earned = 0.0
     credit = {n: 0.0 for n in POOLS}
+    offered = {n: 0.0 for n in POOLS}
+    for tr in ('mind', 'body', 'look'):
+        for xp, tags, rest in plan[tr]:
+            if not rest:
+                for t in tags:
+                    offered[t] += max(1, xp) / len(tags)
     for tr in ('mind', 'body', 'look'):
         lv = done.get(tr, 0)
         for j, (xp, tags, rest) in enumerate(plan[tr]):
@@ -249,7 +273,7 @@ def run_day(st, day, wd, done, kind='normal', sick=False, paper=False, wr=True, 
         if n == 'course':
             g = max(3, round(st.course.median_S()))
         if rust_on:
-            p.step(day, credit[n], frozen=frozen, grace_override=g)
+            p.step(day, credit[n], frozen=frozen, grace_override=g, offered=offered[n])
         else:
             if credit[n] > 0:
                 p.hist.append((day, credit[n]))

@@ -112,4 +112,26 @@ logs={K(S0,0):{'lv':{'body':1},'dose':{'look':[0,0,0,0]}},K(S0,1):{'lv':{'look':
 out=build(S0,logs)
 r=run(out,K(S0,1)+'T09:00:00+05:30',"rPZone()")
 check('Penalty Zone lists the tracks still owed',r,['mind'])
+# 9. Pay back a third: a token session after a gap resets the timer only partly (Build: grace 10 days)
+def bplan(tag_base='build',tag_p1='build'):
+    return {'mind':{'b':{'t':'Build base','sk':[tag_base]},'p1':{'t':'Build session','xp':3,'sk':[tag_p1]}}}
+def pay_case(days_lv,plan_fn=lambda i:bplan(),rust=None):
+    plans={K(S0,i):plan_fn(i) for i in range(0,71)}
+    logs={K(S0,i):{'lv':({'mind':days_lv(i)} if days_lv(i) else {})} for i in range(0,70)}
+    out=build(S0,logs,plans=plans,rust=rust)
+    return run(out,K(S0,70)+'T09:00:00+05:30',"(()=>{const p=rust().pools.build;return{debt:p.debt,last:p.last,miss:p.miss,rows:rust().rows.length}})()")
+TOK={38,47,56,65}
+up=lambda i:2 if i<30 else 0
+r=pay_case(lambda i:up(i) or (1 if i in TOK else 0))
+check('token every 9 days after a daily-planned gap: Build still fades',r['debt'],lambda v:v>0.5)
+r0=pay_case(lambda i:up(i) or (1 if i in TOK else 0),rust={'pay':{'f':0,'s':0}})
+check('without the rule the same tokens hold Build forever',r0['debt'],0)
+r=pay_case(lambda i:up(i) or (2 if i==38 else 0))
+check('one real session after 8 missed planned days resets the timer only partly (9 -> 5.6 days)',round(r['last'],3),32.375)
+r=pay_case(lambda i:up(i) or (2 if i in (38,39,40) else 0))
+check('three real sessions pay back a third: timer fully reset on day 40',r['last'],40)
+r=pay_case(lambda i:2 if i<30 else 1)
+check('the Base every day keeps Build from fading',[r['debt'],r['last']],[0,69])
+r=pay_case(lambda i:up(i) or (1 if i in TOK else 0),plan_fn=lambda i:bplan() if (i<30 or i in TOK) else bplan('none','none'))
+check('no Build planned in the gap: the backup (1.5 XP per 10 missed days) still lets tokens fade',r['debt'],lambda v:v>0.1)
 print('\n%d of %d passed'%(sum(RES),len(RES)))

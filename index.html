@@ -1790,7 +1790,7 @@ function renderSunday(){
     <dt>Lifetime XP</dt><dd>Every XP you have ever earned. It never drops.</dd>
     <dt>Rank XP</dt><dd>Lifetime XP minus rust, missed-Base costs and sun marks. It never goes below 0, and your level, XP bar and rank use it.</dd>
     <dt>Level and rank</dt><dd>Rank XP sets your level; early levels come fast, later ones take longer. Rank goes E, D, C, B, A, S at levels 1, 10, 20, 30, 40 and 50. Below your rank’s line, a 7-day hold starts; then the rank drops one letter, at most one a week, and comes back the moment you are over the line again.</dd>
-    <dt>Rust</dt><dd>Each stat and skill fades when you stop training it, after a grace period and on the timetable research measured: strength holds 3 weeks, stamina 1, skin reacts the next night. Part of it never fades. Every XP you earn in a rusted area wins back 1 XP of what was lost, so it comes back twice as fast.</dd>
+    <dt>Rust</dt><dd>Each stat and skill fades when you stop training it, after a grace period and on the timetable research measured: strength holds 3 weeks, stamina 1, skin reacts the next night. Part of it never fades. Every XP you earn in a rusted area wins back 1 XP of what was lost, so it comes back twice as fast. After a gap, a session resets a skill's timer fully only if it makes up a third of what your tasks had for that skill on the days you missed; a token session resets it only partly.</dd>
     <dt>Missed Base</dt><dd>A Base missed without a skip, rest day, sick day or paper: 2 XP the first time in a week (it comes back with that track’s next XP), then 4, then 6, which stay lost.</dd>
     <dt>Sun mark</dt><dd>A day without sunscreen, except sick days: 0.25 Rank XP for good.</dd>
     <dt>Penalty Zone</dt><dd>Yesterday’s Base missed in a track: until you do today’s Base there, no Shorts or Instagram.</dd>
@@ -3315,8 +3315,11 @@ const RDEF={start:'2026-12-12',
   sun:.25,miss:[2,4,6],hold:7,mindHold:14,quest:21,unverified:14,pace:.85,
   sick:{spell:10,per56:14,doctor:3},
   lic:{lapsing:14,lapsed:21,drop:42,rLapsing:.92,rLapsed:.85,rDrop:.80,restore:.95,sessions:3},
-  mem:{s0:3,good:2.5,ok:1.5,lapse:.6,max:180,full:.9,zero:.7}};
-function RC(){const r=(cfg().rust)||{};return Object.assign({},RDEF,r,{pools:Object.assign({},RDEF.pools,r.pools||{}),sick:Object.assign({},RDEF.sick,r.sick||{}),lic:Object.assign({},RDEF.lic,r.lic||{}),mem:Object.assign({},RDEF.mem,r.mem||{})})}
+  mem:{s0:3,good:2.5,ok:1.5,lapse:.6,max:180,full:.9,zero:.7},
+  // pay back a third: after a gap, a session resets a skill's timer only as far as it covers f x the XP your tasks offered
+  // for that skill on the missed days (at least s XP per grace period of missed days); a smaller session resets it partly
+  pay:{f:1/3,s:1.5,skip:['course','skin','face','hair']}};
+function RC(){const r=(cfg().rust)||{};return Object.assign({},RDEF,r,{pools:Object.assign({},RDEF.pools,r.pools||{}),sick:Object.assign({},RDEF.sick,r.sick||{}),lic:Object.assign({},RDEF.lic,r.lic||{}),mem:Object.assign({},RDEF.mem,r.mem||{}),pay:Object.assign({},RDEF.pay,r.pay||{})})}
 const RBODYP=['STR','AGI','VIT','FLX','TEC','SEN'];
 const RNAME={STR:'Strength',AGI:'Agility',VIT:'Stamina',FLX:'Flexibility',TEC:'Technique',SEN:'Senses',course:'Lectures',code:'Code',build:'Build',talk:'Talk',focus:'Focus',wr:'White Room',skin:'Skin',face:'Face',hair:'Hair'};
 // untagged rungs: Body Base -> FLX, TEC; Look Base -> Hair; Look +1 -> Skin, Face; Look +2 -> none; study rungs -> Course.
@@ -3342,9 +3345,9 @@ function rPapers(){const C=pc();return new Set((((C&&C.mind)||{}).exams||[]).map
 function rExamWin(k){const C=pc(),L=((C&&C.mind)||{}).syllabus||[],E=((C&&C.mind)||{}).exams||[],w=add(k,-14);return L.some(s=>s.exam&&s.exam>=w)||E.some(x=>x.d&&x.d>=w)}
 
 /* one record per day: XP per pool and per track, and the flags the rules need */
-function rDay(k,papers,Lo){const L=Lo||logOf(k),P=planFor(k),lv=L.lv||{},sk=L.skip||{},cr={},xt={mind:0,body:0,look:0},rest={},plan={mind:0,body:0,look:0};
+function rDay(k,papers,Lo){const L=Lo||logOf(k),P=planFor(k),lv=L.lv||{},sk=L.skip||{},cr={},off={},xt={mind:0,body:0,look:0},rest={},plan={mind:0,body:0,look:0};
   for(const tr of T){const pt=P.tracks[tr.id]||{},v=Math.max(0,Math.min(3,lv[tr.id]||0));rest[tr.id]=!!((pt.b||{}).rest);
-    LV.forEach((lk,ix)=>{const r=pt[lk];if(r&&!r.rest&&!(L.rough&&ix>0))plan[tr.id]+=xpOfLv(r,ix)});
+    LV.forEach((lk,ix)=>{const r=pt[lk];if(r&&!r.rest&&!(L.rough&&ix>0)){const x=xpOfLv(r,ix),tg=rTags(tr.id,ix,r);plan[tr.id]+=x;if(r.t)for(const g of tg)off[g]=(off[g]||0)+x/tg.length}});
     xt[tr.id]=trackXP(k,tr.id,v); // the same XP the level bar has always counted
     for(let ix=0;ix<v;ix++){const r=pt[LV[ix]]||{},x=ix===0?1:(v<2?0:xpOfLv(r,ix)),tg=rTags(tr.id,ix,r);if(!x)continue;for(const g of tg)cr[g]=(cr[g]||0)+x/tg.length}}
   let wx=0;for(const y of Object.values(L.wr||{})){const x=Math.max(0,Math.min(4,+y||0));wx+=x}
@@ -3352,7 +3355,7 @@ function rDay(k,papers,Lo){const L=Lo||logOf(k),P=planFor(k),lv=L.lv||{},sk=L.sk
   const lk=P.tracks.look||{},si=rSunIdx(lk),dz=((L.dose||{}).look)||[];
   const sun=si>=0?!!dz[si]:(lv.look||0)>=1;
   const s=L.sick&&L.sick.k?L.sick.k:null;
-  return{k,i:rIdx(k),lv,sk,cr,xt,rest,plan,sun,sick:s,paper:papers.has(k),hard:(lv.body||0)>=2,earn:xt.mind+xt.body+xt.look}}
+  return{k,i:rIdx(k),lv,sk,cr,off,xt,rest,plan,sun,sick:s,paper:papers.has(k),hard:(lv.body||0)>=2,earn:xt.mind+xt.body+xt.look}}
 function rCovered(d,id){if((d.lv[id]||0)>=1||d.sk[id]||d.rest[id])return true;if(d.sick==='fever')return true;if(d.sick==='injury'&&id==='body')return true;if(d.paper&&id!=='mind')return true;return false}
 
 /* course memory: each syllabus unit, FSRS recall R = (1 + 19/81 * t/S)^-0.5 */
@@ -3377,11 +3380,17 @@ function rMem(){const E=rust().mem,t=todayKey(),o={};for(const id in E){const x=
 
 /* the replay: every day from the Base+ start to today. Days before rust.start only build history. */
 function rRun(days,opt){opt=opt||{};const c=cfg(),R=RC(),P=R.pools,si=rIdx(R.start),tI=rIdx(todayKey());
-  const pools={};for(const n in P)pools[n]={G:P[n][0],T:P[n][1],F:P[n][2],W:P[n][3],h:[],last:null,debt:0,stop:0,Bs:null,Br:0,rep:0,rust:0};
+  const pools={};for(const n in P)pools[n]={G:P[n][0],T:P[n][1],F:P[n][2],W:P[n][3],h:[],last:null,debt:0,stop:0,Bs:null,Br:0,rep:0,rust:0,miss:0};
   const built=(p,d)=>{let s=0;for(const[x,v]of p.h)if(x>d-p.W&&x<=d)s+=v;return s};
-  const step=(p,d,xp,frozen,G,Tt)=>{p.rep=0;p.rust=0;
-    if(xp>0){p.h.push([d,xp]);const r=Math.min(p.debt,xp);p.debt-=r;p.rep=r;p.last=d;p.stop=0;p.Bs=null;p.Br=Math.max(p.Br*.995,built(p,d));return}
+  const PY=R.pay;
+  const step=(p,n,d,xp,frozen,G,Tt,off)=>{p.rep=0;p.rust=0;const pay=PY.f>0&&!(PY.skip||[]).includes(n);
+    if(xp>0){p.h.push([d,xp]);const r=Math.min(p.debt,xp);p.debt-=r;p.rep=r;let cov=1;
+      if(pay&&p.last!=null){const t=d-p.last,need=Math.max(PY.f*p.miss,PY.s*Math.max(0,t-1)/Math.max(1,G));if(need>1e-9)cov=Math.min(1,xp/need);
+        if(cov<1){p.last=d-t*(1-cov);p.miss*=1-cov}}
+      if(cov>=1){p.last=d;p.stop=0;p.Bs=null;p.miss=0}
+      p.Br=Math.max(p.Br*.995,built(p,d));return}
     if(p.last==null)return;if(frozen){p.last+=1;return}
+    if(pay)p.miss+=off||0;
     const g=d-p.last;if(g>G){if(p.Bs==null)p.Bs=built(p,p.last);const tg=(1-p.F)*p.Bs*(1-Math.pow(2,-(g-G)/Tt));let a=Math.max(0,tg-p.stop);
       const cap=(1-p.F)*Math.max(p.Br,p.Bs);a=Math.min(a,Math.max(0,cap-p.debt));p.debt+=a;p.stop+=a;p.rust=a}};
   const ret=p=>p.Br>0?Math.max(p.F,1-p.debt/p.Br):1;
@@ -3401,7 +3410,7 @@ function rRun(days,opt){opt=opt||{};const c=cfg(),R=RC(),P=R.pools,si=rIdx(R.sta
       if(!act){if(xp>0){p.h.push([d.i,xp]);p.last=d.i;p.Br=Math.max(p.Br*.995,built(p,d.i))}continue}
       if(!done&&xp<=0)continue; // today: XP counts and repays now; the day's rust waits until it is over
       const fz=frz==='fever'||(frz==='injury'&&RBODYP.includes(n))||(n==='course'&&bank);
-      const G=n==='course'?gC:p.G,Tt=n==='course'?3*gC:p.T;step(p,d.i,xp,fz,G,Tt);rust+=p.rust;rep+=p.rep}
+      const G=n==='course'?gC:p.G,Tt=n==='course'?3*gC:p.T;step(p,n,d.i,xp,fz,G,Tt,(d.off||{})[n]);rust+=p.rust;rep+=p.rep}
     life+=d.earn;
     // missed-Base cost, per track and calendar week: 2 (comes back with that track's next XP), 4, 6
     for(const tr of T){const id=tr.id;if(act&&d.xt[id]>0&&bdebt[id]>0){rep+=bdebt[id];bdebt[id]=0}}
@@ -3446,7 +3455,7 @@ function rust(){if(RUST)return RUST;const c=cfg(),R=RC(),t=todayKey(),papers=rPa
 
 /* helpers for the panels */
 function rRet(n){const x=rust(),p=x.pools[n];return p?x.ret(p):1}
-function rGraceLeft(n){const x=rust(),p=x.pools[n];if(!p||p.last==null||p.debt>0)return null;const G=p.G,used=rIdx(todayKey())-p.last;return used>G-3&&used<=G?G-used+1:null}
+function rGraceLeft(n){const x=rust(),p=x.pools[n];if(!p||p.last==null||p.debt>0)return null;const G=p.G,used=rIdx(todayKey())-p.last;return used>G-3&&used<=G?Math.floor(G-used)+1:null}
 function rSlips(k){k=k||todayKey();const x=rust(),R=RC(),m=monday(k);let n=0;for(const d of x.days){if(d.k<m||d.k>=k||d.k<R.start)continue;if(T.some(tr=>!rCovered(d,tr.id)))n++}return n}
 function rSickDays(){const x=rust(),t=todayKey();return x.days.filter(d=>d.k>add(t,-56)&&(d.sick==='fever'||d.sick==='injury')).length}
 function rSickSpell(){let n=0,k=todayKey();while(k>=cfg().start&&(logOf(k).sick||{}).k==='fever'){n++;k=add(k,-1)}return n}

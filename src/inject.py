@@ -158,7 +158,7 @@ rep("""    <dt>XP</dt><dd>Every rung you have ever ticked, 1 each. It only goes 
 """    <dt>Lifetime XP</dt><dd>Every XP you have ever earned. It never drops.</dd>
     <dt>Rank XP</dt><dd>Lifetime XP minus rust, missed-Base costs and sun marks. It never goes below 0, and your level, XP bar and rank use it.</dd>
     <dt>Level and rank</dt><dd>Rank XP sets your level; early levels come fast, later ones take longer. Rank goes E, D, C, B, A, S at levels 1, 10, 20, 30, 40 and 50. Below your rank’s line, a 7-day hold starts; then the rank drops one letter, at most one a week, and comes back the moment you are over the line again.</dd>
-    <dt>Rust</dt><dd>Each stat and skill fades when you stop training it, after a grace period and on the timetable research measured: strength holds 3 weeks, stamina 1, skin reacts the next night. Part of it never fades. Every XP you earn in a rusted area wins back 1 XP of what was lost, so it comes back twice as fast.</dd>
+    <dt>Rust</dt><dd>Each stat and skill fades when you stop training it, after a grace period and on the timetable research measured: strength holds 3 weeks, stamina 1, skin reacts the next night. Part of it never fades. Every XP you earn in a rusted area wins back 1 XP of what was lost, so it comes back twice as fast. After a gap, a session resets a skill's timer fully only if it makes up a third of what your tasks had for that skill on the days you missed; a token session resets it only partly.</dd>
     <dt>Missed Base</dt><dd>A Base missed without a skip, rest day, sick day or paper: 2 XP the first time in a week (it comes back with that track’s next XP), then 4, then 6, which stay lost.</dd>
     <dt>Sun mark</dt><dd>A day without sunscreen, except sick days: 0.25 Rank XP for good.</dd>
     <dt>Penalty Zone</dt><dd>Yesterday’s Base missed in a track: until you do today’s Base there, no Shorts or Instagram.</dd>
@@ -172,7 +172,7 @@ open(P, 'w').write(s)
 
 sw = open(REPO+'/sw.js').read()
 assert "'baseplus-v10'" in sw
-open(REPO+'/sw.js', 'w').write(sw.replace("'baseplus-v10'", "'baseplus-v22'"))
+open(REPO+'/sw.js', 'w').write(sw.replace("'baseplus-v10'", "'baseplus-v23'"))
 
 js_all = '\n'.join(re.findall(r'<script>(.*?)</script>', s, re.S))
 open('/tmp/app.js', 'w').write(js_all)
