@@ -107,7 +107,8 @@ function socReveal(id,before){SOCC=null;MRC=null;const x=socCalc(),c=socChAll().
   const v=document.createElement('div');v.className='sorv'+(b>=a?' up':' dn');v.setAttribute('aria-live','polite');
   v.innerHTML=`<div class="sorw"><i class="flare"></i><small>${esc(SK.an)}</small><b>${esc(SK.n)}</b><div class="sorn"><span>${a}</span><em>→</em><span class="n">${b}</span></div>${o.st==='done'&&o.pre!=null&&o.act!=null?`<p>You expected ${o.pre}. It was ${o.act}.</p>`:''}${best?'<div class="sorb">Record updated</div>':''}<small class="tap">Tap to close</small></div>`;
   document.body.appendChild(v);const kill=()=>v.remove();v.addEventListener('click',kill);setTimeout(kill,5200)}
-function socTileRow(){const o=socD();if(!o)return'';const N=socNow(),t=todayKey();if(!N.cur&&!(logOf(t).soc&&Object.keys(logOf(t).soc).length))return'';
+function socTileRow(){const o=socD();if(!o)return'';const N=socNow(),t=todayKey(),lg=logOf(t).soc&&Object.keys(logOf(t).soc).length;
+  if(!N.cur&&!lg){const nx=N.next;return nx&&pDays(t,nx.d)<=7?`<div class="trw"><span>Assignment</span><div class="tsg"><i></i></div><small>Next · ${esc(fmtDM(nx.d))} · ${pWhen(pDays(t,nx.d))}</small></div>`:''}
   const c=N.cur;return `<div class="trw${c?' bad':''}"><span>Assignment</span><div class="tsg"><i class="${c?'':'on'}"></i></div><small>${c?esc(socDiff(c.diff))+' · '+esc((socSk()[c.sk]||{}).n||''):'Logged today'}</small></div>`}
 document.addEventListener('click',e=>{const box=e.target.closest('#v-mind');if(!box)return;
   const sj=e.target.closest('[data-socjump]');if(sj){const d=$('#mdos');if(d){d.scrollIntoView({behavior:PCALM()?'auto':'smooth',block:'start'});SFX.play('hit')}return}
