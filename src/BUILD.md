@@ -24,6 +24,7 @@ Before every release, bump the cache name in `src/inject.py` (search for `basepl
 | `v4mind.js`, `v4.css` | Mind rank (quests, bosses, coverage, trait levels), its link with the Hunter Rank, White Room and ladder styles |
 | `v3q.js`, `v3prog.js` | Quests screens and the Progress screen |
 | `v5rust.js`, `v5.css` | Rust and penalties (Dec 12, 2026): the rust ledger replayed from the logs (pools, lecture memory, missed-Base costs, sun marks, rank hold, Hunter licence, sick days), Rank XP, the one-slip-a-week chain, Penalty Zone, the Rust report and every rust screen. Every number comes from `rust` in the data repo's `meta/settings.json`; the rules are in the data README, "Rust and penalties" |
+| `v6social.js`, `v6.css` | Social skill map (Dec 15, 2026): per-skill ratings replayed from `soc` logs against `mind/social.json`, the Social Contribution grade (double weight in the OAA), the Social requirement in every Mind rank, the Social assignment card, the Dossier constellation, the reveal, the Entrance/Special Exam notice and the Student Council interview. Numbers come from `social` in `meta/settings.json`; rules in the data README, "Social skill map" |
 
 ## Test
 

@@ -103,7 +103,7 @@ function mainTiles(P,i,L,c){const C=v3C(),u=v3Urg(),late=new Date().getHours()>=
   const row=(id,n)=>`<div class="trw${covered(id,t,i)?'':' bad'}"><span>${n}</span><div class="tsg">${seg(id)}</div><small>${esc(line(id))}</small></div>`;
   const mm=miss(['mind']),sm=miss(['body','look']);
   let h=`<section class="ptiles" aria-label="Today's panels">`;
-  h+=tile('tmind','#mind','Mind','Ayanokoji · INT',C.mind&&C.mind.top+'.webp',row('mind','Study'),mm,'Mind, '+line('mind'));
+  h+=tile('tmind','#mind','Mind','Ayanokoji · INT',C.mind&&C.mind.top+'.webp',row('mind','Study')+socTileRow(),mm,'Mind, '+line('mind'));
   h+=tile('tshadow','#shadow','Shadow','Cid · STR · CHA',C.shadow&&C.shadow.top+'.webp',row('body','Body')+row('look','Look'),sm,'Shadow, Body '+line('body')+', Look '+line('look'));
   if(qOn()&&qc())h+=mainQuestTile();
   h+='</section>';
@@ -231,10 +231,9 @@ function grade(x){x=Math.max(0,Math.min(100,Math.round(x)));const L=x>=81?'A':x>
 function oaa(){const t=todayKey(),days=Array.from({length:14},(_,j)=>add(t,-j)).filter(d=>d>=cfg().start),n=Math.max(1,days.length);
   const avg=id=>days.reduce((a,d)=>a+Math.min(3,(logOf(d).lv||{})[id]||0),0)/n;let fm=0;for(const d of days)for(const r of((S.runs||{})[d]||{}).runs||[])if(r.t==='mind')fm+=+r.min||0;
   const st=shS(),sv=Object.entries(st.stats||{}).map(([k,v])=>rStatShown(k,+v)).filter(x=>x>0),sa=sv.length?sv.reduce((a,b)=>a+b,0)/sv.length:10;
-  const q=qs(),C=qc();let passed=0,boss=0,soc=0;if(C)for(const L of C.lines)L.levels.forEach((lv,i)=>{if(qV(L.n,i).ok){passed++;if(lv.id==='Boss')boss++;if(['lelouch','alastor'].includes(L.owner))soc++}});
-  const ac=avg('mind')/3*85+Math.min(15,fm/60*2),ph=avg('body')/3*70+Math.max(0,Math.min(30,(sa-10)*1.5)),ad=rAdapt(),so=avg('look')/3*70+Math.min(30,soc*6);
+    const ac=avg('mind')/3*85+Math.min(15,fm/60*2),ph=avg('body')/3*70+Math.max(0,Math.min(30,(sa-10)*1.5)),ad=rAdapt(),so=socialGrade(),sw=SOC().weight;
   const rows=[['Academic Ability',ac],['Physical Ability',ph],['Adaptability',ad],['Social Contribution',so]].map(r=>[r[0],Math.max(0,Math.min(100,Math.round(r[1])))]);
-  return{rows,ov:Math.round(rows.reduce((a,r)=>a+r[1],0)/4)}}
+  return{rows,ov:Math.round((rows[0][1]+rows[1][1]+rows[2][1]+sw*rows[3][1])/(3+sw))}}
 function sylDone(){const C=pc(),out={};if(!C||!C.mind.syllabus)return out;const t=todayKey();
   for(const s of C.mind.syllabus)out[s.id]={};
   for(let d=cfg().start;d<=t;d=add(d,1)){const v=((logOf(d).lv||{}).mind)||0;if(!v)continue;const pt=planFor(d).tracks.mind||{};

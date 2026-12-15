@@ -15,17 +15,18 @@ function renderMind(){const C=pc();const body=$('#mind-body');if(!C){body.innerH
   let chip=hb.querySelector('.mchip');if(!chip){chip=document.createElement('div');chip.className='mchip';hb.appendChild(chip)}
   chip.hidden=!ex;chip.innerHTML=ex?`<small>Next paper</small><b>${esc(ex.n)}</b><span>${pWhen(pDays(t,ex.d))}</span>`:'';
   let h=`<div class="oaa"><div class="ph">${pImg(M2.photo)}<b>${grade(O.ov)}</b></div><div class="ot"><div class="k">OAA · Advanced Nurturing High School</div>
-    <div class="on"><span>Overall ability</span><b>${grade(O.ov)}</b><em>${O.ov}</em></div>${O.rows.map(r=>`<div class="or"><span>${r[0]}</span><i><u style="--p:${Math.max(3,r[1])}%"></u></i><b>${grade(r[1])}</b><em>${r[1]}</em></div>`).join('')}</div></div>`+mrkHTML();
+    <div class="on"><span>Overall ability</span><b>${grade(O.ov)}</b><em>${O.ov}</em></div>${O.rows.map((r,j)=>`<div class="or${j===3?' soc':''}"${j===3?' data-socjump role="button" tabindex="0" aria-label="Social Contribution: open the Dossier"':''}><span>${r[0]}</span><i><u style="--p:${Math.max(3,r[1])}%"></u></i><b>${grade(r[1])}</b><em>${r[1]}</em></div>`).join('')}</div></div>`+mrkHTML();
   {const pz=rPZone().filter(x=>x==='mind');if(pz.length){h+=`<div class="sys pen" role="alert"><div class="syh">[ Warning ] Penalty Zone</div><p>${esc(rPZText(pz))}</p></div>`;rTone('pzm','pzone')}}
   h+=rSkillHTML();
-  h+=`<div class="psec" id="mf-today">Today</div>`+pTracks(['mind'])+focusHTML();
+  h+=`<div class="psec" id="mf-today">Today</div>`+pTracks(['mind'])+socAssignHTML()+focusHTML();
   h+=`<div class="psec" id="mf-exams">Exam board</div>`+examHTML();
   h+=`<div class="psec" id="mf-syl">Syllabus</div><div id="msyl">${sylHTML()}</div>`;
   h+=`<div class="psec">Study record · 12 weeks</div>`+heatHTML();
-  h+=wrHTML();
+  {const w=wrHTML(),k='</h3></div>',p=w.indexOf(k)+k.length;h+=w.slice(0,p)+dosHTML()+w.slice(p)}
   body.innerHTML=h;pHydrate(body);
   const v=(logOf(t).lv||{}).mind||0;if(mPrev&&mPrev.d===t&&v>mPrev.v)SFX.play(v===1?'base':'hit');mPrev={d:t,v};
-  phudSet(`<div class="phr"><span class="mx">${ex?esc(ex.n)+' paper · '+pWhen(pDays(t,ex.d)):'No papers scheduled'}</span><span class="mr">${[0,1,2].map(j=>`<i class="${v>j?'on':''}"></i>`).join('')}</span></div>`+jumpTabs([['mf-today','Today'],['mf-exams','Exams'],['mf-syl','Syllabus'],['mwr','White Room']]));
+  phudSet(`<div class="phr"><span class="mx">${ex?esc(ex.n)+' paper · '+pWhen(pDays(t,ex.d)):'No papers scheduled'}</span><span class="mr">${[0,1,2].map(j=>`<i class="${v>j?'on':''}"></i>`).join('')}</span></div>`+jumpTabs([['mf-today','Today'],['mf-exams','Exams'],['mf-syl','Syllabus'],['mdos','Social'],['mwr','White Room']]));
+  socNotice();
   ambScroll()}
 
 /* ---- Shadow: fight, status, body, army ---- */
