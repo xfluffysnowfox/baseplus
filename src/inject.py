@@ -166,13 +166,16 @@ rep("""    <dt>XP</dt><dd>Every rung you have ever ticked, 1 each. It only goes 
 rep("<dt>Chain</dt><dd>Days in a row with the quest cleared. One miss can be repaired the next day; two in a row starts a new chain. Levels and ranks never drop.</dd>",
     "<dt>Chain</dt><dd>Days in a row with the quest cleared. One slip a week can be repaired the next day; a second slip that week, or two in a row, starts a new chain.</dd>")
 
+rep("<dt>INT, STR, CHA</dt><dd>Rungs ticked in Mind, Body and Look.</dd>",
+    "<dt>INT, STR, CHA</dt><dd>XP you keep in Mind, Body and Look, shown as kept of earned. Earned is every XP that track has ever given you. Each track's rust and missed Bases come off its own stat, and sun marks come off CHA; the lost part shows in red, and no stat goes below 0. Together they make your Rank XP.</dd>")
+
 # 11. JS module before boot
 rep('mergeAdds();\n\nroute();', js + '\nmergeAdds();\n\nroute();')
 open(P, 'w').write(s)
 
 sw = open(REPO+'/sw.js').read()
 assert "'baseplus-v10'" in sw
-open(REPO+'/sw.js', 'w').write(sw.replace("'baseplus-v10'", "'baseplus-v23'"))
+open(REPO+'/sw.js', 'w').write(sw.replace("'baseplus-v10'", "'baseplus-v24'"))
 
 js_all = '\n'.join(re.findall(r'<script>(.*?)</script>', s, re.S))
 open('/tmp/app.js', 'w').write(js_all)

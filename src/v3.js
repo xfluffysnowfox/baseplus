@@ -230,9 +230,9 @@ document.addEventListener('visibilitychange',()=>{if(!document.hidden&&RT.on&&RT
 function grade(x){x=Math.max(0,Math.min(100,Math.round(x)));const L=x>=81?'A':x>=61?'B':x>=41?'C':x>=21?'D':'E',base={A:81,B:61,C:41,D:21,E:0}[L],o=x-base;return L+(L==='E'?(o>=14?'+':o<6?'−':''):(o>=14?'+':o<6?'−':''))}
 function oaa(){const t=todayKey(),days=Array.from({length:14},(_,j)=>add(t,-j)).filter(d=>d>=cfg().start),n=Math.max(1,days.length);
   const avg=id=>days.reduce((a,d)=>a+Math.min(3,(logOf(d).lv||{})[id]||0),0)/n;let fm=0;for(const d of days)for(const r of((S.runs||{})[d]||{}).runs||[])if(r.t==='mind')fm+=+r.min||0;
-  const st=shS(),sv=Object.values(st.stats||{}).map(Number).filter(x=>x>0),sa=sv.length?sv.reduce((a,b)=>a+b,0)/sv.length:10;
+  const st=shS(),sv=Object.entries(st.stats||{}).map(([k,v])=>rStatShown(k,+v)).filter(x=>x>0),sa=sv.length?sv.reduce((a,b)=>a+b,0)/sv.length:10;
   const q=qs(),C=qc();let passed=0,boss=0,soc=0;if(C)for(const L of C.lines)L.levels.forEach((lv,i)=>{if(qV(L.n,i).ok){passed++;if(lv.id==='Boss')boss++;if(['lelouch','alastor'].includes(L.owner))soc++}});
-  const ac=avg('mind')/3*85+Math.min(15,fm/60*2),ph=avg('body')/3*70+Math.max(0,Math.min(30,(sa-10)*1.5)),ad=18+passed*7+boss*15,so=avg('look')/3*70+Math.min(30,soc*6);
+  const ac=avg('mind')/3*85+Math.min(15,fm/60*2),ph=avg('body')/3*70+Math.max(0,Math.min(30,(sa-10)*1.5)),ad=rAdapt(),so=avg('look')/3*70+Math.min(30,soc*6);
   const rows=[['Academic Ability',ac],['Physical Ability',ph],['Adaptability',ad],['Social Contribution',so]].map(r=>[r[0],Math.max(0,Math.min(100,Math.round(r[1])))]);
   return{rows,ov:Math.round(rows.reduce((a,r)=>a+r[1],0)/4)}}
 function sylDone(){const C=pc(),out={};if(!C||!C.mind.syllabus)return out;const t=todayKey();

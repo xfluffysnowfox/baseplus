@@ -59,3 +59,15 @@
 .sn.done.fading i{box-shadow:0 0 0 2px #ffb020 inset}
 .sn.done.faded i{box-shadow:0 0 0 2px #7c8597 inset;filter:grayscale(.6)}
 .pgrec.rx2{grid-template-columns:repeat(2,minmax(0,1fr))}
+/* v24: INT, STR, CHA as kept of earned, the lost part in red (scoped: .sv small and .sv em are styled elsewhere) */
+.kpt{font-variant-numeric:tabular-nums}
+.sv .kpt small,.sts .kpt small,.pgsr .kpt small{display:inline;grid-column:auto;margin:0 0 0 2px;font:600 .55em/1 var(--fd);letter-spacing:.02em;color:var(--mute)}
+.sv .kpt em.lost,.sts .kpt em.lost,.pgsr .kpt em.lost{display:inline-block;margin:0 0 0 4px;font:700 .55em/1 var(--fd);font-style:normal;color:#ff6f86;vertical-align:.2em}
+.st-stats .sv b.kpt{grid-column:2/-1;text-align:left;line-height:1.15}
+.sv.lossy{border-color:rgba(255,79,109,.35)}
+.pgsr i{display:flex}
+.pgsr i u{flex:none}
+.pgsr i s{display:block;flex:none;height:100%;background:repeating-linear-gradient(135deg,rgba(255,79,109,.85) 0 3px,rgba(255,79,109,.45) 3px 6px);text-decoration:none}
+.pgbars.wl{height:134px}
+.pgbars .lost{fill:#ff4f6d;opacity:.85}
+.pgbars .base{stroke:rgba(255,255,255,.18);stroke-width:1;vector-effect:non-scaling-stroke}

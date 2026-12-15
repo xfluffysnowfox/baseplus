@@ -15,20 +15,22 @@ function renderProgress(){
   h+=`<section class="pgs pgroad"><div class="pgt"><small>Rank road</small><b>${nx?`Rank ${nx[0]} at level ${nx[1]}`:'Top rank reached'}</b>${nx?`<span>${nx[1]-L.l} level${nx[1]-L.l===1?'':'s'} to go${un?' · '+un:''}</span>`:''}</div>
     <div class="rroad"><div class="rrl"><i style="width:${(p*100).toFixed(1)}%"></i></div>${R.map((x,j)=>`<div class="rrn${j<r.i?' done':j===r.i?' now':''}" style="left:${(j/(R.length-1)*100).toFixed(1)}%;--c:${x[2]}"><b>${x[0]}</b><span>Lv ${x[1]}</span></div>`).join('')}</div></section>`;
   // stats
-  const ks=T.map(x=>x.id),vals=ks.map(k=>by[k]),sum=Math.max(1,vals.reduce((a,b)=>a+b,0));
-  h+=`<section class="pgs pgstat"><div class="pgt"><small>Stats</small><b>Where your XP came from</b></div><div class="pgsw"><div class="pgrad">${radar(ks.map(k=>STAT[k]),vals,Math.max(3,...vals))}</div>
-    <div class="pgsb">${T.map((tr,j)=>`<div class="pgsr ${tr.id}"><span>${STAT[tr.id]}<small>${tr.n}</small></span><b>${vals[j]}</b><i><u style="width:${Math.round(100*vals[j]/sum)}%"></u></i><em>${Math.round(100*vals[j]/sum)}%</em></div>`).join('')}</div></div></section>`;
+  const ks=T.map(x=>x.id),KE=ks.map(k=>rKept(k)),vals=KE.map(o=>o.k),sum=Math.max(1,KE.reduce((a,o)=>a+o.e,0));
+  h+=`<section class="pgs pgstat"><div class="pgt"><small>Stats</small><b>Where your XP came from</b><span>Kept of earned · red is lost to rust, missed Bases and sun marks</span></div><div class="pgsw"><div class="pgrad">${radar(ks.map(k=>STAT[k]),vals,Math.max(3,...vals))}</div>
+    <div class="pgsb">${T.map((tr,j)=>`<div class="pgsr ${tr.id}"><span>${STAT[tr.id]}<small>${tr.n}</small></span>${rKeptHTML(tr.id)}<i><u style="width:${(100*KE[j].k/sum).toFixed(1)}%"></u><s style="width:${(100*KE[j].l/sum).toFixed(1)}%"></s></i><em>${Math.round(100*KE[j].e/sum)}%</em></div>`).join('')}</div></div></section>`;
   // XP per day, 28 days, stacked by track
-  const s0=add(t,-27)>c.start?add(t,-27):c.start,nd=Math.max(7,Math.round((parse(t)-parse(s0))/864e5)+1),ds=Array.from({length:nd},(_,j)=>add(s0,j)),W=336,H=96,bw=Math.min(28,Math.max(6,(W*.72)/nd)),gap=nd>1?(W-nd*bw)/(nd-1):0;let bars='';
+  const s0=add(t,-27)>c.start?add(t,-27):c.start,nd=Math.max(7,Math.round((parse(t)-parse(s0))/864e5)+1),ds=Array.from({length:nd},(_,j)=>add(s0,j)),W=336,H=96,RW={};for(const z of X.rows)RW[z.k]=z;const mxL=Math.max(0,...ds.map(k=>(RW[k]||{}).rust||0)),LH=mxL>=.05?26:0,bw=Math.min(28,Math.max(6,(W*.72)/nd)),gap=nd>1?(W-nd*bw)/(nd-1):0;let bars='';
   const DX={};for(const d of daily)DX[d[0]]=d[4]||{};const mxD=Math.max(9,...daily.slice(-nd).map(d=>d[1]));
   ds.forEach((k,j)=>{const x=j*(bw+gap),dx=DX[k]||{};let y=H;if(parse(k).getDay()===1&&j)bars+=`<line x1="${(x-gap/2).toFixed(1)}" y1="0" x2="${(x-gap/2).toFixed(1)}" y2="${H}" class="wk"/>`;
     if(k<c.start||k>t){bars+=`<rect x="${x.toFixed(1)}" y="${H-2}" width="${bw}" height="2" class="pre"/>`;return}
     let any=false;for(const tr of T){const v=dx[tr.id]||0;if(!v)continue;any=true;const hh=v/mxD*(H-4);y-=hh;bars+=`<rect x="${x.toFixed(1)}" y="${y.toFixed(1)}" width="${bw}" height="${(hh-1).toFixed(1)}" rx="1.5" class="${tr.id}"/>`}
     if(!any)bars+=`<rect x="${x.toFixed(1)}" y="${H-2}" width="${bw}" height="2" class="zero"/>`;
+    const lo=(RW[k]||{}).rust||0;if(LH&&lo>=.05)bars+=`<rect x="${x.toFixed(1)}" y="${H+1}" width="${bw}" height="${Math.max(1.5,lo/mxL*(LH-2)).toFixed(1)}" rx="1.5" class="lost"><title>${esc(fmtDM(k))}: −${Math.round(lo*10)/10} XP</title></rect>`;
     if(k===t)bars+=`<circle cx="${(x+bw/2).toFixed(1)}" cy="${Math.max(4,y-7).toFixed(1)}" r="2.6" class="now"/>`});
+  const w7=X.rows.filter(z=>z.k>add(t,-7)&&z.k<=t),l7=w7.reduce((a,z)=>a+z.rust,0),b7=w7.reduce((a,z)=>a+z.rep,0);
   const d7=daily.slice(-7).reduce((a,x)=>a+x[1],0),d14=daily.slice(-14,-7).reduce((a,x)=>a+x[1],0);
-  h+=`<section class="pgs pgxp"><div class="pgt"><small>${nd>=28?'Last 28 days':'Since day 1'}</small><b>${d7} XP this week</b><span>${daily.length>7?(d7>=d14?'Up '+(d7-d14)+' on the week before':'Down '+(d14-d7)+' on the week before'):'Each bar is one day: Mind, Body and Look stacked'}</span></div>
-    <svg class="pgbars" viewBox="0 0 ${W} ${H}" preserveAspectRatio="none" role="img" aria-label="XP per day for the last 28 days">${bars}</svg><div class="pgax"><span>${esc(fmtDM(ds[0]))}</span><span>${ds[ds.length-1]===t?'Today':esc(fmtDM(ds[ds.length-1]))}</span></div></section>`;
+  h+=`<section class="pgs pgxp"><div class="pgt"><small>${nd>=28?'Last 28 days':'Since day 1'}</small><b>+${d7} earned · −${Math.round(l7)} lost · +${Math.round(b7)} won back</b><span>${daily.length>7?(d7>=d14?'Up '+(d7-d14)+' on the week before':'Down '+(d14-d7)+' on the week before'):'Each bar is one day: Mind, Body and Look stacked'}</span></div>
+    <svg class="pgbars${LH?' wl':''}" viewBox="0 0 ${W} ${H+LH}" preserveAspectRatio="none" role="img" aria-label="XP per day for the last 28 days, with what each day lost below the line">${LH?`<line x1="0" y1="${H+.5}" x2="${W}" y2="${H+.5}" class="base"/>`:''}${bars}</svg><div class="pgax"><span>${esc(fmtDM(ds[0]))}</span><span>${ds[ds.length-1]===t?'Today':esc(fmtDM(ds[ds.length-1]))}</span></div></section>`;
   // records
   h+=`<section class="pgs pgrec"><div class="pgc${st.miss===1?' risk':''}"><small>Chain</small><b>${st.run}</b><span>${st.miss===1?'At risk: clear today to repair it':'days in a row'}</span><em>Best ${st.best} · repaired ${st.rep}</em></div>
     <div><b>${st.life}</b><span>Quests cleared</span><small>All three Bases</small></div><div><b>${st.peak}</b><span>Peak days</span><small>All nine rungs</small></div>

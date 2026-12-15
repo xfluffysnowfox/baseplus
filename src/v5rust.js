@@ -8,15 +8,19 @@ const RDEF={start:'2026-12-12',
   pools:{STR:[21,42,.35,84],AGI:[21,56,.40,84],VIT:[7,12,0,42],FLX:[5,14,.20,42],TEC:[14,60,.50,120],SEN:[14,45,.40,84],
     course:[0,0,.30,28],code:[7,30,.30,60],build:[10,45,.40,90],talk:[10,45,.40,60],focus:[7,21,.20,42],wr:[14,60,.40,90],
     skin:[0,4,0,14],face:[14,42,.35,84],hair:[7,60,0,90]},
-  sun:.25,miss:[2,4,6],hold:7,mindHold:14,quest:21,unverified:14,pace:.85,
+  sun:.25,miss:[2,4,6],
+  // Adaptability (v24): each quest line keeps its points [hold] days after he last practised it, then halves every [half] days, never below [floor]
+  adapt:{level:7,boss:15,hold:21,half:45,floor:.4},hold:7,mindHold:14,quest:21,unverified:14,pace:.85,
   sick:{spell:10,per56:14,doctor:3},
   lic:{lapsing:14,lapsed:21,drop:42,rLapsing:.92,rLapsed:.85,rDrop:.80,restore:.95,sessions:3},
   mem:{s0:3,good:2.5,ok:1.5,lapse:.6,max:180,full:.9,zero:.7},
   // pay back a third: after a gap, a session resets a skill's timer only as far as it covers f x the XP your tasks offered
   // for that skill on the missed days (at least s XP per grace period of missed days); a smaller session resets it partly
   pay:{f:1/3,s:1.5,skip:['course','skin','face','hair']}};
-function RC(){const r=(cfg().rust)||{};return Object.assign({},RDEF,r,{pools:Object.assign({},RDEF.pools,r.pools||{}),sick:Object.assign({},RDEF.sick,r.sick||{}),lic:Object.assign({},RDEF.lic,r.lic||{}),mem:Object.assign({},RDEF.mem,r.mem||{}),pay:Object.assign({},RDEF.pay,r.pay||{})})}
+function RC(){const r=(cfg().rust)||{};return Object.assign({},RDEF,r,{pools:Object.assign({},RDEF.pools,r.pools||{}),sick:Object.assign({},RDEF.sick,r.sick||{}),lic:Object.assign({},RDEF.lic,r.lic||{}),mem:Object.assign({},RDEF.mem,r.mem||{}),adapt:Object.assign({},RDEF.adapt,r.adapt||{}),pay:Object.assign({},RDEF.pay,r.pay||{})})}
 const RBODYP=['STR','AGI','VIT','FLX','TEC','SEN'];
+// which stat a pool's rust comes off: Body pools -> STR, Look pools -> CHA, the rest -> INT
+const RTRK=n=>RBODYP.includes(n)?'body':['skin','face','hair'].includes(n)?'look':'mind';
 const RNAME={STR:'Strength',AGI:'Agility',VIT:'Stamina',FLX:'Flexibility',TEC:'Technique',SEN:'Senses',course:'Lectures',code:'Code',build:'Build',talk:'Talk',focus:'Focus',wr:'White Room',skin:'Skin',face:'Face',hair:'Hair'};
 // untagged rungs: Body Base -> FLX, TEC; Look Base -> Hair; Look +1 -> Skin, Face; Look +2 -> none; study rungs -> Course.
 // Body +1/+2 and every Mind level without tags are read from their text: study first, then every skill it names (XP split evenly).
@@ -93,7 +97,7 @@ function rRun(days,opt){opt=opt||{};const c=cfg(),R=RC(),P=R.pools,si=rIdx(R.sta
   const memE=opt.mem||rMemEvents(),memIds=Object.keys(memE).filter(id=>memE[id].size);
   const courseG=k=>{const s=[];for(const id of memIds){const x=rMemAt(memE[id],k);if(x)s.push(x.S)}s.sort((a,b)=>a-b);return Math.max(3,Math.round(s.length?s[Math.floor(s.length/2)]:3))};
   let life=0,sun=0,blost=0,spell=0,frozenLog=[],rank=null,hold=0,peak=0,lastHard=null,lic='valid',drops=0,dropAt=null,lapseAt=null,refSA=1;
-  const bdebt={mind:0,body:0,look:0},wk={},rows=[],pass=opt.pass||null;
+  const bdebt={mind:0,body:0,look:0},blT={mind:0,body:0,look:0},eT={mind:0,body:0,look:0},wk={},rows=[],pass=opt.pass||null;
   for(const d of days){const done=d.i<tI||opt.full,act=d.k>=R.start;let rust=0,rep=0,missC=0,sunC=0;
     // fresh start: on rust.start every clock counts from the day before
     if(d.i===si)for(const n in pools){const p=pools[n];if(p.last!=null&&p.last<si-1)p.last=si-1}
@@ -107,11 +111,11 @@ function rRun(days,opt){opt=opt||{};const c=cfg(),R=RC(),P=R.pools,si=rIdx(R.sta
       if(!done&&xp<=0)continue; // today: XP counts and repays now; the day's rust waits until it is over
       const fz=frz==='fever'||(frz==='injury'&&RBODYP.includes(n))||(n==='course'&&bank);
       const G=n==='course'?gC:p.G,Tt=n==='course'?3*gC:p.T;step(p,n,d.i,xp,fz,G,Tt,(d.off||{})[n]);rust+=p.rust;rep+=p.rep}
-    life+=d.earn;
+    life+=d.earn;for(const id in eT)eT[id]+=d.xt[id]||0;
     // missed-Base cost, per track and calendar week: 2 (comes back with that track's next XP), 4, 6
     for(const tr of T){const id=tr.id;if(act&&d.xt[id]>0&&bdebt[id]>0){rep+=bdebt[id];bdebt[id]=0}}
     if(act&&done)for(const tr of T){const id=tr.id;if(rCovered(d,id))continue;const w=monday(d.k)+'|'+id;wk[w]=(wk[w]||0)+1;const n=wk[w],x=R.miss[n-1]||0;
-      if(!x)continue;missC+=x;if(n===1)bdebt[id]+=x;else blost+=x}
+      if(!x)continue;missC+=x;if(n===1)bdebt[id]+=x;else{blost+=x;blT[id]+=x}}
     // sun mark: a day without sunscreen, except sick days
     if(act&&done&&!d.sun&&d.sick!=='fever'){sun++;sunC=R.sun}
     const debt=Object.values(pools).reduce((a,p)=>a+p.debt,0),bd=bdebt.mind+bdebt.body+bdebt.look;
@@ -137,7 +141,10 @@ function rRun(days,opt){opt=opt||{};const c=cfg(),R=RC(),P=R.pools,si=rIdx(R.sta
       if(lic==='lapsed'&&!lapseAt)lapseAt=d.k;
       if(idle>=L.drop||rSA<L.rDrop){const n=1+Math.floor(Math.max(0,idle-L.drop)/L.drop);if(n>drops){drops=n;dropAt=d.k}}
       d.idle=idle}
-    rows.push({k:d.k,life,rx,rust:rust+missC+sunC,rep,missC,sunC,earn:d.earn,rank,hold,tgt,frz,idle:d.idle||0,lic,drops})}
+    // INT, STR, CHA: each track's earned XP and what it has lost right now (its pools' rust, its missed Bases, and for CHA the sun marks)
+    const tk={},pd={mind:0,body:0,look:0};for(const n in pools)pd[RTRK(n)]+=pools[n].debt;
+    for(const id in eT)tk[id]={e:eT[id],l:pd[id]+bdebt[id]+blT[id]+(id==='look'?sun*R.sun:0)};
+    rows.push({k:d.k,tk,life,rx,rust:rust+missC+sunC,rep,missC,sunC,earn:d.earn,rank,hold,tgt,frz,idle:d.idle||0,lic,drops})}
   return{pools,ret,rows,life,sun,blost,bdebt,rank,hold,peak,lic,drops,dropAt,lapseAt,frozenLog,wk,lastHard}}
 
 function rust(){if(RUST)return RUST;const c=cfg(),R=RC(),t=todayKey(),papers=rPapers(),days=[];
@@ -146,9 +153,19 @@ function rust(){if(RUST)return RUST;const c=cfg(),R=RC(),t=todayKey(),papers=rPa
   const rk=RANKS[x.rank==null?0:x.rank],tg=RANKS[last.tgt||0];
   x.days=days;x.mem=mem;x.rx=last.rx;x.rank=x.rank||0;x.rankL=rk[0];x.lvl=levelOf(last.rx);x.holdLeft=last.tgt<x.rank?R.hold-x.hold:0;
   x.debt=Object.values(x.pools).reduce((a,p)=>a+p.debt,0)+x.bdebt.mind+x.bdebt.body+x.bdebt.look;
-  x.gap=x.life-x.rx;x.peakL=RANKS[x.peak][0];
+  x.gap=x.life-x.rx;x.peakL=RANKS[x.peak][0];x.trk=last.tk||{mind:{e:0,l:0},body:{e:0,l:0},look:{e:0,l:0}};
   RUST=x;return x}
 
+/* INT, STR, CHA: kept of earned. Kept = earned - that track's losses, never below 0; earned = Lifetime XP in that track */
+function rKept(id){const t=rust().trk[id]||{e:0,l:0},e=Math.round(t.e),k=Math.max(0,Math.round(t.e-t.l));return{e,k,l:e-k,pre:t.e-t.l}}
+function rKeptHTML(id,big){const o=rKept(id);return `<b class="kpt">${o.k}<small> of ${o.e}</small>${o.l>0?`<em class="lost">−${o.l}</em>`:''}</b>`}
+/* Adaptability: +level per quest level passed, +boss more per Boss; each line holds its points while practised, then fades; a passed retention check brings them back */
+function qLast(n){const L=qL(n);if(!L)return null;let last=L.at||null;const up=x=>{if(x&&(!last||x>last))last=x};
+  for(const j in (L.lv||{})){const v=L.lv[j]||{};up(v.s);up(v.ok);up(v.rk);for(const p of v.pl||[])up(p.k);for(const y of v.tries||[])up(y.k)}
+  for(const e of qs().log)if(+e.l===+n&&e.at)up(e.at.slice(0,10));return last}
+function rAdaptLine(n,pts){const A=RC().adapt,last=qLast(n);if(!pts||!last)return pts;const idle=Math.round((parse(todayKey())-parse(last.slice(0,10)))/864e5);
+  return idle<=A.hold?pts:pts*Math.max(A.floor,Math.pow(.5,(idle-A.hold)/A.half))}
+function rAdapt(){const A=RC().adapt,C=qc();let s=0;if(!C)return 0;for(const L of C.lines){let p=0;L.levels.forEach((lv,i)=>{if(qV(L.n,i).ok){p+=A.level;if(lv.id==='Boss')p+=A.boss}});s+=rAdaptLine(L.n,p)}return s}
 /* helpers for the panels */
 function rRet(n){const x=rust(),p=x.pools[n];return p?x.ret(p):1}
 function rGraceLeft(n){const x=rust(),p=x.pools[n];if(!p||p.last==null||p.debt>0)return null;const G=p.G,used=rIdx(todayKey())-p.last;return used>G-3&&used<=G?Math.floor(G-used)+1:null}
@@ -212,7 +229,7 @@ function statusHTML(){
    <div class="st-rl"><span class="${st.slips?'risk':''}">${st.slips>1?`Slips this week: ${st.slips} · chain broken`:st.slips===1?'Slips this week: 1 of 1 · the next one breaks the chain':'Slips this week: 0 of 1'}</span><span>${pace.behind?`Pace: ${pace.behind} XP behind this week`:'Pace: on track this week'}</span></div></div>
   <div class="st-base"><div class="sb-ring" title="Today: rows Mind, Body, Look; columns Base, +1, +2"><svg viewBox="0 0 110 110" aria-hidden="true"><defs><linearGradient id="sbg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#5ec8ff"/><stop offset="1" stop-color="#ffd166"/></linearGradient></defs><circle cx="55" cy="55" r="46" class="sb-t"/><circle cx="55" cy="55" r="46" class="sb-p" id="sbp" stroke="url(#sbg)" stroke-dasharray="${ringDash(from<tot?Math.max(0,todayR-1):todayR)}" style="stroke-opacity:${(from<tot?todayR-1:todayR)>0?1:0}"/></svg><div class="sb-grid">${grid}</div></div>
    <div><span class="st-k">Rank XP</span><b class="sb-num" id="sbnum">${from}</b><span class="sb-sub${today?'':' zero'}">${today?'+'+today+' XP today, '+todayR+' of 9 rungs':'Lifetime '+life+' XP'}</span></div>${spark}</div>
-  <div class="st-stats">${T.map(tr=>`<div class="sv ${tr.id}"><span>${STAT[tr.id]}</span><b>${by[tr.id]}</b></div>`).join('')}</div>
+  <div class="st-stats">${T.map(tr=>`<div class="sv ${tr.id}${rKept(tr.id).l>0?' lossy':''}"><span>${STAT[tr.id]}</span>${rKeptHTML(tr.id)}</div>`).join('')}</div>
   <div class="st-q"><span class="st-qt">Daily quest</span>${T.map(tr=>{const on=(i.lv[tr.id]||0)>=1,sk=!on&&i.sk[tr.id];return `<span class="qd ${tr.id}${on||sk?' on':''}${sk?' sk':''}">${tr.n}</span>`}).join('')}<b class="st-qn"${clear?' title="Daily quest cleared"':''}>${done}/3</b></div>
   </section>`}
 /* level up, rank up, rank adjusted (the rank badge follows the hold, levels follow Rank XP) */
@@ -232,9 +249,7 @@ function weekBase(ws,sk){const X=rust(),{daily}=baseTotals(),w=daily.filter(d=>d
   return `Rank XP ${rx} (lifetime ${Math.round(X.life)}, +${w} this week) · level ${L.l}, rank ${RANKS[X.rank][0]}`}
 /* quests: a line untouched for 21 days opens with a retention check of its highest passed level */
 function qIdle(n,i){const L=qL(n),ln=qLine(n);if(!L||L.st!=='active'||!ln)return false;let hi=-1;ln.levels.forEach((_,j)=>{if(qV(n,j).ok)hi=j});if(i!==hi)return false;
-  let last=L.at||null;const up=x=>{if(x&&(!last||x>last))last=x};
-  for(const j in (L.lv||{})){const v=L.lv[j]||{};up(v.s);up(v.ok);up(v.rk);for(const p of v.pl||[])up(p.k);for(const y of v.tries||[])up(y.k)}
-  for(const e of qs().log)if(+e.l===+n&&e.at)up(e.at.slice(0,10));
+  const last=qLast(n);
   return!!last&&last<=add(todayKey(),-RC().quest)}
 function qStatus(n,i){const s=qStatus0(n,i);return s==='ok'&&qIdle(n,i)?'due':s}
 
