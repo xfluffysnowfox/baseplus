@@ -1532,6 +1532,7 @@ p.mrn{text-transform:none;letter-spacing:0;font:400 13px/1.45 inherit;color:var(
 .sorb{position:relative;padding:6px 14px;border-radius:6px;font:700 12px/1 var(--fd);letter-spacing:.2em;text-transform:uppercase;color:#000;background:#ffd166;box-shadow:0 0 20px rgba(255,209,102,.6);animation:sopop .5s 1s ease-out both}
 .sorw .tap{margin-top:10px;opacity:.6}
 @media (prefers-reduced-motion:reduce){.dst.fade circle:first-child,.dsv .dcap,.soxt b,.sorw .flare,.sorn .n,.sorb{animation:none}}
+.sowy{margin:6px 0 2px;padding:6px 9px;border-left:2px solid #7aa7ff;border-radius:0 6px 6px 0;background:rgba(122,167,255,.07);font-size:11.5px;line-height:1.45;color:#b9c7dd}
 
 .rung .tag .rx{display:block;font:600 9.5px/1 var(--fd);font-style:normal;letter-spacing:.02em;opacity:.8;margin-top:4px;color:var(--ink)}
 .rung.on .tag .rx{opacity:.5}
@@ -3736,6 +3737,7 @@ function rProgHTML(){const X=rust(),t=todayKey(),rows=X.rows.slice(-28),W=336,H=
    v27 (Dec 16): where[{from,to?,mode}] and busy[dates] (set by the planner); each challenge has mode, min and alt[] versions
    ({mode,set,t,pts,exit,diff,min}, inheriting the rest); the card shows the version that fits today, Swap shows the next.
    Logs add v (the version done) and when (his if-then moment). Paper days get no challenge and nothing counts as skipped.
+   v28 (Dec 16): bank[] + the scheduler (see socGate, socScore, socRank); dated ch[] still count, and a scheduled challenge's id is bankId~date.
    Logs: L.soc[id]={pre,fear,st:'done'|'skip'|'none',hit:[bool],act,came:'y'|'p'|'n',les}; L.socI[id]={a}|{cant:true}. ===== */
 var SOCC=null,socPick=null,socOpen=null,socArea=null;
 const SODEF={scale:15,kmax:24,kb:.1,cw:.6,skipW:.5,late:2,hold:21,half:180,floor:.5,pHalf:21,pTarget:12,mShare:.8,cap:20,weight:2,
@@ -3751,7 +3753,8 @@ function socSk(){const o=socD(),m={};if(!o)return m;
   else for(const a of o.areas)for(const s of a.skills||[])m[s.id]={id:s.id,n:s.n,a:a.id,an:a.n,ar:[a.n]};return m}
 function socAuto(){const SK=socSk();return Object.keys(SK).find(k=>SK[k].auto)||null}
 function socIdx(){const ix={},iv={};for(const k of Object.keys(S.log||{}).sort()){const L=S.log[k]||{};for(const id in L.soc||{})ix[id]={k,o:L.soc[id]};for(const id in L.socI||{})iv[id]=Object.assign({k},L.socI[id])}return{ix,iv}}
-function socChAll(){const o=socD();if(!o)return[];const vd=new Set(o.void||[]),SK=socSk();return(o.ch||[]).filter(c=>c&&c.id&&c.d&&SK[c.sk]&&!SK[c.sk].auto&&!vd.has(c.id)).sort((a,b)=>a.d<b.d?-1:a.d>b.d?1:0)}
+function socChAll(){const o=socD();if(!o)return[];const vd=new Set(o.void||[]),SK=socSk();return(o.ch||[]).concat(socSchAll()).filter(c=>c&&c.id&&c.d&&SK[c.sk]&&!SK[c.sk].auto&&!vd.has(c.id)).sort((a,b)=>a.d<b.d?-1:a.d>b.d?1:0)}
+function socBank(){const SK=socSk();return((socD()||{}).bank||[]).filter(b=>b&&b.id&&!b.retired&&SK[b.sk]&&!SK[b.sk].auto)}
 function socFade(R,idle,c){return idle<=c.hold?R:R*(c.floor+(1-c.floor)*Math.pow(.5,(idle-c.hold)/c.half))}
 /* replays every logged challenge in date order: Elo per skill, fade from the last practice, skips cost half weight */
 function socCalc(asOf){const t=asOf||todayKey();if(!asOf&&SOCC)return SOCC;const c=SOC(),SK=socSk(),{ix,iv}=socIdx(),ev=[],pend=[];
@@ -3783,7 +3786,8 @@ function socNeed(L){const g=SOC().gates[L];if(!g)return[true,''];const x=socCalc
   return[ok,`Social: ${Math.min(v,g[0])} of ${g[0]}`+(g[1]?` · every area ${g[1]}+ (${x.low?esc0(x.low.n)+' '+lo:'none yet'})`:'')]}
 function esc0(s){return String(s||'')}
 /* today's assignment: the oldest challenge still open (not logged, not past its 2-day window) */
-function socNow(){const t=todayKey(),x=socCalc(),paper=socExam(t)==='paper';const due=paper?[]:x.pend.filter(c=>c.d<=t);return{cur:due[0]||null,next:x.pend.find(c=>c.d>t)||null,late:due.length>1?due.length-1:0,paper}}
+function socNow(){const t=todayKey();socEnsure(t);const x=socCalc(),paper=socExam(t)==='paper';const due=paper?[]:x.pend.filter(c=>c.d<=t);const r=(pst().socSch||{})[t]||null;
+  return{cur:due[0]||null,next:x.pend.find(c=>c.d>t)||(t>=add(SCH().from,-7)&&socD()&&(socD().bank||[]).length?socNextGuess(t):null),late:due.length>1?due.length-1:0,paper,pick:r}}
 function socLog(id){const{ix}=socIdx();return ix[id]||null}
 function socDiff(d){d=+d||0;return d<20?'Easy':d<40?'Steady':d<60?'Stretch':d<80?'Hard':'Elite'}
 const SOMODES=[['home','Home'],['campus','Campus'],['travel','Travelling'],['event','Event']];
@@ -3798,21 +3802,95 @@ function socVars(c){return[Object.assign({},c,{i:0})].concat((c.alt||[]).map((a,
 /* versions in order of fit: his mode, then anywhere (calls, messages), then the rest; short ones first on busy and exam days */
 function socOrder(c,t){const M=socMode(t).mode,b=socBusy(t),sc=v=>(v.mode===M?0:(!v.mode||v.mode==='any')?1:3)+(b&&(+v.min||0)>10?1.5:0)+v.i*.01;
   return socVars(c).sort((a,z)=>sc(a)-sc(z)).map(v=>({v,fit:v.mode===M||!v.mode||v.mode==='any'}))}
-function socVarNow(c,t){const O=socOrder(c,t),A=(pst().socAlt||{})[c.id]||{},p=Math.min(O.length-1,Math.max(0,+A.p||0));return{O,p,cur:O[p],seenAll:O.length<2||(+A.seen||0)>=O.length-1}}
+function socVarNow(c,t){if(c.sch){const V=socVars(c)[c.sv]||socVars(c)[0],r=(pst().socSch||{})[c.d]||{},n=(r.opt||[]).length||1;return{O:[{v:V,fit:true}],p:0,cur:{v:V,fit:true},seenAll:n<2||(+r.seen||0)>=n-1,sch:{p:+r.p||0,n,r}}}
+  const O=socOrder(c,t),A=(pst().socAlt||{})[c.id]||{},p=Math.min(O.length-1,Math.max(0,+A.p||0));return{O,p,cur:O[p],seenAll:O.length<2||(+A.seen||0)>=O.length-1}}
 /* a missed challenge counts as skipped after its window; paper days add a day to the window, and one dated on a paper day is excused */
 function socDue(d,c){let n=c.late;for(let k=0;k<=n&&k<12;k++)if(socExam(add(d,k))==='paper')n++;return add(d,n)}
+/* v28 (Dec 16): the scheduler. From sched.from, challenges come from bank[] (templates with no date): the first time the app opens each day it decides
+   whether today gets one (paper days never; weekly quota, spread out; busy and eve-of-paper days take only short versions), scores every skill
+   (weakness 35%, overdue 25%, recent progress 15%, fear gap 15%, freshness 10%), sets the difficulty for a 70% expected score (stretch 50% every
+   5th pick, 85% after a skip or a long break) and picks the version that fits where he is and his time. The pick is saved in panels/state.json
+   socSch[date] = {opt:[{id,v,sk}] (3 options, different skills), p, seen, E, why, need[]} or {none:reason}; a scheduled challenge's id is bankId~date. */
+const SOSCH={from:'2026-12-23',perWeek:3,min:2,max:5,up:3,downSkips:2,target:.7,stretch:5,ease:.85,noRepeat:56,hMin:7,hMax:42,band:8,askGap:14,capEve:5,capBusy:10,capLight:30,capFree:60,back:21,
+  w:{weak:.35,due:.25,lp:.15,fear:.15,fresh:.1}};
+function SCH(){const s=SOC().sched||{};return Object.assign({},SOSCH,s,{w:Object.assign({},SOSCH.w,s.w||{})})}
+function socBankMap(){const o=socD(),B={};for(const b of((o&&o.bank)||[]))if(b&&b.id)B[b.id]=b;return B}
+function socInst(b,d,sv){return Object.assign({},b,{id:b.id+'~'+d,bid:b.id,d,sv:+sv||0,sch:true})}
+const SOIDRE=/^(.+)~(\d{4}-\d\d-\d\d)$/;
+function socSchAll(){const o=socD();if(!o)return[];const B=socBankMap(),out={},has=new Set();
+  for(const k in S.log||{}){const L=(S.log[k]||{}).soc||{};for(const id in L){const m=SOIDRE.exec(id);if(!m||!B[m[1]])continue;out[id]=socInst(B[m[1]],m[2],(L[id]||{}).v);has.add(m[2])}}
+  const P=pst().socSch||{};for(const d in P){if(has.has(d))continue;const r=P[d];if(!r||!Array.isArray(r.opt)||!r.opt.length)continue;const op=r.opt[Math.min(r.opt.length-1,+r.p||0)];if(!op||!B[op.id])continue;const c=socInst(B[op.id],d,op.v);out[c.id]=c}
+  return Object.values(out)}
+function socBusyLv(t){const o=socD();for(const b of((o&&o.busy)||[])){if(b===t)return'full';if(b&&b.d===t)return b.lvl==='light'?'light':'full'}return''}
+/* what happened to each assigned challenge: done, skip (logged or past its window), none (set aside), open, excused (paper day) */
+function socOut(c,t,ix){const l=ix[c.id];if(l)return l.o&&l.o.st==='done'?'done':l.o&&l.o.st==='skip'?'skip':'none';if(socDue(c.d,SOC())<t)return socExam(c.d)==='paper'?'excused':'skip';return'open'}
+/* the weekly target: starts at perWeek, +1 after `up` full weeks in a row (all done), -1 after a week with downSkips skips */
+function socQuota(t){const s=SCH(),{ix}=socIdx(),all=socChAll();let Q=s.perWeek,run=0;const end=monday(t);
+  for(let ws=monday(s.from);ws<end;ws=add(ws,7)){const W=all.filter(c=>c.d>=ws&&c.d<add(ws,7)&&c.d>=s.from);if(!W.length)continue;const O=W.map(c=>socOut(c,add(ws,7)>t?t:add(ws,9),ix));
+    const sk=O.filter(x=>x==='skip').length,dn=O.filter(x=>x==='done').length;
+    if(sk>=s.downSkips){Q=Math.max(s.min,Q-1);run=0}else if(dn>=Q&&dn===W.length){run++;if(run>=s.up){Q=Math.min(s.max,Q+1);run=0}}else run=0}
+  return Q}
+/* does today get one? never on a paper day; one open challenge at a time; the weekly target, spread out; a full day or the eve of a paper waits unless the week runs out */
+function socGate(t,noOpen){const s=SCH();if(t<s.from)return{ok:false,why:'before'};const ex=socExam(t);if(ex==='paper')return{ok:false,why:'paper'};
+  const all=socChAll(),{ix}=socIdx();
+  if(!noOpen&&all.some(c=>c.d<=t&&socOut(c,t,ix)==='open'&&!(c.d===t&&c.sch)))return{ok:false,why:'open'};
+  if(all.some(c=>c.d===t&&!c.sch))return{ok:false,why:'dated'};
+  const Q=socQuota(t),ws=monday(t),n=all.filter(c=>c.d>=ws&&c.d<t&&(c.sch||c.d>=s.from)).length;if(n>=Q)return{ok:false,why:'quota',Q};
+  const bl=socBusyLv(t),full=bl==='full'||ex==='eve';let R=0;for(let d=t;d<add(ws,7);d=add(d,1)){if(socExam(d)==='paper')continue;if(d!==t&&(socBusyLv(d)==='full'||socExam(d)==='eve'))continue;R++}
+  const cap=ex==='eve'?s.capEve:bl==='full'?s.capBusy:bl==='light'?s.capLight:s.capFree,need=Q-n;
+  if(need>=R)return{ok:true,why:'due',cap,Q};if(full)return{ok:false,why:'busy',Q};
+  const last=all.filter(c=>c.d<t).map(c=>c.d).sort().pop(),gap=Math.floor(7/Q);if(last&&pDays(last,t)<gap)return{ok:false,why:'spacing',Q};
+  return{ok:true,why:'spaced',cap,Q}}
+/* each skill's priority, 0..1 parts, and its target difficulty */
+function socScore(t){const s=SCH(),c=SOC(),x=socCalc(t),o=socD(),SK=socSk(),all=socChAll(),{ix}=socIdx();
+  const picks=all.filter(z=>z.sch&&z.d<t).sort((a,b)=>a.d<b.d?-1:1),last=picks.length?picks[picks.length-1]:all.filter(z=>z.d<t).sort((a,b)=>a.d<b.d?-1:1).pop(),recent=all.filter(z=>z.d<t).sort((a,b)=>a.d<b.d?-1:1).slice(-3).map(z=>z.sk);
+  const lastDone=x.ev.filter(e=>e.done).map(e=>e.d).sort().pop(),back=!lastDone||pDays(lastDone,t)>s.back&&x.ev.length>0,stretch=picks.length%s.stretch===s.stretch-1;
+  const raw={};for(const k in SK){if(SK[k].auto)continue;let r=0;for(const a of o.areas){const M=socMix(a),tot=Object.values(M).reduce((p,w)=>p+(+w||0),0),w=+M[k]||0;if(!w||!tot)continue;const A=x.areas.find(z=>z.id===a.id),g=(100-(A?A.v:0))/100;r+=w/tot*g*(x.low&&x.low.id===a.id?2:1)}raw[k]=r}
+  const mx=Math.max(1e-9,...Object.values(raw)),out={};
+  for(const k in raw){const X=x.st[k],H=X.hist.filter(e=>!e.comp),dn=H.filter(e=>e.done),h=Math.min(s.hMax,s.hMin*Math.pow(2,dn.length/4)),
+    due=X.last?1-Math.pow(2,-pDays(X.last,t)/h):1,l3=H.slice(-3),lp=l3.length?Math.max(0,Math.min(1,l3.reduce((p,e)=>p+(e.R1-e.R0),0)/l3.length/6)):.5,
+    fl=dn.filter(e=>e.o&&e.o.pre!=null&&e.o.act!=null),fear=fl.length?Math.max(0,Math.min(1,fl.reduce((p,e)=>p+(+e.o.pre-+e.o.act),0)/fl.length/40)):.5,
+    fresh=last&&last.sk===k?0:recent.includes(k)?.5:1,weak=raw[k]/mx,P=s.w.weak*weak+s.w.due*due+s.w.lp*lp+s.w.fear*fear+s.w.fresh*fresh,
+    le=H[H.length-1],eased=back||(le&&(!le.done||le.s<.4)),E=eased?s.ease:stretch?.5:s.target,D=Math.max(0,X.R-c.scale*Math.log(E/(1-E)));
+    out[k]={k,P,weak,due,lp,fear,fresh,E,D,R:X.R,idle:X.last?pDays(X.last,t):null,eased,stretch}}
+  return{sc:out,last,low:x.low}}
+/* candidates: templates not used in the last 8 weeks, versions that fit where he is and his time; asking out only in a shared setting, once per 2 weeks */
+function socRank(t,cap,M){const s=SCH(),B=socBank(),{sc,last}=socScore(t),all=socChAll(),used=new Set(all.filter(z=>z.sch&&z.d>=add(t,-s.noRepeat)&&z.d<t).map(z=>z.bid)),
+    lastSet=last?(socVars(last)[+last.sv||0]||last).set:null,askOk=(M==='campus'||M==='event')&&!all.some(z=>z.sk==='askout'&&z.d<t&&pDays(z.d,t)<s.askGap),C=[];
+  for(const b of B){const S0=sc[b.sk];if(!S0||used.has(b.id))continue;if(b.sk==='askout'&&!askOk)continue;let best=null;
+    for(const v of socVars(b)){if(!(v.mode===M||!v.mode||v.mode==='any'))continue;if((+v.min||0)>cap)continue;
+      const f=S0.P-.02*Math.abs((+v.diff||0)-S0.D)-(v.set&&v.set===lastSet?.05:0)+(v.mode===M?.02:0);if(!best||f>best.f)best={b,v,f,sk:b.sk}}
+    if(best)C.push(best)}
+  C.sort((a,z)=>z.f-a.f);const L=last&&last.sk,opt=[],sks=new Set();for(const c of C){if(c.sk===L&&C.some(z=>z.sk!==L))continue;if(sks.has(c.sk))continue;sks.add(c.sk);opt.push(c);if(opt.length===3)break}
+  const need=Object.values(sc).sort((a,z)=>z.P-a.P).slice(0,3).filter(q=>!B.some(b=>b.sk===q.k&&Math.abs((+b.diff||0)-q.D)<=s.band&&socVars(b).some(v=>v.mode===M||!v.mode||v.mode==='any'))).map(q=>({sk:q.k,D:Math.round(q.D),mode:M}));
+  return{opt,need,sc}}
+function socWhyTxt(q,low){const SK=socSk()[q.k]||{},p=[];const parts=[['weak',q.weak*SCH().w.weak],['due',q.due*SCH().w.due],['lp',q.lp*SCH().w.lp],['fear',q.fear*SCH().w.fear]].sort((a,b)=>b[1]-a[1]).slice(0,2);
+  for(const[k]of parts){if(k==='weak')p.push(low&&(SK.ar||[]).includes(low.n)?`it lifts ${low.n} (your weakest area)`:`it lifts your weaker areas`);else if(k==='due')p.push(q.idle==null?'you haven’t tried it yet':`it’s been ${q.idle} day${q.idle===1?'':'s'} since you practised it`);else if(k==='lp')p.push('you’re improving fast here');else p.push('it went better than you feared last time')}
+  return p.join(' and ')}
+function socEtxt(E){return E>=.8?'Set easier after a skip or a break':E<=.55?'Stretch day: about a 50/50 one':'Set for about a 70% chance'}
+/* pure: what today's pick would be */
+function socPickFor(t){const G=socGate(t);if(!G.ok)return{none:G.why};const M=socMode(t).mode,R=socRank(t,G.cap,M);
+  if(!R.opt.length)return{none:'nofit',need:R.need,mode:M};const q=R.sc[R.opt[0].sk];
+  return{opt:R.opt.map(c=>({id:c.b.id,v:c.v.i,sk:c.sk})),p:0,seen:0,E:Math.round(q.E*100)/100,D:Math.round(q.D),why:socWhyTxt(q,socScore(t).low),need:R.need,mode:M,at:new Date().toISOString()}}
+/* the first open of the day saves the pick so it holds all day */
+var socEnsuring=false;
+function socEnsure(t){if(socEnsuring)return;t=t||todayKey();const o=socD(),ps=pst();if(!o||!Array.isArray(o.bank)||!o.bank.length||!Object.keys(ps).length)return;if(t<SCH().from)return;
+  ps.socSch=ps.socSch||{};if(ps.socSch[t])return;socEnsuring=true;try{SOCC=null;const r=socPickFor(t);
+    for(const d in ps.socSch)if(pDays(d,t)>70)delete ps.socSch[d];ps.socSch[t]=r;put('panels/state',ps);SOCC=null;MRC=null}finally{socEnsuring=false}}
+/* a guess at the next day that gets one, for the Next line (the real pick is made that morning) */
+function socNextGuess(t){for(let k=1;k<=7;k++){const d=add(t,k),G=socGate(d,true);if(G.ok)return{d,guess:true}}return null}
 function socModeHTML(t){const M=socMode(t);return `<div class="somd" role="group" aria-label="Where you are"><small>${M.own?'You set':'Planned'}</small>${SOMODES.map(m=>`<button class="smd" data-somode="${m[0]}" aria-pressed="${M.mode===m[0]}">${m[1]}</button>`).join('')}</div>`}
 function socAssignHTML(){const o=socD();if(!o)return'';const t=todayKey(),N=socNow(),SK=socSk(),ps=pst(),pre=(ps.socPre||{}),ed=editable(t);
-  if(!N.cur){const n=N.next;return `<div class="soa idle"><div class="soh"><small>Social assignment</small>${n?`<span>Next · ${esc(fmtDM(n.d))} · ${pWhen(pDays(t,n.d))}</span>`:'<span>None set</span>'}</div>${N.paper?'<p class="sopa">Paper day. No challenge today, and nothing counts as skipped.</p>':''}${n?`<p class="sot">${esc(socVarNow(n,n.d).cur.v.t)}</p>`:'<p class="snote">The Saturday research sets next week’s challenges.</p>'}${ed?socModeHTML(t):''}${socDoneToday()}</div>`}
+  if(!N.cur){const n=N.next;return `<div class="soa idle"><div class="soh"><small>Social assignment</small>${n?`<span>Next · ${esc(fmtDM(n.d))} · ${pWhen(pDays(t,n.d))}</span>`:'<span>None set</span>'}</div>${N.paper?'<p class="sopa">Paper day. No challenge today, and nothing counts as skipped.</p>':''}${n?(n.guess?'<p class="snote">Picked that morning from your challenge bank, to fit where you are and how much time you have.</p>':`<p class="sot">${esc(socVarNow(n,n.d).cur.v.t)}</p>`):'<p class="snote">The Saturday research sets next week’s challenges.</p>'}${N.pick&&N.pick.none==='nofit'?'<p class="sopa">Nothing in your bank fits where you are today. The Saturday research adds some.</p>':''}${ed?socModeHTML(t):''}${socDoneToday()}</div>`}
   const c=N.cur,sk=SK[c.sk],VN=socVarNow(c,t),V=VN.cur.v,tr=wrTrait(c.trait),P=pre[c.id]||null,open=socOpen===c.id,lateBy=pDays(c.d,t),ex=socExam(t),M=socMode(t);
   let h=`<div class="soa" id="msoa"><div class="soh"><small>Social assignment${lateBy>0?` · from ${esc(fmtDM(c.d))}`:''}</small><span>${esc(sk.n)}</span></div>
     <div class="sob"><em class="sod">${socDiff(V.diff)} · ${Math.round(+V.diff||0)}</em>${V.set?`<em>${esc(V.set)}</em>`:''}${V.min?`<em>${Math.round(V.min)} min</em>`:''}${tr?`<em class="wtr">${esc(tr.from||'')} · ${esc(tr.t)}</em>`:''}</div>
     ${ex==='eve'?'<p class="sopa">Paper tomorrow, so this is the short version.</p>':''}${VN.cur.fit?'':`<p class="sopa">No ${esc(socModeN(M.mode))} version this time. This is the closest one.</p>`}
-    <p class="sot">${esc(V.t)}</p>${(V.pts||[]).length?`<ul class="sop">${V.pts.map(p=>`<li>${esc(p)}</li>`).join('')}</ul>`:''}
+    ${VN.sch&&VN.sch.r.why?`<p class="sowy">Picked because ${esc(VN.sch.r.why)}. ${esc(socEtxt(+VN.sch.r.E||.7))}.</p>`:''}<p class="sot">${esc(V.t)}</p>${(V.pts||[]).length?`<ul class="sop">${V.pts.map(p=>`<li>${esc(p)}</li>`).join('')}</ul>`:''}
     ${V.exit?`<p class="sox"><b>Easy exit</b>${esc(V.exit)}</p>`:''}${V.why?`<p class="sow">${esc(V.why)}</p>`:''}${(sk.ar||[]).length?`<p class="sora">Raises ${esc(sk.ar.join(' · '))}</p>`:''}`;
   if(lateBy>0){const dl=socDue(c.d,SOC());h+=`<p class="sol">${dl===t?'Last day to log it; after today it counts as skipped.':'Still open. Log it by '+esc(fmtDM(dl))+' or it counts as skipped.'}</p>`}
   if(!ed)return h+'</div>';
-  const swap=VN.O.length>1?`<div class="sosw"><span>Version ${VN.p+1} of ${VN.O.length}${V.mode&&V.mode!=='any'?' · '+esc(socModeN(V.mode)):V.mode==='any'?' · anywhere':''}</span><button class="lnk" data-soswap="${esc(c.id)}">Swap</button></div>`:'';
+  const swap=VN.sch?(VN.sch.n>1?`<div class="sosw"><span>Option ${VN.sch.p+1} of ${VN.sch.n}${V.mode&&V.mode!=='any'?' · '+esc(socModeN(V.mode)):V.mode==='any'?' · anywhere':''}</span><button class="lnk" data-soswap="${esc(c.id)}">Swap</button></div>`:''):VN.O.length>1?`<div class="sosw"><span>Version ${VN.p+1} of ${VN.O.length}${V.mode&&V.mode!=='any'?' · '+esc(socModeN(V.mode)):V.mode==='any'?' · anywhere':''}</span><button class="lnk" data-soswap="${esc(c.id)}">Swap</button></div>`:'';
   h+=socModeHTML(t)+swap;
   if(!P&&!open)h+=`<div class="sof"><small>When will you do it?</small><div class="sowh"><span>When</span><input id="so-when" maxlength="80" placeholder="I’m at dinner tonight" aria-label="When will you do it"><span>, I’ll do it.</span></div>
     <small>How uncomfortable will it be?</small><input type="range" min="0" max="100" step="5" value="50" id="so-pre" aria-label="Expected discomfort"><div class="sorl"><span>Easy</span><span>Dread</span></div>
@@ -3821,7 +3899,7 @@ function socAssignHTML(){const o=socD();if(!o)return'';const t=todayKey(),N=socN
   else{if(P)h+=`<p class="sopr">${P.when?`When ${esc(P.when)}, you’ll do it. `:''}You predicted <b>${P.pre}</b> discomfort${P.fear?` · fear: ${esc(P.fear)}`:''}</p>`;
     const sts=[['done','Done'],['skip','Skipped']];if(VN.seenAll)sts.push(['none','No chance']);
     h+=`<div class="sof" data-socur="${esc(c.id)}"><small>How did it go?</small><div class="sost">${sts.map(s=>`<button class="sch" data-sost="${s[0]}" aria-pressed="false">${s[1]}</button>`).join('')}</div>
-     ${VN.seenAll?'':'<p class="snote">Can’t do it where you are? Swap first. No chance shows up once you’ve seen every version.</p>'}
+     ${VN.seenAll?'':`<p class="snote">Can’t do it where you are? Swap first. No chance shows up once you’ve seen every ${VN.sch?'option':'version'}.</p>`}
      <div class="sodn" hidden>${(V.pts||[]).length?`<small>Which success points did you hit?</small>${V.pts.map((p,j)=>`<label class="sopc"><input type="checkbox" data-sohit="${j}"><span>${esc(p)}</span></label>`).join('')}`:''}
       <small>How uncomfortable was it really?</small><input type="range" min="0" max="100" step="5" value="${P?P.pre:50}" id="so-act" aria-label="Actual discomfort"><div class="sorl"><span>Easy</span><span>Dread</span></div>
       ${P&&P.fear?`<small>Did “${esc(P.fear)}” happen?</small><div class="soch">${[['y','Yes'],['p','Partly'],['n','No']].map(x=>`<button class="sch" data-socame="${x[0]}" aria-pressed="false">${x[1]}</button>`).join('')}</div>`:''}
@@ -3829,8 +3907,9 @@ function socAssignHTML(){const o=socD();if(!o)return'';const t=todayKey(),N=socN
      <p class="snote sonc" hidden>No chance means the situation never came up. It doesn’t count either way.</p>
      <div class="sobt"><button class="btn" data-sosave="${esc(c.id)}" disabled>Save</button></div></div>`}
   return h+socDoneToday()+'</div>'}
+function socTxt(c,o){return((socVars(c)[+(o&&o.v)||0])||c).t||''}
 function socDoneToday(){const t=todayKey(),L=logOf(t).soc||{},ids=Object.keys(L);if(!ids.length)return'';const all=socChAll();
-  return ids.map(id=>{const c=all.find(x=>x.id===id),o=L[id];if(!c)return'';return `<div class="sodt"><span>${o.st==='done'?'Logged':o.st==='skip'?'Skipped':'No chance'} · ${esc(c.t.slice(0,70))}${c.t.length>70?'…':''}</span><button class="lnk" data-soundo="${esc(id)}">Undo</button></div>`}).join('')}
+  return ids.map(id=>{const c=all.find(x=>x.id===id),o=L[id];if(!c)return'';return `<div class="sodt"><span>${o.st==='done'?'Logged':o.st==='skip'?'Skipped':'No chance'} · ${esc(socTxt(c,o).slice(0,70))}${socTxt(c,o).length>70?'…':''}</span><button class="lnk" data-soundo="${esc(id)}">Undo</button></div>`}).join('')}
 /* the Dossier: one star per skill on two rings, grouped by home area; the radar shows the areas; tap an area to light the skills that feed it */
 function dosHTML(){const o=socD();if(!o)return'';const x=socCalc(),c=SOC(),C=pc(),cx=160,cy=160,Rm=124,SK=socSk(),n=x.areas.length;
   const groups=x.areas.map(a=>Object.values(SK).filter(s=>s.a===a.id)),flat=[];groups.forEach((g,ai)=>g.forEach(s=>flat.push({s,ai})));
@@ -3860,15 +3939,15 @@ function socArHTML(id){const o=socD(),x=socCalc(),a=(o.areas||[]).find(y=>y.id==
 function socSkHTML(id){const x=socCalc(),X=x.st[id],SK=socSk()[id];if(!X||!SK)return'';const last=X.hist.slice(-5).reverse();
   return `<div class="dsk"><div class="dskh"><b>${esc(SK.n)}</b><em>${Math.round(X.v)}</em></div><small class="dskf">${esc(SK.auto?'Moves with every challenge you log':'Raises '+(SK.ar||[SK.an]).join(' · '))}</small>${SK.d?`<p class="dskd">${esc(SK.d)}</p>`:''}
     <div class="dskr"><span>Best ${Math.round(X.best)}</span><span>${X.last?(X.idle===0?'Practised today':X.idle+' day'+(X.idle===1?'':'s')+' since practice'):'Not practised yet'}</span>${X.fading?'<span class="fd">Fading</span>':''}</div>
-    ${last.length?`<ol class="dskl">${last.map(e=>`<li><span>${esc(fmtDM(e.d))}</span><span>${esc(e.ch.t)}</span><b class="${e.R1>=e.R0?'up':'dn'}">${e.R1>=e.R0?'+':''}${(Math.round((e.R1-e.R0)*10)/10)}</b></li>`).join('')}</ol>`:''}</div>`}
+    ${last.length?`<ol class="dskl">${last.map(e=>`<li><span>${esc(fmtDM(e.d))}</span><span>${esc(socTxt(e.ch,e.o))}</span><b class="${e.R1>=e.R0?'up':'dn'}">${e.R1>=e.R0?'+':''}${(Math.round((e.R1-e.R0)*10)/10)}</b></li>`).join('')}</ol>`:''}</div>`}
 /* Student Council interview: Friday to Sunday, one question about a challenge he logged as done this week */
 function socIntPick(){const t=todayKey(),dw=new Date(t+'T12:00:00').getDay();if(dw!==5&&dw!==6&&dw!==0)return null;const ws=monday(t),{ix,iv}=socIdx();
   const done=socChAll().filter(c=>{const l=ix[c.id];return l&&l.o&&l.o.st==='done'&&l.k>=ws&&l.k<=t&&!iv[c.id]});return done.length?done[done.length-1]:null}
 function socIntHTML(){const c=socIntPick();if(!c||!editable(todayKey()))return'';
-  return `<div class="soi"><div class="soih"><small>Student Council interview</small><span>${esc(fmtDM(socLog(c.id).k))}</span></div><p class="sot">You logged: ${esc(c.t)}</p><p class="soq">${esc(c.q||'What exactly did you say first, and what did they say back?')}</p>
+  return `<div class="soi"><div class="soih"><small>Student Council interview</small><span>${esc(fmtDM(socLog(c.id).k))}</span></div><p class="sot">You logged: ${esc(socTxt(c,(socLog(c.id)||{}).o))}</p><p class="soq">${esc(c.q||'What exactly did you say first, and what did they say back?')}</p>
     <textarea id="soi-a" maxlength="400" rows="3" placeholder="Answer in your own words" aria-label="Interview answer"></textarea><div class="sobt"><button class="btn" data-soint="${esc(c.id)}">Answer</button><button class="lnk" data-socant="${esc(c.id)}">I can’t answer</button></div><p class="snote">Can’t answer means the log is set aside and doesn’t count.</p></div>`}
 /* Special Exam notice: once per new set of challenges */
-function socNotice(){const o=socD();if(!o||!o.week||view!=='mind')return;const ps=pst(),key=o.week+'|'+(o.kind||'special');if(ps.socSeen===key)return;const t=todayKey(),L=socChAll().filter(c=>c.d>=o.week&&c.d>=add(t,-SOC().late));if(!L.length)return;
+function socNotice(){const o=socD();if(!o||!o.week||view!=='mind')return;const ps=pst(),key=o.week+'|'+(o.kind||'special');if(ps.socSeen===key)return;const t=todayKey(),L=socChAll().filter(c=>!c.sch&&c.d>=o.week&&c.d>=add(t,-SOC().late));if(!L.length)return;
   ps.socSeen=key;put('panels/state',ps);const SK=socSk(),ttl=o.kind==='entrance'?'ENTRANCE EXAM':'SPECIAL EXAM';try{SFX.play('alarm')}catch(e){}
   const x=document.createElement('div');x.className='sox-ov';x.setAttribute('role','dialog');x.setAttribute('aria-label',ttl);
   x.innerHTML=`<div class="soxw"><div class="soxt"><b style="--n:${ttl.length}">${ttl}</b></div>${o.focus?`<p class="soxf">${esc(o.focus)}</p>`:''}<ol>${L.map(c=>`<li><span>${esc(fmtDM(c.d))} · ${esc((SK[c.sk]||{}).n||'')}</span><b>${esc(c.t)}</b>${c.why?`<small>${esc(c.why)}</small>`:''}</li>`).join('')}</ol><button class="btn" data-soxclose>Understood</button></div>`;
@@ -3883,15 +3962,16 @@ function socReveal(id,before){SOCC=null;MRC=null;const x=socCalc(),c=socChAll().
   document.body.appendChild(v);const kill=()=>v.remove();v.addEventListener('click',kill);setTimeout(kill,5200)}
 function socTileRow(){const o=socD();if(!o)return'';const N=socNow(),t=todayKey(),lg=logOf(t).soc&&Object.keys(logOf(t).soc).length;
   if(!N.cur&&!lg){const nx=N.next;return nx&&pDays(t,nx.d)<=7?`<div class="trw"><span>Assignment</span><div class="tsg"><i></i></div><small>Next · ${esc(fmtDM(nx.d))} · ${pWhen(pDays(t,nx.d))}</small></div>`:''}
-  const c=N.cur;return `<div class="trw${c?' bad':''}"><span>Assignment</span><div class="tsg"><i class="${c?'':'on'}"></i></div><small>${c?esc(socDiff(c.diff))+' · '+esc((socSk()[c.sk]||{}).n||''):'Logged today'}</small></div>`}
+  const c=N.cur;return `<div class="trw${c?' bad':''}"><span>Assignment</span><div class="tsg"><i class="${c?'':'on'}"></i></div><small>${c?esc(socDiff(socVarNow(c,t).cur.v.diff))+' · '+esc((socSk()[c.sk]||{}).n||''):'Logged today'}</small></div>`}
 document.addEventListener('click',e=>{const box=e.target.closest('#v-mind');if(!box)return;
   const sj=e.target.closest('[data-socjump]');if(sj){const d=$('#mdos');if(d){d.scrollIntoView({behavior:PCALM()?'auto':'smooth',block:'start'});SFX.play('hit')}return}
   const f=e.target.closest('[data-sofear]');if(f){const on=f.getAttribute('aria-pressed')!=='true';f.parentNode.querySelectorAll('[data-sofear]').forEach(b=>b.setAttribute('aria-pressed','false'));f.setAttribute('aria-pressed',on?'true':'false');SFX.play('hit');return}
   const pr=e.target.closest('[data-sopre]');if(pr){const id=pr.dataset.sopre,v=+(($('#so-pre')||{}).value||50),fb=document.querySelector('[data-sofear][aria-pressed="true"]'),ps=pst();ps.socPre=ps.socPre||{};
     for(const k in ps.socPre)if(!socChAll().some(c=>c.id===k)||socLog(k))delete ps.socPre[k];
     const wh=(($('#so-when')||{}).value||'').replace(/\s+/g,' ').trim().replace(/^when\s+/i,'').replace(/[,.]?\s*i[’']?ll do it\.?$/i,'').slice(0,80);ps.socPre[id]={pre:v,fear:fb?SOFEAR[+fb.dataset.sofear]:''};if(wh)ps.socPre[id].when=wh;put('panels/state',ps);socOpen=id;SFX.play('sys');render();return}
-  const md=e.target.closest('[data-somode]');if(md){const t=todayKey(),ps=pst(),m=md.dataset.somode,M=socMode(t);if(m===M.plan)delete ps.socMode;else ps.socMode={mode:m,at:t};ps.socAlt={};put('panels/state',ps);SFX.play('hit');render();return}
-  const sw=e.target.closest('[data-soswap]');if(sw){const id=sw.dataset.soswap,ch=socChAll().find(c=>c.id===id);if(!ch)return;const ps=pst(),N=socOrder(ch,todayKey()).length,A=(ps.socAlt=ps.socAlt||{})[id]||{p:0,seen:0};
+  const md=e.target.closest('[data-somode]');if(md){const t=todayKey(),ps=pst(),m=md.dataset.somode,M=socMode(t);if(m===M.plan)delete ps.socMode;else ps.socMode={mode:m,at:t};ps.socAlt={};if(ps.socSch&&ps.socSch[t]){const L=logOf(t).soc||{},st=Object.keys(L).some(k=>k.endsWith('~'+t))||Object.keys(ps.socPre||{}).some(k=>k.endsWith('~'+t));if(!st)delete ps.socSch[t]}SOCC=null;put('panels/state',ps);SFX.play('hit');render();return}
+  const sw=e.target.closest('[data-soswap]');if(sw){const id=sw.dataset.soswap,ch=socChAll().find(c=>c.id===id);if(!ch)return;
+    if(ch.sch){const ps=pst(),r=(ps.socSch||{})[ch.d];if(!r||!r.opt||r.opt.length<2)return;r.p=((+r.p||0)+1)%r.opt.length;r.seen=Math.max(+r.seen||0,r.p);if(ps.socPre)delete ps.socPre[id];socOpen=null;put('panels/state',ps);SOCC=null;MRC=null;SFX.play('hit');render();return}const ps=pst(),N=socOrder(ch,todayKey()).length,A=(ps.socAlt=ps.socAlt||{})[id]||{p:0,seen:0};
     for(const k in ps.socAlt)if(k!==id&&(socLog(k)||!socChAll().some(c=>c.id===k)))delete ps.socAlt[k];
     const p=((+A.p||0)+1)%N;ps.socAlt[id]={p,seen:Math.max(+A.seen||0,p)};put('panels/state',ps);SFX.play('hit');render();return}
   const ar=e.target.closest('[data-soar]');if(ar){socArea=socArea===ar.dataset.soar?null:ar.dataset.soar;socPick=null;const d=$('#mdos');if(d)d.outerHTML=dosHTML();SFX.play('hit');return}

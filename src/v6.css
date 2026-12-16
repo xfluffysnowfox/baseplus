@@ -88,3 +88,4 @@
 .sorb{position:relative;padding:6px 14px;border-radius:6px;font:700 12px/1 var(--fd);letter-spacing:.2em;text-transform:uppercase;color:#000;background:#ffd166;box-shadow:0 0 20px rgba(255,209,102,.6);animation:sopop .5s 1s ease-out both}
 .sorw .tap{margin-top:10px;opacity:.6}
 @media (prefers-reduced-motion:reduce){.dst.fade circle:first-child,.dsv .dcap,.soxt b,.sorw .flare,.sorn .n,.sorb{animation:none}}
+.sowy{margin:6px 0 2px;padding:6px 9px;border-left:2px solid #7aa7ff;border-radius:0 6px 6px 0;background:rgba(122,167,255,.07);font-size:11.5px;line-height:1.45;color:#b9c7dd}
