@@ -48,7 +48,7 @@ function socCalc(asOf){const t=asOf||todayKey();if(!asOf&&SOCC)return SOCC;const
   let pts=0;for(const e of ev)if(e.done&&e.d<=t)pts+=Math.pow(.5,pDays(e.d,t)/c.pHalf);
   const practice=Math.min(100,pts/c.pTarget*100),v=Math.max(0,Math.min(100,c.mShare*mastery+(1-c.mShare)*practice));
   const fl=ev.filter(e=>e.done&&e.o&&e.o.pre!=null&&e.o.act!=null),gap=fl.length?fl.reduce((p,e)=>p+(+e.o.pre-+e.o.act),0)/fl.length:null,came=ev.filter(e=>e.done&&e.o&&e.o.came),cy=came.filter(e=>e.o.came==='y').length;
-  const out={st,areas,mean,low,mastery,capped,practice,v,ev,pend,gap,gapN:fl.length,cameN:came.length,cameY:cy,t};if(!asOf)SOCC=out;return out}
+  const lowSole=low&&areas.filter(a=>Math.round(a.v)===Math.round(low.v)).length===1?low:null;const out={st,areas,mean,low,lowSole,mastery,capped,practice,v,ev,pend,gap,gapN:fl.length,cameN:came.length,cameY:cy,t};if(!asOf)SOCC=out;return out}
 function socialGrade(){return socD()?Math.round(socCalc().v):0}
 function socNeed(L){const g=SOC().gates[L];if(!g)return[true,''];const x=socCalc(),v=Math.round(x.v),lo=x.low?Math.round(x.low.v):0,ok=v>=g[0]&&(!g[1]||lo>=g[1]);
   return[ok,`Social: ${Math.min(v,g[0])} of ${g[0]}`+(g[1]?` · every area ${g[1]}+ (${x.low?esc0(x.low.n)+' '+lo:'none yet'})`:'')]}
@@ -121,7 +121,7 @@ function socScore(t){const s=SCH(),c=SOC(),x=socCalc(t),o=socD(),SK=socSk(),all=
     fresh=last&&last.sk===k?0:recent.includes(k)?.5:1,weak=raw[k]/mx,P=s.w.weak*weak+s.w.due*due+s.w.lp*lp+s.w.fear*fear+s.w.fresh*fresh,
     le=H[H.length-1],eased=back||(le&&(!le.done||le.s<.4)),E=eased?s.ease:stretch?.5:s.target,D=Math.max(0,X.R-c.scale*Math.log(E/(1-E)));
     out[k]={k,P,weak,due,lp,fear,fresh,E,D,R:X.R,idle:X.last?pDays(X.last,t):null,eased,stretch}}
-  return{sc:out,last,low:x.low}}
+  return{sc:out,last,low:x.lowSole}}
 /* candidates: templates not used in the last 8 weeks, versions that fit where he is and his time; asking out only in a shared setting, once per 2 weeks */
 function socRank(t,cap,M){const s=SCH(),B=socBank(),{sc,last}=socScore(t),all=socChAll(),used=new Set(all.filter(z=>z.sch&&z.d>=add(t,-s.noRepeat)&&z.d<t).map(z=>z.bid)),
     lastSet=last?(socVars(last)[+last.sv||0]||last).set:null,askOk=(M==='campus'||M==='event')&&!all.some(z=>z.sk==='askout'&&z.d<t&&pDays(z.d,t)<s.askGap),C=[];
@@ -205,7 +205,7 @@ function socWhySheet(id){const t=todayKey(),c=socChAll().find(z=>z.id===id);if(!
   const E=r&&+r.E?+r.E:q?q.E:.7,dv=`${socDiff(V.diff)} · ${Math.round(+V.diff||0)}${q?`, your rating ${Math.round(q.R)}`:''}.`;
   let h=`<p class="shp">${VN.sch?(E>=.8?`Set easier after a skip or a break, for about an <b>${Math.round(E*100)}% chance</b> of going well.`:E<=.55?'Stretch day: about a <b>50/50 chance</b> of going well. Going through with it counts, whatever happens.':`Set for about a <b>${Math.round(E*100)}% chance</b> of going well.`):'Set by the Saturday research for this week.'} ${esc(dv)}</p>`;
   if(VN.sch&&q){const H=((socCalc().st[c.sk]||{}).hist||[]).filter(e=>!e.comp),fl=H.filter(e=>e.done&&e.o&&e.o.pre!=null&&e.o.act!=null);
-    const R=[['weak','Lifts your weakest area',low&&(sk.ar||[]).includes(low.n)?`${low.n} is your lowest area`:'Feeds your weaker areas'],
+    const R=[['weak',low&&(sk.ar||[]).includes(low.n)?'Lifts your weakest area':'Lifts your weaker areas',low&&(sk.ar||[]).includes(low.n)?`${low.n} is your lowest area`:'Your areas are level, so it builds them evenly'],
       ['due','Overdue',q.idle==null?'Never tried':`${q.idle} day${q.idle===1?'':'s'} since you practised it`],
       ['lp','Room to grow',H.length?(q.lp>=.5?'Your rating is rising here':'Your rating is rising slowly'):'No results yet'],
       ['fear','Fear gap',fl.length?(q.fear>.5?'It felt easier than you feared':'About as hard as you expected'):'Log a few first'],
@@ -229,7 +229,7 @@ function socIdleHTML(N,t,ed){const n=N.next,r=N.pick,SK=socSk(),nt=socNoneTxt(r,
 function socAssignHTML(){const o=socD();if(!o)return'';const t=todayKey(),N=socNow(),SK=socSk(),ps=pst(),pre=(ps.socPre||{}),ed=editable(t);
   if(!N.cur)return socIdleHTML(N,t,ed);
   const c=N.cur,sk=SK[c.sk]||{n:c.sk},VN=socVarNow(c,t),V=VN.cur.v,P=pre[c.id]||null,open=socOpen===c.id,lateBy=pDays(c.d,t),ex=socExam(t),M=socMode(t),STR=socIsStretch(c);
-  const lab=STR?'Social · stretch day':lateBy>0?'Social · from '+fmtDM(c.d):'Social · today',pill=(STR?'50/50 · ':'')+[socDiff(V.diff),V.min?Math.round(V.min)+' min':''].filter(Boolean).join(' · '),ar=sk.ar||[],lw=(socCalc().low||{}).n,a1=lw&&ar.includes(lw)?lw:sk.an&&ar.includes(sk.an)?sk.an:ar[0];
+  const lab=STR?'Social · stretch day':lateBy>0?'Social · from '+fmtDM(c.d):'Social · today',pill=(STR?'50/50 · ':'')+[socDiff(V.diff),V.min?Math.round(V.min)+' min':''].filter(Boolean).join(' · '),ar=sk.ar||[],lw=(socCalc().lowSole||{}).n,a1=lw&&ar.includes(lw)?lw:sk.an&&ar.includes(sk.an)?sk.an:ar[0];
   let h=`<div class="soa${STR?' stretch':''}" id="msoa"><div class="soh"><span class="sohl">${esc(lab)}</span><i class="sohr"></i><em class="sopl">${esc(pill)}</em></div>
     ${socQuoteHTML(c.sk)}<div class="sohd"><h3 class="sotl">${esc(sk.n)}</h3><p class="sot">${esc(V.t)}</p>${STR?'<p class="sostl">Going through with it counts, whatever happens.</p>':''}</div>
     <div class="soc">${ed?socPlaceChip(t):`<span class="soch1">${SOPIN}${esc(socModeN(M.mode))}</span>`}${a1?`<span class="soch1">Raises ${esc(a1)}${ar.length>1?' +'+(ar.length-1):''}</span>`:''}</div>
@@ -253,7 +253,7 @@ function socAssignHTML(){const o=socD();if(!o)return'';const t=todayKey(),N=socN
 
 /* Up next: the five skills the scheduler most wants; one plain reason and one bar each */
 function socUpHTML(){const t=todayKey();if(!(socD()||{}).bank)return'';const{sc}=socScore(t),SK=socSk(),w=SCH().w,L=Object.values(sc).sort((a,z)=>z.P-a.P).slice(0,5);if(!L.length)return'';const mx=Math.max(...L.map(q=>q.P))||1;
-  const why=q=>{const k=['weak','due','lp','fear'].map(p=>[p,q[p]*w[p]]).sort((a,b)=>b[1]-a[1])[0][0],ar=(SK[q.k]||{}).ar||[];return k==='weak'?(ar.length>=3?'Feeds '+ar.length+' areas':'Lifts your weakest area'):k==='due'?(q.idle==null?'Not tried yet':'Overdue · '+q.idle+'d'):k==='lp'?'Rising fast':'Fear gap is big'};
+  const LS=socCalc().lowSole,why=q=>{const k=['weak','due','lp','fear'].map(p=>[p,q[p]*w[p]]).sort((a,b)=>b[1]-a[1])[0][0],ar=(SK[q.k]||{}).ar||[];return k==='weak'?(ar.length>=3?'Feeds '+ar.length+' areas':LS&&ar.includes(LS.n)?'Lifts your weakest area':'Feeds your weaker areas'):k==='due'?(q.idle==null?'Not tried yet':'Overdue · '+q.idle+'d'):k==='lp'?'Rising fast':'Fear gap is big'};
   return `<div class="dup"><div class="duph"><small>Up next</small><span>Bar = how likely it’s picked</span></div><ol>${L.map((q,i)=>`<li><button class="dupr" data-sosk="${esc(q.k)}"><span class="dupn">${i+1}</span><span class="dupt"><b>${esc((SK[q.k]||{}).n||q.k)}</b><small>${esc(why(q))} · aim ${socDiff(q.D)}</small></span><span class="dupb"><i style="width:${(q.P/mx*100).toFixed(0)}%"></i></span></button></li>`).join('')}</ol></div>`}
 function socTxt(c,o){return((socVars(c)[+(o&&o.v)||0])||c).t||''}
 function socDoneToday(){const t=todayKey(),L=logOf(t).soc||{},ids=Object.keys(L);if(!ids.length)return'';const all=socChAll();
@@ -269,9 +269,9 @@ function dosHTML(){const o=socD();if(!o)return'';const x=socCalc(),c=SOC(),C=pc(
   const feeds=socArea?Object.keys(socMix(o.areas.find(a=>a.id===socArea)||{})):null;
   let stars='';for(const f of flat){const s=f.s,X=x.st[s.id]||{v:0,n:0},br=X.v/100,[sx,sy]=P(f.ang,f.r),rr=2.8+br*4.4,cls=feeds?(feeds.includes(s.id)?' ar':' dim'):'';
     stars+=`<g class="dst${X.n?'':' un'}${X.fading?' fade':''}${socPick===s.id?' on':''}${s.auto?' au':''}${cls}" data-sosk="${esc(s.id)}" tabindex="0" role="button" aria-label="${esc(s.n)} ${Math.round(X.v)}">${socPick===s.id?`<circle class="sel" cx="${sx}" cy="${sy}" r="${(rr+5).toFixed(1)}"/>`:''}<circle class="st" cx="${sx}" cy="${sy}" r="${rr.toFixed(1)}" style="--b:${(.3+.7*br).toFixed(2)}"/><circle cx="${sx}" cy="${sy}" r="13" class="hit"/></g>`}
-  const ab=x.areas.map((a,i)=>{const[lx,ly]=P(aang[i],Rm+15);return `<text x="${lx}" y="${(+ly+3.5).toFixed(1)}" text-anchor="middle" class="dal${x.low&&x.low.id===a.id?' low':''}${socArea===a.id?' on':''}">${esc(a.n.slice(0,3))}</text>`}).join('');
+  const ab=x.areas.map((a,i)=>{const[lx,ly]=P(aang[i],Rm+15);return `<text x="${lx}" y="${(+ly+3.5).toFixed(1)}" text-anchor="middle" class="dal${x.lowSole&&x.lowSole.id===a.id?' low':''}${socArea===a.id?' on':''}">${esc(a.n.slice(0,3))}</text>`}).join('');
   const capR=x.low?Rm*(.08+.92*Math.min(1,(x.low.v+c.cap)/100)):0,v=Math.round(x.v);
-  const leg=`<div class="dar">${x.areas.map(a=>`<button class="darb${x.low&&x.low.id===a.id?' low':''}" data-soar="${esc(a.id)}" aria-pressed="${socArea===a.id}"><span>${esc(a.n)}</span><b>${Math.round(a.v)}</b></button>`).join('')}</div>`;
+  const leg=`<div class="dar">${x.areas.map(a=>`<button class="darb${x.lowSole&&x.lowSole.id===a.id?' low':''}" data-soar="${esc(a.id)}" aria-pressed="${socArea===a.id}"><span>${esc(a.n)}</span><b>${Math.round(a.v)}</b></button>`).join('')}</div>`;
   const sel=socArea?socArHTML(socArea):'<p class="snote dsh">Tap a star or a skill to see it, or an area to see what feeds it.</p>';
   return `<div class="dos" id="mdos"><div class="dosh"><small>Student file · Social Contribution</small><b>${grade(v)}</b><em>${v} / 100</em></div>
     <div class="dosv"><svg viewBox="0 0 320 320" class="dsv" role="img" aria-label="Social skill map: ${x.areas.map(a=>a.n+' '+Math.round(a.v)).join(', ')}">${ring}${axes}<polygon class="dra" points="${vtx(a=>a.v/100)}"/>${x.capped?`<circle class="dcap" cx="${cx}" cy="${cy}" r="${capR.toFixed(1)}"/>`:''}${stars}${ab}</svg><div class="dph">${pImg(C&&C.mind?C.mind.photo:'')}</div></div>
