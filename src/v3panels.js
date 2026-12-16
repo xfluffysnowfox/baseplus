@@ -25,7 +25,7 @@ function renderMind(){const C=pc();const body=$('#mind-body');if(!C){body.innerH
   {const w=wrHTML(),k='</h3></div>',p=w.indexOf(k)+k.length;h+=w.slice(0,p)+dosHTML()+w.slice(p)}
   body.innerHTML=h;pHydrate(body);
   const v=(logOf(t).lv||{}).mind||0;if(mPrev&&mPrev.d===t&&v>mPrev.v)SFX.play(v===1?'base':'hit');mPrev={d:t,v};
-  phudSet(`<div class="phr"><span class="mx">${ex?esc(ex.n)+' paper · '+pWhen(pDays(t,ex.d)):'No papers scheduled'}</span><span class="mr">${[0,1,2].map(j=>`<i class="${v>j?'on':''}"></i>`).join('')}</span></div>`+jumpTabs([['mf-today','Today'],['mf-exams','Exams'],['mf-syl','Syllabus'],['mdos','Social'],['mwr','White Room']]));
+  phudSet(`<div class="phr"><span class="mx">${ex?esc(ex.n)+' paper · '+pWhen(pDays(t,ex.d)):'No papers scheduled'}</span><span class="mr">${[0,1,2].map(j=>`<i class="${v>j?'on':''}"></i>`).join('')}</span></div>`+jumpTabs([['mf-today','Today'],['mf-exams','Exams'],['mf-syl','Syllabus'],['mdos','Social'],['mwr','Room']]));
   socNotice();
   ambScroll()}
 

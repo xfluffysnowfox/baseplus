@@ -1546,6 +1546,89 @@ p.mrn{text-transform:none;letter-spacing:0;font:400 13px/1.45 inherit;color:var(
 .dup ol{list-style:none;margin:0;padding:0;display:grid;gap:7px}.dup li{cursor:pointer}.dupt{display:flex;justify-content:space-between;gap:8px;font-size:12px}.dupt b{font-weight:600;color:#e6ecf5;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.dupt em{font-style:normal;font-size:10.5px;color:var(--mute);flex:none}
 .dupb{display:flex;height:6px;width:var(--w);margin-top:3px;border-radius:4px;overflow:hidden;gap:1px}.dupb i{display:block;min-width:0}
 .dupl{display:flex;flex-wrap:wrap;gap:4px 10px;margin-top:8px;font-size:10px;color:var(--mute)}.dupl i{display:inline-block;width:8px;height:8px;border-radius:2px;margin-right:4px;vertical-align:-1px}
+/* ===== v31: Social redesign (one card, sheets, week row, cleaner Dossier) ===== */
+#phud{background:#08070b}
+.jt button{min-height:36px;padding:0 2px;font:700 12px/1 var(--fd);letter-spacing:.04em;text-transform:none;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.jt button.on{border-color:var(--pa,#6fd3ff);background:color-mix(in srgb,var(--pa,#6fd3ff) 14%,transparent);color:#fff}
+.soa,.soa.stretch{display:flex;flex-direction:column;gap:12px;padding:16px;border:1px solid rgba(255,255,255,.08);background:var(--pcard);box-shadow:0 10px 26px rgba(0,0,0,.35);animation:none}
+.soa.stretch{border-color:rgba(255,184,107,.55)}
+.soa>p,.soa>ul,.soa .sof{margin:0}
+.soa .soh{display:flex;align-items:center;gap:8px}
+.soa .soh .sohl{font:700 11px/1 var(--fd);letter-spacing:.16em;text-transform:uppercase;color:var(--pa)}
+.soa .sohr{flex:1;height:1px;background:linear-gradient(90deg,color-mix(in srgb,var(--pa) 60%,transparent),transparent)}
+.soa .sopl{flex:none;font-style:normal;font-size:12px;line-height:1;color:#9aa7bd;padding:6px 10px;border-radius:999px;background:rgba(255,255,255,.05);white-space:nowrap}
+.soa.stretch .soh .sohl{color:#ffb86b}.soa.stretch .sohr{background:linear-gradient(90deg,rgba(255,184,107,.6),transparent)}.soa.stretch .sopl{color:#ffd9ad;background:rgba(255,184,107,.12)}
+.sohd{display:flex;flex-direction:column;gap:6px}
+.sotl{margin:0;font:700 20px/1.2 var(--fd);color:#fff}
+.soa .sot{margin:0;font-size:15px;line-height:1.5;color:#d3dbe8}
+.sostl{margin:0;font-size:13px;line-height:1.4;color:#ffd9ad}
+.soc{display:flex;flex-wrap:wrap;gap:8px}
+.soplc,.soch1{display:inline-flex;align-items:center;gap:6px;min-height:32px;padding:0 12px;border-radius:999px;border:1px solid transparent;background:rgba(255,255,255,.05);color:#9aa7bd;font-family:inherit;font-size:13px;line-height:1}
+.soplc{min-height:36px;border-color:rgba(127,214,165,.45);background:rgba(127,214,165,.08);color:#c6f2d8;cursor:pointer}
+.soplc.own{border-color:rgba(255,184,107,.5);background:rgba(255,184,107,.08);color:#ffd9ad}
+.soa .sox{font-size:13px;line-height:1.45;color:#9aa7bd}.soa .sox b{display:inline;margin-right:4px;font-family:inherit;font-size:13px;font-weight:600;line-height:1.45;letter-spacing:0;text-transform:none;color:#c6f2d8}
+.soa .sopa{padding:8px 12px}
+.soac{display:flex;gap:8px}
+.soac .sogo{flex:1;min-height:48px;border-radius:12px;background:#5ec8ff;color:#06101c;font:700 15px/1 var(--fd);letter-spacing:.04em}
+.sob2,.soq{flex:none;min-height:48px;padding:0 16px;border-radius:12px;border:1px solid rgba(255,255,255,.14);background:transparent;color:#e8eef8;font-family:inherit;font-size:14px;font-weight:600;line-height:1;white-space:nowrap;cursor:pointer}
+.soq{width:48px;padding:0;color:#9aa7bd;font-size:16px;font-weight:700}
+.sofh{display:flex;align-items:center;justify-content:space-between;gap:8px}.soac.sm .sob2,.soac.sm .soq{min-height:44px}.soac.sm .soq{width:44px}
+.soa .sch[aria-pressed=true],#sosheet .sch[aria-pressed=true]{background:var(--pa);color:#06101c;border-color:var(--pa)}
+.soa .sof input[type=range],#sosheet input[type=range],.soa .sopc input{accent-color:var(--pa)}
+.soa .sopr{font-size:13px}
+.sowr{display:flex;flex-direction:column;gap:8px;padding-top:12px;border-top:1px solid rgba(255,255,255,.08)}
+.swh{display:flex;justify-content:space-between;align-items:center}.swh span{font:700 11px/1 var(--fd);letter-spacing:.16em;text-transform:uppercase;color:#9aa7bd}.swh b{font-size:13px;font-weight:600;color:#e8eef8}
+.swg{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px}
+.swd{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;min-width:0;min-height:48px;padding:6px 0;border-radius:10px;border:1px solid transparent;background:none;color:#9aa7bd;font-family:inherit;font-size:11px;font-weight:500;line-height:1;cursor:pointer}
+.swd i{display:block;width:6px;height:6px;margin:3px 0;border-radius:50%;background:#3a4558;box-sizing:border-box}
+.swd.dn i,.swd.sk i,.swd.set i,.swd.lk i{width:12px;height:12px;margin:0}
+.swd.dn i{background:#7fd6a5}
+.swd.sk i{background:none;border:2px solid #4a566c}
+.swd.set i{background:none;border:2px solid var(--pa)}
+.swd.lk i{background:none;border:2px dashed var(--pa)}
+.swd.bz i{background:#8a6a3c}
+.swd svg{color:#ffb3b8}
+.swd.tod{border-color:var(--pa);background:color-mix(in srgb,var(--pa) 12%,transparent);color:#fff;font-weight:600}
+.swd[aria-pressed=true]{box-shadow:inset 0 0 0 1px rgba(255,255,255,.4)}
+.swcap{margin:0;min-height:17px;font-size:12px;line-height:1.4;color:#9aa7bd}
+.sorst{margin:0;font-size:14px;line-height:1.5;color:#d3dbe8}
+.sonx{display:flex;align-items:center;gap:8px;min-height:44px;padding:0 12px;border-radius:12px;background:rgba(255,255,255,.04);font-size:14px;color:#e8eef8}.sonx span{color:#9aa7bd}.sonx b{flex:1;min-width:0;font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.sonx em{flex:none;font-style:normal;font-size:12px;color:var(--pa);border:1px dashed var(--pa);border-radius:999px;padding:3px 8px}
+.soa .sodt{margin:0}
+/* bottom sheets */
+.shov{position:fixed;inset:0;z-index:95;display:flex;align-items:flex-end;justify-content:center;background:rgba(0,0,0,.62);animation:sofade .2s ease-out}
+.shw{width:min(560px,100%);max-height:88vh;overflow:auto;padding:8px 16px calc(20px + env(safe-area-inset-bottom));border-radius:20px 20px 0 0;background:#101829;border:1px solid rgba(255,255,255,.1);border-bottom:0;box-shadow:0 -12px 40px rgba(0,0,0,.5);color:#e8eef8;animation:shup .25s cubic-bezier(.2,.8,.2,1)}
+@keyframes shup{from{transform:translateY(40px);opacity:.4}}
+@media (prefers-reduced-motion:reduce){.shov,.shw{animation:none}}
+.shw::before{content:'';display:block;width:40px;height:4px;margin:0 auto 8px;border-radius:2px;background:rgba(255,255,255,.2)}
+.shh{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:12px}.shh b{display:block;font:700 18px/1.2 var(--fd);color:#fff}.shh small{display:block;margin-top:4px;font-size:12px;color:#9aa7bd}
+.shx{flex:none;width:44px;height:44px;border-radius:12px;border:1px solid rgba(255,255,255,.12);background:transparent;color:#e8eef8;font-size:22px;line-height:1;cursor:pointer}
+.shb{display:flex;flex-direction:column;gap:12px}.shb>p,.shb>ul{margin:0}
+.shp{font-size:14px;line-height:1.5;color:#d3dbe8}.shp b{color:#fff}
+.shl{display:grid;gap:8px}
+.shi{display:flex;justify-content:space-between;align-items:center;min-height:48px;padding:0 16px;border-radius:12px;border:1px solid rgba(255,255,255,.12);background:rgba(255,255,255,.03);color:#e8eef8;font-family:inherit;font-size:15px;cursor:pointer}.shi small{font-size:12px;color:#9aa7bd}
+.shi[aria-pressed=true]{border-color:var(--pa);background:color-mix(in srgb,var(--pa) 12%,transparent)}
+.shrs{display:grid;gap:4px}
+.shr{display:grid;grid-template-columns:minmax(0,1fr) 72px;align-items:center;gap:12px;min-height:44px}.shr b{display:block;font-size:14px;font-weight:600;color:#e8eef8}.shr small{display:block;margin-top:2px;font-size:12px;color:#9aa7bd}
+.shr i{position:relative;display:block;height:6px;border-radius:3px;background:rgba(255,255,255,.08);overflow:hidden}.shr i::after{content:'';position:absolute;left:0;top:0;bottom:0;width:var(--w);border-radius:3px;background:var(--pa)}
+.shk{font:700 11px/1 var(--fd);letter-spacing:.16em;text-transform:uppercase;color:#9aa7bd}
+#sosheet .sof{margin:0;padding:0;border:0;gap:10px}#sosheet .sof>small{font-size:13px}
+#sosheet .sch{min-height:36px}
+#sosheet .sowh input{min-height:44px}
+#sosheet .sop{font-size:14px}
+#sosheet .sow{font-size:13px;color:#9aa7bd}
+.shgo{width:100%;min-height:52px;margin-top:4px;border-radius:12px;background:#5ec8ff;color:#06101c}
+.shsk{align-self:center}
+/* Dossier */
+.darb{min-height:44px}
+.darb.low{border-color:rgba(255,184,107,.6)}.darb.low span{color:#ffd9ad}
+.dup{padding:12px}.duph span{font-size:11px;color:#9aa7bd}
+.dup ol{gap:2px}
+.dupr{display:grid;grid-template-columns:24px minmax(0,1fr) 56px;align-items:center;gap:10px;width:100%;min-height:56px;padding:6px 4px;border:0;border-radius:10px;background:none;color:inherit;font-family:inherit;text-align:left;cursor:pointer}
+.dupr:active{background:rgba(255,255,255,.05)}
+.dupn{font:700 14px/1 var(--fd);color:#9aa7bd;text-align:center}
+.dup .dupt{display:flex;flex-direction:column;justify-content:center;gap:3px;min-width:0}.dup .dupt b{font-size:14px;font-weight:600;color:#e8eef8;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.dup .dupt small{font-size:12px;color:#9aa7bd;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.dup .dupb{display:block;width:auto;height:6px;margin:0;border-radius:3px;background:rgba(255,255,255,.08);overflow:hidden}.dup .dupb i{display:block;height:100%;border-radius:3px;background:var(--pa)}
+.tabs{background:#0a0f1b}
 
 .rung .tag .rx{display:block;font:600 9.5px/1 var(--fd);font-style:normal;letter-spacing:.02em;opacity:.8;margin-top:4px;color:var(--ink)}
 .rung.on .tag .rx{opacity:.5}
@@ -1768,7 +1851,7 @@ async function connect(){
 function syncBox(){
   const standalone=matchMedia('(display-mode: standalone)').matches;
   return `<div class="box"><h2>Sync</h2><p class="fb" style="margin-top:0">${esc(statusText()||'Not connected')}</p>
-  <p class="fb">App version v30 · 16 Dec</p>
+  <p class="fb">App version v31 · 16 Dec</p>
   <p class="fb">Data repo: ${esc(G.owner+'/'+G.repo)}${G.exp?' · token expires '+esc(fmtLong(G.exp)):''}</p>
   <div class="row"><button class="btn" id="sy-now" ${G.token?'':'disabled'}>Sync now</button><button class="btn ghost" id="sy-token">${G.token?'Change token':'Connect'}</button>${installEvt?'<button class="btn ghost" id="sy-install">Install app</button>':''}</div>
   ${standalone||installEvt?'':'<p class="fb">To install: Chrome menu ⋮ → Install app (or Add to Home screen).</p>'}</div>`+sndBox()}
@@ -2950,7 +3033,7 @@ function renderMind(){const C=pc();const body=$('#mind-body');if(!C){body.innerH
   {const w=wrHTML(),k='</h3></div>',p=w.indexOf(k)+k.length;h+=w.slice(0,p)+dosHTML()+w.slice(p)}
   body.innerHTML=h;pHydrate(body);
   const v=(logOf(t).lv||{}).mind||0;if(mPrev&&mPrev.d===t&&v>mPrev.v)SFX.play(v===1?'base':'hit');mPrev={d:t,v};
-  phudSet(`<div class="phr"><span class="mx">${ex?esc(ex.n)+' paper · '+pWhen(pDays(t,ex.d)):'No papers scheduled'}</span><span class="mr">${[0,1,2].map(j=>`<i class="${v>j?'on':''}"></i>`).join('')}</span></div>`+jumpTabs([['mf-today','Today'],['mf-exams','Exams'],['mf-syl','Syllabus'],['mdos','Social'],['mwr','White Room']]));
+  phudSet(`<div class="phr"><span class="mx">${ex?esc(ex.n)+' paper · '+pWhen(pDays(t,ex.d)):'No papers scheduled'}</span><span class="mr">${[0,1,2].map(j=>`<i class="${v>j?'on':''}"></i>`).join('')}</span></div>`+jumpTabs([['mf-today','Today'],['mf-exams','Exams'],['mf-syl','Syllabus'],['mdos','Social'],['mwr','Room']]));
   socNotice();
   ambScroll()}
 
@@ -3894,10 +3977,9 @@ function socEnsure(t){if(socEnsuring)return;t=t||todayKey();const o=socD(),ps=ps
 /* a guess at the next day that gets one, for the Next line (the real pick is made that morning) */
 function socNextGuess(t){for(let k=1;k<=7;k++){const d=add(t,k),G=socGate(d,true);if(G.ok)return{d,guess:true}}return null}
 /* this week's target and how each challenge went, as dots */
-function socWeekHTML(t){const s=SCH(),ws=monday(t),pre=add(ws,6)<s.from,{ix}=socIdx(),W=socChAll().filter(c=>c.d>=ws&&c.d<add(ws,7)&&(pre||c.sch||c.d>=s.from));if(pre&&!W.length)return'';
-  const Q=pre?W.length:Math.max(W.length,socQuota(t)),O=W.map(c=>c.d>t?'':socOut(c,t,ix)),dn=O.filter(x=>x==='done').length;
-  const dots=O.map(o=>`<i class="${o==='done'?'on':o==='skip'?'sk':o==='open'?'op':''}"></i>`).join('')+'<i></i>'.repeat(Math.max(0,Q-W.length));
-  return `<div class="sowk" aria-label="This week: ${dn} of ${Q} done"><span>This week</span><div>${dots}</div><b>${dn} of ${Q}</b></div>`}
+/* v31: this week's count (n of Q done), shared by the week row and the Main tab row */
+function socWeekN(t){const s=SCH(),ws=monday(t),pre=add(ws,6)<s.from,{ix}=socIdx(),W=socChAll().filter(c=>c.d>=ws&&c.d<add(ws,7));if(pre&&!W.length)return null;
+  const pf=pre?0:W.filter(c=>!c.sch&&c.d<s.from).length,Q=pre?W.length:Math.max(W.length,pf+socQuota(t)),dn=W.filter(c=>c.d<=t&&socOut(c,t,ix)==='done').length;return{dn,Q}}
 /* the next 7 days: set or likely challenge days, rest days, paper days and busy days (likely days are a guess; each pick is made that morning) */
 function socStrip(t){const s=SCH(),all=socChAll(),xs=[],r0=(pst().socSch||{})[t],out=[],ix=socIdx().ix;
   for(let k=0;k<7;k++){const d=add(t,k),dated=all.find(c=>c.d===d),ex=socExam(d),bl=socBusyLv(d);let st,lab;
@@ -3909,44 +3991,96 @@ function socStrip(t){const s=SCH(),all=socChAll(),xs=[],r0=(pst().socSch||{})[t]
     if(bl&&st!=='pa')lab=lab||(bl==='full'?'Busy':'Light');
     out.push({d,st,lab,bl})}
   return out}
-function socStripHTML(t){const L=socStrip(t);if(!L.some(x=>x.st!=='rest'))return'';const dn=['Sun','Mon','Tue','Wed','Thu','Fri','Sat'];
-  return `<div class="sostr" aria-label="Next 7 days">${L.map((x,k)=>`<div class="sd ${x.st}${x.bl?' bl':''}${k===0?' tod':''}" title="${esc(fmtDM(x.d))}"><small>${k===0?'Today':dn[new Date(x.d+'T12:00:00').getDay()]}</small><i></i><span>${esc(x.lab||' ')}</span></div>`).join('')}</div>`}
 function socIsStretch(c){if(!c||!c.sch)return false;const r=(pst().socSch||{})[c.d];return!!(r&&+r.E&&+r.E<=.55)}
-/* Up next: the skills the scheduler most wants, with what's driving each */
-function socUpHTML(){const t=todayKey();if(!(socD()||{}).bank)return'';const{sc}=socScore(t),SK=socSk(),w=SCH().w,L=Object.values(sc).sort((a,z)=>z.P-a.P).slice(0,5);if(!L.length)return'';
-  const parts=[['weak','Weak','#ff6b74'],['due','Overdue','#7aa7ff'],['lp','Progress','#7fd6a5'],['fear','Fear gap','#ffc46b'],['fresh','Fresh','#9aa7bb']],mx=Math.max(...L.map(q=>q.P));
-  return `<div class="dup"><div class="duph"><small>Up next</small><span>What the scheduler is aiming at</span></div><ol>${L.map(q=>`<li data-sosk="${esc(q.k)}"><div class="dupt"><b>${esc((SK[q.k]||{}).n||q.k)}</b><em>Aim ${socDiff(q.D)}${Math.round(q.D)?' · '+Math.round(q.D):''}</em></div><div class="dupb" style="--w:${(q.P/mx*100).toFixed(0)}%">${parts.map(p=>`<i style="flex:${(q[p[0]]*w[p[0]]).toFixed(3)};background:${p[2]}" title="${p[1]}"></i>`).join('')}</div></li>`).join('')}</ol>
-    <div class="dupl">${parts.slice(0,4).map(p=>`<span><i style="background:${p[2]}"></i>${p[1]}</span>`).join('')}</div></div>`}
-function socNoneTxt(r,t){if(!r||!r.none)return'';const Q=socQuota(t);return{spacing:'Rest day. Challenges are spread out through the week, which works better than doing them back to back.',quota:`You’ve had this week’s ${Q}. A new week starts on Monday.`,busy:(socExam(add(t,1))==='paper'?'Paper tomorrow':'Full day')+', so today’s challenge moves to a lighter day this week.'}[r.none]||''}
-function socModeHTML(t){const M=socMode(t);return `<div class="somd" role="group" aria-label="Where you are"><small>${M.own?'You set':'Planned'}</small>${SOMODES.map(m=>`<button class="smd" data-somode="${m[0]}" aria-pressed="${M.mode===m[0]}">${m[1]}</button>`).join('')}</div>`}
-function socAssignHTML(){const o=socD();if(!o)return'';const t=todayKey(),N=socNow(),SK=socSk(),ps=pst(),pre=(ps.socPre||{}),ed=editable(t);
-  if(!N.cur){const n=N.next;return `<div class="soa idle"><div class="soh"><small>Social assignment</small>${n?`<span>Next · ${esc(fmtDM(n.d))} · ${pWhen(pDays(t,n.d))}</span>`:'<span>None set</span>'}</div>${N.paper?'<p class="sopa">Paper day. No challenge today, and nothing counts as skipped.</p>':''}${socNoneTxt(N.pick,t)?`<p class="sopa">${esc(socNoneTxt(N.pick,t))}</p>`:''}${n?(n.guess?'<p class="snote">Picked that morning from your challenge bank, to fit where you are and how much time you have.</p>':`<p class="sot">${esc(socVarNow(n,n.d).cur.v.t)}</p>`):t<add(SCH().from,-7)?'<p class="snote">The Saturday research sets next week’s challenges.</p>':''}${socWeekHTML(t)}${N.pick&&N.pick.none==='nofit'?'<p class="sopa">Nothing in your bank fits where you are today. The Saturday research adds some.</p>':''}${socStripHTML(t)}${ed?socModeHTML(t):''}${socDoneToday()}</div>`}
-  const c=N.cur,sk=SK[c.sk],VN=socVarNow(c,t),V=VN.cur.v,tr=wrTrait(c.trait),P=pre[c.id]||null,open=socOpen===c.id,lateBy=pDays(c.d,t),ex=socExam(t),M=socMode(t);
-  const STR=socIsStretch(c);let h=`<div class="soa${STR?' stretch':''}" id="msoa">${STR?'<div class="sostb"><b>Stretch day</b><span>About a 50/50 one. Going through with it counts, whatever happens.</span></div>':''}<div class="soh"><small>Social assignment${lateBy>0?` · from ${esc(fmtDM(c.d))}`:''}</small><span>${esc(sk.n)}</span></div>
-    ${socWeekHTML(t)}<div class="sob"><em class="sod">${socDiff(V.diff)} · ${Math.round(+V.diff||0)}</em>${V.set?`<em>${esc(V.set)}</em>`:''}${V.min?`<em>${Math.round(V.min)} min</em>`:''}${tr?`<em class="wtr">${esc(tr.from||'')} · ${esc(tr.t)}</em>`:''}</div>
-    ${ex==='eve'?'<p class="sopa">Paper tomorrow, so this is the short version.</p>':''}${VN.cur.fit?'':`<p class="sopa">No ${esc(socModeN(M.mode))} version this time. This is the closest one.</p>`}
-    ${VN.sch&&VN.sch.r.why?`<p class="sowy">Picked because ${esc(VN.sch.r.why)}. ${esc(socEtxt(+VN.sch.r.E||.7))}.</p>`:''}<p class="sot">${esc(V.t)}</p>${(V.pts||[]).length?`<ul class="sop">${V.pts.map(p=>`<li>${esc(p)}</li>`).join('')}</ul>`:''}
-    ${V.exit?`<p class="sox"><b>Easy exit</b>${esc(V.exit)}</p>`:''}${V.why?`<p class="sow">${esc(V.why)}</p>`:''}${(sk.ar||[]).length?`<p class="sora">Raises ${esc(sk.ar.join(' · '))}</p>`:''}`;
-  h+=socStripHTML(t);
-  if(lateBy>0){const dl=socDue(c.d,SOC());h+=`<p class="sol">${dl===t?'Last day to log it; after today it counts as skipped.':'Still open. Log it by '+esc(fmtDM(dl))+' or it counts as skipped.'}</p>`}
-  if(!ed)return h+'</div>';
-  const swap=VN.sch?(VN.sch.n>1?`<div class="sosw"><span>Option ${VN.sch.p+1} of ${VN.sch.n}${V.mode&&V.mode!=='any'?' · '+esc(socModeN(V.mode)):V.mode==='any'?' · anywhere':''}</span><button class="lnk" data-soswap="${esc(c.id)}">Swap</button></div>`:''):VN.O.length>1?`<div class="sosw"><span>Version ${VN.p+1} of ${VN.O.length}${V.mode&&V.mode!=='any'?' · '+esc(socModeN(V.mode)):V.mode==='any'?' · anywhere':''}</span><button class="lnk" data-soswap="${esc(c.id)}">Swap</button></div>`:'';
-  h+=socModeHTML(t)+swap;
-  if(!P&&!open)h+=`<div class="sof"><small>When will you do it?</small><div class="sowh"><span>When</span><input id="so-when" maxlength="80" placeholder="I’m at dinner tonight" aria-label="When will you do it"><span>, I’ll do it.</span></div>
+const SOPIN='<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg>';
+const SOPEN='<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 20h4L19 9l-4-4L4 16z"/></svg>';
+const SODN=['Sun','Mon','Tue','Wed','Thu','Fri','Sat'];
+function socDayLab(t,d){const k=pDays(t,d);return k===0?'Today':k===1?'Tomorrow':k>1&&k<7?SODN[new Date(d+'T12:00:00').getDay()]:fmtDM(d)}
+/* a guess at the skill a future day will get (the real pick is made that morning) */
+var socGC={};
+function socGuessSk(d){const k=d+'|'+todayKey()+'|'+Object.keys(S.log||{}).length+'|'+JSON.stringify(pst().socMode||'')+'|'+((socD()||{}).bank||[]).length;if(k in socGC)return socGC[k];let v=null;
+  try{const G=socGate(d,true);if(G.ok){const R=socRank(d,G.cap,socMode(d).mode);v=R.opt[0]?R.opt[0].sk:null}}catch(e){v=null}socGC={};socGC[k]=v;return v}
+/* the week row: Mon to Sun, one mark per day; tap a day for what it holds */
+function socWeekRow(t){if(!socD())return'';const ws=monday(t),all=socChAll(),ix=socIdx().ix,SK=socSk(),L=socStrip(t),SM={};for(const x of L)SM[x.d]=x;const N=socWeekN(t);
+  if(!N&&!L.some(x=>x.st!=='rest'))return'';
+  const cells=[];for(let k=0;k<7;k++){const d=add(ws,k),c=all.find(z=>z.d===d),nm=c?((SK[c.sk]||{}).n||''):'';let cls,cap;
+    if(d>=t&&SM[d]){const x=SM[d];cls=x.st;cap=x.st==='pa'?'Paper day, no challenge':x.st==='dn'?nm+' · done':x.st==='sk'?nm+' · skipped':x.st==='set'?nm+(d===t?' · today':' · set'):x.st==='lk'?(x.lab==='Short'?'Likely a short one':'Likely a challenge day')+', picked that morning':x.st==='bz'?(x.lab==='Moved'?'Moved to a lighter day':'Busy, so no challenge'):x.lab==='Week done'?'This week’s challenges are done':'Rest day'}
+    else if(socExam(d)==='paper'){cls='pa';cap='Paper day'}
+    else if(c){const r=socOut(c,t,ix);cls=r==='done'?'dn':r==='skip'?'sk':r==='open'?'set':'rest';cap=nm+' · '+(r==='done'?'done':r==='skip'?'skipped':r==='open'?'still open':r==='excused'?'excused, paper day':'no chance')}
+    else{cls='rest';cap='Rest day'}
+    const dl=SODN[new Date(d+'T12:00:00').getDay()];cap=dl+' '+fmtDM(d)+' · '+cap;
+    cells.push(`<button class="swd ${cls}${d===t?' tod':''}" data-soday="${esc(cap)}" aria-label="${esc(cap)}" aria-pressed="false"><span>${dl}</span>${cls==='pa'?SOPEN:'<i></i>'}</button>`)}
+  return `<div class="sowr"><div class="swh"><span>This week</span>${N?`<b>${N.dn} of ${N.Q} done</b>`:''}</div><div class="swg">${cells.join('')}</div><p class="swcap" aria-live="polite">Green done · hollow skipped · dashed likely · pen paper. Tap a day.</p></div>`}
+function socNoneTxt(r,t){if(!r||!r.none)return'';const Q=socQuota(t),W=socWeekN(t),wk=W?`; ${W.dn} of ${W.Q} done this week.`:'.';return{spacing:'Nothing today. Challenges are spaced out so each one lands'+wk,quota:`You’ve had this week’s ${Q}. A new week starts on Monday.`,busy:(socExam(add(t,1))==='paper'?'Paper tomorrow':'Full day')+', so today’s challenge moves to a lighter day this week.'}[r.none]||''}
+function socPlaceChip(t){const M=socMode(t);return `<button class="soplc${M.own?' own':''}" data-soplace aria-label="Where you are today: ${esc(socModeN(M.mode))}. Tap to change">${SOPIN}<span>${esc(socModeN(M.mode))} · ${M.own?'you set':'from your plan'}</span></button>`}
+/* bottom sheets: one at a time, × or Back closes */
+var socSh=null;
+function socSheet(title,sub,html){const w0=document.getElementById('sosheet');if(w0)w0.remove();const w=document.createElement('div');w.id='sosheet';w.className='shov';w.setAttribute('role','dialog');w.setAttribute('aria-modal','true');w.setAttribute('aria-label',title);
+  w.innerHTML=`<div class="shw"><div class="shh"><div><b>${esc(title)}</b>${sub?`<small>${esc(sub)}</small>`:''}</div><button class="shx" data-shx aria-label="Close">×</button></div><div class="shb">${html}</div></div>`;
+  document.body.appendChild(w);socSh=w;try{if(!(history.state&&history.state.sosh))history.pushState({sosh:1},'')}catch(e){}
+  w.addEventListener('click',e=>{if(e.target===w||e.target.closest('[data-shx]'))socShClose()});const x=w.querySelector('.shx');if(x&&x.focus)x.focus({preventScroll:true})}
+function socShClose(){const w=socSh||document.getElementById('sosheet');if(!w)return;w.remove();socSh=null;if(socPick){socPick=null;const d=$('#mdos');if(d)d.outerHTML=dosHTML()}try{if(history.state&&history.state.sosh)history.back()}catch(e){}}
+window.addEventListener('popstate',()=>{if(socSh){socSh.remove();socSh=null;if(socPick){socPick=null;const d=$('#mdos');if(d)d.outerHTML=dosHTML()}}});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&socSh)socShClose()});
+function socPlanSheet(id){return `<div class="sof"><small>When will you do it?</small><div class="sowh"><span>When</span><input id="so-when" maxlength="80" placeholder="I’m at dinner tonight" aria-label="When will you do it"><span>, I’ll do it.</span></div><p class="snote">A set moment makes you far likelier to follow through.</p>
     <small>How uncomfortable will it be?</small><input type="range" min="0" max="100" step="5" value="50" id="so-pre" aria-label="Expected discomfort"><div class="sorl"><span>Easy</span><span>Dread</span></div>
     <small>What are you afraid will happen?</small><div class="soch">${SOFEAR.map((f,j)=>`<button class="sch" data-sofear="${j}" aria-pressed="false">${esc(f)}</button>`).join('')}</div>
-    <div class="sobt"><button class="btn" data-sopre="${esc(c.id)}">Lock it in</button><button class="lnk" data-soopen="${esc(c.id)}">Log without one</button></div></div>`;
+    <button class="btn shgo" data-sopre="${esc(id)}">Lock it in</button><button class="lnk shsk" data-soopen="${esc(id)}">Skip planning, just log it later</button></div>`}
+function socWhySheet(id){const t=todayKey(),c=socChAll().find(z=>z.id===id);if(!c)return'';const SK=socSk(),sk=SK[c.sk]||{},VN=socVarNow(c,t),V=VN.cur.v,r=VN.sch?VN.sch.r:null,tr=wrTrait(c.trait);
+  let q=null,low=null;try{const S0=socScore(c.d<=t?c.d:t);q=S0.sc[c.sk]||null;low=S0.low}catch(e){}
+  const E=r&&+r.E?+r.E:q?q.E:.7,dv=`${socDiff(V.diff)} · ${Math.round(+V.diff||0)}${q?`, your rating ${Math.round(q.R)}`:''}.`;
+  let h=`<p class="shp">${VN.sch?(E>=.8?`Set easier after a skip or a break, for about an <b>${Math.round(E*100)}% chance</b> of going well.`:E<=.55?'Stretch day: about a <b>50/50 chance</b> of going well. Going through with it counts, whatever happens.':`Set for about a <b>${Math.round(E*100)}% chance</b> of going well.`):'Set by the Saturday research for this week.'} ${esc(dv)}</p>`;
+  if(VN.sch&&q){const H=((socCalc().st[c.sk]||{}).hist||[]).filter(e=>!e.comp),fl=H.filter(e=>e.done&&e.o&&e.o.pre!=null&&e.o.act!=null);
+    const R=[['weak','Lifts your weakest area',low&&(sk.ar||[]).includes(low.n)?`${low.n} is your lowest area`:'Feeds your weaker areas'],
+      ['due','Overdue',q.idle==null?'Never tried':`${q.idle} day${q.idle===1?'':'s'} since you practised it`],
+      ['lp','Room to grow',H.length?(q.lp>=.5?'Your rating is rising here':'Your rating is rising slowly'):'No results yet'],
+      ['fear','Fear gap',fl.length?(q.fear>.5?'It felt easier than you feared':'About as hard as you expected'):'Log a few first'],
+      ['fresh','Fresh',q.fresh>=1?'Not picked lately':q.fresh>0?'Picked recently':'Same skill as last time']];
+    h+=`<div class="shrs">${R.map(x=>`<div class="shr"><div><b>${x[1]}</b><small>${esc(x[2])}</small></div><i style="--w:${Math.round(Math.max(0,Math.min(1,q[x[0]]))*100)}%"></i></div>`).join('')}</div>`}
+  const cap=x=>String(x||'').charAt(0).toUpperCase()+String(x||'').slice(1),tags=[V.set?esc(cap(V.set)):'',tr?esc((tr.from||'')+' · '+tr.t):''].filter(Boolean);if(tags.length)h+=`<div class="sob">${tags.map(x=>`<em>${x}</em>`).join('')}</div>`;
+  if((V.pts||[]).length)h+=`<small class="shk">It went well if</small><ul class="sop">${V.pts.map(p=>`<li>${esc(p)}</li>`).join('')}</ul>`;
+  const rs=[(sk.ar||[]).length?'Raises '+sk.ar.join(' · ')+'.':'',V.why||c.why||''].filter(Boolean).join(' ');if(rs)h+=`<p class="sow">${esc(rs)}</p>`;
+  return h}
+function socPlaceSheet(){const t=todayKey(),M=socMode(t),L=logOf(t).soc||{},st=Object.keys(L).some(k=>k.endsWith('~'+t))||Object.keys(pst().socPre||{}).some(k=>k.endsWith('~'+t)),nm={home:'Home',campus:'Campus',travel:'Travelling',event:'At an event'};
+  return `<p class="shp">Your plan says ${esc(nm[M.plan]||socModeN(M.plan))} today. ${st?'Today’s challenge stays as it is, since you’ve started it.':'Change it if the plan is wrong; today’s challenge re-picks to fit.'}</p><div class="shl">${SOMODES.map(m=>`<button class="shi" data-somode="${m[0]}" aria-pressed="${M.mode===m[0]}"><span>${nm[m[0]]}</span>${m[0]===M.plan?'<small>from plan</small>':''}</button>`).join('')}</div>`}
+function socIdleHTML(N,t,ed){const n=N.next,r=N.pick,SK=socSk(),nt=socNoneTxt(r,t);
+  const lab=N.paper?'Paper day':r&&r.none==='busy'?'Moved':r&&r.none==='quota'?'Week done':'Rest day';
+  let h=`<div class="soa idle"><div class="soh"><span class="sohl">Social</span><i class="sohr"></i><em class="sopl">${lab}</em></div>`;
+  h+=N.paper?'<p class="sorst">Paper day. No challenge today, and nothing counts as skipped.</p>':nt?`<p class="sorst">${esc(nt)}</p>`:'<p class="sorst">Nothing today.</p>';
+  if(r&&r.none==='nofit')h+='<p class="sopa">Nothing in your bank fits where you are today. The Saturday research adds some.</p>';
+  if(n){const k=n.guess?socGuessSk(n.d):n.sk,nm=k?((SK[k]||{}).n||''):'';h+=`<div class="sonx"><span>Next</span><b>${esc(socDayLab(t,n.d))}${nm?' · '+esc(nm):''}</b>${n.guess?'<em>likely</em>':''}</div>`;if(!n.guess)h+=`<p class="snote">${esc(socVarNow(n,n.d).cur.v.t)}</p>`}
+  else if(t<add(SCH().from,-7))h+='<p class="snote">The Saturday research sets next week’s challenges.</p>';
+  h+=socWeekRow(t);if(ed&&t>=add(SCH().from,-7))h+=`<div class="soc">${socPlaceChip(t)}</div>`;
+  return h+socDoneToday()+'</div>'}
+function socAssignHTML(){const o=socD();if(!o)return'';const t=todayKey(),N=socNow(),SK=socSk(),ps=pst(),pre=(ps.socPre||{}),ed=editable(t);
+  if(!N.cur)return socIdleHTML(N,t,ed);
+  const c=N.cur,sk=SK[c.sk]||{n:c.sk},VN=socVarNow(c,t),V=VN.cur.v,P=pre[c.id]||null,open=socOpen===c.id,lateBy=pDays(c.d,t),ex=socExam(t),M=socMode(t),STR=socIsStretch(c);
+  const lab=STR?'Social · stretch day':lateBy>0?'Social · from '+fmtDM(c.d):'Social · today',pill=(STR?'50/50 · ':'')+[socDiff(V.diff),V.min?Math.round(V.min)+' min':''].filter(Boolean).join(' · '),ar=sk.ar||[],lw=(socCalc().low||{}).n,a1=lw&&ar.includes(lw)?lw:sk.an&&ar.includes(sk.an)?sk.an:ar[0];
+  let h=`<div class="soa${STR?' stretch':''}" id="msoa"><div class="soh"><span class="sohl">${esc(lab)}</span><i class="sohr"></i><em class="sopl">${esc(pill)}</em></div>
+    <div class="sohd"><h3 class="sotl">${esc(sk.n)}</h3><p class="sot">${esc(V.t)}</p>${STR?'<p class="sostl">Going through with it counts, whatever happens.</p>':''}</div>
+    <div class="soc">${ed?socPlaceChip(t):`<span class="soch1">${SOPIN}${esc(socModeN(M.mode))}</span>`}${a1?`<span class="soch1">Raises ${esc(a1)}${ar.length>1?' +'+(ar.length-1):''}</span>`:''}</div>
+    ${ex==='eve'?'<p class="sopa">Paper tomorrow, so this is the short version.</p>':''}${VN.cur.fit?'':`<p class="sopa">No ${esc(socModeN(M.mode))} version this time. This is the closest one.</p>`}
+    ${V.exit?`<p class="sox"><b>Easy exit:</b> ${esc(V.exit)}</p>`:''}`;
+  if(lateBy>0){const dl=socDue(c.d,SOC());h+=`<p class="sol">${dl===t?'Last day to log it; after today it counts as skipped.':'Still open. Log it by '+esc(fmtDM(dl))+' or it counts as skipped.'}</p>`}
+  if(!ed)return h+socWeekRow(t)+'</div>';
+  const sn=VN.sch?VN.sch.n:VN.O.length,sp=VN.sch?VN.sch.p:VN.p,swap=sn>1?`<button class="sob2" data-soswap="${esc(c.id)}" aria-label="Swap for another option, now ${sp+1} of ${sn}">Swap · ${sp+1}/${sn}</button>`:'',why=`<button class="soq" data-sowhy="${esc(c.id)}" aria-label="Why this one">?</button>`;
+  if(!P&&!open)h+=`<div class="soac"><button class="btn sogo" data-soplan="${esc(c.id)}">Plan it</button>${swap}${why}</div>`;
   else{if(P)h+=`<p class="sopr">${P.when?`When ${esc(P.when)}, you’ll do it. `:''}You predicted <b>${P.pre}</b> discomfort${P.fear?` · fear: ${esc(P.fear)}`:''}</p>`;
     const sts=[['done','Done'],['skip','Skipped']];if(VN.seenAll)sts.push(['none','No chance']);
-    h+=`<div class="sof" data-socur="${esc(c.id)}"><small>How did it go?</small><div class="sost">${sts.map(s=>`<button class="sch" data-sost="${s[0]}" aria-pressed="false">${s[1]}</button>`).join('')}</div>
+    h+=`<div class="sof" data-socur="${esc(c.id)}"><div class="sofh"><small>How did it go?</small><div class="soac sm">${swap}${why}</div></div><div class="sost">${sts.map(s=>`<button class="sch" data-sost="${s[0]}" aria-pressed="false">${s[1]}</button>`).join('')}</div>
      ${VN.seenAll?'':`<p class="snote">Can’t do it where you are? Swap first. No chance shows up once you’ve seen every ${VN.sch?'option':'version'}.</p>`}
-     <div class="sodn" hidden>${(V.pts||[]).length?`<small>Which success points did you hit?</small>${V.pts.map((p,j)=>`<label class="sopc"><input type="checkbox" data-sohit="${j}"><span>${esc(p)}</span></label>`).join('')}`:''}
+     <div class="sodn" hidden>${(V.pts||[]).length?`<small>Which of these did you hit?</small>${V.pts.map((p,j)=>`<label class="sopc"><input type="checkbox" data-sohit="${j}"><span>${esc(p)}</span></label>`).join('')}`:''}
       <small>How uncomfortable was it really?</small><input type="range" min="0" max="100" step="5" value="${P?P.pre:50}" id="so-act" aria-label="Actual discomfort"><div class="sorl"><span>Easy</span><span>Dread</span></div>
       ${P&&P.fear?`<small>Did “${esc(P.fear)}” happen?</small><div class="soch">${[['y','Yes'],['p','Partly'],['n','No']].map(x=>`<button class="sch" data-socame="${x[0]}" aria-pressed="false">${x[1]}</button>`).join('')}</div>`:''}
       <small>One lesson</small><input id="so-les" maxlength="200" placeholder="${esc(c.cmp||'What would you do differently next time?')}" aria-label="One lesson"></div>
      <p class="snote sonc" hidden>No chance means the situation never came up. It doesn’t count either way.</p>
      <div class="sobt"><button class="btn" data-sosave="${esc(c.id)}" disabled>Save</button></div></div>`}
-  return h+socDoneToday()+'</div>'}
+  return h+socWeekRow(t)+socDoneToday()+'</div>'}
+
+/* Up next: the five skills the scheduler most wants; one plain reason and one bar each */
+function socUpHTML(){const t=todayKey();if(!(socD()||{}).bank)return'';const{sc}=socScore(t),SK=socSk(),w=SCH().w,L=Object.values(sc).sort((a,z)=>z.P-a.P).slice(0,5);if(!L.length)return'';const mx=Math.max(...L.map(q=>q.P))||1;
+  const why=q=>{const k=['weak','due','lp','fear'].map(p=>[p,q[p]*w[p]]).sort((a,b)=>b[1]-a[1])[0][0],ar=(SK[q.k]||{}).ar||[];return k==='weak'?(ar.length>=3?'Feeds '+ar.length+' areas':'Lifts your weakest area'):k==='due'?(q.idle==null?'Not tried yet':'Overdue · '+q.idle+'d'):k==='lp'?'Rising fast':'Fear gap is big'};
+  return `<div class="dup"><div class="duph"><small>Up next</small><span>Bar = how likely it’s picked</span></div><ol>${L.map((q,i)=>`<li><button class="dupr" data-sosk="${esc(q.k)}"><span class="dupn">${i+1}</span><span class="dupt"><b>${esc((SK[q.k]||{}).n||q.k)}</b><small>${esc(why(q))} · aim ${socDiff(q.D)}</small></span><span class="dupb"><i style="width:${(q.P/mx*100).toFixed(0)}%"></i></span></button></li>`).join('')}</ol></div>`}
 function socTxt(c,o){return((socVars(c)[+(o&&o.v)||0])||c).t||''}
 function socDoneToday(){const t=todayKey(),L=logOf(t).soc||{},ids=Object.keys(L);if(!ids.length)return'';const all=socChAll();
   return ids.map(id=>{const c=all.find(x=>x.id===id),o=L[id];if(!c)return'';return `<div class="sodt"><span>${o.st==='done'?'Logged':o.st==='skip'?'Skipped':'No chance'} · ${esc(socTxt(c,o).slice(0,70))}${socTxt(c,o).length>70?'…':''}</span><button class="lnk" data-soundo="${esc(id)}">Undo</button></div>`}).join('')}
@@ -3964,7 +4098,7 @@ function dosHTML(){const o=socD();if(!o)return'';const x=socCalc(),c=SOC(),C=pc(
   const ab=x.areas.map((a,i)=>{const[lx,ly]=P(aang[i],Rm+15);return `<text x="${lx}" y="${(+ly+3.5).toFixed(1)}" text-anchor="middle" class="dal${x.low&&x.low.id===a.id?' low':''}${socArea===a.id?' on':''}">${esc(a.n.slice(0,3))}</text>`}).join('');
   const capR=x.low?Rm*(.08+.92*Math.min(1,(x.low.v+c.cap)/100)):0,v=Math.round(x.v);
   const leg=`<div class="dar">${x.areas.map(a=>`<button class="darb${x.low&&x.low.id===a.id?' low':''}" data-soar="${esc(a.id)}" aria-pressed="${socArea===a.id}"><span>${esc(a.n)}</span><b>${Math.round(a.v)}</b></button>`).join('')}</div>`;
-  const sel=socPick&&x.st[socPick]?socSkHTML(socPick):socArea?socArHTML(socArea):'<p class="snote dsh">Tap a star to see a skill, or an area to see what feeds it.</p>';
+  const sel=socArea?socArHTML(socArea):'<p class="snote dsh">Tap a star or a skill to see it, or an area to see what feeds it.</p>';
   return `<div class="dos" id="mdos"><div class="dosh"><small>Dossier · Social Contribution</small><b>${grade(v)}</b><em>${v}</em></div>
     <div class="dosv"><svg viewBox="0 0 320 320" class="dsv" role="img" aria-label="Social skill map: ${x.areas.map(a=>a.n+' '+Math.round(a.v)).join(', ')}">${ring}${axes}<polygon class="dra" points="${vtx(a=>a.v/100)}"/>${x.capped?`<circle class="dcap" cx="${cx}" cy="${cy}" r="${capR.toFixed(1)}"/>`:''}${stars}${ab}</svg><div class="dph">${pImg(C&&C.mind?C.mind.photo:'')}</div></div>
     ${leg}${socUpHTML()}${x.capped?`<p class="dcn">${esc(x.low.n)} is capping you at ${Math.round(x.low.v+c.cap)}. Raise your weakest area to lift the rest.</p>`:''}
@@ -3987,7 +4121,7 @@ function socIntHTML(){const c=socIntPick();if(!c||!editable(todayKey()))return''
   return `<div class="soi"><div class="soih"><small>Student Council interview</small><span>${esc(fmtDM(socLog(c.id).k))}</span></div><p class="sot">You logged: ${esc(socTxt(c,(socLog(c.id)||{}).o))}</p><p class="soq">${esc(c.q||'What exactly did you say first, and what did they say back?')}</p>
     <textarea id="soi-a" maxlength="400" rows="3" placeholder="Answer in your own words" aria-label="Interview answer"></textarea><div class="sobt"><button class="btn" data-soint="${esc(c.id)}">Answer</button><button class="lnk" data-socant="${esc(c.id)}">I can’t answer</button></div><p class="snote">Can’t answer means the log is set aside and doesn’t count.</p></div>`}
 /* Special Exam notice: once per new set of challenges */
-function socNotice(){const o=socD();if(!o||!o.week||view!=='mind')return;const ps=pst(),key=o.week+'|'+(o.kind||'special');if(ps.socSeen===key)return;const t=todayKey(),L=socChAll().filter(c=>!c.sch&&c.d>=o.week&&c.d>=add(t,-SOC().late));if(!L.length)return;
+function socNotice(){try{requestAnimationFrame(socSpy)}catch(e){}const o=socD();if(!o||!o.week||view!=='mind')return;const ps=pst(),key=o.week+'|'+(o.kind||'special');if(ps.socSeen===key)return;const t=todayKey(),L=socChAll().filter(c=>!c.sch&&c.d>=o.week&&c.d>=add(t,-SOC().late));if(!L.length)return;
   ps.socSeen=key;put('panels/state',ps);const SK=socSk(),ttl=o.kind==='entrance'?'ENTRANCE EXAM':'SPECIAL EXAM';try{SFX.play('alarm')}catch(e){}
   const x=document.createElement('div');x.className='sox-ov';x.setAttribute('role','dialog');x.setAttribute('aria-label',ttl);
   x.innerHTML=`<div class="soxw"><div class="soxt"><b style="--n:${ttl.length}">${ttl}</b></div>${o.focus?`<p class="soxf">${esc(o.focus)}</p>`:''}<ol>${L.map(c=>`<li><span>${esc(fmtDM(c.d))} · ${esc((SK[c.sk]||{}).n||'')}</span><b>${esc(c.t)}</b>${c.why?`<small>${esc(c.why)}</small>`:''}</li>`).join('')}</ol><button class="btn" data-soxclose>Understood</button></div>`;
@@ -4000,23 +4134,30 @@ function socReveal(id,before){SOCC=null;MRC=null;const x=socCalc(),c=socChAll().
   const v=document.createElement('div');v.className='sorv'+(b>=a?' up':' dn');v.setAttribute('aria-live','polite');
   v.innerHTML=`<div class="sorw"><i class="flare"></i><small>${esc(SK.an)}</small><b>${esc(SK.n)}</b><div class="sorn"><span>${a}</span><em>→</em><span class="n">${b}</span></div>${o.st==='done'&&o.pre!=null&&o.act!=null?`<p>You expected ${o.pre}. It was ${o.act}.</p>`:''}${best?'<div class="sorb">Record updated</div>':''}<small class="tap">Tap to close</small></div>`;
   document.body.appendChild(v);const kill=()=>v.remove();v.addEventListener('click',kill);setTimeout(kill,5200)}
-function socWkTxt(t){const m=(socWeekHTML(t).match(/<b>(\d+ of \d+)<\/b>/)||[])[1];return m?' · week '+m:''}
-function socTileRow(){const o=socD();if(!o)return'';const N=socNow(),t=todayKey(),lg=logOf(t).soc&&Object.keys(logOf(t).soc).length;
-  if(!N.cur&&!lg){const nx=N.next;return nx&&pDays(t,nx.d)<=7?`<div class="trw"><span>Assignment</span><div class="tsg"><i></i></div><small>Next · ${esc(fmtDM(nx.d))} · ${pWhen(pDays(t,nx.d))}${socWkTxt(t)}</small></div>`:''}
-  const c=N.cur;return `<div class="trw${c?' bad':''}"><span>Assignment</span><div class="tsg"><i class="${c?'':'on'}"></i></div><small>${c?esc(socDiff(socVarNow(c,t).cur.v.diff))+' · '+esc((socSk()[c.sk]||{}).n||''):'Logged today'}${socWkTxt(t)}</small></div>`}
-document.addEventListener('click',e=>{const box=e.target.closest('#v-mind');if(!box)return;
+function socTileRow(){const o=socD();if(!o)return'';const N=socNow(),t=todayKey(),lg=logOf(t).soc&&Object.keys(logOf(t).soc).length,W=socWeekN(t),wk=W?` · ${W.dn}/${W.Q} this week`:'',SK=socSk();
+  if(!N.cur&&!lg){const nx=N.next;if(!nx||pDays(t,nx.d)>7)return'';const k=nx.guess?socGuessSk(nx.d):nx.sk,nm=k?((SK[k]||{}).n||''):'';return `<div class="trw"><span>Social</span><div class="tsg"><i></i></div><small>${nm?esc(nm)+' · ':''}${esc(socDayLab(t,nx.d))}${nx.guess?' · likely':''}${wk}</small></div>`}
+  const c=N.cur;return `<div class="trw${c?' bad':''}"><span>Social</span><div class="tsg"><i class="${c?'':'on'}"></i></div><small>${c?esc((SK[c.sk]||{}).n||'')+' · today':'Logged today'}${wk}</small></div>`}
+/* header tabs: light the section on screen */
+var socSpyQ=false;function socSpy(){const p=document.getElementById('phud');if(!p)return;const B=[...p.querySelectorAll('[data-jump]')];if(!B.length)return;let cur=null,top=-1e9;
+  for(const b of B){const el=document.querySelector(b.dataset.jump);if(!el)continue;const y=el.getBoundingClientRect().top;if(y<150&&y>top){top=y;cur=b}}if(!cur)cur=B[0];B.forEach(b=>b.classList.toggle('on',b===cur))}
+window.addEventListener('scroll',()=>{if(socSpyQ)return;socSpyQ=true;requestAnimationFrame(()=>{socSpyQ=false;socSpy()})},{passive:true});
+document.addEventListener('click',e=>{const box=e.target.closest('#v-mind,#sosheet');if(!box)return;
+  const pl=e.target.closest('[data-soplan]');if(pl){socSheet('Plan it','About 20 seconds',socPlanSheet(pl.dataset.soplan));SFX.play('hit');return}
+  const wy=e.target.closest('[data-sowhy]');if(wy){socSheet('Why this one','',socWhySheet(wy.dataset.sowhy));SFX.play('hit');return}
+  const pc=e.target.closest('[data-soplace]');if(pc){socSheet('Where are you today?','',socPlaceSheet());SFX.play('hit');return}
+  const dy=e.target.closest('[data-soday]');if(dy){const R=dy.closest('.sowr');if(R){R.querySelectorAll('[data-soday]').forEach(b=>b.setAttribute('aria-pressed',b===dy?'true':'false'));const cp=R.querySelector('.swcap');if(cp)cp.textContent=dy.dataset.soday}SFX.play('hit');return}
   const sj=e.target.closest('[data-socjump]');if(sj){const d=$('#mdos');if(d){d.scrollIntoView({behavior:PCALM()?'auto':'smooth',block:'start'});SFX.play('hit')}return}
   const f=e.target.closest('[data-sofear]');if(f){const on=f.getAttribute('aria-pressed')!=='true';f.parentNode.querySelectorAll('[data-sofear]').forEach(b=>b.setAttribute('aria-pressed','false'));f.setAttribute('aria-pressed',on?'true':'false');SFX.play('hit');return}
   const pr=e.target.closest('[data-sopre]');if(pr){const id=pr.dataset.sopre,v=+(($('#so-pre')||{}).value||50),fb=document.querySelector('[data-sofear][aria-pressed="true"]'),ps=pst();ps.socPre=ps.socPre||{};
     for(const k in ps.socPre)if(!socChAll().some(c=>c.id===k)||socLog(k))delete ps.socPre[k];
-    const wh=(($('#so-when')||{}).value||'').replace(/\s+/g,' ').trim().replace(/^when\s+/i,'').replace(/[,.]?\s*i[’']?ll do it\.?$/i,'').slice(0,80);ps.socPre[id]={pre:v,fear:fb?SOFEAR[+fb.dataset.sofear]:''};if(wh)ps.socPre[id].when=wh;put('panels/state',ps);socOpen=id;SFX.play('sys');render();return}
-  const md=e.target.closest('[data-somode]');if(md){const t=todayKey(),ps=pst(),m=md.dataset.somode,M=socMode(t);if(m===M.plan)delete ps.socMode;else ps.socMode={mode:m,at:t};ps.socAlt={};if(ps.socSch&&ps.socSch[t]){const L=logOf(t).soc||{},st=Object.keys(L).some(k=>k.endsWith('~'+t))||Object.keys(ps.socPre||{}).some(k=>k.endsWith('~'+t));if(!st)delete ps.socSch[t]}SOCC=null;put('panels/state',ps);SFX.play('hit');render();return}
+    const wh=(($('#so-when')||{}).value||'').replace(/\s+/g,' ').trim().replace(/^when\s+/i,'').replace(/[,.]?\s*i[’']?ll do it\.?$/i,'').slice(0,80);ps.socPre[id]={pre:v,fear:fb?SOFEAR[+fb.dataset.sofear]:''};if(wh)ps.socPre[id].when=wh;put('panels/state',ps);socOpen=id;socShClose();SFX.play('sys');render();return}
+  const md=e.target.closest('[data-somode]');if(md){const t=todayKey(),ps=pst(),m=md.dataset.somode,M=socMode(t);if(m===M.plan)delete ps.socMode;else ps.socMode={mode:m,at:t};ps.socAlt={};if(ps.socSch&&ps.socSch[t]){const L=logOf(t).soc||{},st=Object.keys(L).some(k=>k.endsWith('~'+t))||Object.keys(ps.socPre||{}).some(k=>k.endsWith('~'+t));if(!st)delete ps.socSch[t]}SOCC=null;put('panels/state',ps);socShClose();SFX.play('hit');render();return}
   const sw=e.target.closest('[data-soswap]');if(sw){const id=sw.dataset.soswap,ch=socChAll().find(c=>c.id===id);if(!ch)return;
     if(ch.sch){const ps=pst(),r=(ps.socSch||{})[ch.d];if(!r||!r.opt||r.opt.length<2)return;r.p=((+r.p||0)+1)%r.opt.length;r.seen=Math.max(+r.seen||0,r.p);if(ps.socPre)delete ps.socPre[id];socOpen=null;put('panels/state',ps);SOCC=null;MRC=null;SFX.play('hit');render();return}const ps=pst(),N=socOrder(ch,todayKey()).length,A=(ps.socAlt=ps.socAlt||{})[id]||{p:0,seen:0};
     for(const k in ps.socAlt)if(k!==id&&(socLog(k)||!socChAll().some(c=>c.id===k)))delete ps.socAlt[k];
     const p=((+A.p||0)+1)%N;ps.socAlt[id]={p,seen:Math.max(+A.seen||0,p)};put('panels/state',ps);SFX.play('hit');render();return}
   const ar=e.target.closest('[data-soar]');if(ar){socArea=socArea===ar.dataset.soar?null:ar.dataset.soar;socPick=null;const d=$('#mdos');if(d)d.outerHTML=dosHTML();SFX.play('hit');return}
-  const op=e.target.closest('[data-soopen]');if(op){socOpen=op.dataset.soopen;SFX.play('hit');render();return}
+  const op=e.target.closest('[data-soopen]');if(op){socOpen=op.dataset.soopen;socShClose();SFX.play('hit');render();return}
   const sb=e.target.closest('[data-sost]');if(sb){const F=sb.closest('[data-socur]');F.querySelectorAll('[data-sost]').forEach(b=>b.setAttribute('aria-pressed',b===sb?'true':'false'));
     F.querySelector('.sodn').hidden=sb.dataset.sost!=='done';F.querySelector('.sonc').hidden=sb.dataset.sost!=='none';F.querySelector('[data-sosave]').disabled=false;SFX.play('hit');return}
   const cm=e.target.closest('[data-socame]');if(cm){cm.parentNode.querySelectorAll('[data-socame]').forEach(b=>b.setAttribute('aria-pressed',b===cm?'true':'false'));SFX.play('hit');return}
@@ -4027,7 +4168,7 @@ document.addEventListener('click',e=>{const box=e.target.closest('#v-mind');if(!
     setLog(todayKey(),L=>{SOCC=null;MRC=null;L.soc=L.soc||{};L.soc[id]=o});if(ps.socPre)delete ps.socPre[id];if(ps.socAlt)delete ps.socAlt[id];put('panels/state',ps);socOpen=null;SOCC=null;MRC=null;
     if(o.st==='none'){SFX.play('sys');toast('Set aside. It doesn’t count either way.');return}setTimeout(()=>socReveal(id,before),80);return}
   const un=e.target.closest('[data-soundo]');if(un){const id=un.dataset.soundo;setLog(todayKey(),L=>{SOCC=null;MRC=null;if(L.soc){delete L.soc[id];if(!Object.keys(L.soc).length)delete L.soc}});SOCC=null;MRC=null;SFX.play('hit');return}
-  const sk=e.target.closest('[data-sosk]');if(sk){socPick=socPick===sk.dataset.sosk?null:sk.dataset.sosk;const d=$('#mdos');if(d){d.outerHTML=dosHTML();const g=document.querySelector(`#mdos [data-sosk="${socPick}"]`);if(g&&g.focus&&e.detail===0)g.focus()}SFX.play('hit');return}
+  const sk=e.target.closest('[data-sosk]');if(sk){const id=sk.dataset.sosk,hh=socSkHTML(id);if(!hh)return;socPick=id;const d=$('#mdos');if(d)d.outerHTML=dosHTML();socSheet('Skill','',hh);SFX.play('hit');return}
   const ia=e.target.closest('[data-soint]');if(ia){const a=(($('#soi-a')||{}).value||'').replace(/\s+/g,' ').trim().slice(0,400);if(a.length<10){toast('Answer in a sentence or two');return}const id=ia.dataset.soint;setLog(todayKey(),L=>{SOCC=null;MRC=null;L.socI=L.socI||{};L.socI[id]={a}});SOCC=null;SFX.play('clear');toast('Answer saved. The Saturday research reads it.');return}
   const ic=e.target.closest('[data-socant]');if(ic){const id=ic.dataset.socant;setLog(todayKey(),L=>{SOCC=null;MRC=null;L.socI=L.socI||{};L.socI[id]={cant:true}});SOCC=null;MRC=null;SFX.play('drop');toast('Log set aside. It no longer counts.');return}});
 document.addEventListener('keydown',e=>{const g=e.target.closest&&e.target.closest('[data-sosk]');if(g&&(e.key==='Enter'||e.key===' ')){e.preventDefault();g.dispatchEvent(new MouseEvent('click',{bubbles:true}))}});
