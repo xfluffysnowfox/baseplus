@@ -99,15 +99,15 @@ function socQuota(t){const s=SCH(),{ix}=socIdx(),all=socChAll();let Q=s.perWeek,
     if(sk>=s.downSkips){Q=Math.max(s.min,Q-1);run=0}else if(dn>=Q&&dn===W.length){run++;if(run>=s.up){Q=Math.min(s.max,Q+1);run=0}}else run=0}
   return Q}
 /* does today get one? never on a paper day; one open challenge at a time; the weekly target, spread out; a full day or the eve of a paper waits unless the week runs out */
-function socGate(t,noOpen){const s=SCH();if(t<s.from)return{ok:false,why:'before'};const ex=socExam(t);if(ex==='paper')return{ok:false,why:'paper'};
+function socGate(t,noOpen,xs){xs=xs||[];const s=SCH();if(t<s.from)return{ok:false,why:'before'};const ex=socExam(t);if(ex==='paper')return{ok:false,why:'paper'};
   const all=socChAll(),{ix}=socIdx();
   if(!noOpen&&all.some(c=>c.d<=t&&socOut(c,t,ix)==='open'&&!(c.d===t&&c.sch)))return{ok:false,why:'open'};
   if(all.some(c=>c.d===t&&!c.sch))return{ok:false,why:'dated'};
-  const Q=socQuota(t),ws=monday(t),n=all.filter(c=>c.d>=ws&&c.d<t&&(c.sch||c.d>=s.from)).length;if(n>=Q)return{ok:false,why:'quota',Q};
+  const Q=socQuota(t),ws=monday(t),n=all.filter(c=>c.d>=ws&&c.d<t&&(c.sch||c.d>=s.from)).length+xs.filter(d=>d>=ws&&d<t).length;if(n>=Q)return{ok:false,why:'quota',Q};
   const bl=socBusyLv(t),full=bl==='full'||ex==='eve';let R=0;for(let d=t;d<add(ws,7);d=add(d,1)){if(socExam(d)==='paper')continue;if(d!==t&&(socBusyLv(d)==='full'||socExam(d)==='eve'))continue;R++}
   const cap=ex==='eve'?s.capEve:bl==='full'?s.capBusy:bl==='light'?s.capLight:s.capFree,need=Q-n;
   if(need>=R)return{ok:true,why:'due',cap,Q};if(full)return{ok:false,why:'busy',Q};
-  const last=all.filter(c=>c.d<t).map(c=>c.d).sort().pop(),gap=Math.floor(7/Q);if(last&&pDays(last,t)<gap)return{ok:false,why:'spacing',Q};
+  const last=all.filter(c=>c.d<t).map(c=>c.d).concat(xs.filter(d=>d<t)).sort().pop(),gap=Math.floor(7/Q);if(last&&pDays(last,t)<gap)return{ok:false,why:'spacing',Q};
   return{ok:true,why:'spaced',cap,Q}}
 /* each skill's priority, 0..1 parts, and its target difficulty */
 function socScore(t){const s=SCH(),c=SOC(),x=socCalc(t),o=socD(),SK=socSk(),all=socChAll(),{ix}=socIdx();
@@ -148,19 +148,40 @@ function socEnsure(t){if(socEnsuring)return;t=t||todayKey();const o=socD(),ps=ps
 /* a guess at the next day that gets one, for the Next line (the real pick is made that morning) */
 function socNextGuess(t){for(let k=1;k<=7;k++){const d=add(t,k),G=socGate(d,true);if(G.ok)return{d,guess:true}}return null}
 /* this week's target and how each challenge went, as dots */
-function socWeekHTML(t){const s=SCH();if(t<s.from||!(socD()||{}).bank)return'';const ws=monday(t),{ix}=socIdx(),W=socChAll().filter(c=>c.d>=ws&&c.d<add(ws,7)&&(c.sch||c.d>=s.from)),Q=socQuota(t),O=W.map(c=>socOut(c,t,ix)),dn=O.filter(x=>x==='done').length;
+function socWeekHTML(t){const s=SCH(),ws=monday(t),pre=add(ws,6)<s.from,{ix}=socIdx(),W=socChAll().filter(c=>c.d>=ws&&c.d<add(ws,7)&&(pre||c.sch||c.d>=s.from));if(pre&&!W.length)return'';
+  const Q=pre?W.length:Math.max(W.length,socQuota(t)),O=W.map(c=>c.d>t?'':socOut(c,t,ix)),dn=O.filter(x=>x==='done').length;
   const dots=O.map(o=>`<i class="${o==='done'?'on':o==='skip'?'sk':o==='open'?'op':''}"></i>`).join('')+'<i></i>'.repeat(Math.max(0,Q-W.length));
   return `<div class="sowk" aria-label="This week: ${dn} of ${Q} done"><span>This week</span><div>${dots}</div><b>${dn} of ${Q}</b></div>`}
+/* the next 7 days: set or likely challenge days, rest days, paper days and busy days (likely days are a guess; each pick is made that morning) */
+function socStrip(t){const s=SCH(),all=socChAll(),xs=[],r0=(pst().socSch||{})[t],out=[],ix=socIdx().ix;
+  for(let k=0;k<7;k++){const d=add(t,k),dated=all.find(c=>c.d===d),ex=socExam(d),bl=socBusyLv(d);let st,lab;
+    if(ex==='paper'){st='pa';lab='Paper'}
+    else if(dated&&(k===0||!dated.sch)){const o=socOut(dated,t,ix);st=o==='done'?'dn':o==='skip'?'sk':'set';lab=(socSk()[dated.sk]||{}).n||'Set'}
+    else if(d<s.from||!(socD()||{}).bank){st='rest';lab=''}
+    else if(k===0&&r0&&r0.none){st=r0.none==='busy'?'bz':'rest';lab=r0.none==='busy'?'Moved':r0.none==='quota'?'Week done':'Rest'}
+    else{const G=socGate(d,true,xs);if(G.ok){xs.push(d);st='lk';lab=(bl==='full'||ex==='eve')?'Short':'Likely'}else{st=G.why==='busy'?'bz':'rest';lab=G.why==='busy'?(ex==='eve'?'Eve':'Busy'):G.why==='quota'?'Week done':'Rest'}}
+    if(bl&&st!=='pa')lab=lab||(bl==='full'?'Busy':'Light');
+    out.push({d,st,lab,bl})}
+  return out}
+function socStripHTML(t){const L=socStrip(t);if(!L.some(x=>x.st!=='rest'))return'';const dn=['Sun','Mon','Tue','Wed','Thu','Fri','Sat'];
+  return `<div class="sostr" aria-label="Next 7 days">${L.map((x,k)=>`<div class="sd ${x.st}${x.bl?' bl':''}${k===0?' tod':''}" title="${esc(fmtDM(x.d))}"><small>${k===0?'Today':dn[new Date(x.d+'T12:00:00').getDay()]}</small><i></i><span>${esc(x.lab||' ')}</span></div>`).join('')}</div>`}
+function socIsStretch(c){if(!c||!c.sch)return false;const r=(pst().socSch||{})[c.d];return!!(r&&+r.E&&+r.E<=.55)}
+/* Up next: the skills the scheduler most wants, with what's driving each */
+function socUpHTML(){const t=todayKey();if(!(socD()||{}).bank)return'';const{sc}=socScore(t),SK=socSk(),w=SCH().w,L=Object.values(sc).sort((a,z)=>z.P-a.P).slice(0,5);if(!L.length)return'';
+  const parts=[['weak','Weak','#ff6b74'],['due','Overdue','#7aa7ff'],['lp','Progress','#7fd6a5'],['fear','Fear gap','#ffc46b'],['fresh','Fresh','#9aa7bb']],mx=Math.max(...L.map(q=>q.P));
+  return `<div class="dup"><div class="duph"><small>Up next</small><span>What the scheduler is aiming at</span></div><ol>${L.map(q=>`<li data-sosk="${esc(q.k)}"><div class="dupt"><b>${esc((SK[q.k]||{}).n||q.k)}</b><em>Aim ${socDiff(q.D)}${Math.round(q.D)?' · '+Math.round(q.D):''}</em></div><div class="dupb" style="--w:${(q.P/mx*100).toFixed(0)}%">${parts.map(p=>`<i style="flex:${(q[p[0]]*w[p[0]]).toFixed(3)};background:${p[2]}" title="${p[1]}"></i>`).join('')}</div></li>`).join('')}</ol>
+    <div class="dupl">${parts.slice(0,4).map(p=>`<span><i style="background:${p[2]}"></i>${p[1]}</span>`).join('')}</div></div>`}
 function socNoneTxt(r,t){if(!r||!r.none)return'';const Q=socQuota(t);return{spacing:'Rest day. Challenges are spread out through the week, which works better than doing them back to back.',quota:`You’ve had this week’s ${Q}. A new week starts on Monday.`,busy:(socExam(add(t,1))==='paper'?'Paper tomorrow':'Full day')+', so today’s challenge moves to a lighter day this week.'}[r.none]||''}
 function socModeHTML(t){const M=socMode(t);return `<div class="somd" role="group" aria-label="Where you are"><small>${M.own?'You set':'Planned'}</small>${SOMODES.map(m=>`<button class="smd" data-somode="${m[0]}" aria-pressed="${M.mode===m[0]}">${m[1]}</button>`).join('')}</div>`}
 function socAssignHTML(){const o=socD();if(!o)return'';const t=todayKey(),N=socNow(),SK=socSk(),ps=pst(),pre=(ps.socPre||{}),ed=editable(t);
-  if(!N.cur){const n=N.next;return `<div class="soa idle"><div class="soh"><small>Social assignment</small>${n?`<span>Next · ${esc(fmtDM(n.d))} · ${pWhen(pDays(t,n.d))}</span>`:'<span>None set</span>'}</div>${N.paper?'<p class="sopa">Paper day. No challenge today, and nothing counts as skipped.</p>':''}${socNoneTxt(N.pick,t)?`<p class="sopa">${esc(socNoneTxt(N.pick,t))}</p>`:''}${n?(n.guess?'<p class="snote">Picked that morning from your challenge bank, to fit where you are and how much time you have.</p>':`<p class="sot">${esc(socVarNow(n,n.d).cur.v.t)}</p>`):t<add(SCH().from,-7)?'<p class="snote">The Saturday research sets next week’s challenges.</p>':''}${socWeekHTML(t)}${N.pick&&N.pick.none==='nofit'?'<p class="sopa">Nothing in your bank fits where you are today. The Saturday research adds some.</p>':''}${ed?socModeHTML(t):''}${socDoneToday()}</div>`}
+  if(!N.cur){const n=N.next;return `<div class="soa idle"><div class="soh"><small>Social assignment</small>${n?`<span>Next · ${esc(fmtDM(n.d))} · ${pWhen(pDays(t,n.d))}</span>`:'<span>None set</span>'}</div>${N.paper?'<p class="sopa">Paper day. No challenge today, and nothing counts as skipped.</p>':''}${socNoneTxt(N.pick,t)?`<p class="sopa">${esc(socNoneTxt(N.pick,t))}</p>`:''}${n?(n.guess?'<p class="snote">Picked that morning from your challenge bank, to fit where you are and how much time you have.</p>':`<p class="sot">${esc(socVarNow(n,n.d).cur.v.t)}</p>`):t<add(SCH().from,-7)?'<p class="snote">The Saturday research sets next week’s challenges.</p>':''}${socWeekHTML(t)}${N.pick&&N.pick.none==='nofit'?'<p class="sopa">Nothing in your bank fits where you are today. The Saturday research adds some.</p>':''}${socStripHTML(t)}${ed?socModeHTML(t):''}${socDoneToday()}</div>`}
   const c=N.cur,sk=SK[c.sk],VN=socVarNow(c,t),V=VN.cur.v,tr=wrTrait(c.trait),P=pre[c.id]||null,open=socOpen===c.id,lateBy=pDays(c.d,t),ex=socExam(t),M=socMode(t);
-  let h=`<div class="soa" id="msoa"><div class="soh"><small>Social assignment${lateBy>0?` · from ${esc(fmtDM(c.d))}`:''}</small><span>${esc(sk.n)}</span></div>
+  const STR=socIsStretch(c);let h=`<div class="soa${STR?' stretch':''}" id="msoa">${STR?'<div class="sostb"><b>Stretch day</b><span>About a 50/50 one. Going through with it counts, whatever happens.</span></div>':''}<div class="soh"><small>Social assignment${lateBy>0?` · from ${esc(fmtDM(c.d))}`:''}</small><span>${esc(sk.n)}</span></div>
     ${socWeekHTML(t)}<div class="sob"><em class="sod">${socDiff(V.diff)} · ${Math.round(+V.diff||0)}</em>${V.set?`<em>${esc(V.set)}</em>`:''}${V.min?`<em>${Math.round(V.min)} min</em>`:''}${tr?`<em class="wtr">${esc(tr.from||'')} · ${esc(tr.t)}</em>`:''}</div>
     ${ex==='eve'?'<p class="sopa">Paper tomorrow, so this is the short version.</p>':''}${VN.cur.fit?'':`<p class="sopa">No ${esc(socModeN(M.mode))} version this time. This is the closest one.</p>`}
     ${VN.sch&&VN.sch.r.why?`<p class="sowy">Picked because ${esc(VN.sch.r.why)}. ${esc(socEtxt(+VN.sch.r.E||.7))}.</p>`:''}<p class="sot">${esc(V.t)}</p>${(V.pts||[]).length?`<ul class="sop">${V.pts.map(p=>`<li>${esc(p)}</li>`).join('')}</ul>`:''}
     ${V.exit?`<p class="sox"><b>Easy exit</b>${esc(V.exit)}</p>`:''}${V.why?`<p class="sow">${esc(V.why)}</p>`:''}${(sk.ar||[]).length?`<p class="sora">Raises ${esc(sk.ar.join(' · '))}</p>`:''}`;
+  h+=socStripHTML(t);
   if(lateBy>0){const dl=socDue(c.d,SOC());h+=`<p class="sol">${dl===t?'Last day to log it; after today it counts as skipped.':'Still open. Log it by '+esc(fmtDM(dl))+' or it counts as skipped.'}</p>`}
   if(!ed)return h+'</div>';
   const swap=VN.sch?(VN.sch.n>1?`<div class="sosw"><span>Option ${VN.sch.p+1} of ${VN.sch.n}${V.mode&&V.mode!=='any'?' · '+esc(socModeN(V.mode)):V.mode==='any'?' · anywhere':''}</span><button class="lnk" data-soswap="${esc(c.id)}">Swap</button></div>`:''):VN.O.length>1?`<div class="sosw"><span>Version ${VN.p+1} of ${VN.O.length}${V.mode&&V.mode!=='any'?' · '+esc(socModeN(V.mode)):V.mode==='any'?' · anywhere':''}</span><button class="lnk" data-soswap="${esc(c.id)}">Swap</button></div>`:'';
@@ -200,7 +221,7 @@ function dosHTML(){const o=socD();if(!o)return'';const x=socCalc(),c=SOC(),C=pc(
   const sel=socPick&&x.st[socPick]?socSkHTML(socPick):socArea?socArHTML(socArea):'<p class="snote dsh">Tap a star to see a skill, or an area to see what feeds it.</p>';
   return `<div class="dos" id="mdos"><div class="dosh"><small>Dossier · Social Contribution</small><b>${grade(v)}</b><em>${v}</em></div>
     <div class="dosv"><svg viewBox="0 0 320 320" class="dsv" role="img" aria-label="Social skill map: ${x.areas.map(a=>a.n+' '+Math.round(a.v)).join(', ')}">${ring}${axes}<polygon class="dra" points="${vtx(a=>a.v/100)}"/>${x.capped?`<circle class="dcap" cx="${cx}" cy="${cy}" r="${capR.toFixed(1)}"/>`:''}${stars}${ab}</svg><div class="dph">${pImg(C&&C.mind?C.mind.photo:'')}</div></div>
-    ${leg}${x.capped?`<p class="dcn">${esc(x.low.n)} is capping you at ${Math.round(x.low.v+c.cap)}. Raise your weakest area to lift the rest.</p>`:''}
+    ${leg}${socUpHTML()}${x.capped?`<p class="dcn">${esc(x.low.n)} is capping you at ${Math.round(x.low.v+c.cap)}. Raise your weakest area to lift the rest.</p>`:''}
     <div id="mdosd" class="dsd">${sel}</div>
     <div class="dsts"><div><b>${Math.round(x.mastery)}</b><span>Mastery</span></div><div><b>${Math.round(x.practice)}</b><span>Practice</span></div><div><b>${x.gap==null?'–':(x.gap>0?'+':'')+Math.round(x.gap)}</b><span>Fear gap${x.gapN?' · '+x.gapN:''}</span></div>${x.cameN?`<div><b>${x.cameY}/${x.cameN}</b><span>Fears came true</span></div>`:''}</div>
     ${x.gap!=null?`<p class="snote">${x.gap>0?`On average it felt ${Math.round(x.gap)} points easier than you feared.`:x.gap<0?`On average it felt ${Math.round(-x.gap)} points harder than you expected.`:'Your predictions are spot on.'}</p>`:''}
