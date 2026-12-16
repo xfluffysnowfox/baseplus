@@ -1629,6 +1629,110 @@ p.mrn{text-transform:none;letter-spacing:0;font:400 13px/1.45 inherit;color:var(
 .dup .dupt{display:flex;flex-direction:column;justify-content:center;gap:3px;min-width:0}.dup .dupt b{font-size:14px;font-weight:600;color:#e8eef8;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.dup .dupt small{font-size:12px;color:#9aa7bd;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .dup .dupb{display:block;width:auto;height:6px;margin:0;border-radius:3px;background:rgba(255,255,255,.08);overflow:hidden}.dup .dupb i{display:block;height:100%;border-radius:3px;background:var(--pa)}
 .tabs{background:#0a0f1b}
+/* ===== v32: Social in the White Room look (black, white, shapes carry state) ===== */
+.soa,.soa.stretch,#sosheet,.dos,.sox-ov,.sorv{--pa:#f2f2f2}
+.soa,.soa.stretch{position:relative;border-radius:0;border:1px solid rgba(255,255,255,.22);background:#0b0b0b repeating-linear-gradient(0deg,rgba(255,255,255,.03) 0 1px,transparent 1px 4px);box-shadow:none}
+.soa::before,.soa::after{content:'';position:absolute;width:14px;height:14px;pointer-events:none}
+.soa::before{left:-1px;top:-1px;border-left:2px solid #f2f2f2;border-top:2px solid #f2f2f2}
+.soa::after{right:-1px;bottom:-1px;border-right:2px solid #f2f2f2;border-bottom:2px solid #f2f2f2}
+.soa.stretch{border-color:#f2f2f2;background:#0b0b0b repeating-linear-gradient(0deg,rgba(255,255,255,.03) 0 1px,transparent 1px 4px)}
+.soa.stretch::before,.soa.stretch::after{width:22px;height:22px;border-width:3px}
+.soa .soh .sohl,.soa.stretch .soh .sohl{font:700 10px/1.2 var(--fd);letter-spacing:.3em;text-transform:uppercase;color:#9a9a9a}
+.soa .sohr,.soa.stretch .sohr{background:rgba(255,255,255,.22)}
+.soa .sopl,.soa.stretch .sopl{padding:6px 9px;border-radius:0;border:1px solid #f2f2f2;background:transparent;font:700 10px/1 var(--fd);letter-spacing:.26em;text-transform:uppercase;color:#f2f2f2}
+.soa.stretch .sopl{background:#f2f2f2;color:#000}
+.soqt{margin:0;padding-left:10px;border-left:1px solid rgba(255,255,255,.3);font-size:12px;font-style:italic;line-height:1.45;color:#9a9a9a}.soqt span{font-style:normal;font:700 9px/1 var(--fd);letter-spacing:.22em;text-transform:uppercase;color:#6b6b6b;margin-left:4px}
+.soa .sotl{font:700 20px/1.15 var(--fd);letter-spacing:.08em;text-transform:uppercase;color:#f2f2f2}
+.soa .sot,.soa .sorst{color:#e6e6e6}
+.soa .sostl{color:#bdbdbd}
+.soplc,.soch1,.soplc.own{border-radius:0;font:600 11px/1 var(--fd);letter-spacing:.14em;text-transform:uppercase}
+.soplc{border:1px solid rgba(255,255,255,.45);background:transparent;color:#f2f2f2}
+.soplc.own{border:1px solid #f2f2f2;background:rgba(255,255,255,.06);color:#fff}
+.soch1{border:1px solid rgba(255,255,255,.14);background:transparent;color:#a8a8a8}
+.soa .sox{color:#a8a8a8}.soa .sox b{font:700 10px/1.45 var(--fd);letter-spacing:.2em;text-transform:uppercase;color:#e6e6e6}
+.soa .sopa,#sosheet .sopa{border-radius:0;border:0;border-left:2px solid #f2f2f2;background:rgba(255,255,255,.04);color:#d6d6d6}
+.soa .sol{padding-left:10px;border-left:2px dashed #f2f2f2;color:#e6e6e6}
+.soac .sogo,#sosheet .shgo{border-radius:0;background:#f2f2f2;color:#000;font:700 14px/1 var(--fd);letter-spacing:.24em;text-transform:uppercase}
+.soac .sob2,.soac .soq,#sosheet .shx{border-radius:0;border:1px solid rgba(255,255,255,.3);color:#f2f2f2;font-family:var(--fd);letter-spacing:.12em;text-transform:uppercase}
+.soa .sch,#sosheet .sch{border-radius:0;border-color:rgba(255,255,255,.3);background:transparent;color:#e6e6e6;text-transform:uppercase;letter-spacing:.14em}
+.soa .sch[aria-pressed=true],#sosheet .sch[aria-pressed=true]{background:#f2f2f2;border-color:#f2f2f2;color:#000}
+.soa .sof{border-top-color:rgba(255,255,255,.12)}.soa .sof small,#sosheet .sof small{font-family:var(--fd);letter-spacing:.06em;color:#bdbdbd}
+#so-les,#soi-a,.soa .sowh input,#sosheet .sowh input{border-radius:0;border-color:rgba(255,255,255,.22);background:#000}
+.soa .sopr b{color:#fff}
+.soa .lnk,.dos .lnk{color:#a8a8a8}
+/* week record: a ruled strip, shapes not colours */
+.sowr{border-top:1px solid rgba(255,255,255,.12)}
+.swh span{font-size:10px;letter-spacing:.3em;color:#9a9a9a}.swh b{font:700 12px/1 var(--fd);letter-spacing:.12em;text-transform:uppercase;color:#f2f2f2}
+.swg{gap:0;border:1px solid rgba(255,255,255,.22)}
+.swd{border-radius:0;border:0;border-left:1px solid rgba(255,255,255,.12);color:#9a9a9a;font:700 10px/1 var(--fd);letter-spacing:.14em;text-transform:uppercase}
+.swd:first-child{border-left:0}
+.swd i{width:8px;height:1px;margin:6px 0 7px;border-radius:0;background:#4a4a4a}
+.swd.dn i,.swd.sk i,.swd.set i,.swd.lk i,.swd.bz i{width:14px;height:14px;margin:0;border-radius:0}
+.swd.dn i{background:#f2f2f2;border:0}
+.swd.sk i{background:linear-gradient(135deg,transparent 46%,#8a8a8a 47% 53%,transparent 54%);border:1px solid #8a8a8a}
+.swd.set i{background:none;border:2px solid #f2f2f2}
+.swd.lk i{background:none;border:1px dashed #bdbdbd}
+.swd.bz i{background:none;border:1px dotted #8a8a8a}
+.swd svg{color:#9a9a9a}
+.swd.tod{border-radius:0;border-color:transparent;background:#f2f2f2;color:#000}
+.swd.tod i{background:#000}.swd.tod.dn i{background:#000}.swd.tod.sk i{border-color:#000;background:linear-gradient(135deg,transparent 46%,#000 47% 53%,transparent 54%)}.swd.tod.set i{border-color:#000;background:none}.swd.tod.lk i{border-color:#000;background:none}.swd.tod.bz i{border-color:#000;background:none}.swd.tod svg{color:#000}
+.swd[aria-pressed=true]{box-shadow:inset 0 0 0 2px #f2f2f2}.swd.tod[aria-pressed=true]{box-shadow:inset 0 0 0 2px #000}
+.swcap{color:#9a9a9a}
+.sonx{border-radius:0;border:1px solid rgba(255,255,255,.22);background:transparent}.sonx span{font:700 10px/1 var(--fd);letter-spacing:.26em;text-transform:uppercase;color:#9a9a9a}
+.sonx em{border-radius:0;border:1px dashed #bdbdbd;color:#bdbdbd;font:700 9px/1 var(--fd);letter-spacing:.22em;text-transform:uppercase}
+.soa .sodt{border-top-color:rgba(255,255,255,.12)}
+/* sheets: a file note */
+#sosheet.shov{background:rgba(0,0,0,.72)}
+#sosheet .shw{border-radius:0;background:#050505;border:0;border-top:2px solid #f2f2f2;color:#e6e6e6}
+#sosheet .shw::before{display:none}
+#sosheet .shh b{font:700 18px/1.2 var(--fd);letter-spacing:.16em;text-transform:uppercase;color:#f2f2f2}#sosheet .shh small{color:#9a9a9a}
+#sosheet .shi{border-radius:0;border-color:rgba(255,255,255,.22);background:transparent;color:#e6e6e6}
+#sosheet .shi[aria-pressed=true]{border-color:#f2f2f2;background:rgba(255,255,255,.06);box-shadow:inset 3px 0 0 #f2f2f2}
+#sosheet .shr i{border-radius:0;background:rgba(255,255,255,.12)}#sosheet .shr i::after{border-radius:0;background:#f2f2f2}
+#sosheet .shr b,#sosheet .shp b{color:#f2f2f2}#sosheet .shp{color:#e6e6e6}
+#sosheet .shk{font-size:10px;letter-spacing:.3em;color:#9a9a9a}
+/* Dossier: a student file */
+.dos{border-radius:0;background:#050505;border:1px solid rgba(255,255,255,.22)}
+.dosh small{font-size:10px;letter-spacing:.3em;color:#9a9a9a}
+.dosh b{font:700 32px/1 var(--fd);color:#f2f2f2;text-shadow:none}
+.dosh em{font:700 11px/1 var(--fd);letter-spacing:.14em;color:#9a9a9a}
+.dsv .drr{stroke:rgba(255,255,255,.1)}
+.dsv .dax{stroke:rgba(255,255,255,.06)}
+.dsv .dra{fill:rgba(255,255,255,.06);stroke:rgba(255,255,255,.55)}
+.dsv .dcap{stroke:#f2f2f2;stroke-dasharray:3 5;opacity:.8}
+.dsv .dal{fill:#8a8a8a}.dsv .dal.low{fill:#f2f2f2;text-decoration:underline}.dsv .dal.on{fill:#fff}
+.dst .st{fill:#f2f2f2;filter:drop-shadow(0 0 calc(var(--b)*3px) rgba(255,255,255,.6))}
+.dst.un circle:first-child{stroke:rgba(242,242,242,.45)}
+.dst.on circle:first-child{fill:#fff;stroke:#fff}
+.dst .sel{fill:none;stroke:#f2f2f2;stroke-width:1;stroke-dasharray:2 3}
+.dph{border-radius:0;box-shadow:0 0 0 1px rgba(255,255,255,.35)}
+.dph img{filter:grayscale(1)}
+.dcn{padding-left:10px;border-left:2px solid #f2f2f2;color:#e6e6e6;text-align:left}
+.darb{border-radius:0;border-color:rgba(255,255,255,.14);background:transparent;color:#bdbdbd;text-transform:uppercase;letter-spacing:.08em;font-size:10.5px}
+.darb b{color:#f2f2f2}
+.darb.low{border-color:#f2f2f2;background:#f2f2f2}.darb.low span,.darb.low b{color:#000}
+.darb[aria-pressed=true]{border-color:#f2f2f2;background:rgba(255,255,255,.08);box-shadow:inset 0 -3px 0 #f2f2f2}
+.darb.low[aria-pressed=true]{background:#f2f2f2;box-shadow:inset 0 -3px 0 #000}
+.dup{border-radius:0;background:transparent;border-top:1px solid rgba(255,255,255,.12);padding:12px 0}
+.duph small{font-size:10px;letter-spacing:.3em;color:#9a9a9a}
+.dupr{border-radius:0;border-top:1px solid rgba(255,255,255,.08)}
+.dupn{color:#6b6b6b}
+.dup .dupb{border-radius:0;height:4px;background:rgba(255,255,255,.12)}.dup .dupb i{border-radius:0;background:#f2f2f2}
+.dsd,.dsts div{border-radius:0;border:1px solid rgba(255,255,255,.12);background:transparent}
+.dsts b{color:#f2f2f2}
+.dskh em{color:#f2f2f2}
+.dskr .fd{color:#e6e6e6;text-decoration:underline dotted}
+.dskl .up{color:#f2f2f2}.dskl .dn{color:#8a8a8a}
+.dsal i{color:#f2f2f2}
+.soi{border-radius:0;border:1px solid rgba(255,255,255,.3);background:transparent}.soih small{color:#f2f2f2;letter-spacing:.3em}
+/* the briefing and result overlays */
+.soxw{border-radius:0;background:#050505;border:1px solid #f2f2f2;box-shadow:none}
+.soxt b{color:#f2f2f2;text-shadow:none;border-right-color:#f2f2f2}
+.soxw li{border-radius:0;border-left-color:#f2f2f2;background:rgba(255,255,255,.03)}.soxw li span{color:#9a9a9a}
+.sorw .flare{background:radial-gradient(circle,rgba(255,255,255,.9) 0 3%,rgba(255,255,255,.25) 12%,transparent 60%)}
+.sorv.dn .flare{background:radial-gradient(circle,rgba(160,160,160,.6) 0 3%,rgba(120,120,120,.2) 12%,transparent 60%)}
+.sorn .n,.sorv.dn .sorn .n{color:#f2f2f2}
+.sorb{border-radius:0;background:#f2f2f2;box-shadow:none}
 
 .rung .tag .rx{display:block;font:600 9.5px/1 var(--fd);font-style:normal;letter-spacing:.02em;opacity:.8;margin-top:4px;color:var(--ink)}
 .rung.on .tag .rx{opacity:.5}
@@ -1851,7 +1955,7 @@ async function connect(){
 function syncBox(){
   const standalone=matchMedia('(display-mode: standalone)').matches;
   return `<div class="box"><h2>Sync</h2><p class="fb" style="margin-top:0">${esc(statusText()||'Not connected')}</p>
-  <p class="fb">App version v31 · 16 Dec</p>
+  <p class="fb">App version v32 · 16 Dec</p>
   <p class="fb">Data repo: ${esc(G.owner+'/'+G.repo)}${G.exp?' · token expires '+esc(fmtLong(G.exp)):''}</p>
   <div class="row"><button class="btn" id="sy-now" ${G.token?'':'disabled'}>Sync now</button><button class="btn ghost" id="sy-token">${G.token?'Change token':'Connect'}</button>${installEvt?'<button class="btn ghost" id="sy-install">Install app</button>':''}</div>
   ${standalone||installEvt?'':'<p class="fb">To install: Chrome menu ⋮ → Install app (or Add to Home screen).</p>'}</div>`+sndBox()}
@@ -4010,9 +4114,12 @@ function socWeekRow(t){if(!socD())return'';const ws=monday(t),all=socChAll(),ix=
     else{cls='rest';cap='Rest day'}
     const dl=SODN[new Date(d+'T12:00:00').getDay()];cap=dl+' '+fmtDM(d)+' · '+cap;
     cells.push(`<button class="swd ${cls}${d===t?' tod':''}" data-soday="${esc(cap)}" aria-label="${esc(cap)}" aria-pressed="false"><span>${dl}</span>${cls==='pa'?SOPEN:'<i></i>'}</button>`)}
-  return `<div class="sowr"><div class="swh"><span>This week</span>${N?`<b>${N.dn} of ${N.Q} done</b>`:''}</div><div class="swg">${cells.join('')}</div><p class="swcap" aria-live="polite">Green done · hollow skipped · dashed likely · pen paper. Tap a day.</p></div>`}
+  return `<div class="sowr"><div class="swh"><span>This week</span>${N?`<b>${N.dn} of ${N.Q} done</b>`:''}</div><div class="swg">${cells.join('')}</div><p class="swcap" aria-live="polite">Filled done · slashed skipped · dashed likely · pen paper. Tap a day.</p></div>`}
 function socNoneTxt(r,t){if(!r||!r.none)return'';const Q=socQuota(t),W=socWeekN(t),wk=W?`; ${W.dn} of ${W.Q} done this week.`:'.';return{spacing:'Nothing today. Challenges are spaced out so each one lands'+wk,quota:`You’ve had this week’s ${Q}. A new week starts on Monday.`,busy:(socExam(add(t,1))==='paper'?'Paper tomorrow':'Full day')+', so today’s challenge moves to a lighter day this week.'}[r.none]||''}
 function socPlaceChip(t){const M=socMode(t);return `<button class="soplc${M.own?' own':''}" data-soplace aria-label="Where you are today: ${esc(socModeN(M.mode))}. Tap to change">${SOPIN}<span>${esc(socModeN(M.mode))} · ${M.own?'you set':'from your plan'}</span></button>`}
+/* v32: one quote per skill, from the show's season 1 episode titles */
+var SOQ=[["What is evil? Whatever springs from weakness.","Nietzsche"],["It takes great talent and skill to conceal one’s talent and skill.","La Rochefoucauld"],["Man is an animal that makes bargains.","Adam Smith"],["We should not be upset that others hide the truth from us, when we so often hide it from ourselves.","La Rochefoucauld"],["Hell is other people.","Sartre"],["Nothing is as dangerous as an ignorant friend; a wise enemy is to be preferred.","La Fontaine"],["Man is condemned to be free.","Sartre"],["Every man has in himself the most dangerous traitor of all.","Kierkegaard"],["What people commonly call fate is mostly their own stupidity.","Schopenhauer"]];
+function socQuoteHTML(k){k=String(k||'');let h=0;for(let i=0;i<k.length;i++)h=(h*31+k.charCodeAt(i))>>>0;const q=SOQ[h%SOQ.length];return `<p class="soqt">“${esc(q[0])}” <span>${esc(q[1])}</span></p>`}
 /* bottom sheets: one at a time, × or Back closes */
 var socSh=null;
 function socSheet(title,sub,html){const w0=document.getElementById('sosheet');if(w0)w0.remove();const w=document.createElement('div');w.id='sosheet';w.className='shov';w.setAttribute('role','dialog');w.setAttribute('aria-modal','true');w.setAttribute('aria-label',title);
@@ -4057,7 +4164,7 @@ function socAssignHTML(){const o=socD();if(!o)return'';const t=todayKey(),N=socN
   const c=N.cur,sk=SK[c.sk]||{n:c.sk},VN=socVarNow(c,t),V=VN.cur.v,P=pre[c.id]||null,open=socOpen===c.id,lateBy=pDays(c.d,t),ex=socExam(t),M=socMode(t),STR=socIsStretch(c);
   const lab=STR?'Social · stretch day':lateBy>0?'Social · from '+fmtDM(c.d):'Social · today',pill=(STR?'50/50 · ':'')+[socDiff(V.diff),V.min?Math.round(V.min)+' min':''].filter(Boolean).join(' · '),ar=sk.ar||[],lw=(socCalc().low||{}).n,a1=lw&&ar.includes(lw)?lw:sk.an&&ar.includes(sk.an)?sk.an:ar[0];
   let h=`<div class="soa${STR?' stretch':''}" id="msoa"><div class="soh"><span class="sohl">${esc(lab)}</span><i class="sohr"></i><em class="sopl">${esc(pill)}</em></div>
-    <div class="sohd"><h3 class="sotl">${esc(sk.n)}</h3><p class="sot">${esc(V.t)}</p>${STR?'<p class="sostl">Going through with it counts, whatever happens.</p>':''}</div>
+    ${socQuoteHTML(c.sk)}<div class="sohd"><h3 class="sotl">${esc(sk.n)}</h3><p class="sot">${esc(V.t)}</p>${STR?'<p class="sostl">Going through with it counts, whatever happens.</p>':''}</div>
     <div class="soc">${ed?socPlaceChip(t):`<span class="soch1">${SOPIN}${esc(socModeN(M.mode))}</span>`}${a1?`<span class="soch1">Raises ${esc(a1)}${ar.length>1?' +'+(ar.length-1):''}</span>`:''}</div>
     ${ex==='eve'?'<p class="sopa">Paper tomorrow, so this is the short version.</p>':''}${VN.cur.fit?'':`<p class="sopa">No ${esc(socModeN(M.mode))} version this time. This is the closest one.</p>`}
     ${V.exit?`<p class="sox"><b>Easy exit:</b> ${esc(V.exit)}</p>`:''}`;
@@ -4099,7 +4206,7 @@ function dosHTML(){const o=socD();if(!o)return'';const x=socCalc(),c=SOC(),C=pc(
   const capR=x.low?Rm*(.08+.92*Math.min(1,(x.low.v+c.cap)/100)):0,v=Math.round(x.v);
   const leg=`<div class="dar">${x.areas.map(a=>`<button class="darb${x.low&&x.low.id===a.id?' low':''}" data-soar="${esc(a.id)}" aria-pressed="${socArea===a.id}"><span>${esc(a.n)}</span><b>${Math.round(a.v)}</b></button>`).join('')}</div>`;
   const sel=socArea?socArHTML(socArea):'<p class="snote dsh">Tap a star or a skill to see it, or an area to see what feeds it.</p>';
-  return `<div class="dos" id="mdos"><div class="dosh"><small>Dossier · Social Contribution</small><b>${grade(v)}</b><em>${v}</em></div>
+  return `<div class="dos" id="mdos"><div class="dosh"><small>Student file · Social Contribution</small><b>${grade(v)}</b><em>${v} / 100</em></div>
     <div class="dosv"><svg viewBox="0 0 320 320" class="dsv" role="img" aria-label="Social skill map: ${x.areas.map(a=>a.n+' '+Math.round(a.v)).join(', ')}">${ring}${axes}<polygon class="dra" points="${vtx(a=>a.v/100)}"/>${x.capped?`<circle class="dcap" cx="${cx}" cy="${cy}" r="${capR.toFixed(1)}"/>`:''}${stars}${ab}</svg><div class="dph">${pImg(C&&C.mind?C.mind.photo:'')}</div></div>
     ${leg}${socUpHTML()}${x.capped?`<p class="dcn">${esc(x.low.n)} is capping you at ${Math.round(x.low.v+c.cap)}. Raise your weakest area to lift the rest.</p>`:''}
     <div id="mdosd" class="dsd">${sel}</div>

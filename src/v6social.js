@@ -181,9 +181,12 @@ function socWeekRow(t){if(!socD())return'';const ws=monday(t),all=socChAll(),ix=
     else{cls='rest';cap='Rest day'}
     const dl=SODN[new Date(d+'T12:00:00').getDay()];cap=dl+' '+fmtDM(d)+' · '+cap;
     cells.push(`<button class="swd ${cls}${d===t?' tod':''}" data-soday="${esc(cap)}" aria-label="${esc(cap)}" aria-pressed="false"><span>${dl}</span>${cls==='pa'?SOPEN:'<i></i>'}</button>`)}
-  return `<div class="sowr"><div class="swh"><span>This week</span>${N?`<b>${N.dn} of ${N.Q} done</b>`:''}</div><div class="swg">${cells.join('')}</div><p class="swcap" aria-live="polite">Green done · hollow skipped · dashed likely · pen paper. Tap a day.</p></div>`}
+  return `<div class="sowr"><div class="swh"><span>This week</span>${N?`<b>${N.dn} of ${N.Q} done</b>`:''}</div><div class="swg">${cells.join('')}</div><p class="swcap" aria-live="polite">Filled done · slashed skipped · dashed likely · pen paper. Tap a day.</p></div>`}
 function socNoneTxt(r,t){if(!r||!r.none)return'';const Q=socQuota(t),W=socWeekN(t),wk=W?`; ${W.dn} of ${W.Q} done this week.`:'.';return{spacing:'Nothing today. Challenges are spaced out so each one lands'+wk,quota:`You’ve had this week’s ${Q}. A new week starts on Monday.`,busy:(socExam(add(t,1))==='paper'?'Paper tomorrow':'Full day')+', so today’s challenge moves to a lighter day this week.'}[r.none]||''}
 function socPlaceChip(t){const M=socMode(t);return `<button class="soplc${M.own?' own':''}" data-soplace aria-label="Where you are today: ${esc(socModeN(M.mode))}. Tap to change">${SOPIN}<span>${esc(socModeN(M.mode))} · ${M.own?'you set':'from your plan'}</span></button>`}
+/* v32: one quote per skill, from the show's season 1 episode titles */
+var SOQ=[["What is evil? Whatever springs from weakness.","Nietzsche"],["It takes great talent and skill to conceal one’s talent and skill.","La Rochefoucauld"],["Man is an animal that makes bargains.","Adam Smith"],["We should not be upset that others hide the truth from us, when we so often hide it from ourselves.","La Rochefoucauld"],["Hell is other people.","Sartre"],["Nothing is as dangerous as an ignorant friend; a wise enemy is to be preferred.","La Fontaine"],["Man is condemned to be free.","Sartre"],["Every man has in himself the most dangerous traitor of all.","Kierkegaard"],["What people commonly call fate is mostly their own stupidity.","Schopenhauer"]];
+function socQuoteHTML(k){k=String(k||'');let h=0;for(let i=0;i<k.length;i++)h=(h*31+k.charCodeAt(i))>>>0;const q=SOQ[h%SOQ.length];return `<p class="soqt">“${esc(q[0])}” <span>${esc(q[1])}</span></p>`}
 /* bottom sheets: one at a time, × or Back closes */
 var socSh=null;
 function socSheet(title,sub,html){const w0=document.getElementById('sosheet');if(w0)w0.remove();const w=document.createElement('div');w.id='sosheet';w.className='shov';w.setAttribute('role','dialog');w.setAttribute('aria-modal','true');w.setAttribute('aria-label',title);
@@ -228,7 +231,7 @@ function socAssignHTML(){const o=socD();if(!o)return'';const t=todayKey(),N=socN
   const c=N.cur,sk=SK[c.sk]||{n:c.sk},VN=socVarNow(c,t),V=VN.cur.v,P=pre[c.id]||null,open=socOpen===c.id,lateBy=pDays(c.d,t),ex=socExam(t),M=socMode(t),STR=socIsStretch(c);
   const lab=STR?'Social · stretch day':lateBy>0?'Social · from '+fmtDM(c.d):'Social · today',pill=(STR?'50/50 · ':'')+[socDiff(V.diff),V.min?Math.round(V.min)+' min':''].filter(Boolean).join(' · '),ar=sk.ar||[],lw=(socCalc().low||{}).n,a1=lw&&ar.includes(lw)?lw:sk.an&&ar.includes(sk.an)?sk.an:ar[0];
   let h=`<div class="soa${STR?' stretch':''}" id="msoa"><div class="soh"><span class="sohl">${esc(lab)}</span><i class="sohr"></i><em class="sopl">${esc(pill)}</em></div>
-    <div class="sohd"><h3 class="sotl">${esc(sk.n)}</h3><p class="sot">${esc(V.t)}</p>${STR?'<p class="sostl">Going through with it counts, whatever happens.</p>':''}</div>
+    ${socQuoteHTML(c.sk)}<div class="sohd"><h3 class="sotl">${esc(sk.n)}</h3><p class="sot">${esc(V.t)}</p>${STR?'<p class="sostl">Going through with it counts, whatever happens.</p>':''}</div>
     <div class="soc">${ed?socPlaceChip(t):`<span class="soch1">${SOPIN}${esc(socModeN(M.mode))}</span>`}${a1?`<span class="soch1">Raises ${esc(a1)}${ar.length>1?' +'+(ar.length-1):''}</span>`:''}</div>
     ${ex==='eve'?'<p class="sopa">Paper tomorrow, so this is the short version.</p>':''}${VN.cur.fit?'':`<p class="sopa">No ${esc(socModeN(M.mode))} version this time. This is the closest one.</p>`}
     ${V.exit?`<p class="sox"><b>Easy exit:</b> ${esc(V.exit)}</p>`:''}`;
@@ -270,7 +273,7 @@ function dosHTML(){const o=socD();if(!o)return'';const x=socCalc(),c=SOC(),C=pc(
   const capR=x.low?Rm*(.08+.92*Math.min(1,(x.low.v+c.cap)/100)):0,v=Math.round(x.v);
   const leg=`<div class="dar">${x.areas.map(a=>`<button class="darb${x.low&&x.low.id===a.id?' low':''}" data-soar="${esc(a.id)}" aria-pressed="${socArea===a.id}"><span>${esc(a.n)}</span><b>${Math.round(a.v)}</b></button>`).join('')}</div>`;
   const sel=socArea?socArHTML(socArea):'<p class="snote dsh">Tap a star or a skill to see it, or an area to see what feeds it.</p>';
-  return `<div class="dos" id="mdos"><div class="dosh"><small>Dossier · Social Contribution</small><b>${grade(v)}</b><em>${v}</em></div>
+  return `<div class="dos" id="mdos"><div class="dosh"><small>Student file · Social Contribution</small><b>${grade(v)}</b><em>${v} / 100</em></div>
     <div class="dosv"><svg viewBox="0 0 320 320" class="dsv" role="img" aria-label="Social skill map: ${x.areas.map(a=>a.n+' '+Math.round(a.v)).join(', ')}">${ring}${axes}<polygon class="dra" points="${vtx(a=>a.v/100)}"/>${x.capped?`<circle class="dcap" cx="${cx}" cy="${cy}" r="${capR.toFixed(1)}"/>`:''}${stars}${ab}</svg><div class="dph">${pImg(C&&C.mind?C.mind.photo:'')}</div></div>
     ${leg}${socUpHTML()}${x.capped?`<p class="dcn">${esc(x.low.n)} is capping you at ${Math.round(x.low.v+c.cap)}. Raise your weakest area to lift the rest.</p>`:''}
     <div id="mdosd" class="dsd">${sel}</div>
