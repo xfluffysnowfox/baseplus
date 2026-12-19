@@ -131,7 +131,7 @@ function socScore(t){const s=SCH(),c=SOC(),x=socCalc(t),o=socD(),SK=socSk(),all=
 function socPlace(x,c){const P=x.ev.filter(e=>e.ch&&e.ch.place&&e.done);if(!P.length)return c.base;const ok=P.filter(e=>e.s>=c.lvPass);return Math.max(c.base,(ok.length?Math.max(...ok.map(e=>+e.dff||0)):Math.min(...P.map(e=>+e.dff||0))-10)-c.placeGap)}
 /* v33: abilities in a sub-skill are a ladder: each one opens once the ability before it has been passed once (2 of 3 goals) */
 function socNextOk(x){const o=socD(),c=SOC(),ok={},SKL=(o&&o.skills)||[];const passed=k=>!!(x.st[k]&&x.st[k].hist.some(e=>e.done&&!e.comp&&e.s>=c.lvPass));
-  for(let i=0;i<SKL.length;i++){const k=SKL[i],prev=i>0&&SKL[i-1].sub===k.sub?SKL[i-1]:null;ok[k.id]=passed(k.id)||((!prev||prev.auto||passed(prev.id))&&(!k.after||passed(k.after)))}return ok}
+  for(let i=0;i<SKL.length;i++){const k=SKL[i],prev=i>0&&SKL[i-1].sub===k.sub?SKL[i-1]:null;ok[k.id]=passed(k.id)||((!prev||prev.auto||passed(prev.id))&&(!k.after||passed(k.after))&&(!k.capMin||x.areas.every(a=>a.v>=k.capMin)))}return ok}
 function socStep(a){a=+a;return a<=15?20:a<=39?10:a<=70?5:0}
 function socLevel(H,c,lastDone,t,stretch,pb){const base=pb||c.base,dn=H.filter(e=>e.done),cl=dn.filter(e=>e.s>=c.lvPass),gap=lastDone?pDays(lastDone,t):0,fw=gap>c.fadeAfter?Math.floor((gap-c.fadeAfter)/7)+1:0;
   const best=cl.length?Math.max(...cl.map(e=>+e.dff||0)):0,floor=best?Math.max(base,best-c.backStep-c.fadeStep*fw):base,le=H[H.length-1];let D0=base,why='start',step=0;
@@ -249,9 +249,9 @@ function socIdleHTML(N,t,ed){const n=N.next,r=N.pick,SK=socSk(),nt=socNoneTxt(r,
 function socAssignHTML(){const o=socD();if(!o)return'';const t=todayKey(),N=socNow(),SK=socSk(),ps=pst(),pre=(ps.socPre||{}),ed=editable(t);
   if(!N.cur)return socIdleHTML(N,t,ed);
   const c=N.cur,sk=SK[c.sk]||{n:c.sk},VN=socVarNow(c,t),V=VN.cur.v,P=pre[c.id]||null,open=socOpen===c.id,lateBy=pDays(c.d,t),ex=socExam(t),M=socMode(t),STR=socIsStretch(c);
-  const lab=STR?'Social · stretch day':lateBy>0?'Social · from '+fmtDM(c.d):'Social · today',pill=(STR?'Stretch · ':'')+['Level '+Math.round(+V.diff||0),V.min?Math.round(V.min)+' min':''].filter(Boolean).join(' · '),ar=sk.ar||[],lw=(socCalc().lowSole||{}).n,a1=lw&&ar.includes(lw)?lw:sk.an&&ar.includes(sk.an)?sk.an:ar[0];
+  const lab=STR?'Social · stretch day':lateBy>0?'Social · from '+fmtDM(c.d):'Social · today',pill=(STR?'Stretch · ':'')+(V.fun?'Fun · ':'')+['Level '+Math.round(+V.diff||0),V.min?Math.round(V.min)+' min':''].filter(Boolean).join(' · '),ar=sk.ar||[],lw=(socCalc().lowSole||{}).n,a1=lw&&ar.includes(lw)?lw:sk.an&&ar.includes(sk.an)?sk.an:ar[0];
   let h=`<div class="soa${STR?' stretch':''}" id="msoa"><div class="soh"><span class="sohl">${esc(lab)}</span><i class="sohr"></i><em class="sopl">${esc(pill)}</em></div>
-    ${socQuoteHTML(c.sk)}<div class="sohd">${sk.sn?`<small class="sotr">${esc(sk.an)} › ${esc(sk.sn)}</small>`:''}<h3 class="sotl">${esc(sk.n)}</h3><p class="sot">${esc(V.t)}</p>${STR?'<p class="sostl">Going through with it counts, whatever happens.</p>':''}</div>
+    ${socQuoteHTML(c.sk)}<div class="sohd">${sk.sn?`<small class="sotr">${esc(sk.an)} › ${esc(sk.sn)} · <button class="sotl2" data-soseelad="${esc(c.sk)}">See ladder</button></small>`:''}<h3 class="sotl">${esc(sk.n)}</h3><p class="sot">${esc(V.t)}</p>${STR?'<p class="sostl">Going through with it counts, whatever happens.</p>':''}</div>
     <div class="soc">${ed?socPlaceChip(t):`<span class="soch1">${SOPIN}${esc(socModeN(M.mode))}</span>`}${a1?`<span class="soch1">Raises ${esc(a1)}${ar.length>1?' +'+(ar.length-1):''}</span>`:''}</div>
     ${ex==='eve'?'<p class="sopa">Paper tomorrow, so this is the short version.</p>':''}${VN.cur.fit?'':`<p class="sopa">No ${esc(socModeN(M.mode))} version this time. This is the closest one.</p>`}
     ${V.exit?`<p class="sox"><b>Easy exit:</b> ${esc(V.exit)}</p>`:''}`;
@@ -282,24 +282,32 @@ function socTxt(c,o){return((socVars(c)[+(o&&o.v)||0])||c).t||''}
 function socDoneToday(){const t=todayKey(),L=logOf(t).soc||{},ids=Object.keys(L);if(!ids.length)return'';const all=socChAll();
   return ids.map(id=>{const c=all.find(x=>x.id===id),o=L[id];if(!c)return'';return `<div class="sodt"><span>${o.st==='done'?'Logged':o.st==='skip'?'Skipped':'No chance'} · ${esc(socTxt(c,o).slice(0,70))}${socTxt(c,o).length>70?'…':''}</span><button class="lnk" data-soundo="${esc(id)}">Undo</button></div>`}).join('')}
 /* the Dossier: one star per skill on two rings, grouped by home area; the radar shows the areas; tap an area to light the skills that feed it */
-function dosHTML(){const o=socD();if(!o)return'';const x=socCalc(),c=SOC(),C=pc(),cx=160,cy=160,Rm=124,SK=socSk(),n=x.areas.length;
-  const SUBS=(x.subs&&x.subs.length)?x.subs:null,groups=x.areas.map(a=>SUBS?SUBS.filter(b=>b.ar===a.id).map(b=>({id:b.id,n:b.n,sub:true,lock:b.lock,X:b})):Object.values(SK).filter(s=>s.a===a.id)),flat=[];groups.forEach((g,ai)=>g.forEach(s=>flat.push({s,ai})));
-  const N=Math.max(1,flat.length),step=2*Math.PI/N,a0=-Math.PI/2-((groups[0]||[]).length-1)/2*step,P=(a,r)=>[(cx+r*Math.cos(a)).toFixed(1),(cy+r*Math.sin(a)).toFixed(1)];
-  flat.forEach((f,k)=>{f.ang=a0+k*step;f.r=k%2?102:76});
-  const aang=x.areas.map((a,i)=>{const fs=flat.filter(f=>f.ai===i);return fs.length?fs.reduce((p,f)=>p+f.ang,0)/fs.length:-Math.PI/2+i*2*Math.PI/n});
-  const vtx=f=>x.areas.map((a,i)=>P(aang[i],Rm*(.08+.92*Math.min(1,f(a)))).join(',')).join(' ');
-  const ring=[.25,.5,.75,1].map(q=>`<polygon class="drr" points="${vtx(()=>q)}"/>`).join(''),axes=aang.map(a=>{const[ex,ey]=P(a,Rm);return `<line class="dax" x1="${cx}" y1="${cy}" x2="${ex}" y2="${ey}"/>`}).join('');
-  const feeds=socArea?(SUBS?SUBS.filter(b=>b.ar===socArea).map(b=>b.id):Object.keys(socMix(o.areas.find(a=>a.id===socArea)||{}))):null;
-  let stars='';for(const f of flat){const s=f.s,X=s.sub?s.X:(x.st[s.id]||{v:0,n:0}),br=X.v/100,[sx,sy]=P(f.ang,f.r),rr=2.8+br*4.4,cls=feeds?(feeds.includes(s.id)?' ar':' dim'):'';
-    stars+=`<g class="dst${(s.sub?X.cnt:X.n)?'':' un'}${X.fading?' fade':''}${socPick===s.id?' on':''}${s.auto?' au':''}${s.lock?' lk':''}${cls}" ${s.sub?'data-sosub':'data-sosk'}="${esc(s.id)}" tabindex="0" role="button" aria-label="${esc(s.n)} ${Math.round(X.v)}">${socPick===s.id?`<circle class="sel" cx="${sx}" cy="${sy}" r="${(rr+5).toFixed(1)}"/>`:''}<circle class="st" cx="${sx}" cy="${sy}" r="${rr.toFixed(1)}" style="--b:${(.3+.7*br).toFixed(2)}"/><circle cx="${sx}" cy="${sy}" r="13" class="hit"/></g>`}
-  const ab=x.areas.map((a,i)=>{const[lx,ly]=P(aang[i],Rm+15);return `<text x="${lx}" y="${(+ly+3.5).toFixed(1)}" text-anchor="middle" class="dal${x.lowSole&&x.lowSole.id===a.id?' low':''}${socArea===a.id?' on':''}">${esc(a.n.slice(0,3))}</text>`}).join('');
-  const capR=x.low?Rm*(.08+.92*Math.min(1,(x.low.v+c.cap)/100)):0,v=Math.round(x.v);
-  const leg=`<div class="dar">${x.areas.map(a=>`<button class="darb${x.lowSole&&x.lowSole.id===a.id?' low':''}" data-soar="${esc(a.id)}" aria-pressed="${socArea===a.id}"><span>${esc(a.n)}</span><b>${Math.round(a.v)}</b></button>`).join('')}</div>`;
-  const sel=socArea?socArHTML(socArea):'<p class="snote dsh">Each star is a sub-skill. Tap one to see its abilities, or an area to see its sub-skills.</p>';
-  return `<div class="dos" id="mdos"><div class="dosh"><small>Student file · Social Contribution</small><b>${grade(v)}</b><em>${v} / 100</em></div>
-    <div class="dosv"><svg viewBox="0 0 320 320" class="dsv" role="img" aria-label="Social skill map: ${x.areas.map(a=>a.n+' '+Math.round(a.v)).join(', ')}">${ring}${axes}<polygon class="dra" points="${vtx(a=>a.v/100)}"/>${x.capped?`<circle class="dcap" cx="${cx}" cy="${cy}" r="${capR.toFixed(1)}"/>`:''}${stars}${ab}</svg><div class="dph">${pImg(C&&C.mind?C.mind.photo:'')}</div></div>
-    ${leg}${socUpHTML()}${x.capped?`<p class="dcn">${esc(x.low.n)} is capping you at ${Math.round(x.low.v+c.cap)}. Raise your weakest area to lift the rest.</p>`:''}
-    <div id="mdosd" class="dsd">${sel}</div>
+/* v33.2: the Dossier is a set of ladders. Top: the capstone strip (six skill ranks, a tick at D, the Romance road). Then one row per skill;
+   tapping a row opens its sub-skills, each a ladder of abilities from the bottom rung up. Rung state: mastered 80+, solid 60+, cleared (passed once),
+   next (the lowest open rung not yet cleared), open, locked (with what opens it). No radar, no star map. */
+var socLadOpen=null;
+function socBest(X){const c=SOC();return Math.max(0,...(X.hist||[]).filter(e=>e.done&&!e.comp&&e.s>=c.lvPass).map(e=>+e.dff||0))}
+function socRung(k,x,NX,SK,o){const X=x.st[k]||{hist:[],n:0},b=socBest(X),z=(o.skills||[]).find(y=>y.id===k)||{},lk=(z.like&&!o.like)||NX[k]===false;
+  const st=SK[k].auto?'r-auto':b>=80?'r-mas':b>=60?'r-sol':b>0?'r-clr':lk?'r-lck':'r-opn';return{k,b,st,lk,tried:X.n>0,z}}
+function socOpensTxt(r,SK,o){const z=r.z;if(z.cap&&!o.like)return'Opens once you’ve told Claude there’s someone you like';if(z.like&&!o.like)return'Opens when there’s someone you like';
+  if(z.capMin)return'Opens at rank D in all six skills';if(z.after&&SK[z.after])return'Opens after '+SK[z.after].n+(SK[z.after].an&&SK[z.after].an!==SK[r.k].an?' ('+SK[z.after].an+')':'');return'Opens after the rung below'}
+function socLadHTML(b,x,NX,SK,o,sc){if(b.lock)return `<div class="sld lk"><div class="sldh"><b>${esc(b.n)}</b><span>Locked</span></div><ol class="slr"><li class="srg r-lck"><i></i><div><b>${esc(b.lockTxt||'Locked')}</b></div></li></ol></div>`;
+  const R=b.ks.map(k=>socRung(k,x,NX,SK,o)),done=R.filter(r=>r.b>0).length,nx=R.find(r=>!r.b&&!r.lk&&r.st!=='r-auto');
+  const li=R.slice().reverse().map(r=>{const q=sc&&sc[r.k],isN=nx&&nx.k===r.k,cls=isN?'r-nx':r.st,lab=r.st==='r-auto'?'Moves with every challenge you go through with':r.st==='r-mas'?`Mastered · best ${r.b}`:r.st==='r-sol'?`Solid · best ${r.b}`:r.st==='r-clr'?`Cleared · best ${r.b}`:r.lk?socOpensTxt(r,SK,o):isN?`You are here · next level ${q?Math.round(q.D):''}`:r.tried?'Tried, not cleared yet':'Open';
+    return `<li class="srg ${cls}${r.z.cap?' r-cap':''}${socPick===r.k?' on':''}" data-sosk="${esc(r.k)}" tabindex="0" role="button" aria-label="${esc(SK[r.k].n)}: ${esc(lab)}"><i></i><div><b>${esc(SK[r.k].n)}${r.z.cap?' · capstone':''}</b><small>${esc(lab)}</small><span class="srgb"><em style="width:${Math.min(100,r.b)}%"></em></span></div></li>`}).join('');
+  return `<div class="sld"><div class="sldh"><b>${esc(b.n)}</b><span>${done} of ${R.length}</span></div><ol class="slr">${li}</ol></div>`}
+function socCapHTML(x,o,SK){const cap=(o.skills||[]).find(k=>k.cap);if(!cap)return'';const st=x.st[cap.id],won=st&&socBest(st)>0,road=(o.skills||[]).filter(k=>(k.sub==='attr'||k.sub==='court')&&(o.skills.indexOf(k)<o.skills.indexOf(cap))),rd=road.filter(k=>socBest(x.st[k.id]||{})>0).length,mn=cap.capMin||21;
+  return `<div class="scap${won?' won':''}" data-sosk="${esc(cap.id)}" role="button" tabindex="0"><small>Capstone · Romance › Courtship</small><b>${esc(cap.n)}</b>
+    <div class="scapr">${x.areas.map(a=>`<span class="${a.v>=mn?'r-ok':''}"><i>${esc(a.n.slice(0,3))}</i><em>${esc(grade(Math.round(a.v)))}</em></span>`).join('')}</div>
+    <p>${won?'Done. Whatever she said, you did the hardest thing on the board.':`Romance road: ${rd} of ${road.length} · all six skills at D: ${x.areas.filter(a=>a.v>=mn).length} of 6${o.like?'':' · opens once you’ve told Claude there’s someone you like'}`}</p></div>`}
+function dosHTML(){const o=socD();if(!o)return'';const x=socCalc(),c=SOC(),C=pc(),SK=socSk(),v=Math.round(x.v),NX=socNextOk(x);let sc=null;try{sc=socScore(todayKey()).sc}catch(e){}
+  const subs=x.subs||[],low=x.lowSole;
+  const rows=x.areas.map(a=>{const B=subs.filter(b=>b.ar===a.id&&!b.lock),ks=B.flatMap(b=>b.ks).filter(k=>!SK[k].auto),cl=ks.filter(k=>socBest(x.st[k])>0).length,op=socLadOpen===a.id;
+    return `<div class="srow${op?' op':''}${low&&low.id===a.id?' low':''}"><button class="srh" data-solad="${esc(a.id)}" aria-expanded="${op}"><span class="srn">${esc(a.n)}</span><b>${esc(grade(Math.round(a.v)))}</b><em>${Math.round(a.v)}</em><small>${cl} of ${ks.length} rungs${low&&low.id===a.id?' · weakest':''}</small></button>
+      ${op?`<div class="srb">${subs.filter(b=>b.ar===a.id).map(b=>socLadHTML(b,x,NX,SK,o,sc)).join('')}</div>`:''}</div>`}).join('');
+  return `<div class="dos" id="mdos"><div class="dosh"><div class="dph">${pImg(C&&C.mind?C.mind.photo:'')}</div><div><small>Student file · Social Contribution</small><b>${grade(v)}</b><em>${v} / 100</em></div></div>
+    ${socCapHTML(x,o,SK)}<div class="srows">${rows}</div>
+    ${socUpHTML()}${x.capped?`<p class="dcn">${esc(x.low.n)} is capping you at ${Math.round(x.low.v+c.cap)}. Raise your weakest skill to lift the rest.</p>`:''}
     <div class="dsts"><div><b>${Math.round(x.mastery)}</b><span>Mastery</span></div><div><b>${Math.round(x.practice)}</b><span>Practice</span></div><div><b>${x.gap==null?'–':(x.gap>0?'+':'')+Math.round(x.gap)}</b><span>Fear gap${x.gapN?' · '+x.gapN:''}</span></div>${x.cameN?`<div><b>${x.cameY}/${x.cameN}</b><span>Fears came true</span></div>`:''}</div>
     ${x.gap!=null?`<p class="snote">${x.gap>0?`On average it felt ${Math.round(x.gap)} points easier than you feared.`:x.gap<0?`On average it felt ${Math.round(-x.gap)} points harder than you expected.`:'Your predictions are spot on.'}</p>`:''}
     ${socIntHTML()}</div>`}
@@ -313,9 +321,10 @@ function socSubHTML(id){const x=socCalc(),b=(x.subs||[]).find(y=>y.id===id),SK=s
   if(b.lock)return `<div class="dsk"><div class="dskh"><b>${esc(b.n)}</b><em>–</em></div><small class="dskf">${esc((an?an.n+' · ':'')+b.lockTxt)}</small>${b.src?`<p class="dskd">${esc(b.src)}</p>`:''}</div>`;
   return `<div class="dsk"><div class="dskh"><b>${esc(b.n)}</b><em>${Math.round(b.v)}</em></div><small class="dskf">${esc((an?an.n+' · ':'')+'the average of its abilities')}</small>${b.src?`<p class="dskd">From ${esc(b.src)}.</p>`:''}
     <ul class="dsal">${b.ks.map(k=>`<li data-sosk="${esc(k)}"><span>${esc(SK[k].n)}${SK[k].like&&!(socD()||{}).like?' · opens when you like someone':NXS[k]===false?socAfterTxt(k,SK):''}</span><i>${x.st[k].n?x.st[k].n+' done':'not tried'}</i><b>${Math.round(x.st[k].v)}</b></li>`).join('')}</ul></div>`}
-function socSkHTML(id){const x=socCalc(),X=x.st[id],SK=socSk()[id];if(!X||!SK)return'';const last=X.hist.slice(-5).reverse();
+function socSkHTML(id){const x=socCalc(),X=x.st[id],SK=socSk()[id];if(!X||!SK)return'';const last=X.hist.slice(-5).reverse(),AL=socSk(),o=socD()||{},L=o.skills||[],i=L.findIndex(z=>z.id===id),me=L[i]||{},prev=i>0&&L[i-1].sub===me.sub?L[i-1]:null,nxt=L[i+1]&&L[i+1].sub===me.sub?L[i+1]:null;
+  const fromL=[prev,me.after?L.find(z=>z.id===me.after):null].filter(Boolean),toL=[nxt].concat(L.filter(z=>z.after===id)).filter(Boolean),nm=z=>AL[z.id]?AL[z.id].n+(AL[z.id].an!==SK.an?' ('+AL[z.id].an+')':''):'';
   return `<div class="dsk"><div class="dskh"><b>${esc(SK.n)}</b><em>${Math.round(X.v)}</em></div><small class="dskf">${esc(SK.auto?'Moves with every challenge you log':SK.sn?SK.an+' › '+SK.sn:'Raises '+(SK.ar||[SK.an]).join(' · '))}</small>${SK.d?`<p class="dskd">${esc(SK.d)}</p>`:''}
-    <div class="dskr"><span>Best ${Math.round(X.best)}</span><span>${X.last?(X.idle===0?'Practised today':X.idle+' day'+(X.idle===1?'':'s')+' since practice'):'Not practised yet'}</span>${X.fading?'<span class="fd">Fading</span>':''}</div>
+    ${fromL.length||toL.length?`<p class="dskd">${fromL.length?'Built from '+fromL.map(nm).join(', ')+'.':''}${toL.length?' Leads to '+toL.map(nm).join(', ')+'.':''}${me.capMin?' Opens at rank D in all six skills.':''}</p>`:''}<div class="dskr"><span>Best cleared ${socBest(X)||'–'}</span><span>${X.last?(X.idle===0?'Practised today':X.idle+' day'+(X.idle===1?'':'s')+' since practice'):'Not practised yet'}</span>${X.fading?'<span class="fd">Fading</span>':''}</div>
     ${last.length?`<ol class="dskl">${last.map(e=>`<li><span>${esc(fmtDM(e.d))}</span><span>${esc(socTxt(e.ch,e.o))}</span><b class="${e.R1>=e.R0?'up':'dn'}">${e.R1>=e.R0?'+':''}${(Math.round((e.R1-e.R0)*10)/10)}</b></li>`).join('')}</ol>`:''}</div>`}
 /* Student Council interview: Friday to Sunday, one question about a challenge he logged as done this week */
 function socIntPick(){const t=todayKey(),dw=new Date(t+'T12:00:00').getDay();if(dw!==5&&dw!==6&&dw!==0)return null;const ws=monday(t),{ix,iv}=socIdx();
@@ -371,8 +380,10 @@ document.addEventListener('click',e=>{const box=e.target.closest('#v-mind,#soshe
     setLog(todayKey(),L=>{SOCC=null;MRC=null;L.soc=L.soc||{};L.soc[id]=o});if(ps.socPre)delete ps.socPre[id];if(ps.socAlt)delete ps.socAlt[id];put('panels/state',ps);socOpen=null;SOCC=null;MRC=null;
     if(o.st==='none'){SFX.play('sys');toast('Set aside. It doesn’t count either way.');return}setTimeout(()=>socReveal(id,before),80);return}
   const un=e.target.closest('[data-soundo]');if(un){const id=un.dataset.soundo;setLog(todayKey(),L=>{SOCC=null;MRC=null;if(L.soc){delete L.soc[id];if(!Object.keys(L.soc).length)delete L.soc}});SOCC=null;MRC=null;SFX.play('hit');return}
+  const lad=e.target.closest('[data-solad]');if(lad){const id=lad.dataset.solad;socLadOpen=socLadOpen===id?null:id;const d=$('#mdos');if(d)d.outerHTML=dosHTML();SFX.play('hit');return}
+  const sel=e.target.closest('[data-soseelad]');if(sel){const k=sel.dataset.soseelad,SKx=socSk()[k];if(SKx){socLadOpen=SKx.a;socPick=k;const d=$('#mdos');if(d){d.outerHTML=dosHTML();const r=document.querySelector('#mdos .srg.on');if(r)r.scrollIntoView({behavior:PCALM()?'auto':'smooth',block:'center'})}}SFX.play('hit');return}
   const sbb=e.target.closest('[data-sosub]');if(sbb){const id=sbb.dataset.sosub,hh=socSubHTML(id);if(!hh)return;socPick=id;const d=$('#mdos');if(d)d.outerHTML=dosHTML();socSheet('Sub-skill','',hh);SFX.play('hit');return}
-  const sk=e.target.closest('[data-sosk]');if(sk){const id=sk.dataset.sosk,hh=socSkHTML(id);if(!hh)return;socPick=id;const d=$('#mdos');if(d)d.outerHTML=dosHTML();socSheet('Skill','',hh);SFX.play('hit');return}
+  const sk=e.target.closest('[data-sosk]');if(sk){const id=sk.dataset.sosk,hh=socSkHTML(id);if(!hh)return;socPick=id;const d=$('#mdos');if(d)d.outerHTML=dosHTML();socSheet('Ability','',hh);SFX.play('hit');return}
   const ia=e.target.closest('[data-soint]');if(ia){const a=(($('#soi-a')||{}).value||'').replace(/\s+/g,' ').trim().slice(0,400);if(a.length<10){toast('Answer in a sentence or two');return}const id=ia.dataset.soint;setLog(todayKey(),L=>{SOCC=null;MRC=null;L.socI=L.socI||{};L.socI[id]={a}});SOCC=null;SFX.play('clear');toast('Answer saved. The Saturday research reads it.');return}
   const ic=e.target.closest('[data-socant]');if(ic){const id=ic.dataset.socant;setLog(todayKey(),L=>{SOCC=null;MRC=null;L.socI=L.socI||{};L.socI[id]={cant:true}});SOCC=null;MRC=null;SFX.play('drop');toast('Log set aside. It no longer counts.');return}});
-document.addEventListener('keydown',e=>{const g=e.target.closest&&e.target.closest('[data-sosk],[data-sosub]');if(g&&(e.key==='Enter'||e.key===' ')){e.preventDefault();g.dispatchEvent(new MouseEvent('click',{bubbles:true}))}});
+document.addEventListener('keydown',e=>{const g=e.target.closest&&e.target.closest('[data-sosk],[data-sosub],[data-solad]');if(g&&(e.key==='Enter'||e.key===' ')){e.preventDefault();g.dispatchEvent(new MouseEvent('click',{bubbles:true}))}});
