@@ -289,3 +289,8 @@
 .sorv.dn .flare{background:radial-gradient(circle,rgba(160,160,160,.6) 0 3%,rgba(120,120,120,.2) 12%,transparent 60%)}
 .sorn .n,.sorv.dn .sorn .n{color:#f2f2f2}
 .sorb{border-radius:0;background:#f2f2f2;box-shadow:none}
+/* ===== v33: skill tree trail, sub-skill stars, rating line ===== */
+.soa .sotr{display:block;font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;opacity:.62;margin:0 0 4px}
+#sosheet .shd{font-size:12px;opacity:.7;margin:6px 0 10px}
+.dos .dst.lk .st{opacity:.25}
+.dos .dsal li i{font-style:normal;font-size:11px;opacity:.6;white-space:nowrap}
