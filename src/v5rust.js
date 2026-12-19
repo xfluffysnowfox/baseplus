@@ -21,7 +21,7 @@ function RC(){const r=(cfg().rust)||{};return Object.assign({},RDEF,r,{pools:Obj
 const RBODYP=['STR','AGI','VIT','FLX','TEC','SEN'];
 // which stat a pool's rust comes off: Body pools -> STR, Look pools -> CHA, the rest -> INT
 const RTRK=n=>RBODYP.includes(n)?'body':['skin','face','hair'].includes(n)?'look':'mind';
-const RNAME={STR:'Strength',AGI:'Agility',VIT:'Stamina',FLX:'Flexibility',TEC:'Technique',SEN:'Senses',course:'Lectures',code:'Code',build:'Build',talk:'Talk',focus:'Focus',wr:'White Room',skin:'Skin',face:'Face',hair:'Hair'};
+const RNAME={STR:'Strength',AGI:'Agility',VIT:'Vitality',FLX:'Flexibility',TEC:'Technique',SEN:'Sense',course:'Lectures',code:'Code',build:'Build',talk:'Talk',focus:'Focus',wr:'White Room',skin:'Skin',face:'Face',hair:'Hair'};
 // untagged rungs: Body Base -> FLX, TEC; Look Base -> Hair; Look +1 -> Skin, Face; Look +2 -> none; study rungs -> Course.
 // Body +1/+2 and every Mind level without tags are read from their text: study first, then every skill it names (XP split evenly).
 const RBODY=[[/sprint|broad jump|\bjumps?\b|plyo|parkour|vault|agility|speed|power/i,'AGI'],[/\brun\b|running|jog|cardio|\brounds?\b|skipping|rope|interval|\bwalk|cycl|swim/i,'VIT'],

@@ -6,7 +6,7 @@ P = REPO+'/index.html'
 subprocess.run(['git', '-C', REPO, 'show', '068c2ae:index.html'], check=True, stdout=open(REPO+'/index.html','w'))
 subprocess.run(['git', '-C', REPO, 'show', '068c2ae:sw.js'], check=True, stdout=open(REPO+'/sw.js','w'))
 s = open(P).read()
-css = open(SRC+'/panels.css').read() + '\n' + open(SRC+'/v3.css').read() + '\n' + open(SRC+'/v4.css').read() + '\n' + open(SRC+'/v5.css').read() + '\n' + open(SRC+'/v6.css').read()
+css = open(SRC+'/panels.css').read() + '\n' + open(SRC+'/v3.css').read() + '\n' + open(SRC+'/v4.css').read() + '\n' + open(SRC+'/v5.css').read() + '\n' + open(SRC+'/v6.css').read() + '\n' + open(SRC+'/v7.css').read()
 js = open(SRC+'/panels_v3.js').read() + '\n' + open(SRC+'/v3.js').read() + '\n' + open(SRC+'/v4mind.js').read() + '\n' + open(SRC+'/v5rust.js').read() + '\n' + open(SRC+'/v6social.js').read()
 
 def rep(old, new, count=1):
@@ -151,6 +151,7 @@ rep("""    else if(st.miss>=2){const x=baseTotals().tot,Lx=levelOf(x);b.push(['k
     """    else if(st.miss>=2)b.push(['kind','New chain starts today. Lifetime XP keeps every rung you earned, and anything that rusted comes back twice as fast. Just the three Bases.']);""")
 rep("""\n  }else if(k>t)b.push(['note','Preview. Logging opens on the day.']);""",
     """\n    {const pz=rPZone();if(pz.length){b.unshift(['pz','[ Penalty Zone ] '+rPZText(pz)]);rTone('pz','pzone')}for(const x of rSickBan())b.push(x)}\n  }else if(k>t)b.push(['note','Preview. Logging opens on the day.']);""")
+rep("`Quests cleared: ${base}/7 · chain", "`Daily quests cleared: ${base}/7 · chain")
 rep("L.splice(1,0,weekBase(ws,sk));", "L.splice(1,0,weekBase(ws,sk));{const w=rWeek(ws);L.splice(2,0,`Rust −${Math.round(w.rust*10)/10} · won back +${Math.round(w.rep*10)/10} · missed Bases ${Math.round(w.miss*10)/10} · sun marks ${w.sun}`)}")
 rep("""  let h=`<div class="box"><h2>Sunday check · ${fmtLong(sk)}</h2>""", """  let h=rReportHTML(monday(sk))+`<div class="box"><h2>Sunday check · ${fmtLong(sk)}</h2>""")
 rep("""    <dt>XP</dt><dd>Every rung you have ever ticked, 1 each. It only goes up.</dd>
@@ -171,7 +172,7 @@ rep("<dt>INT, STR, CHA</dt><dd>Rungs ticked in Mind, Body and Look.</dd>",
     "<dt>INT, STR, CHA</dt><dd>XP you keep in Mind, Body and Look, shown as kept of earned. Earned is every XP that track has ever given you. Each track's rust and missed Bases come off its own stat, and sun marks come off CHA; the lost part shows in red, and no stat goes below 0. Together they make your Rank XP.</dd>")
 
 # 10b. version you can see, and an open app that reloads itself when a new version lands
-APPV = 'v33.1 · 19 Dec'
+APPV = 'v34 · 19 Dec'
 rep("<p class=\"fb\">Data repo: ", "<p class=\"fb\">App version " + APPV + "</p>\n  <p class=\"fb\">Data repo: ")
 rep("if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});",
     "if('serviceWorker' in navigator){const had=!!navigator.serviceWorker.controller;let rl=false;navigator.serviceWorker.addEventListener('controllerchange',()=>{if(had&&!rl){rl=true;location.reload()}});navigator.serviceWorker.register('sw.js').then(r=>{r.update().catch(()=>{});document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')r.update().catch(()=>{})})}).catch(()=>{})}")
@@ -182,7 +183,7 @@ open(P, 'w').write(s)
 
 sw = open(REPO+'/sw.js').read()
 assert "'baseplus-v10'" in sw
-open(REPO+'/sw.js', 'w').write(sw.replace("'baseplus-v10'", "'baseplus-v33-1'"))
+open(REPO+'/sw.js', 'w').write(sw.replace("'baseplus-v10'", "'baseplus-v34'"))
 
 js_all = '\n'.join(re.findall(r'<script>(.*?)</script>', s, re.S))
 open('/tmp/app.js', 'w').write(js_all)

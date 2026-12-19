@@ -33,7 +33,7 @@ function renderProgress(){
     <svg class="pgbars${LH?' wl':''}" viewBox="0 0 ${W} ${H+LH}" preserveAspectRatio="none" role="img" aria-label="XP per day for the last 28 days, with what each day lost below the line">${LH?`<line x1="0" y1="${H+.5}" x2="${W}" y2="${H+.5}" class="base"/>`:''}${bars}</svg><div class="pgax"><span>${esc(fmtDM(ds[0]))}</span><span>${ds[ds.length-1]===t?'Today':esc(fmtDM(ds[ds.length-1]))}</span></div></section>`;
   // records
   h+=`<section class="pgs pgrec"><div class="pgc${st.miss===1?' risk':''}"><small>Chain</small><b>${st.run}</b><span>${st.miss===1?'At risk: clear today to repair it':'days in a row'}</span><em>Best ${st.best} · repaired ${st.rep}</em></div>
-    <div><b>${st.life}</b><span>Quests cleared</span><small>All three Bases</small></div><div><b>${st.peak}</b><span>Peak days</span><small>All nine rungs</small></div>
+    <div><b>${st.life}</b><span>Daily quests</span><small>All three Bases</small></div><div><b>${st.peak}</b><span>Peak days</span><small>All nine rungs</small></div>
     <div><b>${st.floor==null?'–':st.floor}</b><span>Floor</span><small>${st.floor==null?'After your first full week':'Worst week, last 4'}</small></div><div><b>${st.left}</b><span>Skips left</span><small>This week, of ${c.skips}</small></div></section>`;
   // consistency grid (tap a day to open it)
   const m0=add(monday(t),-21)<monday(c.start)?monday(c.start):add(monday(t),-21),nw=Math.round((parse(monday(t))-parse(m0))/6048e5)+1;
