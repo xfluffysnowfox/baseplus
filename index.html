@@ -1738,6 +1738,10 @@ p.mrn{text-transform:none;letter-spacing:0;font:400 13px/1.45 inherit;color:var(
 #sosheet .shd{font-size:12px;opacity:.7;margin:6px 0 10px}
 .dos .dst.lk .st{opacity:.25}
 .dos .dsal li i{font-style:normal;font-size:11px;opacity:.6;white-space:nowrap}
+/* v33.1: the interview question had the "?" button's class, so it was squeezed into a 48px square */
+.soi .soiq{margin:0;font-size:15px;line-height:1.45;color:#fff;white-space:normal}
+.soi .sobt{gap:16px}.soi .sobt .btn{border-radius:0;background:#f2f2f2;color:#000;font-family:var(--fd);letter-spacing:.12em;text-transform:uppercase}
+.soi #soi-a{min-height:84px;resize:vertical}
 
 .rung .tag .rx{display:block;font:600 9.5px/1 var(--fd);font-style:normal;letter-spacing:.02em;opacity:.8;margin-top:4px;color:var(--ink)}
 .rung.on .tag .rx{opacity:.5}
@@ -1960,7 +1964,7 @@ async function connect(){
 function syncBox(){
   const standalone=matchMedia('(display-mode: standalone)').matches;
   return `<div class="box"><h2>Sync</h2><p class="fb" style="margin-top:0">${esc(statusText()||'Not connected')}</p>
-  <p class="fb">App version v33 · 19 Dec</p>
+  <p class="fb">App version v33.1 · 19 Dec</p>
   <p class="fb">Data repo: ${esc(G.owner+'/'+G.repo)}${G.exp?' · token expires '+esc(fmtLong(G.exp)):''}</p>
   <div class="row"><button class="btn" id="sy-now" ${G.token?'':'disabled'}>Sync now</button><button class="btn ghost" id="sy-token">${G.token?'Change token':'Connect'}</button>${installEvt?'<button class="btn ghost" id="sy-install">Install app</button>':''}</div>
   ${standalone||installEvt?'':'<p class="fb">To install: Chrome menu ⋮ → Install app (or Add to Home screen).</p>'}</div>`+sndBox()}
@@ -4259,7 +4263,7 @@ function socSkHTML(id){const x=socCalc(),X=x.st[id],SK=socSk()[id];if(!X||!SK)re
 function socIntPick(){const t=todayKey(),dw=new Date(t+'T12:00:00').getDay();if(dw!==5&&dw!==6&&dw!==0)return null;const ws=monday(t),{ix,iv}=socIdx();
   const done=socChAll().filter(c=>{const l=ix[c.id];return l&&l.o&&l.o.st==='done'&&l.k>=ws&&l.k<=t&&!iv[c.id]});return done.length?done[done.length-1]:null}
 function socIntHTML(){const c=socIntPick();if(!c||!editable(todayKey()))return'';
-  return `<div class="soi"><div class="soih"><small>Student Council interview</small><span>${esc(fmtDM(socLog(c.id).k))}</span></div><p class="sot">You logged: ${esc(socTxt(c,(socLog(c.id)||{}).o))}</p><p class="soq">${esc(c.q||'What exactly did you say first, and what did they say back?')}</p>
+  return `<div class="soi"><div class="soih"><small>Student Council interview</small><span>${esc(fmtDM(socLog(c.id).k))}</span></div><p class="sot">You logged: ${esc(socTxt(c,(socLog(c.id)||{}).o))}</p><p class="soiq">${esc(c.q||'What exactly did you say first, and what did they say back?')}</p>
     <textarea id="soi-a" maxlength="400" rows="3" placeholder="Answer in your own words" aria-label="Interview answer"></textarea><div class="sobt"><button class="btn" data-soint="${esc(c.id)}">Answer</button><button class="lnk" data-socant="${esc(c.id)}">I can’t answer</button></div><p class="snote">Can’t answer means the log is set aside and doesn’t count.</p></div>`}
 /* Special Exam notice: once per new set of challenges */
 function socNotice(){try{requestAnimationFrame(socSpy)}catch(e){}const o=socD();if(!o||!o.week||view!=='mind')return;const ps=pst(),key=o.week+'|'+(o.kind||'special');if(ps.socSeen===key)return;const t=todayKey(),L=socChAll().filter(c=>!c.sch&&c.d>=o.week&&c.d>=add(t,-SOC().late));if(!L.length)return;
