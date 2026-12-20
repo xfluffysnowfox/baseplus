@@ -2060,6 +2060,7 @@ body.dmode .wrap{max-width:none;padding:0}
 .dsty{display:flex;align-items:center;gap:6px;margin-left:6px}.dsty span{color:var(--mute);font-size:13px}.dsty select{background:var(--p2);border:1px solid var(--ln);color:var(--ink);border-radius:9px;padding:6px 8px;font:600 13px var(--fd)}
 .dlate{color:#ffd166;font-size:12px;flex-basis:100%;text-align:center}
 .dpg{flex-wrap:wrap;justify-content:center}
+#d-pins,#d-ctx{width:100%;box-sizing:border-box;background:var(--p);border:1px solid var(--ln);color:var(--ink);border-radius:10px;padding:8px 10px;font:13px/1.45 system-ui,sans-serif;margin:4px 0 6px}
 
 .rung .tag .rx{display:block;font:600 9.5px/1 var(--fd);font-style:normal;letter-spacing:.02em;opacity:.8;margin-top:4px;color:var(--ink)}
 .rung.on .tag .rx{opacity:.5}
@@ -2287,7 +2288,7 @@ async function connect(){
 function syncBox(){
   const standalone=matchMedia('(display-mode: standalone)').matches;
   return `<div class="box"><h2>Sync</h2><p class="fb" style="margin-top:0">${esc(statusText()||'Not connected')}</p>
-  <p class="fb">App version v40.2 · 20 Dec</p>
+  <p class="fb">App version v40.3 · 20 Dec</p>
   <p class="fb">Data repo: ${esc(G.owner+'/'+G.repo)}${G.exp?' · token expires '+esc(fmtLong(G.exp)):''}</p>
   <div class="row"><button class="btn" id="sy-now" ${G.token?'':'disabled'}>Sync now</button><button class="btn ghost" id="sy-token">${G.token?'Change token':'Connect'}</button>${installEvt?'<button class="btn ghost" id="sy-install">Install app</button>':''}</div>
   ${standalone||installEvt?'':'<p class="fb">To install: Chrome menu ⋮ → Install app (or Add to Home screen).</p>'}</div>`+sndBox()+diaryBox()}
@@ -5113,7 +5114,10 @@ async function dSide(){const el=$('#d-side');if(!el)return;const t=todayKey(),E=
   if(Q.length)h+=`<h3>Emergency quests</h3><ul class="deq">${Q.map(q=>`<li><b>${esc(eqTime(q.drop))}</b><span>${esc(q.t)}</span></li>`).join('')}</ul><p class="dmu">They drop on your phone in Base+.</p>`;
   if(A.length&&DI.date===dToday())h+=`<h3>Claude asks</h3>`+A.map((a,i)=>`<label class="dask"><span>${esc(a)}</span><textarea data-dans="${i}" rows="2" placeholder="Your answer">${esc((d&&d.ans||{})[i]||'')}</textarea></label>`).join('');
   h+=`<h3>What Claude read</h3><div id="d-read" class="dmu">Loading…</div>`;
+  h+=`<h3>Never forget</h3><p class="dmu">One thing per line. Claude keeps these in its memory of you every night and never drops them.</p><textarea id="d-pins" rows="4" placeholder="e.g. my lab partner's name">${esc((DI.mem||{}).pins||'')}</textarea><button class="btn ghost" id="d-pinsave">Save</button>`;
+  h+=`<h3>What Claude remembers</h3><p class="dmu">Its running notes on your life, rebuilt from your pages. Fix anything that’s wrong; it reads your version tomorrow night.</p><textarea id="d-ctx" rows="10" placeholder="Nothing yet. It starts after your first night.">${esc((DI.mem||{}).ctx||'')}</textarea><button class="btn ghost" id="d-ctxsave">Save fixes</button>`;
   el.innerHTML=h;
+  if(!DI.mem&&G.token&&navigator.onLine){DI.mem={};try{const[pn,cx]=await Promise.all([diaRead('diary/pins.md'),diaRead('diary/context.md')]);DI.mem={pins:pn||'',ctx:cx||''};const a=$('#d-pins'),b=$('#d-ctx');if(a&&!a.value)a.value=DI.mem.pins;if(b&&!b.value)b.value=DI.mem.ctx}catch(e){DI.mem=null}}
   const rk=add(t,-1);if(DI.readFor!==rk){DI.readFor=rk;DI.read=null;try{if(G.token&&navigator.onLine){const r=await diaRead('diary/'+rk+'/read.md'),f=await diaRead('diary/'+rk+'/fix.md');DI.read={r,f}}}catch(e){DI.read={err:1}}}
   const rd=$('#d-read');if(!rd)return;const R=DI.read||{};
   if(!R.r)rd.innerHTML=R.err?'Couldn’t load it. Check your connection.':'Nothing yet. After you send a night’s pages, Claude writes here what it read, so you can fix a misread word.';
@@ -5150,10 +5154,14 @@ document.addEventListener('click',async e=>{if(!document.body.classList.contains
   if((b=g('#d-fit'))){DI.fit=DI.fit==='page'?'width':'page';try{localStorage.setItem('baseplus-diary-fit',DI.fit)}catch(x){}b.textContent=DI.fit==='page'?'Fit width':'Whole page';dFit();return}
   if((b=g('#d-today'))||g('#d-sidex')){DI.side=!DI.side;const sd=$('#d-side');if(sd)sd.classList.toggle('open',DI.side);const tb=$('#d-today');if(tb)tb.setAttribute('aria-expanded',DI.side);if(DI.side)dSide();return}
   if(g('#d-menu')){const ok=await ask({title:'Diary',text:'This tablet shows only the Diary. Unpair it to use full Base+ here again (needs your PIN).',yes:'Unpair this tablet',no:'Close'});if(ok)diaUnpair();return}
+  if((b=g('#d-pinsave'))||(b=g('#d-ctxsave'))){const pin=b.id==='d-pinsave',v=(($(pin?'#d-pins':'#d-ctx')||{}).value||'').trim();b.disabled=true;b.textContent='Saving…';
+    try{await diaCommit([{path:pin?'diary/pins.md':'diary/context.md',text:v+'\n'}],pin?'Base+ diary: pins':'Base+ diary: his fixes to the notes');DI.mem=Object.assign({},DI.mem,pin?{pins:v}:{ctx:v});b.textContent='Saved';setTimeout(()=>{b.disabled=false;b.textContent=pin?'Save':'Save fixes'},1500)}catch(x){b.textContent='Couldn’t save. Try again';b.disabled=false}return}
   if(g('#d-fixsave')){const v=($('#d-fix')||{}).value||'',k=DI.readFor;if(!k)return;b=g('#d-fixsave');b.disabled=true;b.textContent='Saving…';
     try{await diaCommit([{path:'diary/'+k+'/fix.md',text:v.trim()+'\n'}],'Base+ diary fixes: '+k);DI.read=Object.assign({},DI.read,{f:v});b.textContent='Saved'}catch(x){b.textContent='Couldn’t save. Try again';b.disabled=false}return}});
 document.addEventListener('input',e=>{if(!document.body.classList.contains('dmode')||!DI.day)return;const el=e.target;
   if(el.id==='d-style'){DI.day.styles=DI.day.styles||[];DI.day.styles[DI.page]=el.value;try{localStorage.setItem('baseplus-diary-style',el.value)}catch(x){}dRedrawInk();dSaveSoon();return}
+  if(el.id==='d-pins'||el.id==='d-ctx'){DI.mem=Object.assign({},DI.mem,el.id==='d-pins'?{pins:el.value}:{ctx:el.value});return}
+  if(el.id==='d-fix'){DI.read=Object.assign({},DI.read,{f:el.value});return}
   if(el.id==='d-text'){DI.day.text=el.value;dSaveSoon()}else if(el.id==='d-bed'){DI.day.taps=DI.day.taps||{};DI.day.taps.bed=el.value;dSaveSoon()}
   else if(el.dataset&&el.dataset.dans!=null){DI.day.ans=DI.day.ans||{};DI.day.ans[el.dataset.dans]=el.value;dSaveSoon()}});
 document.addEventListener('visibilitychange',()=>{if(document.hidden&&DI.day){clearTimeout(DI.saveT);diaPut(DI.day.date,DI.day).catch(()=>{})}});
