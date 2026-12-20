@@ -6,8 +6,8 @@ P = REPO+'/index.html'
 subprocess.run(['git', '-C', REPO, 'show', '068c2ae:index.html'], check=True, stdout=open(REPO+'/index.html','w'))
 subprocess.run(['git', '-C', REPO, 'show', '068c2ae:sw.js'], check=True, stdout=open(REPO+'/sw.js','w'))
 s = open(P).read()
-css = open(SRC+'/panels.css').read() + '\n' + open(SRC+'/v3.css').read() + '\n' + open(SRC+'/v4.css').read() + '\n' + open(SRC+'/v5.css').read() + '\n' + open(SRC+'/v6.css').read() + '\n' + open(SRC+'/v7.css').read() + '\n' + open(SRC+'/v8.css').read() + '\n' + open(SRC+'/v9.css').read()
-js = open(SRC+'/panels_v3.js').read() + '\n' + open(SRC+'/v3.js').read() + '\n' + open(SRC+'/v4mind.js').read() + '\n' + open(SRC+'/v5rust.js').read() + '\n' + open(SRC+'/v6social.js').read() + '\n' + open(SRC+'/v7queue.js').read() + '\n' + open(SRC+'/v8polish.js').read() + '\n' + open(SRC+'/v9flow.js').read()
+css = open(SRC+'/panels.css').read() + '\n' + open(SRC+'/v3.css').read() + '\n' + open(SRC+'/v4.css').read() + '\n' + open(SRC+'/v5.css').read() + '\n' + open(SRC+'/v6.css').read() + '\n' + open(SRC+'/v7.css').read() + '\n' + open(SRC+'/v8.css').read() + '\n' + open(SRC+'/v9.css').read() + '\n' + open(SRC+'/v10.css').read()
+js = open(SRC+'/panels_v3.js').read() + '\n' + open(SRC+'/v3.js').read() + '\n' + open(SRC+'/v4mind.js').read() + '\n' + open(SRC+'/v5rust.js').read() + '\n' + open(SRC+'/v6social.js').read() + '\n' + open(SRC+'/v7queue.js').read() + '\n' + open(SRC+'/v8polish.js').read() + '\n' + open(SRC+'/v9flow.js').read() + '\n' + open(SRC+'/v10diary.js').read()
 
 def rep(old, new, count=1):
     global s
@@ -43,11 +43,11 @@ s = s[:m.start()] + nav + s[m.end():]
 # 6. opening overlay
 rep('<div id="qv" hidden', '<div id="op" hidden></div>\n<div id="qv" hidden')
 # 7. state + data files
-rep('qc:{},qs:{}};', 'qc:{},qs:{},pc:{},ps:{},sh:{},mpsy:{},mres:{},mwr:{},msoc:{}};')
-rep("/^(plan|log|sunday|meta|runs|hype|quests)\\/[^/]+\\.json$/", "/^(plan|log|sunday|meta|runs|hype|quests|panels|shadow|mind)\\/[^/]+\\.json$/")
+rep('qc:{},qs:{}};', 'qc:{},qs:{},pc:{},ps:{},sh:{},mpsy:{},mres:{},mwr:{},msoc:{},eq:{},dia:{}};')
+rep("/^(plan|log|sunday|meta|runs|hype|quests)\\/[^/]+\\.json$/", "/^(plan|log|sunday|meta|runs|hype|quests|panels|shadow|mind|eq)\\/[^/]+\\.json$/")
 rep("/^quests\\/img\\/[^/]+\\.webp$/.test(x.path)", "/^(quests\\/img\\/[^/]+\\.webp|panels\\/(img|vid)\\/.+\\.(webp|mp4)|mind\\/flow\\/[^/]+\\.pdf)$/.test(x.path)")  # v39: flow-run PDFs too
-rep("  else if(p==='hype/sources.json')S.hsrc=o;", "  else if(p==='hype/sources.json')S.hsrc=o;\n  else if(p==='panels/content.json')S.pc=o;\n  else if(p==='panels/state.json')S.ps=o;\n  else if(p==='shadow/state.json')S.sh=o;\n  else if(p==='mind/psych.json')S.mpsy=o;\n  else if(p==='mind/results.json')S.mres=o;\n  else if(p==='mind/whiteroom.json')S.mwr=o;\n  else if(p==='mind/social.json')S.msoc=o;")
-rep("  else if(p==='hype/sources.json')S.hsrc={};", "  else if(p==='hype/sources.json')S.hsrc={};\n  else if(p==='panels/content.json')S.pc={};\n  else if(p==='panels/state.json')S.ps={};\n  else if(p==='shadow/state.json')S.sh={};\n  else if(p==='mind/psych.json')S.mpsy={};\n  else if(p==='mind/results.json')S.mres={};\n  else if(p==='mind/whiteroom.json')S.mwr={};\n  else if(p==='mind/social.json')S.msoc={};")
+rep("  else if(p==='hype/sources.json')S.hsrc=o;", "  else if(p==='hype/sources.json')S.hsrc=o;\n  else if(p==='panels/content.json')S.pc=o;\n  else if(p==='panels/state.json')S.ps=o;\n  else if(p==='shadow/state.json')S.sh=o;\n  else if(p==='mind/psych.json')S.mpsy=o;\n  else if(p==='mind/results.json')S.mres=o;\n  else if(p==='mind/whiteroom.json')S.mwr=o;\n  else if(p==='mind/social.json')S.msoc=o;\n  else if(p==='meta/diary.json')S.dia=o;\n  else if((m=p.match(/^eq\\/(\\d{4}-\\d\\d-\\d\\d)\\.json$/)))S.eq[m[1]]=o;")
+rep("  else if(p==='hype/sources.json')S.hsrc={};", "  else if(p==='hype/sources.json')S.hsrc={};\n  else if(p==='panels/content.json')S.pc={};\n  else if(p==='panels/state.json')S.ps={};\n  else if(p==='shadow/state.json')S.sh={};\n  else if(p==='mind/psych.json')S.mpsy={};\n  else if(p==='mind/results.json')S.mres={};\n  else if(p==='mind/whiteroom.json')S.mwr={};\n  else if(p==='mind/social.json')S.msoc={};\n  else if(p==='meta/diary.json')S.dia={};\n  else if((m=p.match(/^eq\\/(.+)\\.json$/)))delete S.eq[m[1]];")
 
 # 8. trackCard refactor
 a = s.index('  for(const tr of T){\n    const pt=P.tracks[tr.id]')
@@ -125,7 +125,7 @@ rep("""function baseTotals(){const c=cfg(),t=todayKey(),daily=[],by={mind:0,body
 const xpOfLv=(lv,ix)=>ix===0?1:Math.max(1,Math.min(4,Math.round(+(lv&&lv.xp)||1)));
 function trackXP(k,id,v){if(v<2)return Math.max(0,v);const pt=planFor(k).tracks[id]||{};let x=0;for(let j=0;j<Math.min(3,v);j++)x+=xpOfLv(pt[LV[j]],j);return x}
 function baseTotals(){const c=cfg(),t=todayKey(),daily=[],by={mind:0,body:0,look:0};let tot=0;
-  for(let k=c.start;k<=t;k=add(k,1)){const lv=logOf(k).lv||{},dt={};let n=0,r=0;for(const tr of T){const v=Math.max(0,Math.min(3,lv[tr.id]||0)),x=trackXP(k,tr.id,v)+(tr.id==='mind'?Object.values(logOf(k).wr||{}).reduce((a,y)=>a+Math.max(0,Math.min(4,+y||0)),0):0);by[tr.id]+=x;dt[tr.id]=x;n+=x;r+=v}tot+=n;daily.push([k,n,tot,r,dt])}
+  for(let k=c.start;k<=t;k=add(k,1)){const lv=logOf(k).lv||{},dt={};let n=0,r=0;for(const tr of T){const v=Math.max(0,Math.min(3,lv[tr.id]||0)),x=trackXP(k,tr.id,v)+(tr.id==='mind'?Object.values(logOf(k).wr||{}).reduce((a,y)=>a+Math.max(0,Math.min(4,+y||0)),0)+eqXP(logOf(k)):0);by[tr.id]+=x;dt[tr.id]=x;n+=x;r+=v}tot+=n;daily.push([k,n,tot,r,dt])}
   return{tot,daily,by}}""")
 rep("today=daily.length?daily[daily.length-1][1]:0,i=info(t);", "today=daily.length?daily[daily.length-1][1]:0,todayR=daily.length?daily[daily.length-1][3]:0,i=info(t);")
 rep('stroke-dasharray="${ringDash(tFrom)}" style="stroke-opacity:${tFrom?1:0}"', 'stroke-dasharray="${ringDash(from<tot?Math.max(0,todayR-1):todayR)}" style="stroke-opacity:${(from<tot?todayR-1:todayR)>0?1:0}"')
@@ -171,11 +171,16 @@ rep("<dt>INT, STR, CHA</dt><dd>Rungs ticked in Mind, Body and Look.</dd>",
     "<dt>INT, STR, CHA</dt><dd>XP you keep in Mind, Body and Look, shown as kept of earned. Earned is every XP that track has ever given you. Each track's rust and missed Bases come off its own stat, and sun marks come off CHA; the lost part shows in red, and no stat goes below 0. Together they make your Rank XP.</dd>")
 
 # 10b. version you can see, and an open app that reloads itself when a new version lands
-APPV = 'v38 · 20 Dec'
+APPV = 'v40 · 20 Dec'
 rep("<p class=\"fb\">Data repo: ", "<p class=\"fb\">App version " + APPV + "</p>\n  <p class=\"fb\">Data repo: ")
 rep("if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});",
     "if('serviceWorker' in navigator){const had=!!navigator.serviceWorker.controller;let rl=false;navigator.serviceWorker.addEventListener('controllerchange',()=>{if(had&&!rl){rl=true;location.reload()}});navigator.serviceWorker.register('sw.js').then(r=>{r.update().catch(()=>{});document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')r.update().catch(()=>{})})}).catch(()=>{})}")
 
+# v40 diary (tablet only) and emergency quests
+rep('<section id="v-today">', '<section id="v-diary" hidden></section>\n    <section id="v-today">')
+rep("(or Add to Home screen).</p>'}</div>`+sndBox()}", "(or Add to Home screen).</p>'}</div>`+sndBox()+diaryBox()}")
+rep("  $('#lock').hidden=new Date().getHours()>=5;\n", "  $('#lock').hidden=new Date().getHours()>=5;\n  if(diaMode()){dRender();return}\n  if(document.body.classList.contains('dmode')){document.body.classList.remove('dmode');$('#v-diary').hidden=true;$('#v-diary').innerHTML='';DI.built=false}\n")
+rep("function route(){const hsh=", "function route(){if(diaMode()){render();return}const hsh=")
 # 11. JS module before boot
 rep('mergeAdds();\n\nroute();', js + '\nmergeAdds();\n\nroute();')
 # 12. v38 polish hooks: tab slides, render tail, HUD on Progress
@@ -187,7 +192,7 @@ open(P, 'w').write(s)
 
 sw = open(REPO+'/sw.js').read()
 assert "'baseplus-v10'" in sw
-open(REPO+'/sw.js', 'w').write(sw.replace("'baseplus-v10'", "'baseplus-v39.1'"))
+open(REPO+'/sw.js', 'w').write(sw.replace("'baseplus-v10'", "'baseplus-v40'"))
 
 js_all = '\n'.join(re.findall(r'<script>(.*?)</script>', s, re.S))
 open('/tmp/app.js', 'w').write(js_all)

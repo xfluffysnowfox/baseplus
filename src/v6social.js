@@ -105,7 +105,7 @@ function socQuota(t){const s=SCH(),{ix}=socIdx(),all=socChAll();let Q=s.perWeek,
     if(sk>=s.downSkips){Q=Math.max(s.min,Q-1);run=0}else if(dn>=Q&&dn===W.length){run++;if(run>=s.up){Q=Math.min(s.max,Q+1);run=0}}else run=0}
   return Q}
 /* does today get one? never on a paper day; one open challenge at a time; the weekly target, spread out; a full day or the eve of a paper waits unless the week runs out */
-function socGate(t,noOpen,xs,noFlow){xs=xs||[];const s=SCH();if(t<s.from)return{ok:false,why:'before'};const ex=socExam(t);if(ex==='paper')return{ok:false,why:'paper'};
+function socGate(t,noOpen,xs,noFlow){xs=xs||[];const s=SCH();if(t<s.from)return{ok:false,why:'before'};if(typeof eqSocToday==='function'&&eqSocToday(t))return{ok:false,why:'eq'};const ex=socExam(t);if(ex==='paper')return{ok:false,why:'paper'};
   const all=socChAll(),{ix}=socIdx();
   if(!noOpen&&all.some(c=>c.d<=t&&socOut(c,t,ix)==='open'&&!(c.d===t&&c.sch)))return{ok:false,why:'open'};
   if(all.some(c=>c.d===t&&!c.sch))return{ok:false,why:'dated'};
@@ -209,7 +209,7 @@ function socWeekRow(t){if(!socD())return'';const ws=monday(t),all=socChAll(),ix=
     const dl=SODN[new Date(d+'T12:00:00').getDay()];cap=dl+' '+fmtDM(d)+' · '+cap;
     cells.push(`<button class="swd ${cls}${d===t?' tod':''}" data-soday="${esc(cap)}" aria-label="${esc(cap)}" aria-pressed="false"><span>${dl}</span>${cls==='pa'?SOPEN:'<i></i>'}</button>`)}
   return `<div class="sowr"><div class="swh"><span>This week</span>${N?`<b>${N.dn} of ${N.Q} done</b>`:''}</div><div class="swg">${cells.join('')}</div><p class="swcap" aria-live="polite">Filled done · slashed skipped · dashed likely · pen paper. Tap a day.</p></div>`}
-function socNoneTxt(r,t){if(!r||!r.none)return'';const Q=socQuota(t),W=socWeekN(t),wk=W?`; ${W.dn} of ${W.Q} done this week.`:'.';return{spacing:'Nothing today. Challenges are spaced out so each one lands'+wk,quota:`You’ve had this week’s ${Q}. A new week starts on Monday.`,busy:(socExam(add(t,1))==='paper'?'Paper tomorrow':'Full day')+', so today’s challenge moves to a lighter day this week.',flow:'A White Room flow run is set for today, so the challenge moves to a free day this week.'}[r.none]||''}
+function socNoneTxt(r,t){if(!r||!r.none)return'';const Q=socQuota(t),W=socWeekN(t),wk=W?`; ${W.dn} of ${W.Q} done this week.`:'.';return{eq:'Today’s emergency quest on Main is your Social challenge, so there’s no second one.',spacing:'Nothing today. Challenges are spaced out so each one lands'+wk,quota:`You’ve had this week’s ${Q}. A new week starts on Monday.`,busy:(socExam(add(t,1))==='paper'?'Paper tomorrow':'Full day')+', so today’s challenge moves to a lighter day this week.',flow:'A White Room flow run is set for today, so the challenge moves to a free day this week.'}[r.none]||''}
 function socPlaceChip(t){const M=socMode(t);return `<button class="soplc${M.own?' own':''}" data-soplace aria-label="Where you are today: ${esc(socModeN(M.mode))}. Tap to change">${SOPIN}<span>${esc(socModeN(M.mode))} · ${M.own?'you set':'from your plan'}</span></button>`}
 /* v32: one quote per skill, from the show's season 1 episode titles */
 var SOQ=[["What is evil? Whatever springs from weakness.","Nietzsche"],["It takes great talent and skill to conceal one’s talent and skill.","La Rochefoucauld"],["Man is an animal that makes bargains.","Adam Smith"],["We should not be upset that others hide the truth from us, when we so often hide it from ourselves.","La Rochefoucauld"],["Hell is other people.","Sartre"],["Nothing is as dangerous as an ignorant friend; a wise enemy is to be preferred.","La Fontaine"],["Man is condemned to be free.","Sartre"],["Every man has in himself the most dangerous traitor of all.","Kierkegaard"],["What people commonly call fate is mostly their own stupidity.","Schopenhauer"]];
@@ -247,7 +247,7 @@ function socWhySheet(id){const t=todayKey(),c=socChAll().find(z=>z.id===id);if(!
 function socPlaceSheet(){const t=todayKey(),M=socMode(t),L=logOf(t).soc||{},st=Object.keys(L).some(k=>k.endsWith('~'+t))||Object.keys(pst().socPre||{}).some(k=>k.endsWith('~'+t)),nm={home:'Home',campus:'Campus',travel:'Travelling',event:'At an event'};
   return `<p class="shp">Your plan says ${esc(nm[M.plan]||socModeN(M.plan))} today. ${st?'Today’s challenge stays as it is, since you’ve started it.':'Change it if the plan is wrong; today’s challenge re-picks to fit.'}</p><div class="shl">${SOMODES.map(m=>`<button class="shi" data-somode="${m[0]}" aria-pressed="${M.mode===m[0]}"><span>${nm[m[0]]}</span>${m[0]===M.plan?'<small>from plan</small>':''}</button>`).join('')}</div>`}
 function socIdleHTML(N,t,ed){const n=N.next,r=N.pick,SK=socSk(),nt=socNoneTxt(r,t);
-  const lab=N.paper?'Paper day':r&&r.none==='busy'?'Moved':r&&r.none==='quota'?'Week done':'Rest day';
+  const lab=N.paper?'Paper day':r&&r.none==='eq'?'Emergency quest':r&&r.none==='busy'?'Moved':r&&r.none==='quota'?'Week done':'Rest day';
   let h=`<div class="soa idle"><div class="soh"><span class="sohl">Social</span><i class="sohr"></i><em class="sopl">${lab}</em></div>`;
   h+=N.paper?'<p class="sorst">Paper day. No challenge today, and nothing counts as skipped.</p>':nt?`<p class="sorst">${esc(nt)}</p>`:'<p class="sorst">Nothing today.</p>';
   if(r&&r.none==='nofit')h+='<p class="sopa">Nothing in your bank fits where you are today. The Saturday research adds some.</p>';

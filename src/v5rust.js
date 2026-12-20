@@ -52,6 +52,7 @@ function rDay(k,papers,Lo){const L=Lo||logOf(k),P=planFor(k),lv=L.lv||{},sk=L.sk
     for(let ix=0;ix<v;ix++){const r=pt[LV[ix]]||{},x=ix===0?1:(v<2?0:xpOfLv(r,ix)),tg=rTags(tr.id,ix,r);if(!x)continue;for(const g of tg)cr[g]=(cr[g]||0)+x/tg.length}}
   let wx=0;for(const y of Object.values(L.wr||{})){const x=Math.max(0,Math.min(4,+y||0));wx+=x}
   if(wx){xt.mind+=wx;cr.wr=(cr.wr||0)+wx}
+  {const ex=typeof eqXP==='function'?eqXP(L):0;if(ex)xt.mind+=ex} // v40: emergency quests passed count toward Mind XP
   const lk=P.tracks.look||{},si=rSunIdx(lk),dz=((L.dose||{}).look)||[];
   const sun=si>=0?!!dz[si]:(lv.look||0)>=1;
   const s=L.sick&&L.sick.k?L.sick.k:null;

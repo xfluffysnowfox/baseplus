@@ -8,7 +8,7 @@
 const QN_SLOTS=[['morning','Morning'],['breakfast','After breakfast'],['day','Day'],['evening','Evening'],['night','Night']];
 const QN_SI=Object.fromEntries(QN_SLOTS.map((s,i)=>[s[0],i]));
 const QN_DEF={mind:{b:'breakfast',p1:'day',p2:'day'},body:{b:'morning',p1:'evening',p2:'evening'},look:{b:'night',p1:'night',p2:'all'}};
-const QN_TN={mind:'Mind',body:'Body',look:'Look',soc:'Social',wr:'White Room',quest:'Quest'};
+const QN_TN={mind:'Mind',body:'Body',look:'Look',soc:'Social',wr:'White Room',quest:'Quest',eq:'Emergency'};
 let qnOpen=false;
 function qnSlot(at,txt,def){if(at&&(QN_SI[at]!=null||at==='all'))return at;const s=String(txt||'').trim();
   if(/^(morning|before breakfast|on waking|right after waking)\b/i.test(s))return 'morning';if(/^(after breakfast)\b/i.test(s))return 'breakfast';
@@ -38,6 +38,8 @@ function qnItems(P,i,L){const t=todayKey(),out=[],strip=[];let ord=0;const qa=o=
   try{const N=socNow(),SK=socSk(),c=N.cur,lg=logOf(t).soc||{};
     if(c&&c.d<=t){const B=socBankMap?socBankMap():{},b=B[c.bid]||{};qa({id:'s-'+c.id,kind:'soc',track:'soc',slot:qnSlot(c.at||b.at,'', 'day'),pr:1,min:+c.min||+b.min||10,title:(SK[c.sk]||{}).n||'Social challenge',sub:c.t||b.t||'',done:false})}
     else{const k=Object.keys(lg)[0];if(k){const cc=socChAll().find(z=>z.id===k)||{};qa({id:'s-'+k,kind:'soc',track:'soc',slot:'day',pr:1,min:0,title:(SK[cc.sk]||{}).n||'Social challenge',sub:'Logged today',done:true})}}}catch(e){}
+  /* v40: emergency quests from last night's diary (eq/<date>.json); live ones go to the front */
+  try{for(const q of eqItems(t,L))qa(q)}catch(e){}
   /* the White Room is weekly work: it lives in its own tile on Main (wrTile), not in the daily queue */
   /* quests: every running level of an active line */
   try{if(qOn()&&qc())for(const n of qActiveLines()){const Ln=qLine(n);Ln.levels.forEach((lv,ix)=>{const st=qStatus(n,ix);if(st!=='go'&&st!=='due'&&st!=='re')return;
@@ -62,20 +64,21 @@ function qnCard(x,ed,L){const Q=qnLogQ(),sd=(Q.st||{})[x.id]||0,steps=x.steps||[
   else if(x.kind==='soc'){if(x.sub)body+=`<p class="qnsub2">${esc(x.sub)}</p>`;act=`<button class="qnb" data-qnjump="mind|#msoa">Open the challenge ›</button>`}
   else if(x.kind==='wr'){if(x.ifthen)body+=`<p class="qnif"><small>If… then</small>${esc(x.ifthen)}</p>`;const xp=Math.max(1,Math.min(4,Math.round(+x.x.xp||1)));
     act=`<button class="qnb" data-qnwr="${esc(x.x.id)}|${xp}" ${ed?'':'disabled'}>Done · ${xp} XP</button>`;open=`<button class="qno" data-qnjump="mind|#mwr">Open the White Room ›</button>`}
+  else if(x.kind==='eq'){body+=eqBody(x,L);act=eqAct(x)}
   else if(x.kind==='quest'){act=x.plus?`<button class="qnb" data-qlog="${x.n}|${x.ix}">+1 today</button>`:`<a class="qnb" href="#quests/${x.n}/${x.ix}">Open the level ›</a>`;open=x.plus?`<a class="qno" href="#quests/${x.n}/${x.ix}">Open in Quests ›</a>`:''}
   const more=x.more?`<details class="qnmore"><summary>Full task</summary><p>${esc(x.more)}</p></details>`:'';
-  return `<article class="qnc t-${x.track}" data-qnid="${esc(x.id)}"><div class="qnh"><span class="qnsl">${esc((QN_SLOTS.find(s=>s[0]===x.slot)||['', ''])[1])}</span>${qnBadge(x)}${x.min?`<span class="qnm">${qnFmt(x.min)}</span>`:''}</div>
+  return `<article class="qnc t-${x.track}" data-qnid="${esc(x.id)}"><div class="qnh"><span class="qnsl">${esc(x.slotLab||(QN_SLOTS.find(s=>s[0]===x.slot)||['', ''])[1])}</span>${qnBadge(x)}${x.min?`<span class="qnm">${qnFmt(x.min)}</span>`:''}</div>
     <h3>${esc(x.title)}</h3>${x.sub&&x.kind!=='soc'?`<p class="qnsub">${esc(x.sub)}</p>`:''}${more}${body}
     <div class="qna">${act}<button class="qnl" data-qnlater="${esc(x.id)}" aria-label="Later: move it to the next part of the day">Later</button></div>${open}</article>`}
 function qnHTML(P,i,L,c){try{const t=todayKey(),ed=editable(t),{items,strip}=qnItems(P,i,L),cnt=items.filter(x=>!x.skip&&!x.rest),dn=cnt.filter(x=>x.done).length,left=cnt.filter(x=>!x.done&&!x.wait).reduce((a,x)=>a+(x.min||0),0)+cnt.filter(x=>x.wait).reduce((a,x)=>a+(x.min||0),0),nx=qnNext(items);
     let h=`<section class="qn" aria-label="Next task"><div class="qnhd"><b>NEXT</b><span>${dn} of ${cnt.length} done${left&&nx?' · about '+qnFmt(left)+' left':''}</span><i class="qnbar"><u style="--p:${cnt.length?(100*dn/cnt.length).toFixed(1):0}%"></u></i></div>`;
     if(nx){h+=qnCard(nx,ed,L);const rest=items.filter(x=>x!==nx&&!x.done&&!x.skip&&!x.rest).slice(0,2);
-      if(rest.length)h+=`<div class="qnthen"><small>Then</small>${rest.map(x=>`<button data-qnpin="${esc(x.id)}">${qnBadge(x)}<span>${esc(x.title)}</span>${x.wait?'<em>after the rung before</em>':''}</button>`).join('')}</div>`}
+      if(rest.length)h+=`<div class="qnthen"><small>Then</small>${rest.map(x=>`<button data-qnpin="${esc(x.id)}">${qnBadge(x)}<span>${esc(x.title)}</span>${x.wait?'<em>'+esc(x.waitTxt||'after the rung before')+'</em>':''}</button>`).join('')}</div>`}
     else h+=`<div class="qndone"><b>${cnt.length?'Everything for today is done.':'Nothing loaded for today.'}</b><span>${cnt.length?'Rest, or get ahead on tomorrow’s first step.':'Ask Claude to load the week.'}</span></div>`;
     if(strip.length)h+=`<div class="qnstrip">${strip.map(s=>`<span class="${s.done?'on':''}"><small>All day · ${esc(QN_TN[s.track])}</small>${esc(s.t)}</span>`).join('')}</div>`;
     h+=`<button class="qnall" data-qnall aria-expanded="${qnOpen}">${qnOpen?'Hide the list':'All '+cnt.length+' tasks ›'}</button>`;
     if(qnOpen){h+='<div class="qnlist">';for(const[s,lab]of QN_SLOTS){const xs=items.filter(x=>x.slot===s);if(!xs.length)continue;
-        h+=`<small>${esc(lab)}</small>`+xs.map(x=>`<button class="qnr${x.done?' on':''}${x===nx?' cur':''}${x.skip||x.rest?' off':''}" data-qnpin="${esc(x.id)}" ${x.done||x.skip||x.rest?'disabled':''}><i></i>${qnBadge(x)}<span>${esc(x.title)}${x.wait?' <em>after the rung before</em>':''}${x.skip?' <em>skipped</em>':''}${x.rest?' <em>rest</em>':''}</span><b>${x.min?qnFmt(x.min):''}</b></button>`).join('')}
+        h+=`<small>${esc(lab)}</small>`+xs.map(x=>`<button class="qnr${x.done?' on':''}${x===nx?' cur':''}${x.skip||x.rest?' off':''}" data-qnpin="${esc(x.id)}" ${x.done||x.skip||x.rest?'disabled':''}><i></i>${qnBadge(x)}<span>${esc(x.title)}${x.wait?' <em>'+esc(x.waitTxt||'after the rung before')+'</em>':''}${x.missed?' <em>missed the drop</em>':x.skip?' <em>skipped</em>':''}${x.rest?' <em>rest</em>':''}</span><b>${x.min?qnFmt(x.min):''}</b></button>`).join('')}
       h+='</div>'}
     return h+'</section>'}catch(e){console.error(e);return ''}}
 function qnSet(fn){const t=todayKey();setLog(t,L=>{L.qn=L.qn||{};fn(L.qn);for(const k of ['lat','st'])if(L.qn[k]&&!Object.keys(L.qn[k]).length)delete L.qn[k];if(!L.qn.pin)delete L.qn.pin;if(!Object.keys(L.qn).length)delete L.qn})}
