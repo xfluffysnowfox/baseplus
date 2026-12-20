@@ -1,4 +1,5 @@
-/* v33 (Dec 19): skill tree in three levels: areas > subs[{id,n,ar,src,d,lock}] > skills (abilities, each with sub). Area mix weights are 1/(abilities in the sub),
+/* v35 (Dec 20): 20 skills in 14 sub-skills; bank items carry who ('stranger' or 'new' = met recently, never anyone from his past); like-locked skills don't count until o.like; difficulty = levels only.
+   v33 (Dec 19): skill tree in three levels: areas > subs[{id,n,ar,src,d,lock}] > skills (abilities, each with sub). Area mix weights are 1/(abilities in the sub),
    so an area is the average of its sub-skills and a sub-skill the average of its abilities. Bank items carry dial[W,N,S,L,C]; level = 5 x the sum. See socLevel. */
 /* ===== V6 (Dec 15, 2026): Social skill map. Social Contribution rises only from real interactions he logs.
    v26 (Dec 15): 18 core skills; the six areas are weighted mixes of them, so one challenge raises every area its skill feeds.
@@ -16,6 +17,9 @@ const SOFEAR=['They’ll say no','Awkward silence','I’ll blank','They’ll jud
 function SOC(){const s=(cfg()||{}).social||{};return Object.assign({},SODEF,s,{gates:Object.assign({},SODEF.gates,s.gates||{})})}
 function socD(){const o=S.msoc;return o&&Array.isArray(o.areas)&&o.areas.length?o:null}
 function socMix(a){if(a.mix)return a.mix;const m={};for(const s of a.skills||[])m[s.id]=1;return m}
+/* v35 (Dec 20): skills that need someone he likes don't count toward their area until there is someone (o.like) */
+function socLocked(k){const o=socD(),SK=socSk();return!!(SK[k]&&SK[k].like&&!(o&&o.like))}
+function socMixOn(a){const m={};for(const[k,w]of Object.entries(socMix(a)))if(!socLocked(k))m[k]=w;return m}
 /* each skill: the areas it feeds, strongest first; a = its home area on the Dossier */
 function socSk(){const o=socD(),m={};if(!o)return m;
   if(Array.isArray(o.skills)){const ws={};for(const a of o.areas)for(const[k,w]of Object.entries(socMix(a)))(ws[k]=ws[k]||[]).push([+w||0,a]);
@@ -45,12 +49,12 @@ function socCalc(asOf){const t=asOf||todayKey();if(!asOf&&SOCC)return SOCC;const
     if(e.done){x.Rp=R2;x.last=e.d;x.best=Math.max(x.best,R2)}
     else setR(x,e.d,R2)}
   for(const id in st){const x=st[id],idle=x.last?pDays(x.last,t):null;x.idle=idle;x.R=cur(x,t);x.fading=idle!=null&&idle>c.hold;x.v=Math.min(100,x.R)}
-  const o=socD(),areas=(o?o.areas:[]).map(a=>{let sw=0,sv=0;for(const[k,w]of Object.entries(socMix(a)))if(st[k]){sw+=+w||0;sv+=(+w||0)*st[k].v}return{id:a.id,n:a.n,v:sw?sv/sw:0}});
+  const o=socD(),areas=(o?o.areas:[]).map(a=>{let sw=0,sv=0;for(const[k,w]of Object.entries(socMixOn(a)))if(st[k]){sw+=+w||0;sv+=(+w||0)*st[k].v}return{id:a.id,n:a.n,v:sw?sv/sw:0}});
   const mean=areas.length?areas.reduce((p,a)=>p+a.v,0)/areas.length:0,low=areas.reduce((m,a)=>!m||a.v<m.v?a:m,null),mastery=low?Math.min(mean,low.v+c.cap):0,capped=!!low&&mean>low.v+c.cap;
   let pts=0;for(const e of ev)if(e.done&&e.d<=t)pts+=Math.pow(.5,pDays(e.d,t)/c.pHalf);
   const practice=Math.min(100,pts/c.pTarget*100),v=Math.max(0,Math.min(100,c.mShare*mastery+(1-c.mShare)*practice));
   const fl=ev.filter(e=>e.done&&e.o&&e.o.pre!=null&&e.o.act!=null),gap=fl.length?fl.reduce((p,e)=>p+(+e.o.pre-+e.o.act),0)/fl.length:null,came=ev.filter(e=>e.done&&e.o&&e.o.came),cy=came.filter(e=>e.o.came==='y').length;
-  const lowSole=low&&areas.filter(a=>Math.round(a.v)===Math.round(low.v)).length===1?low:null;const subs=((o&&o.subs)||[]).map(b=>{const ks=Object.keys(SK).filter(k=>SK[k].sub===b.id);return{id:b.id,n:b.n,ar:b.ar,d:b.d||'',src:b.src||'',lock:!!b.lock,lockTxt:b.lockTxt||'',ks,v:ks.length?ks.reduce((p,k)=>p+st[k].v,0)/ks.length:0,cnt:ks.reduce((p,k)=>p+st[k].n,0),fading:ks.some(k=>st[k].fading)}});const out={st,areas,subs,mean,low,lowSole,mastery,capped,practice,v,ev,pend,gap,gapN:fl.length,cameN:came.length,cameY:cy,t};if(!asOf)SOCC=out;return out}
+  const lowSole=low&&areas.filter(a=>Math.round(a.v)===Math.round(low.v)).length===1?low:null;const subs=((o&&o.subs)||[]).map(b=>{const ks=Object.keys(SK).filter(k=>SK[k].sub===b.id);const kl=ks.length&&ks.every(socLocked),ko=ks.filter(k=>!socLocked(k));return{id:b.id,n:b.n,ar:b.ar,d:b.d||'',src:b.src||'',lock:!!b.lock||kl,lockTxt:b.lockTxt||(kl?'Opens when there’s someone you like':''),ks,v:ko.length?ko.reduce((p,k)=>p+st[k].v,0)/ko.length:0,cnt:ks.reduce((p,k)=>p+st[k].n,0),fading:ks.some(k=>st[k].fading)}});const out={st,areas,subs,mean,low,lowSole,mastery,capped,practice,v,ev,pend,gap,gapN:fl.length,cameN:came.length,cameY:cy,t};if(!asOf)SOCC=out;return out}
 function socialGrade(){return socD()?Math.round(socCalc().v):0}
 function socNeed(L){const g=SOC().gates[L];if(!g)return[true,''];const x=socCalc(),v=Math.round(x.v),lo=x.low?Math.round(x.low.v):0,ok=v>=g[0]&&(!g[1]||lo>=g[1]);
   return[ok,`Social: ${Math.min(v,g[0])} of ${g[0]}`+(g[1]?` · every area ${g[1]}+ (${x.low?esc0(x.low.n)+' '+lo:'none yet'})`:'')]}
@@ -81,7 +85,7 @@ function socDue(d,c){let n=c.late;for(let k=0;k<=n&&k<12;k++)if(socExam(add(d,k)
    (weakness 35%, overdue 25%, recent progress 15%, fear gap 15%, freshness 10%), sets the difficulty for a 70% expected score (stretch 50% every
    5th pick, 85% after a skip or a long break) and picks the version that fits where he is and his time. The pick is saved in panels/state.json
    socSch[date] = {opt:[{id,v,sk}] (3 options, different skills), p, seen, E, why, need[]} or {none:reason}; a scheduled challenge's id is bankId~date. */
-const SOSCH={from:'2026-12-23',perWeek:3,min:2,max:5,up:3,downSkips:2,target:.7,stretch:5,ease:.85,noRepeat:56,hMin:7,hMax:42,band:8,askGap:14,capEve:5,capBusy:10,capLight:30,capFree:60,back:21,
+const SOSCH={from:'2026-12-20',perWeek:3,min:2,max:5,up:3,downSkips:2,target:.7,stretch:5,ease:.85,noRepeat:56,hMin:7,hMax:42,band:8,askGap:14,capEve:5,capBusy:10,capLight:30,capFree:60,back:21,
   w:{weak:.35,due:.25,lp:.15,fear:.15,fresh:.1}};
 function SCH(){const s=SOC().sched||{};return Object.assign({},SOSCH,s,{w:Object.assign({},SOSCH.w,s.w||{})})}
 function socBankMap(){const o=socD(),B={};for(const b of((o&&o.bank)||[]))if(b&&b.id)B[b.id]=b;return B}
@@ -115,13 +119,13 @@ function socGate(t,noOpen,xs){xs=xs||[];const s=SCH();if(t<s.from)return{ok:fals
 function socScore(t){const s=SCH(),c=SOC(),x=socCalc(t),o=socD(),SK=socSk(),all=socChAll(),{ix}=socIdx();
   const picks=all.filter(z=>z.sch&&z.d<t).sort((a,b)=>a.d<b.d?-1:1),last=picks.length?picks[picks.length-1]:all.filter(z=>z.d<t).sort((a,b)=>a.d<b.d?-1:1).pop(),recent=all.filter(z=>z.d<t).sort((a,b)=>a.d<b.d?-1:1).slice(-3).map(z=>z.sk);
   const NX=socNextOk(x),PB=socPlace(x,c),lastDone=x.ev.filter(e=>e.done).map(e=>e.d).sort().pop(),back=!lastDone||pDays(lastDone,t)>s.back&&x.ev.length>0,stretch=picks.length%s.stretch===s.stretch-1;
-  const raw={};for(const k in SK){if(SK[k].auto)continue;let r=0;for(const a of o.areas){const M=socMix(a),tot=Object.values(M).reduce((p,w)=>p+(+w||0),0),w=+M[k]||0;if(!w||!tot)continue;const A=x.areas.find(z=>z.id===a.id),g=(100-(A?A.v:0))/100;r+=w/tot*g*(x.low&&x.low.id===a.id?2:1)}raw[k]=r}
+  const raw={};for(const k in SK){if(SK[k].auto)continue;let r=0;for(const a of o.areas){const M=socMixOn(a),tot=Object.values(M).reduce((p,w)=>p+(+w||0),0),w=+M[k]||0;if(!w||!tot)continue;const A=x.areas.find(z=>z.id===a.id),g=(100-(A?A.v:0))/100;r+=w/tot*g*(x.low&&x.low.id===a.id?2:1)}raw[k]=r}
   const mx=Math.max(1e-9,...Object.values(raw)),out={};
   for(const k in raw){const X=x.st[k],H=X.hist.filter(e=>!e.comp),dn=H.filter(e=>e.done),h=Math.min(s.hMax,s.hMin*Math.pow(2,dn.length/4)),
     due=X.last?1-Math.pow(2,-pDays(X.last,t)/h):1,l3=H.slice(-3),lp=l3.length?Math.max(0,Math.min(1,l3.reduce((p,e)=>p+(e.R1-e.R0),0)/l3.length/6)):.5,
     fl=dn.filter(e=>e.o&&e.o.pre!=null&&e.o.act!=null),fear=fl.length?Math.max(0,Math.min(1,fl.reduce((p,e)=>p+(+e.o.pre-+e.o.act),0)/fl.length/40)):.5,
     fresh=last&&last.sk===k?0:recent.includes(k)?.5:1,weak=raw[k]/mx,P=s.w.weak*weak+s.w.due*due+s.w.lp*lp+s.w.fear*fear+s.w.fresh*fresh,
-    le=H[H.length-1],eased=back||(le&&(!le.done||le.s<.4)),E=eased?s.ease:stretch?.5:s.target,De=Math.max(0,X.R-c.scale*Math.log(E/(1-E))),L=socLevel(H,c,lastDone,t,stretch,PB);const D=Math.max(De,L.D);
+    le=H[H.length-1],eased=back||(le&&(!le.done||le.s<.4)),E=eased?s.ease:stretch?.5:s.target,De=Math.max(0,X.R-c.scale*Math.log(E/(1-E))),L=socLevel(H,c,lastDone,t,stretch,PB);const D=L.D;/* v35: one difficulty system, the levels; the rating is the score only */
     out[k]={k,P,weak,due,lp,fear,fresh,E,D,R:X.R,idle:X.last?pDays(X.last,t):null,eased,stretch,lv:L,shut:NX[k]===false}}
   return{sc:out,last,low:x.lowSole}}
 /* v33: the level a skill's next challenge aims at. It starts at the base level (30). Pass (2 of 3 goals): the next one goes up by how it felt
@@ -251,7 +255,7 @@ function socAssignHTML(){const o=socD();if(!o)return'';const t=todayKey(),N=socN
   const c=N.cur,sk=SK[c.sk]||{n:c.sk},VN=socVarNow(c,t),V=VN.cur.v,P=pre[c.id]||null,open=socOpen===c.id,lateBy=pDays(c.d,t),ex=socExam(t),M=socMode(t),STR=socIsStretch(c);
   const lab=STR?'Social · stretch day':lateBy>0?'Social · from '+fmtDM(c.d):'Social · today',pill=(STR?'Stretch · ':'')+(V.fun?'Fun · ':'')+['Level '+Math.round(+V.diff||0),V.min?Math.round(V.min)+' min':''].filter(Boolean).join(' · '),ar=sk.ar||[],lw=(socCalc().lowSole||{}).n,a1=lw&&ar.includes(lw)?lw:sk.an&&ar.includes(sk.an)?sk.an:ar[0];
   let h=`<div class="soa${STR?' stretch':''}" id="msoa"><div class="soh"><span class="sohl">${esc(lab)}</span><i class="sohr"></i><em class="sopl">${esc(pill)}</em></div>
-    ${socQuoteHTML(c.sk)}<div class="sohd">${sk.sn?`<small class="sotr">${esc(sk.an)} › ${esc(sk.sn)} · <button class="sotl2" data-soseelad="${esc(c.sk)}">See on tree</button></small>`:''}<h3 class="sotl">${esc(sk.n)}</h3><p class="sot">${esc(V.t)}</p>${STR?'<p class="sostl">Going through with it counts, whatever happens.</p>':''}</div>
+    ${socQuoteHTML(c.sk)}<div class="sohd">${sk.sn?`<small class="sotr">${esc(sk.an)} › ${esc(sk.sn)} · <button class="sotl2" data-soseelad="${esc(c.sk)}">See on tree</button></small>`:''}<h3 class="sotl">${esc(sk.n)}</h3>${V.who?`<small class="sowho">${V.who==='new'?'With someone you’ve met recently':'With a stranger'}</small>`:''}<p class="sot">${esc(V.t)}</p>${STR?'<p class="sostl">Going through with it counts, whatever happens.</p>':''}</div>
     <div class="soc">${ed?socPlaceChip(t):`<span class="soch1">${SOPIN}${esc(socModeN(M.mode))}</span>`}${a1?`<span class="soch1">Raises ${esc(a1)}${ar.length>1?' +'+(ar.length-1):''}</span>`:''}</div>
     ${ex==='eve'?'<p class="sopa">Paper tomorrow, so this is the short version.</p>':''}${VN.cur.fit?'':`<p class="sopa">No ${esc(socModeN(M.mode))} version this time. This is the closest one.</p>`}
     ${V.exit?`<p class="sox"><b>Easy exit:</b> ${esc(V.exit)}</p>`:''}`;

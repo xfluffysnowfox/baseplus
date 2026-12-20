@@ -437,3 +437,5 @@
 @keyframes stleaf{from{opacity:0;transform:translateY(-6px)}}
 @keyframes stbead{50%{box-shadow:0 0 0 2px #000,0 0 0 5px rgba(242,242,242,.5)}}
 @keyframes stbloom{0%{box-shadow:0 0 0 0 rgba(255,255,255,.7)}100%{box-shadow:0 0 0 14px rgba(255,255,255,0)}}
+
+.sowho{display:inline-block;width:max-content;max-width:100%;align-self:flex-start;margin:2px 0 6px;padding:2px 8px;border-radius:999px;font-size:.72rem;letter-spacing:.02em;color:var(--ink,#e9f1ff);opacity:.75;border:1px solid rgba(255,255,255,.18)}
