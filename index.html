@@ -2103,7 +2103,7 @@ async function connect(){
 function syncBox(){
   const standalone=matchMedia('(display-mode: standalone)').matches;
   return `<div class="box"><h2>Sync</h2><p class="fb" style="margin-top:0">${esc(statusText()||'Not connected')}</p>
-  <p class="fb">App version v34 · 20 Dec</p>
+  <p class="fb">App version v34.1 · 20 Dec</p>
   <p class="fb">Data repo: ${esc(G.owner+'/'+G.repo)}${G.exp?' · token expires '+esc(fmtLong(G.exp)):''}</p>
   <div class="row"><button class="btn" id="sy-now" ${G.token?'':'disabled'}>Sync now</button><button class="btn ghost" id="sy-token">${G.token?'Change token':'Connect'}</button>${installEvt?'<button class="btn ghost" id="sy-install">Install app</button>':''}</div>
   ${standalone||installEvt?'':'<p class="fb">To install: Chrome menu ⋮ → Install app (or Add to Home screen).</p>'}</div>`+sndBox()}
@@ -4210,9 +4210,9 @@ function socScore(t){const s=SCH(),c=SOC(),x=socCalc(t),o=socD(),SK=socSk(),all=
    which drops 5 a week once no Social challenge at all has been done for 21 days, never below the base. Two misses or skips in a row: down 10. */
 /* placement week (ch with place:true) sets where abilities start: 10 below the highest placement level he passed (or 20 below the lowest he tried if none passed) */
 function socPlace(x,c){const P=x.ev.filter(e=>e.ch&&e.ch.place&&e.done);if(!P.length)return c.base;const ok=P.filter(e=>e.s>=c.lvPass);return Math.max(c.base,(ok.length?Math.max(...ok.map(e=>+e.dff||0)):Math.min(...P.map(e=>+e.dff||0))-10)-c.placeGap)}
-/* v33: abilities in a sub-skill are a ladder: each one opens once the ability before it has been passed once (2 of 3 goals) */
+/* v33.3: challenges stand alone, so every ability is open; only the capstone waits for rank D in all six skills (asking-out abilities also wait for someone he likes) */
 function socNextOk(x){const o=socD(),c=SOC(),ok={},SKL=(o&&o.skills)||[];const passed=k=>!!(x.st[k]&&x.st[k].hist.some(e=>e.done&&!e.comp&&e.s>=c.lvPass));
-  for(let i=0;i<SKL.length;i++){const k=SKL[i],prev=i>0&&SKL[i-1].sub===k.sub?SKL[i-1]:null;ok[k.id]=passed(k.id)||((!prev||prev.auto||passed(prev.id))&&(!k.after||passed(k.after))&&(!k.capMin||x.areas.every(a=>a.v>=k.capMin)))}return ok}
+  for(let i=0;i<SKL.length;i++){const k=SKL[i],prev=i>0&&SKL[i-1].sub===k.sub?SKL[i-1]:null;ok[k.id]=passed(k.id)||!k.capMin||x.areas.every(a=>a.v>=k.capMin)}return ok}
 function socStep(a){a=+a;return a<=15?20:a<=39?10:a<=70?5:0}
 function socLevel(H,c,lastDone,t,stretch,pb){const base=pb||c.base,dn=H.filter(e=>e.done),cl=dn.filter(e=>e.s>=c.lvPass),gap=lastDone?pDays(lastDone,t):0,fw=gap>c.fadeAfter?Math.floor((gap-c.fadeAfter)/7)+1:0;
   const best=cl.length?Math.max(...cl.map(e=>+e.dff||0)):0,floor=best?Math.max(base,best-c.backStep-c.fadeStep*fw):base,le=H[H.length-1];let D0=base,why='start',step=0;
@@ -4392,7 +4392,7 @@ function socSubHTML(id){const x=socCalc(),b=(x.subs||[]).find(y=>y.id===id),SK=s
 function socSkHTML(id){const x=socCalc(),X=x.st[id],SK=socSk()[id];if(!X||!SK)return'';const last=X.hist.slice(-5).reverse(),AL=socSk(),o=socD()||{},L=o.skills||[],i=L.findIndex(z=>z.id===id),me=L[i]||{},prev=i>0&&L[i-1].sub===me.sub?L[i-1]:null,nxt=L[i+1]&&L[i+1].sub===me.sub?L[i+1]:null;
   const fromL=[prev,me.after?L.find(z=>z.id===me.after):null].filter(Boolean),toL=[nxt].concat(L.filter(z=>z.after===id)).filter(Boolean),nm=z=>AL[z.id]?AL[z.id].n+(AL[z.id].an!==SK.an?' ('+AL[z.id].an+')':''):'';
   return `<div class="dsk"><div class="dskh"><b>${esc(SK.n)}</b><em>${Math.round(X.v)}</em></div><small class="dskf">${esc(SK.auto?'Moves with every challenge you log':SK.sn?SK.an+' › '+SK.sn:'Raises '+(SK.ar||[SK.an]).join(' · '))}</small>${SK.d?`<p class="dskd">${esc(SK.d)}</p>`:''}
-    ${fromL.length||toL.length?`<p class="dskd">${fromL.length?'Built from '+fromL.map(nm).join(', ')+'.':''}${toL.length?' Leads to '+toL.map(nm).join(', ')+'.':''}${me.capMin?' Opens at rank D in all six skills.':''}</p>`:''}<div class="dskr"><span>Best cleared ${socBest(X)||'–'}</span><span>${X.last?(X.idle===0?'Practised today':X.idle+' day'+(X.idle===1?'':'s')+' since practice'):'Not practised yet'}</span>${X.fading?'<span class="fd">Fading</span>':''}</div>
+    ${me.capMin?'<p class="dskd">Opens at rank D in all six skills, once you’ve told Claude there’s someone you like.</p>':''}<div class="dskr"><span>Best cleared ${socBest(X)||'–'}</span><span>${X.last?(X.idle===0?'Practised today':X.idle+' day'+(X.idle===1?'':'s')+' since practice'):'Not practised yet'}</span>${X.fading?'<span class="fd">Fading</span>':''}</div>
     ${last.length?`<ol class="dskl">${last.map(e=>`<li><span>${esc(fmtDM(e.d))}</span><span>${esc(socTxt(e.ch,e.o))}</span><b class="${e.R1>=e.R0?'up':'dn'}">${e.R1>=e.R0?'+':''}${(Math.round((e.R1-e.R0)*10)/10)}</b></li>`).join('')}</ol>`:''}</div>`}
 /* Student Council interview: Friday to Sunday, one question about a challenge he logged as done this week */
 function socIntPick(){const t=todayKey(),dw=new Date(t+'T12:00:00').getDay();if(dw!==5&&dw!==6&&dw!==0)return null;const ws=monday(t),{ix,iv}=socIdx();
