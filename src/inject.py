@@ -6,8 +6,8 @@ P = REPO+'/index.html'
 subprocess.run(['git', '-C', REPO, 'show', '068c2ae:index.html'], check=True, stdout=open(REPO+'/index.html','w'))
 subprocess.run(['git', '-C', REPO, 'show', '068c2ae:sw.js'], check=True, stdout=open(REPO+'/sw.js','w'))
 s = open(P).read()
-css = open(SRC+'/panels.css').read() + '\n' + open(SRC+'/v3.css').read() + '\n' + open(SRC+'/v4.css').read() + '\n' + open(SRC+'/v5.css').read() + '\n' + open(SRC+'/v6.css').read() + '\n' + open(SRC+'/v7.css').read()
-js = open(SRC+'/panels_v3.js').read() + '\n' + open(SRC+'/v3.js').read() + '\n' + open(SRC+'/v4mind.js').read() + '\n' + open(SRC+'/v5rust.js').read() + '\n' + open(SRC+'/v6social.js').read() + '\n' + open(SRC+'/v7queue.js').read()
+css = open(SRC+'/panels.css').read() + '\n' + open(SRC+'/v3.css').read() + '\n' + open(SRC+'/v4.css').read() + '\n' + open(SRC+'/v5.css').read() + '\n' + open(SRC+'/v6.css').read() + '\n' + open(SRC+'/v7.css').read() + '\n' + open(SRC+'/v8.css').read()
+js = open(SRC+'/panels_v3.js').read() + '\n' + open(SRC+'/v3.js').read() + '\n' + open(SRC+'/v4mind.js').read() + '\n' + open(SRC+'/v5rust.js').read() + '\n' + open(SRC+'/v6social.js').read() + '\n' + open(SRC+'/v7queue.js').read() + '\n' + open(SRC+'/v8polish.js').read()
 
 def rep(old, new, count=1):
     global s
@@ -171,18 +171,23 @@ rep("<dt>INT, STR, CHA</dt><dd>Rungs ticked in Mind, Body and Look.</dd>",
     "<dt>INT, STR, CHA</dt><dd>XP you keep in Mind, Body and Look, shown as kept of earned. Earned is every XP that track has ever given you. Each track's rust and missed Bases come off its own stat, and sun marks come off CHA; the lost part shows in red, and no stat goes below 0. Together they make your Rank XP.</dd>")
 
 # 10b. version you can see, and an open app that reloads itself when a new version lands
-APPV = 'v37 · 20 Dec'
+APPV = 'v38 · 20 Dec'
 rep("<p class=\"fb\">Data repo: ", "<p class=\"fb\">App version " + APPV + "</p>\n  <p class=\"fb\">Data repo: ")
 rep("if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});",
     "if('serviceWorker' in navigator){const had=!!navigator.serviceWorker.controller;let rl=false;navigator.serviceWorker.addEventListener('controllerchange',()=>{if(had&&!rl){rl=true;location.reload()}});navigator.serviceWorker.register('sw.js').then(r=>{r.update().catch(()=>{});document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')r.update().catch(()=>{})})}).catch(()=>{})}")
 
 # 11. JS module before boot
 rep('mergeAdds();\n\nroute();', js + '\nmergeAdds();\n\nroute();')
+# 12. v38 polish hooks: tab slides, render tail, HUD on Progress
+rep("const go=()=>{if(view!==nv)pPopped.clear();view=nv;qPath=nv==='quests'?hsh.slice(1).filter(Boolean):[];render();scrollTo(0,0)};",
+    "const go=()=>v8Swap(nv,()=>{if(view!==nv)pPopped.clear();view=nv;qPath=nv==='quests'?hsh.slice(1).filter(Boolean):[];render();scrollTo(0,0)});")
+rep("  ambApply();if(view==='today')mainAfter();mindRankCheck()}", "  ambApply();if(view==='today')mainAfter();mindRankCheck();v8After()}")
+rep("if(ph){const show=!!hb&&hb.getBoundingClientRect().bottom<70&&!OP;", "if(ph){const show=hb?hb.getBoundingClientRect().bottom<70&&!OP:(view==='progress'&&ph.dataset.v==='progress'&&scrollY>300&&!OP);")
 open(P, 'w').write(s)
 
 sw = open(REPO+'/sw.js').read()
 assert "'baseplus-v10'" in sw
-open(REPO+'/sw.js', 'w').write(sw.replace("'baseplus-v10'", "'baseplus-v37'"))
+open(REPO+'/sw.js', 'w').write(sw.replace("'baseplus-v10'", "'baseplus-v38'"))
 
 js_all = '\n'.join(re.findall(r'<script>(.*?)</script>', s, re.S))
 open('/tmp/app.js', 'w').write(js_all)

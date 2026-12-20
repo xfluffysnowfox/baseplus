@@ -1,0 +1,50 @@
+/* ---- v38 polish layer: motion, feel and small fixes ---- */
+
+/* tab changes slide in the direction of the tab; the tab bar and the pinned HUD hold still */
+.tabs{view-transition-name:v8tabs}
+::view-transition-old(root),::view-transition-new(root){animation-duration:.26s;animation-timing-function:cubic-bezier(.2,.8,.2,1);animation-fill-mode:both}
+html[data-vt=fwd]::view-transition-old(root){animation-name:v8outL}
+html[data-vt=fwd]::view-transition-new(root){animation-name:v8inR}
+html[data-vt=back]::view-transition-old(root){animation-name:v8outR}
+html[data-vt=back]::view-transition-new(root){animation-name:v8inL}
+::view-transition-group(v8tabs){animation-duration:.26s}
+@keyframes v8outL{to{opacity:0;transform:translateX(-7%)}}
+@keyframes v8outR{to{opacity:0;transform:translateX(7%)}}
+@keyframes v8inR{from{opacity:0;transform:translateX(7%)}}
+@keyframes v8inL{from{opacity:0;transform:translateX(-7%)}}
+
+/* Main: the date bar tucks away while you scroll down and comes back the moment you scroll up */
+#top{transition:transform .3s cubic-bezier(.2,.8,.2,1),box-shadow .3s}
+#top.v8hide{transform:translateY(calc(-100% - 2px))}
+#top.v8lift{box-shadow:0 12px 28px rgba(0,0,0,.45)}
+body::before{content:"";position:fixed;left:0;right:0;top:0;height:env(safe-area-inset-top);background:#070b14;z-index:7;pointer-events:none}
+
+/* pinned HUD: how far down the page you are */
+#phud::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:2px;background:linear-gradient(90deg,transparent,var(--pa,var(--sys)) 30%,var(--pa,var(--sys)));transform-origin:0 50%;transform:scaleX(var(--v8p,0));opacity:.85;pointer-events:none}
+#phud[data-v=progress]{--pa:var(--sys)}
+#phud .v8ph{display:flex;align-items:baseline;gap:10px;margin-bottom:8px;font:700 12px/1 var(--fd);letter-spacing:.14em;text-transform:uppercase}
+#phud .v8ph b{color:#fff}
+#phud .v8ph span{flex:1;color:var(--mute);letter-spacing:.08em;text-align:right;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#phud .v8ph button{all:unset;cursor:pointer;color:var(--sys);letter-spacing:.08em}
+
+/* tick burst */
+.v8b{position:fixed;left:0;top:0;width:0;height:0;z-index:40;pointer-events:none}
+.v8b i{position:absolute;left:-3px;top:-3px;width:6px;height:6px;border-radius:50%;background:var(--c);box-shadow:0 0 8px var(--c)}
+.v8b u{position:absolute;left:-14px;top:-14px;width:28px;height:28px;border-radius:50%;border:2px solid var(--c);box-sizing:border-box}
+
+/* feel: a little give under the thumb */
+@media (hover:none){
+  button:not(:disabled):not(.rung):not(.wd):active,.btn:active,a.ptile:active,.qcard:active{scale:.965}
+  .rung:not(:disabled):active{scale:.985}
+  .wd:active{scale:.92}
+}
+
+/* type: no lonely last words, balanced headings */
+p,li,dd,.rung .txt,.box .fb,.sys p{text-wrap:pretty}
+h1,h2,h3,.sotl{text-wrap:balance}
+::selection{background:color-mix(in srgb,var(--sys) 40%,transparent);color:#fff}
+
+/* fix: the Sound switch in settings was squashed to a sliver */
+.sndl input{width:22px}
+
+@media (prefers-reduced-motion:reduce){#top,#top.v8hide{transition:none;transform:none}#phud::after{display:none}}

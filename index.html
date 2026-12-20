@@ -1947,6 +1947,57 @@ p.mrn{text-transform:none;letter-spacing:0;font:400 13px/1.45 inherit;color:var(
 .ptile.half .thd span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .qplus.wrok{font-size:16px;font-weight:800}
 
+/* ---- v38 polish layer: motion, feel and small fixes ---- */
+
+/* tab changes slide in the direction of the tab; the tab bar and the pinned HUD hold still */
+.tabs{view-transition-name:v8tabs}
+::view-transition-old(root),::view-transition-new(root){animation-duration:.26s;animation-timing-function:cubic-bezier(.2,.8,.2,1);animation-fill-mode:both}
+html[data-vt=fwd]::view-transition-old(root){animation-name:v8outL}
+html[data-vt=fwd]::view-transition-new(root){animation-name:v8inR}
+html[data-vt=back]::view-transition-old(root){animation-name:v8outR}
+html[data-vt=back]::view-transition-new(root){animation-name:v8inL}
+::view-transition-group(v8tabs){animation-duration:.26s}
+@keyframes v8outL{to{opacity:0;transform:translateX(-7%)}}
+@keyframes v8outR{to{opacity:0;transform:translateX(7%)}}
+@keyframes v8inR{from{opacity:0;transform:translateX(7%)}}
+@keyframes v8inL{from{opacity:0;transform:translateX(-7%)}}
+
+/* Main: the date bar tucks away while you scroll down and comes back the moment you scroll up */
+#top{transition:transform .3s cubic-bezier(.2,.8,.2,1),box-shadow .3s}
+#top.v8hide{transform:translateY(calc(-100% - 2px))}
+#top.v8lift{box-shadow:0 12px 28px rgba(0,0,0,.45)}
+body::before{content:"";position:fixed;left:0;right:0;top:0;height:env(safe-area-inset-top);background:#070b14;z-index:7;pointer-events:none}
+
+/* pinned HUD: how far down the page you are */
+#phud::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:2px;background:linear-gradient(90deg,transparent,var(--pa,var(--sys)) 30%,var(--pa,var(--sys)));transform-origin:0 50%;transform:scaleX(var(--v8p,0));opacity:.85;pointer-events:none}
+#phud[data-v=progress]{--pa:var(--sys)}
+#phud .v8ph{display:flex;align-items:baseline;gap:10px;margin-bottom:8px;font:700 12px/1 var(--fd);letter-spacing:.14em;text-transform:uppercase}
+#phud .v8ph b{color:#fff}
+#phud .v8ph span{flex:1;color:var(--mute);letter-spacing:.08em;text-align:right;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#phud .v8ph button{all:unset;cursor:pointer;color:var(--sys);letter-spacing:.08em}
+
+/* tick burst */
+.v8b{position:fixed;left:0;top:0;width:0;height:0;z-index:40;pointer-events:none}
+.v8b i{position:absolute;left:-3px;top:-3px;width:6px;height:6px;border-radius:50%;background:var(--c);box-shadow:0 0 8px var(--c)}
+.v8b u{position:absolute;left:-14px;top:-14px;width:28px;height:28px;border-radius:50%;border:2px solid var(--c);box-sizing:border-box}
+
+/* feel: a little give under the thumb */
+@media (hover:none){
+  button:not(:disabled):not(.rung):not(.wd):active,.btn:active,a.ptile:active,.qcard:active{scale:.965}
+  .rung:not(:disabled):active{scale:.985}
+  .wd:active{scale:.92}
+}
+
+/* type: no lonely last words, balanced headings */
+p,li,dd,.rung .txt,.box .fb,.sys p{text-wrap:pretty}
+h1,h2,h3,.sotl{text-wrap:balance}
+::selection{background:color-mix(in srgb,var(--sys) 40%,transparent);color:#fff}
+
+/* fix: the Sound switch in settings was squashed to a sliver */
+.sndl input{width:22px}
+
+@media (prefers-reduced-motion:reduce){#top,#top.v8hide{transition:none;transform:none}#phud::after{display:none}}
+
 .rung .tag .rx{display:block;font:600 9.5px/1 var(--fd);font-style:normal;letter-spacing:.02em;opacity:.8;margin-top:4px;color:var(--ink)}
 .rung.on .tag .rx{opacity:.5}
 </style>
@@ -2168,7 +2219,7 @@ async function connect(){
 function syncBox(){
   const standalone=matchMedia('(display-mode: standalone)').matches;
   return `<div class="box"><h2>Sync</h2><p class="fb" style="margin-top:0">${esc(statusText()||'Not connected')}</p>
-  <p class="fb">App version v37 · 20 Dec</p>
+  <p class="fb">App version v38 · 20 Dec</p>
   <p class="fb">Data repo: ${esc(G.owner+'/'+G.repo)}${G.exp?' · token expires '+esc(fmtLong(G.exp)):''}</p>
   <div class="row"><button class="btn" id="sy-now" ${G.token?'':'disabled'}>Sync now</button><button class="btn ghost" id="sy-token">${G.token?'Change token':'Connect'}</button>${installEvt?'<button class="btn ghost" id="sy-install">Install app</button>':''}</div>
   ${standalone||installEvt?'':'<p class="fb">To install: Chrome menu ⋮ → Install app (or Add to Home screen).</p>'}</div>`+sndBox()}
@@ -2359,9 +2410,9 @@ function render(){
   else if(panel){if(cur!==t)cur=t;$('#home').hidden=true;view==='mind'?renderMind():renderShadow();pHeroes()}
   else{const qh=view==='quests'?qHead():null;$('#dname').textContent=qh?qh[0]:view==='progress'?'Progress':'Sunday and settings';$('#dlabel').textContent=qh?qh[1]:view==='progress'?'Rank, stats, Chain and the last 4 weeks':'Weekly check, rules, task changes and edits';$('#home').hidden=true;
     if(view==='progress')renderProgress();else if(view==='quests')renderQuests();else renderSunday()}
-  ambApply();if(view==='today')mainAfter();mindRankCheck()}
+  ambApply();if(view==='today')mainAfter();mindRankCheck();v8After()}
 function route(){const hsh=location.hash.slice(1).split('/'),nv=['today','mind','shadow','progress','sunday','quests'].includes(hsh[0])?hsh[0]:'today';
-  const go=()=>{if(view!==nv)pPopped.clear();view=nv;qPath=nv==='quests'?hsh.slice(1).filter(Boolean):[];render();scrollTo(0,0)};
+  const go=()=>v8Swap(nv,()=>{if(view!==nv)pPopped.clear();view=nv;qPath=nv==='quests'?hsh.slice(1).filter(Boolean):[];render();scrollTo(0,0)});
   if((nv==='mind'||nv==='shadow')&&lastView!==nv&&opPlay(nv,go)){lastView=nv;return}
   if(OP)opEnd();lastView=nv;go()}
 addEventListener('hashchange',route);
@@ -3515,7 +3566,7 @@ function ambScroll(){if(ambRaf)return;ambRaf=requestAnimationFrame(()=>{ambRaf=0
     document.body.classList.toggle('in-wr',z>.6)}
   if(view==='shadow'){const p=$('#shadow-body .sys.pen');let z=0;if(p){const r=p.getBoundingClientRect(),c=r.top+r.height/2;z=Math.max(0,Math.min(1,1-Math.abs(c-h*.45)/(h*.7)))}a.style.setProperty('--pz',z.toFixed(3))}
   const hb=view==='mind'||view==='shadow'?$('#hero-'+view):null,ph=$('#phud');
-  if(ph){const show=!!hb&&hb.getBoundingClientRect().bottom<70&&!OP;ph.classList.toggle('on',show)}})}
+  if(ph){const show=hb?hb.getBoundingClientRect().bottom<70&&!OP:(view==='progress'&&ph.dataset.v==='progress'&&scrollY>300&&!OP);ph.classList.toggle('on',show)}})}
 addEventListener('scroll',ambScroll,{passive:true});addEventListener('resize',()=>{pGlowSize();ambScroll()},{passive:true});
 
 /* hero glow: a tiny pre-blurred copy of the loop behind the hero, mirrored downward so the colour keeps falling out of it */
@@ -4702,6 +4753,73 @@ function wrTile(half){const W=wrWeekItems(),C=(typeof v3C==='function'&&v3C())||
   else{const o=open[0],x=o.x,xp=Math.max(1,Math.min(4,Math.round(+x.xp||1))),min=qnMin(x,o.ch?10:15),when=o.ch?(o.d<t?'Was due '+fmtDM(o.d):o.d===t?'Due today':'Due '+DN[parse(o.d).getDay()].slice(0,3)):o.d<t?'From '+DN[parse(o.d).getDay()].slice(0,3):o.d===t?'Today':DN[parse(o.d).getDay()].slice(0,3)+' · ahead';
     body=`<div class="tqr"><a href="#mind" data-qnjump="mind|#mwr"><b>${esc(o.ch?'Practice':'Reading')} · ${esc(when)}</b><span>${esc(qnTitle(x.t))}${min?' · '+qnFmt(min):''}</span><div class="qbar"><i style="--w:${all.length?Math.round(100*dn/all.length):0}%"></i></div><small>${dn} / ${all.length} this week · ${left>0?left+' day'+(left===1?'':'s')+' left':'last day'}${open.length>1?' · +'+(open.length-1)+' more':''}</small></a><button class="qplus wrok" data-qnwr="${esc(x.id)}|${xp}" aria-label="Done: ${esc(qnTitle(x.t))}">✓</button></div>`}
   return `<div class="ptile twr${half?' half':''}${open.length?' miss':''}${open.length&&left<=1?' late':''}" style="--u:${u.toFixed(2)}"><div class="tbg">${img?pImg(img):''}</div>${head}${body}</div>`}
+
+/* ---- v38 polish layer: tab slides, day slides, the date bar that tucks away, Progress HUD, tick bursts ---- */
+const V8ORD=['mind','shadow','today','quests','progress','sunday'];
+var v8Prev={view:null,cur:null};
+/* route() calls this to swap views: a short slide in the direction of the tab */
+function v8Swap(nv,fn){
+  const from=view,can=document.startViewTransition&&!PCALM()&&from&&from!==nv&&!document.hidden;
+  if(!can){fn();return}
+  document.documentElement.dataset.vt=V8ORD.indexOf(nv)>V8ORD.indexOf(from)?'fwd':'back';
+  try{const t=document.startViewTransition(fn),end=()=>{delete document.documentElement.dataset.vt};t.ready.catch(()=>{});t.updateCallbackDone.catch(()=>{});t.finished.then(end,end)}
+  catch(x){fn()}}
+/* render() calls this at the end */
+function v8After(){
+  const p=v8Prev;
+  if(view==='today'&&p.view==='today'&&p.cur&&cur!==p.cur)v8Slide(cur>p.cur?1:-1);
+  if(view!=='today')$('#top').classList.remove('v8hide','v8lift');
+  if(view==='progress')v8ProgHud();
+  v8Prev={view,cur};v8Scroll()}
+/* changing day on Main: the page slides in from the side you went to */
+function v8Slide(dir){const b=$('#tbody');if(!b||PCALM()||!b.animate)return;
+  b.animate([{transform:`translateX(${dir*34}px)`,opacity:.25},{transform:'none',opacity:1}],{duration:260,easing:'cubic-bezier(.2,.8,.2,1)'})}
+/* Progress gets the same pinned HUD as Mind and Shadow */
+const V8PG={'lifetime and rank xp':'XP','rust by week':'Rust','rank road':'Road','stats':'Stats','since day 1':'Total','chain':'Chain','consistency':'Weeks','body check':'Body'};
+function v8ProgHud(){const box=$('#v-progress');if(!box)return;const L=[];let n=0;
+  for(const s of box.querySelectorAll('section.pgs')){const t=s.querySelector('.pgt small,.pgc small,small');if(!t)continue;
+    const lab=V8PG[t.textContent.trim().toLowerCase()];if(!lab||L.some(x=>x[1]===lab))continue;s.id=s.id||'v8pg-'+(n++);L.push([s.id,lab])}
+  if(L.length<2)return;
+  const lv=(box.querySelector('.pgl b')||{}).textContent||'',rk=[...box.querySelectorAll('.pgh *')].find(e=>!e.children.length&&/^[EDCBAS]$/.test(e.textContent.trim()));
+  phudSet(`<div class="v8ph"><b>Progress</b><span>${esc(lv)}${rk?' · Rank '+rk.textContent.trim():''}</span><button data-v8top type="button">Top ↑</button></div>`+jumpTabs(L.slice(0,7)));
+  const ph=$('#phud');if(ph&&!ph.dataset.v8){ph.dataset.v8=1;ph.addEventListener('click',e=>{if(e.target.closest('[data-v8top]'))v8Top()})}}
+function v8Top(){scrollTo({top:0,behavior:PCALM()?'auto':'smooth'})}
+/* scroll: hide the date bar going down, show it going up; HUD depth line; HUD on Progress; keep the lit chip in view */
+var v8Y=0,v8Q=false;
+function v8Scroll(){const y=scrollY,d=y-v8Y,top=$('#top');
+  if(view==='today'&&top){const busy=document.activeElement&&document.activeElement.closest&&document.activeElement.closest('#top');
+    if(y<140||d<-8||busy)top.classList.remove('v8hide');else if(d>8&&y>220)top.classList.add('v8hide');
+    top.classList.toggle('v8lift',y>8)}
+  v8Y=y;
+  const ph=$('#phud');if(!ph)return;
+  const H=document.documentElement.scrollHeight-innerHeight;ph.style.setProperty('--v8p',H>0?Math.min(1,y/H).toFixed(3):0);
+  if(view==='progress'&&ph.dataset.v==='progress')ph.classList.toggle('on',y>300&&!OP);
+  const on=ph.querySelector('.jt button.on'),jt=ph.querySelector('.jt');
+  if(on&&jt&&jt.scrollWidth>jt.clientWidth+2)jt.scrollLeft=on.offsetLeft-(jt.clientWidth-on.offsetWidth)/2}
+addEventListener('scroll',()=>{if(v8Q)return;v8Q=true;requestAnimationFrame(()=>{v8Q=false;v8Scroll()})},{passive:true});
+/* tap the tab you're on: back to the top */
+document.addEventListener('click',e=>{const a=e.target.closest('.tabs a');if(!a)return;
+  const h=a.getAttribute('href'),here=location.hash||'#today';
+  if(a.id==='t-'+view&&h===here.split('/')[0]&&here.indexOf('/')<0){e.preventDefault();if(scrollY>4){v8Top();$('#top').classList.remove('v8hide')}}},true);
+/* tick burst: a ring and sparks in the track's colour when a rung or a dose goes from empty to done */
+const V8C={mind:'var(--mind)',body:'var(--body)',look:'var(--look)'};
+function v8Burst(x,y,c){if(PCALM())return;const b=document.createElement('div');b.className='v8b';b.style.cssText=`transform:translate(${x}px,${y}px);--c:${c}`;
+  const N=12;let h='<u></u>';for(let i=0;i<N;i++)h+='<i></i>';b.innerHTML=h;document.body.appendChild(b);
+  b.querySelector('u').animate([{transform:'scale(.3)',opacity:.9},{transform:'scale(2.4)',opacity:0}],{duration:520,easing:'cubic-bezier(.2,.8,.2,1)'});
+  b.querySelectorAll('i').forEach((el,i)=>{const a=(i/N)*Math.PI*2+Math.random()*.4,r=26+Math.random()*22;
+    el.animate([{transform:'translate(0,0) scale(1)',opacity:1},{transform:`translate(${Math.cos(a)*r}px,${Math.sin(a)*r}px) scale(.2)`,opacity:0}],{duration:520+Math.random()*180,easing:'cubic-bezier(.15,.7,.3,1)'})});
+  setTimeout(()=>b.remove(),800)}
+function v8Watch(get,sel,x,y,c){const was=get(),t0=Date.now();
+  const tick=()=>{let now;try{now=get()}catch(e){return}
+    if(now!==was){if(now>was){const el=document.querySelector(sel),tk=el&&(el.querySelector('.tick')||el),r=tk&&tk.getBoundingClientRect();
+        if(r&&r.width&&r.bottom>0&&r.top<innerHeight)v8Burst(r.left+r.width/2,r.top+r.height/2,c);else v8Burst(x,y,c)}return}
+    if(Date.now()-t0<30000)setTimeout(tick,120)};setTimeout(tick,60)}
+document.addEventListener('click',e=>{const k=cur;
+  const r=e.target.closest('main .rung:not([disabled])');
+  if(r&&r.dataset.t&&r.dataset.l){const t=r.dataset.t,l=+r.dataset.l;if(((logOf(k).lv||{})[t]||0)>=l)return;
+    v8Watch(()=>((logOf(k).lv||{})[t]||0)>=l?1:0,`#v-${view} .rung:not(.qnb)[data-t="${t}"][data-l="${l}"]`,e.clientX,e.clientY,V8C[t]||'var(--sys)');return}
+  const d=e.target.closest('main [data-dose]:not([disabled])');
+  if(d){const[t,j]=d.dataset.dose.split('|');v8Watch(()=>((logOf(k).dose||{})[t]||[])[+j]?1:0,`#v-${view} [data-dose="${t}|${j}"]`,e.clientX,e.clientY,V8C[t]||'var(--look)')}},true);
 
 mergeAdds();
 
