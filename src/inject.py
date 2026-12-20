@@ -6,8 +6,8 @@ P = REPO+'/index.html'
 subprocess.run(['git', '-C', REPO, 'show', '068c2ae:index.html'], check=True, stdout=open(REPO+'/index.html','w'))
 subprocess.run(['git', '-C', REPO, 'show', '068c2ae:sw.js'], check=True, stdout=open(REPO+'/sw.js','w'))
 s = open(P).read()
-css = open(SRC+'/panels.css').read() + '\n' + open(SRC+'/v3.css').read() + '\n' + open(SRC+'/v4.css').read() + '\n' + open(SRC+'/v5.css').read() + '\n' + open(SRC+'/v6.css').read() + '\n' + open(SRC+'/v7.css').read() + '\n' + open(SRC+'/v8.css').read()
-js = open(SRC+'/panels_v3.js').read() + '\n' + open(SRC+'/v3.js').read() + '\n' + open(SRC+'/v4mind.js').read() + '\n' + open(SRC+'/v5rust.js').read() + '\n' + open(SRC+'/v6social.js').read() + '\n' + open(SRC+'/v7queue.js').read() + '\n' + open(SRC+'/v8polish.js').read()
+css = open(SRC+'/panels.css').read() + '\n' + open(SRC+'/v3.css').read() + '\n' + open(SRC+'/v4.css').read() + '\n' + open(SRC+'/v5.css').read() + '\n' + open(SRC+'/v6.css').read() + '\n' + open(SRC+'/v7.css').read() + '\n' + open(SRC+'/v8.css').read() + '\n' + open(SRC+'/v9.css').read()
+js = open(SRC+'/panels_v3.js').read() + '\n' + open(SRC+'/v3.js').read() + '\n' + open(SRC+'/v4mind.js').read() + '\n' + open(SRC+'/v5rust.js').read() + '\n' + open(SRC+'/v6social.js').read() + '\n' + open(SRC+'/v7queue.js').read() + '\n' + open(SRC+'/v8polish.js').read() + '\n' + open(SRC+'/v9flow.js').read()
 
 def rep(old, new, count=1):
     global s
@@ -45,7 +45,7 @@ rep('<div id="qv" hidden', '<div id="op" hidden></div>\n<div id="qv" hidden')
 # 7. state + data files
 rep('qc:{},qs:{}};', 'qc:{},qs:{},pc:{},ps:{},sh:{},mpsy:{},mres:{},mwr:{},msoc:{}};')
 rep("/^(plan|log|sunday|meta|runs|hype|quests)\\/[^/]+\\.json$/", "/^(plan|log|sunday|meta|runs|hype|quests|panels|shadow|mind)\\/[^/]+\\.json$/")
-rep("/^quests\\/img\\/[^/]+\\.webp$/.test(x.path)", "/^(quests\\/img\\/[^/]+\\.webp|panels\\/(img|vid)\\/.+\\.(webp|mp4))$/.test(x.path)")
+rep("/^quests\\/img\\/[^/]+\\.webp$/.test(x.path)", "/^(quests\\/img\\/[^/]+\\.webp|panels\\/(img|vid)\\/.+\\.(webp|mp4)|mind\\/flow\\/[^/]+\\.pdf)$/.test(x.path)")  # v39: flow-run PDFs too
 rep("  else if(p==='hype/sources.json')S.hsrc=o;", "  else if(p==='hype/sources.json')S.hsrc=o;\n  else if(p==='panels/content.json')S.pc=o;\n  else if(p==='panels/state.json')S.ps=o;\n  else if(p==='shadow/state.json')S.sh=o;\n  else if(p==='mind/psych.json')S.mpsy=o;\n  else if(p==='mind/results.json')S.mres=o;\n  else if(p==='mind/whiteroom.json')S.mwr=o;\n  else if(p==='mind/social.json')S.msoc=o;")
 rep("  else if(p==='hype/sources.json')S.hsrc={};", "  else if(p==='hype/sources.json')S.hsrc={};\n  else if(p==='panels/content.json')S.pc={};\n  else if(p==='panels/state.json')S.ps={};\n  else if(p==='shadow/state.json')S.sh={};\n  else if(p==='mind/psych.json')S.mpsy={};\n  else if(p==='mind/results.json')S.mres={};\n  else if(p==='mind/whiteroom.json')S.mwr={};\n  else if(p==='mind/social.json')S.msoc={};")
 
@@ -187,7 +187,7 @@ open(P, 'w').write(s)
 
 sw = open(REPO+'/sw.js').read()
 assert "'baseplus-v10'" in sw
-open(REPO+'/sw.js', 'w').write(sw.replace("'baseplus-v10'", "'baseplus-v38'"))
+open(REPO+'/sw.js', 'w').write(sw.replace("'baseplus-v10'", "'baseplus-v39'"))
 
 js_all = '\n'.join(re.findall(r'<script>(.*?)</script>', s, re.S))
 open('/tmp/app.js', 'w').write(js_all)

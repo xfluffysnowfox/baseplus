@@ -96,6 +96,7 @@ function wrWeekItems(){const P=S.mpsy,t=todayKey();if(!P||!(P.days||P.challenges
   const D2=P.days||{},out=[];
   for(const d of Object.keys(D2).sort())for(const x of (D2[d]||[]))if(x.id)out.push({x,d,ch:false});
   for(const x of (P.challenges||[]))if(x.id)out.push({x,d:x.due||add(ws,6),ch:true});
+  if(typeof wfRuns==='function'){const F=wfPlace(t);for(const r of wfRuns())out.push({x:{id:r.id,t:r.t,xp:r.xp,min:r.min},d:F.at[r.id]||r.to,ch:false,flow:r})}
   for(const o of out)o.done=!!wrDone(o.x.id);
   return{ws,end:add(ws,6),items:out}}
 function wrTile(half){const W=wrWeekItems(),C=(typeof v3C==='function'&&v3C())||pc()||{},img=(C.mind&&C.mind.psy&&C.mind.psy.img)||'',t=todayKey();
@@ -107,5 +108,5 @@ function wrTile(half){const W=wrWeekItems(),C=(typeof v3C==='function'&&v3C())||
   let body;
   if(!open.length)body=`<div class="tqr"><a href="#mind" data-qnjump="mind|#mwr"><b>Week cleared</b><span>Every reading and practice is done</span><div class="qbar"><i style="--w:100%"></i></div><small>${dn} / ${all.length} this week</small></a></div>`;
   else{const o=open[0],x=o.x,xp=Math.max(1,Math.min(4,Math.round(+x.xp||1))),min=qnMin(x,o.ch?10:15),when=o.ch?(o.d<t?'Was due '+fmtDM(o.d):o.d===t?'Due today':'Due '+DN[parse(o.d).getDay()].slice(0,3)):o.d<t?'From '+DN[parse(o.d).getDay()].slice(0,3):o.d===t?'Today':DN[parse(o.d).getDay()].slice(0,3)+' · ahead';
-    body=`<div class="tqr"><a href="#mind" data-qnjump="mind|#mwr"><b>${esc(o.ch?'Practice':'Reading')} · ${esc(when)}</b><span>${esc(qnTitle(x.t))}${min?' · '+qnFmt(min):''}</span><div class="qbar"><i style="--w:${all.length?Math.round(100*dn/all.length):0}%"></i></div><small>${dn} / ${all.length} this week · ${left>0?left+' day'+(left===1?'':'s')+' left':'last day'}${open.length>1?' · +'+(open.length-1)+' more':''}</small></a><button class="qplus wrok" data-qnwr="${esc(x.id)}|${xp}" aria-label="Done: ${esc(qnTitle(x.t))}">✓</button></div>`}
+    body=`<div class="tqr"><a href="#mind" data-qnjump="mind|#mwr"><b>${esc(o.ch?'Practice':o.flow?(o.flow.kind==='retention'?'Retention':'Flow run'):'Reading')} · ${esc(when)}</b><span>${esc(qnTitle(x.t))}${min?' · '+qnFmt(min):''}</span><div class="qbar"><i style="--w:${all.length?Math.round(100*dn/all.length):0}%"></i></div><small>${dn} / ${all.length} this week · ${left>0?left+' day'+(left===1?'':'s')+' left':'last day'}${open.length>1?' · +'+(open.length-1)+' more':''}</small></a><button class="qplus wrok" data-qnwr="${esc(x.id)}|${xp}" aria-label="Done: ${esc(qnTitle(x.t))}">✓</button></div>`}
   return `<div class="ptile twr${half?' half':''}${open.length?' miss':''}${open.length&&left<=1?' late':''}" style="--u:${u.toFixed(2)}"><div class="tbg">${img?pImg(img):''}</div>${head}${body}</div>`}

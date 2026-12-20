@@ -1,0 +1,5 @@
+/* v39: White Room flow runs */
+.wfl .wff{margin-top:8px}
+.wff .wfo{display:inline-block;margin:8px 8px 6px 0;padding:8px 14px;font-weight:700;border-radius:10px}
+.wff .wfb{display:block;margin:8px 0 6px;opacity:.7}
+.wff.due:not(.on){box-shadow:inset 3px 0 0 var(--mind,#6fd3ff)}

@@ -1998,6 +1998,12 @@ h1,h2,h3,.sotl{text-wrap:balance}
 
 @media (prefers-reduced-motion:reduce){#top,#top.v8hide{transition:none;transform:none}#phud::after{display:none}}
 
+/* v39: White Room flow runs */
+.wfl .wff{margin-top:8px}
+.wff .wfo{display:inline-block;margin:8px 8px 6px 0;padding:8px 14px;font-weight:700;border-radius:10px}
+.wff .wfb{display:block;margin:8px 0 6px;opacity:.7}
+.wff.due:not(.on){box-shadow:inset 3px 0 0 var(--mind,#6fd3ff)}
+
 .rung .tag .rx{display:block;font:600 9.5px/1 var(--fd);font-style:normal;letter-spacing:.02em;opacity:.8;margin-top:4px;color:var(--ink)}
 .rung.on .tag .rx{opacity:.5}
 </style>
@@ -2174,7 +2180,7 @@ async function pull(){
   const t=await gh('GET','/git/trees/'+G.branch+'?recursive=1');
   const files=(t.tree||[]).filter(x=>x.type==='blob'&&/^(plan|log|sunday|meta|runs|hype|quests|panels|shadow|mind)\/[^/]+\.json$/.test(x.path));
   const seen=new Set(files.map(x=>x.path)),im={};
-  for(const x of t.tree||[])if(x.type==='blob'&&/^(quests\/img\/[^/]+\.webp|panels\/(img|vid)\/.+\.(webp|mp4))$/.test(x.path))im[x.path]=x.sha;
+  for(const x of t.tree||[])if(x.type==='blob'&&/^(quests\/img\/[^/]+\.webp|panels\/(img|vid)\/.+\.(webp|mp4)|mind\/flow\/[^/]+\.pdf)$/.test(x.path))im[x.path]=x.sha;
   if(!t.truncated||Object.keys(im).length)M.img=im;
   const todo=files.filter(x=>M.shas[x.path]!==x.sha&&!M.pend[x.path]);
   let i=0;
@@ -3771,9 +3777,10 @@ function wrHTML(){const C=pc(),M2=C.mind,t=todayKey(),op=M2.psy.opens,dl=pDays(t
   else if(!P)h+=`<div class="wrs open">${pImg(M2.psy.img)}<div class="wrs-t"><span class="sl">OPEN</span><b>This week's file</b><small>Arrives Sunday night</small></div></div>`;
   else{const D2=P.days||{},today=(D2[t]||[]).filter(x=>x.id),ch=(P.challenges||[]).filter(x=>x.id||x.t),books=(P.books&&P.books.length)?P.books:(P.book?[P.book]:[]);
     const past=Object.keys(D2).filter(d=>d<t).sort().flatMap(d=>(D2[d]||[]).filter(x=>x.id&&!wrDone(x.id)).map(x=>Object.assign({},x,{from:'From '+fmtDM(d)})));
-    const all=[...Object.values(D2).flat().filter(x=>x.id),...ch.filter(x=>x.id)],dn=all.filter(x=>wrDone(x.id)).length;
+    const all=[...Object.values(D2).flat().filter(x=>x.id),...ch.filter(x=>x.id),...(typeof wfRuns==='function'?wfRuns():[])],dn=all.filter(x=>wrDone(x.id)).length;
     h+=`<div class="wrf"><div><small>This week${P.week?' · '+esc(fmtDM(P.week)):''}</small><b>${esc(P.focus||'Social psychology')}</b></div><span>${dn} of ${all.length} done</span></div>`;
     if(today.length||past.length)h+=`<div class="wrd"><small>Today's reading</small>${today.map(x=>wrTask(x,ed)).join('')}${past.length?`<small class="wrl">Catch up</small>${past.map(x=>wrTask(x,ed,'late')).join('')}`:''}</div>`;
+    if(typeof wfFlowHTML==='function')h+=wfFlowHTML(ed);
     for(const b of books)h+=`<div class="wrb"><small>${books.length>1?'Reading':'Book of the week'}</small><h4>${esc(b.t||'')}</h4>${b.a?`<span class="wa">${esc(b.a)}</span>`:''}${b.finish?`<div class="wf">Finish by <b>${esc(fmtLong(b.finish))}</b> · ${pWhen(pDays(t,b.finish))}</div>`:''}${b.why?`<p class="wy">${esc(b.why)}</p>`:''}${(b.cards||[]).length?`<ol>${b.cards.map(c=>`<li>${esc(c)}</li>`).join('')}</ol>`:''}</div>`;
     h+=ch.map((c,j)=>{const d=c.id?wrDone(c.id):null;const tr=wrTrait(c.trait),tl=tr?Math.max(0,Math.min(5,+tr.lv||0)):0;return `<div class="wrc${d?' on':''}"><b>${String(j+1).padStart(2,'0')}</b><div>${tr?`<span class="wtr">${esc(tr.t)} · L${tl}${tl<5?' → L'+(tl+1):''}</span>`:''}<p>${esc(c.t)}</p>${c.due?`<small>Due ${esc(fmtDM(c.due))} · ${pWhen(pDays(t,c.due))}</small>`:''}${c.ifthen?`<em>${esc(c.ifthen)}</em>`:''}${c.id?wrTask({id:c.id,xp:c.xp,t:d?'Done':'Mark done'},ed,'mini'):''}${wrNote(c,d)}</div></div>`}).join('');
     if((P.extras||[]).length)h+=`<div class="wrx"><small>Beyond the book</small>${P.extras.map(x=>`<a href="${esc(x.url||'#')}" target="_blank" rel="noopener"><b>${esc(x.t)}</b>${x.why?`<span>${esc(x.why)}</span>`:''}</a>`).join('')}</div>`}
@@ -4302,13 +4309,16 @@ function socQuota(t){const s=SCH(),{ix}=socIdx(),all=socChAll();let Q=s.perWeek,
     if(sk>=s.downSkips){Q=Math.max(s.min,Q-1);run=0}else if(dn>=Q&&dn===W.length){run++;if(run>=s.up){Q=Math.min(s.max,Q+1);run=0}}else run=0}
   return Q}
 /* does today get one? never on a paper day; one open challenge at a time; the weekly target, spread out; a full day or the eve of a paper waits unless the week runs out */
-function socGate(t,noOpen,xs){xs=xs||[];const s=SCH();if(t<s.from)return{ok:false,why:'before'};const ex=socExam(t);if(ex==='paper')return{ok:false,why:'paper'};
+function socGate(t,noOpen,xs,noFlow){xs=xs||[];const s=SCH();if(t<s.from)return{ok:false,why:'before'};const ex=socExam(t);if(ex==='paper')return{ok:false,why:'paper'};
   const all=socChAll(),{ix}=socIdx();
   if(!noOpen&&all.some(c=>c.d<=t&&socOut(c,t,ix)==='open'&&!(c.d===t&&c.sch)))return{ok:false,why:'open'};
   if(all.some(c=>c.d===t&&!c.sch))return{ok:false,why:'dated'};
   const Q=socQuota(t),ws=monday(t),n=all.filter(c=>c.d>=ws&&c.d<t&&(c.sch||c.d>=s.from)).length+xs.filter(d=>d>=ws&&d<t).length;if(n>=Q)return{ok:false,why:'quota',Q};
-  const bl=socBusyLv(t),full=bl==='full'||ex==='eve';let R=0;for(let d=t;d<add(ws,7);d=add(d,1)){if(socExam(d)==='paper')continue;if(d!==t&&(socBusyLv(d)==='full'||socExam(d)==='eve'))continue;R++}
+  const FD=noFlow||typeof wfDays!=='function'?new Map():wfDays(t);
+  const bl=socBusyLv(t),full=bl==='full'||ex==='eve';let R=0;for(let d=t;d<add(ws,7);d=add(d,1)){if(socExam(d)==='paper')continue;if(d!==t&&(socBusyLv(d)==='full'||socExam(d)==='eve'||FD.has(d)))continue;R++}
   const cap=ex==='eve'?s.capEve:bl==='full'?s.capBusy:bl==='light'?s.capLight:s.capFree,need=Q-n;
+  /* v39: a White Room flow run today: wait if the week has another free day, else a challenge capped by the run's minutes */
+  const fm=FD.get(t)||0;if(fm){if(need<R)return{ok:false,why:'flow',Q};const W9=WF();return{ok:true,why:'due',cap:Math.min(cap,Math.max(W9.minCap,W9.cap-fm)),Q}}
   if(need>=R)return{ok:true,why:'due',cap,Q};if(full)return{ok:false,why:'busy',Q};
   const last=all.filter(c=>c.d<t).map(c=>c.d).concat(xs.filter(d=>d<t)).sort().pop(),gap=Math.floor(7/Q);if(last&&pDays(last,t)<gap)return{ok:false,why:'spacing',Q};
   return{ok:true,why:'spaced',cap,Q}}
@@ -4317,11 +4327,11 @@ function socScore(t){const s=SCH(),c=SOC(),x=socCalc(t),o=socD(),SK=socSk(),all=
   const picks=all.filter(z=>z.sch&&z.d<t).sort((a,b)=>a.d<b.d?-1:1),last=picks.length?picks[picks.length-1]:all.filter(z=>z.d<t).sort((a,b)=>a.d<b.d?-1:1).pop(),recent=all.filter(z=>z.d<t).sort((a,b)=>a.d<b.d?-1:1).slice(-3).map(z=>z.sk);
   const NX=socNextOk(x),PB=socPlace(x,c),lastDone=x.ev.filter(e=>e.done).map(e=>e.d).sort().pop(),back=!lastDone||pDays(lastDone,t)>s.back&&x.ev.length>0,stretch=picks.length%s.stretch===s.stretch-1;
   const raw={};for(const k in SK){if(SK[k].auto)continue;let r=0;for(const a of o.areas){const M=socMixOn(a),tot=Object.values(M).reduce((p,w)=>p+(+w||0),0),w=+M[k]||0;if(!w||!tot)continue;const A=x.areas.find(z=>z.id===a.id),g=(100-(A?A.v:0))/100;r+=w/tot*g*(x.low&&x.low.id===a.id?2:1)}raw[k]=r}
-  const mx=Math.max(1e-9,...Object.values(raw)),out={};
+  const mx=Math.max(1e-9,...Object.values(raw)),out={},EB=typeof wfEvalBoost==='function'?wfEvalBoost(x):{};
   for(const k in raw){const X=x.st[k],H=X.hist.filter(e=>!e.comp),dn=H.filter(e=>e.done),h=Math.min(s.hMax,s.hMin*Math.pow(2,dn.length/4)),
     due=X.last?1-Math.pow(2,-pDays(X.last,t)/h):1,l3=H.slice(-3),lp=l3.length?Math.max(0,Math.min(1,l3.reduce((p,e)=>p+(e.R1-e.R0),0)/l3.length/6)):.5,
     fl=dn.filter(e=>e.o&&e.o.pre!=null&&e.o.act!=null),fear=fl.length?Math.max(0,Math.min(1,fl.reduce((p,e)=>p+(+e.o.pre-+e.o.act),0)/fl.length/40)):.5,
-    fresh=last&&last.sk===k?0:recent.includes(k)?.5:1,weak=raw[k]/mx,P=s.w.weak*weak+s.w.due*due+s.w.lp*lp+s.w.fear*fear+s.w.fresh*fresh,
+    fresh=last&&last.sk===k?0:recent.includes(k)?.5:1,weak=raw[k]/mx,P=s.w.weak*weak+s.w.due*due+s.w.lp*lp+s.w.fear*fear+s.w.fresh*fresh+(EB[k]||0),
     le=H[H.length-1],eased=back||(le&&(!le.done||le.s<.4)),E=eased?s.ease:stretch?.5:s.target,De=Math.max(0,X.R-c.scale*Math.log(E/(1-E))),L=socLevel(H,c,lastDone,t,stretch,PB);const D=L.D;/* v35: one difficulty system, the levels; the rating is the score only */
     out[k]={k,P,weak,due,lp,fear,fresh,E,D,R:X.R,idle:X.last?pDays(X.last,t):null,eased,stretch,lv:L,shut:NX[k]===false}}
   return{sc:out,last,low:x.lowSole}}
@@ -4361,7 +4371,7 @@ function socPickFor(t){const G=socGate(t);if(!G.ok)return{none:G.why};const M=so
   return{opt:R.opt.map(c=>({id:c.b.id,v:c.v.i,sk:c.sk})),p:0,seen:0,E:Math.round(q.E*100)/100,D:Math.round(q.D),why:socWhyTxt(q,socScore(t).low),need:R.need,mode:M,at:new Date().toISOString()}}
 /* the first open of the day saves the pick so it holds all day */
 var socEnsuring=false;
-function socEnsure(t){if(socEnsuring)return;t=t||todayKey();const o=socD(),ps=pst();if(!o||!Array.isArray(o.bank)||!o.bank.length||!Object.keys(ps).length)return;if(t<SCH().from)return;
+function socEnsure(t){if(socEnsuring)return;t=t||todayKey();try{if(typeof wfEnsure==='function')wfEnsure(t)}catch(e){}const o=socD(),ps=pst();if(!o||!Array.isArray(o.bank)||!o.bank.length||!Object.keys(ps).length)return;if(t<SCH().from)return;
   ps.socSch=ps.socSch||{};if(ps.socSch[t])return;socEnsuring=true;try{SOCC=null;const r=socPickFor(t);
     for(const d in ps.socSch)if(pDays(d,t)>70)delete ps.socSch[d];ps.socSch[t]=r;put('panels/state',ps);SOCC=null;MRC=null}finally{socEnsuring=false}}
 /* a guess at the next day that gets one, for the Next line (the real pick is made that morning) */
@@ -4376,8 +4386,8 @@ function socStrip(t){const s=SCH(),all=socChAll(),xs=[],r0=(pst().socSch||{})[t]
     if(ex==='paper'){st='pa';lab='Paper'}
     else if(dated&&(k===0||!dated.sch)){const o=socOut(dated,t,ix);st=o==='done'?'dn':o==='skip'?'sk':'set';lab=(socSk()[dated.sk]||{}).n||'Set'}
     else if(d<s.from||!(socD()||{}).bank){st='rest';lab=''}
-    else if(k===0&&r0&&r0.none){st=r0.none==='busy'?'bz':'rest';lab=r0.none==='busy'?'Moved':r0.none==='quota'?'Week done':'Rest'}
-    else{const G=socGate(d,true,xs);if(G.ok){xs.push(d);st='lk';lab=(bl==='full'||ex==='eve')?'Short':'Likely'}else{st=G.why==='busy'?'bz':'rest';lab=G.why==='busy'?(ex==='eve'?'Eve':'Busy'):G.why==='quota'?'Week done':'Rest'}}
+    else if(k===0&&r0&&r0.none){st=r0.none==='busy'||r0.none==='flow'?'bz':'rest';lab=r0.none==='busy'?'Moved':r0.none==='flow'?'Flow run':r0.none==='quota'?'Week done':'Rest'}
+    else{const G=socGate(d,true,xs);if(G.ok){xs.push(d);st='lk';lab=(bl==='full'||ex==='eve'||G.cap<30)?'Short':'Likely'}else{st=G.why==='busy'||G.why==='flow'?'bz':'rest';lab=G.why==='busy'?(ex==='eve'?'Eve':'Busy'):G.why==='flow'?'Flow run':G.why==='quota'?'Week done':'Rest'}}
     if(bl&&st!=='pa')lab=lab||(bl==='full'?'Busy':'Light');
     out.push({d,st,lab,bl})}
   return out}
@@ -4401,7 +4411,7 @@ function socWeekRow(t){if(!socD())return'';const ws=monday(t),all=socChAll(),ix=
     const dl=SODN[new Date(d+'T12:00:00').getDay()];cap=dl+' '+fmtDM(d)+' · '+cap;
     cells.push(`<button class="swd ${cls}${d===t?' tod':''}" data-soday="${esc(cap)}" aria-label="${esc(cap)}" aria-pressed="false"><span>${dl}</span>${cls==='pa'?SOPEN:'<i></i>'}</button>`)}
   return `<div class="sowr"><div class="swh"><span>This week</span>${N?`<b>${N.dn} of ${N.Q} done</b>`:''}</div><div class="swg">${cells.join('')}</div><p class="swcap" aria-live="polite">Filled done · slashed skipped · dashed likely · pen paper. Tap a day.</p></div>`}
-function socNoneTxt(r,t){if(!r||!r.none)return'';const Q=socQuota(t),W=socWeekN(t),wk=W?`; ${W.dn} of ${W.Q} done this week.`:'.';return{spacing:'Nothing today. Challenges are spaced out so each one lands'+wk,quota:`You’ve had this week’s ${Q}. A new week starts on Monday.`,busy:(socExam(add(t,1))==='paper'?'Paper tomorrow':'Full day')+', so today’s challenge moves to a lighter day this week.'}[r.none]||''}
+function socNoneTxt(r,t){if(!r||!r.none)return'';const Q=socQuota(t),W=socWeekN(t),wk=W?`; ${W.dn} of ${W.Q} done this week.`:'.';return{spacing:'Nothing today. Challenges are spaced out so each one lands'+wk,quota:`You’ve had this week’s ${Q}. A new week starts on Monday.`,busy:(socExam(add(t,1))==='paper'?'Paper tomorrow':'Full day')+', so today’s challenge moves to a lighter day this week.',flow:'A White Room flow run is set for today, so the challenge moves to a free day this week.'}[r.none]||''}
 function socPlaceChip(t){const M=socMode(t);return `<button class="soplc${M.own?' own':''}" data-soplace aria-label="Where you are today: ${esc(socModeN(M.mode))}. Tap to change">${SOPIN}<span>${esc(socModeN(M.mode))} · ${M.own?'you set':'from your plan'}</span></button>`}
 /* v32: one quote per skill, from the show's season 1 episode titles */
 var SOQ=[["What is evil? Whatever springs from weakness.","Nietzsche"],["It takes great talent and skill to conceal one’s talent and skill.","La Rochefoucauld"],["Man is an animal that makes bargains.","Adam Smith"],["We should not be upset that others hide the truth from us, when we so often hide it from ourselves.","La Rochefoucauld"],["Hell is other people.","Sartre"],["Nothing is as dangerous as an ignorant friend; a wise enemy is to be preferred.","La Fontaine"],["Man is condemned to be free.","Sartre"],["Every man has in himself the most dangerous traitor of all.","Kierkegaard"],["What people commonly call fate is mostly their own stupidity.","Schopenhauer"]];
@@ -4740,6 +4750,7 @@ function wrWeekItems(){const P=S.mpsy,t=todayKey();if(!P||!(P.days||P.challenges
   const D2=P.days||{},out=[];
   for(const d of Object.keys(D2).sort())for(const x of (D2[d]||[]))if(x.id)out.push({x,d,ch:false});
   for(const x of (P.challenges||[]))if(x.id)out.push({x,d:x.due||add(ws,6),ch:true});
+  if(typeof wfRuns==='function'){const F=wfPlace(t);for(const r of wfRuns())out.push({x:{id:r.id,t:r.t,xp:r.xp,min:r.min},d:F.at[r.id]||r.to,ch:false,flow:r})}
   for(const o of out)o.done=!!wrDone(o.x.id);
   return{ws,end:add(ws,6),items:out}}
 function wrTile(half){const W=wrWeekItems(),C=(typeof v3C==='function'&&v3C())||pc()||{},img=(C.mind&&C.mind.psy&&C.mind.psy.img)||'',t=todayKey();
@@ -4751,7 +4762,7 @@ function wrTile(half){const W=wrWeekItems(),C=(typeof v3C==='function'&&v3C())||
   let body;
   if(!open.length)body=`<div class="tqr"><a href="#mind" data-qnjump="mind|#mwr"><b>Week cleared</b><span>Every reading and practice is done</span><div class="qbar"><i style="--w:100%"></i></div><small>${dn} / ${all.length} this week</small></a></div>`;
   else{const o=open[0],x=o.x,xp=Math.max(1,Math.min(4,Math.round(+x.xp||1))),min=qnMin(x,o.ch?10:15),when=o.ch?(o.d<t?'Was due '+fmtDM(o.d):o.d===t?'Due today':'Due '+DN[parse(o.d).getDay()].slice(0,3)):o.d<t?'From '+DN[parse(o.d).getDay()].slice(0,3):o.d===t?'Today':DN[parse(o.d).getDay()].slice(0,3)+' · ahead';
-    body=`<div class="tqr"><a href="#mind" data-qnjump="mind|#mwr"><b>${esc(o.ch?'Practice':'Reading')} · ${esc(when)}</b><span>${esc(qnTitle(x.t))}${min?' · '+qnFmt(min):''}</span><div class="qbar"><i style="--w:${all.length?Math.round(100*dn/all.length):0}%"></i></div><small>${dn} / ${all.length} this week · ${left>0?left+' day'+(left===1?'':'s')+' left':'last day'}${open.length>1?' · +'+(open.length-1)+' more':''}</small></a><button class="qplus wrok" data-qnwr="${esc(x.id)}|${xp}" aria-label="Done: ${esc(qnTitle(x.t))}">✓</button></div>`}
+    body=`<div class="tqr"><a href="#mind" data-qnjump="mind|#mwr"><b>${esc(o.ch?'Practice':o.flow?(o.flow.kind==='retention'?'Retention':'Flow run'):'Reading')} · ${esc(when)}</b><span>${esc(qnTitle(x.t))}${min?' · '+qnFmt(min):''}</span><div class="qbar"><i style="--w:${all.length?Math.round(100*dn/all.length):0}%"></i></div><small>${dn} / ${all.length} this week · ${left>0?left+' day'+(left===1?'':'s')+' left':'last day'}${open.length>1?' · +'+(open.length-1)+' more':''}</small></a><button class="qplus wrok" data-qnwr="${esc(x.id)}|${xp}" aria-label="Done: ${esc(qnTitle(x.t))}">✓</button></div>`}
   return `<div class="ptile twr${half?' half':''}${open.length?' miss':''}${open.length&&left<=1?' late':''}" style="--u:${u.toFixed(2)}"><div class="tbg">${img?pImg(img):''}</div>${head}${body}</div>`}
 
 /* ---- v38 polish layer: tab slides, day slides, the date bar that tucks away, Progress HUD, tick bursts ---- */
@@ -4820,6 +4831,86 @@ document.addEventListener('click',e=>{const k=cur;
     v8Watch(()=>((logOf(k).lv||{})[t]||0)>=l?1:0,`#v-${view} .rung:not(.qnb)[data-t="${t}"][data-l="${l}"]`,e.clientX,e.clientY,V8C[t]||'var(--sys)');return}
   const d=e.target.closest('main [data-dose]:not([disabled])');
   if(d){const[t,j]=d.dataset.dose.split('|');v8Watch(()=>((logOf(k).dose||{})[t]||[])[+j]?1:0,`#v-${view} [data-dose="${t}|${j}"]`,e.clientX,e.clientY,V8C[t]||'var(--look)')}},true);
+
+/* ===================== WHITE ROOM FLOW RUNS (v39, Dec 20, 2026, his "Build") =====================
+   mind/psych.json flow[] = {id, kind ('theory'|'retention'), t, pdf (path in the data repo, mind/flow/*.pdf), min, xp, from?, to?, ideal? (retention)}.
+   Placement, worked out on the first open of each day (before the Social pick) and saved for today in panels/state.json wrSch {wk, at{id: date}}:
+   - every day gets a load in minutes: its Mind, Body and Look rungs (min, or the queue's guess), +20 if a Social challenge is picked or likely
+     (the Social scheduler simulated forward without flow runs), +180 a full busy day, +60 a light one; paper days take nothing, a paper eve only runs of 20 min or less.
+   - theory runs (his rule): the N lightest days of the window for the N runs, in book order (run 2 after run 1); equal loads go to the day closest to the
+     weekend from the end (settings tie order: Fri, Thu, Sat, Sun, Wed, Tue, Mon).
+   - retention (his rule): the one lightest day left (no theory run), ties to the day nearest its ideal date; if every day has a theory run, the lightest of those.
+   - a run placed on today is locked; a missed run stays where it was and shows as catch-up; a run with no fitting day says so (the Saturday run moves it).
+   The Social scheduler waits on a flow-run day if the week still has another free day, else caps that day's challenge at 60 minus the run's minutes (min 10).
+   Hidden Evaluation (per trait, never shown): W = 20 x level (-10 if its check is 14+ days overdue), S' = weighted Social rating of its linked skills
+   (whiteroom.json link {trait: {main[], sup[]}}, main 2, support 1) / 0.6, capped at 100; E = 2WS'/(W+S'); G = W - S'. Each linked skill of a trait with
+   G > 0 gets up to +0.10 x G/100 on its Social pick priority (support half). Numbers in settings wr.sched. Rules in the data README, "White Room flow runs". */
+const WFDEF={cap:60,minCap:10,soc:20,busyFull:180,busyLight:60,eveMax:20,tie:[5,4,6,0,3,2,1],ev:{scale:.6,boost:.1,main:2,sup:1,overdue:14}};
+function WF(){const s=((cfg()||{}).wr||{}).sched||{};return Object.assign({},WFDEF,s,{ev:Object.assign({},WFDEF.ev,s.ev||{})})}
+function wfRuns(){const P=S.mpsy;if(!P||!Array.isArray(P.flow))return[];const ws=P.week||monday(todayKey());
+  return P.flow.filter(r=>r&&r.id).map((r,i)=>Object.assign({kind:'theory',min:40,xp:2,ord:i},r,{from:r.from||ws,to:r.to||add(ws,6),min:Math.max(5,+r.min||40)}))}
+function wfTie(d){const o=WF().tie,i=o.indexOf(parse(d).getDay());return i<0?9:i}
+function wfLoad(d,soc){const p=(S.plan||{})[d]||{},c=WF();let m=0;
+  for(const tr of ['mind','body','look']){const T=p[tr];if(!T)continue;for(const k of ['b','p1','p2']){const x=T[k];if(!x||x.rest)continue;m+=qnMin(x,k==='b'?10:k==='p1'?45:30)}}
+  if(soc&&soc.has(d))m+=c.soc;const bl=socBusyLv(d);if(bl==='full')m+=c.busyFull;else if(bl==='light')m+=c.busyLight;return m}
+var WFC={k:'',v:null};
+function wfKey(t){const ps=pst();return t+'|'+JSON.stringify((S.mpsy||{}).flow||[])+'|'+JSON.stringify(ps.wrSch||{})+'|'+JSON.stringify(ps.socSch||{}).length+'|'+Object.keys(S.log||{}).length+'|'+Object.keys(S.plan||{}).join(',').length+'|'+JSON.stringify(Object.keys(S.log||{}).filter(k=>k>=add(t,-7)).map(k=>(S.log[k]||{}).wr||0))}
+function wfPlace(t){t=t||todayKey();const key=wfKey(t);if(WFC.k===key)return WFC.v;
+  const runs=wfRuns(),c=WF(),ps=pst(),sv=(ps.wrSch&&ps.wrSch.at)||{},at={},why={},load={};
+  if(!runs.length){WFC={k:key,v:{at,why,load,runs}};return WFC.v}
+  const hi=runs.reduce((m,r)=>r.to>m?r.to:m,t),soc=new Set(),xs=[];
+  for(let d=t;d<=hi;d=add(d,1)){const r=(ps.socSch||{})[d];if(r){if(r.opt&&r.opt.length)soc.add(d);continue}
+    try{const G=socGate(d,d!==t,xs,true);if(G.ok){xs.push(d);soc.add(d)}}catch(e){}}
+  for(let d=t;d<=hi;d=add(d,1))load[d]=wfLoad(d,soc);
+  const fits=(d,r)=>d>=r.from&&d<=r.to&&d>=t&&socExam(d)!=='paper'&&!(socExam(d)==='eve'&&r.min>c.eveMax);
+  const taken=new Set();
+  for(const r of runs){const s=sv[r.id],dn=wrDone(r.id);
+    if(dn){at[r.id]=s&&s<=dn?s:dn;why[r.id]='done';if(at[r.id]>=t)taken.add(at[r.id]);continue}
+    if(s&&s<=t){at[r.id]=s;why[r.id]=s<t?'missed':'today';taken.add(s)}}
+  /* theory: the N lightest days, then book order */
+  const th=runs.filter(r=>r.kind!=='retention'&&!at[r.id]).sort((a,b)=>a.ord-b.ord);
+  const after=runs.filter(r=>r.kind!=='retention'&&at[r.id]).reduce((m,r)=>at[r.id]>m?at[r.id]:m,'');
+  if(th.length){const cand=[];for(let d=t;d<=hi;d=add(d,1)){if(taken.has(d)||(after&&d<=after))continue;if(th.some(r=>fits(d,r)))cand.push(d)}
+    cand.sort((a,b)=>load[a]-load[b]||wfTie(a)-wfTie(b));const pick=cand.slice(0,th.length).sort();
+    th.forEach((r,i)=>{const d=pick[i];if(d&&fits(d,r)){at[r.id]=d;why[r.id]='light';taken.add(d)}else why[r.id]='nofit'})}
+  /* retention: the one lightest day left, nearest its ideal date */
+  for(const r of runs.filter(r=>r.kind==='retention'&&!at[r.id])){const id=r.ideal||r.to,ord=(a,b)=>load[a]-load[b]||Math.abs(pDays(id,a))-Math.abs(pDays(id,b))||wfTie(a)-wfTie(b);
+    let cand=[];for(let d=t;d<=hi;d=add(d,1))if(!taken.has(d)&&fits(d,r))cand.push(d);
+    if(!cand.length)for(let d=t;d<=hi;d=add(d,1))if(fits(d,r))cand.push(d);
+    cand.sort(ord);if(cand[0]){at[r.id]=cand[0];why[r.id]='light';taken.add(cand[0])}else why[r.id]='nofit'}
+  WFC={k:key,v:{at,why,load,runs}};return WFC.v}
+/* the days with a flow run (from today's placement), minutes per day, for the Social scheduler */
+function wfDays(){const P=wfPlace(todayKey()),m=new Map();for(const r of P.runs||[]){const d=P.at[r.id];if(d)m.set(d,(m.get(d)||0)+r.min)}return m}
+/* lock today's runs (first open of the day, before the Social pick) */
+function wfEnsure(t){t=t||todayKey();const runs=wfRuns();if(!runs.length)return;const ps=pst();if(!Object.keys(ps).length)return;
+  const P=wfPlace(t),ws=(S.mpsy||{}).week||monday(t),cur=ps.wrSch&&ps.wrSch.wk===ws?ps.wrSch:{wk:ws,at:{}};let ch=cur!==ps.wrSch;
+  for(const r of runs)if(P.at[r.id]===t&&cur.at[r.id]!==t){cur.at[r.id]=t;ch=true}
+  if(ch){ps.wrSch=cur;put('panels/state',ps);WFC.k=''}}
+/* hidden Evaluation */
+function wfEval(x){const L=wrLad(),lk=(S.mwr||{}).link||{},c=WF().ev,t=todayKey(),out={};if(!L)return out;x=x||socCalc();
+  for(const tr of L.traits){const m=lk[tr.id];if(!m)continue;const lv=Math.max(0,Math.min(5,+tr.lv||0));let W=20*lv;if(tr.check&&pDays(tr.check,t)>=c.overdue)W=Math.max(0,W-10);
+    let sw=0,sv=0;for(const[ks,w]of [[m.main||[],c.main],[m.sup||[],c.sup]])for(const k of ks)if(x.st&&x.st[k]){sw+=w;sv+=w*Math.min(100,+x.st[k].R||0)}
+    const Sr=sw?sv/sw:0,S1=Math.min(100,Sr/c.scale),E=W+S1>0?2*W*S1/(W+S1):0;out[tr.id]={W,S:Sr,S1,E,G:W-S1,main:m.main||[],sup:m.sup||[]}}
+  return out}
+function wfEvalBoost(x){const E=wfEval(x),c=WF().ev,b={};for(const id in E){const e=E[id];if(!(e.G>0))continue;const g=Math.min(1,e.G/100);
+    for(const k of e.main)b[k]=Math.max(b[k]||0,c.boost*g);for(const k of e.sup)b[k]=Math.max(b[k]||0,c.boost*g*c.sup/c.main)}return b}
+/* the White Room panel's flow cards */
+function wfDayLab(d,t){const k=pDays(t,d);return k===0?'Today':k===1?'Tomorrow':DN[parse(d).getDay()].slice(0,3)+' '+fmtDM(d)}
+function wfFlowHTML(ed){const runs=wfRuns();if(!runs.length)return'';const t=todayKey(),P=wfPlace(t);
+  const rows=runs.slice().sort((a,b)=>(P.at[a.id]||'9')<(P.at[b.id]||'9')?-1:1).map(r=>{const d=P.at[r.id],w=P.why[r.id],dn=wrDone(r.id),kn=r.kind==='retention'?'Retention':'Flow run';
+    const when=dn?'Done':w==='nofit'?'No room this week · moves to next week':!d?'':d<t?'Catch up · from '+DN[parse(d).getDay()].slice(0,3):wfDayLab(d,t);
+    const open=r.pdf?`<button class="btn wfo" data-wfopen="${esc(r.pdf)}|${esc(r.t||kn)}">Open PDF</button>`:'<small class="wfb">PDF being built</small>';
+    return `<div class="wrc wff${dn?' on':''}${d&&d<=t&&!dn?' due':''}"><b>${esc(kn==='Retention'?'R':'F')}</b><div><span class="wtr">${esc(kn)} · ${esc(when)} · ${esc(qnFmt(r.min))}</span><p>${esc(r.t||'')}</p>${open}${wrTask({id:r.id,xp:r.xp,t:dn?'Done':'Mark done'},ed,'mini')}</div></div>`}).join('');
+  return `<div class="wrd wfl"><small>Flow runs this week</small>${rows}</div>`}
+async function wfOpen(path,name){try{const sha=(M.img||{})[path];let c=null;try{c=await caches.open('bp-flow')}catch(e){}
+    const k='https://baseplus.cache/flow/'+(sha||path);let r=c?await c.match(k):null;
+    if(!r&&sha&&G.token&&navigator.onLine){const res=await fetch('https://api.github.com/repos/'+encodeURIComponent(G.owner)+'/'+encodeURIComponent(G.repo)+'/git/blobs/'+sha,{headers:{'Accept':'application/vnd.github.raw+json','Authorization':'Bearer '+G.token,'X-GitHub-Api-Version':'2022-11-28'}});
+      if(res.ok){const b=await res.blob();r=new Response(b,{headers:{'Content-Type':'application/pdf'}});if(c)await c.put(k,r.clone())}}
+    if(!r){toast(navigator.onLine?'That PDF isn’t in your data yet. Pull to refresh, or ask the chat for it.':'Offline, and this PDF isn’t saved on the phone yet.');return}
+    const b=new Blob([await r.blob()],{type:'application/pdf'}),u=URL.createObjectURL(b),a=document.createElement('a');
+    a.href=u;a.download=String(name||'flow-run').replace(/[^\w\- ]+/g,'').trim()+'.pdf';document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),60000);
+    toast('Saved. Open it from downloads in Chrome, Drive or Xodo so its buttons work.')}catch(e){toast('Couldn’t open the PDF.')}}
+document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-wfopen]');if(!b)return;e.preventDefault();const i=b.dataset.wfopen.indexOf('|');wfOpen(b.dataset.wfopen.slice(0,i),b.dataset.wfopen.slice(i+1))});
 
 mergeAdds();
 

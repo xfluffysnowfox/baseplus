@@ -1,0 +1,79 @@
+/* ===================== WHITE ROOM FLOW RUNS (v39, Dec 20, 2026, his "Build") =====================
+   mind/psych.json flow[] = {id, kind ('theory'|'retention'), t, pdf (path in the data repo, mind/flow/*.pdf), min, xp, from?, to?, ideal? (retention)}.
+   Placement, worked out on the first open of each day (before the Social pick) and saved for today in panels/state.json wrSch {wk, at{id: date}}:
+   - every day gets a load in minutes: its Mind, Body and Look rungs (min, or the queue's guess), +20 if a Social challenge is picked or likely
+     (the Social scheduler simulated forward without flow runs), +180 a full busy day, +60 a light one; paper days take nothing, a paper eve only runs of 20 min or less.
+   - theory runs (his rule): the N lightest days of the window for the N runs, in book order (run 2 after run 1); equal loads go to the day closest to the
+     weekend from the end (settings tie order: Fri, Thu, Sat, Sun, Wed, Tue, Mon).
+   - retention (his rule): the one lightest day left (no theory run), ties to the day nearest its ideal date; if every day has a theory run, the lightest of those.
+   - a run placed on today is locked; a missed run stays where it was and shows as catch-up; a run with no fitting day says so (the Saturday run moves it).
+   The Social scheduler waits on a flow-run day if the week still has another free day, else caps that day's challenge at 60 minus the run's minutes (min 10).
+   Hidden Evaluation (per trait, never shown): W = 20 x level (-10 if its check is 14+ days overdue), S' = weighted Social rating of its linked skills
+   (whiteroom.json link {trait: {main[], sup[]}}, main 2, support 1) / 0.6, capped at 100; E = 2WS'/(W+S'); G = W - S'. Each linked skill of a trait with
+   G > 0 gets up to +0.10 x G/100 on its Social pick priority (support half). Numbers in settings wr.sched. Rules in the data README, "White Room flow runs". */
+const WFDEF={cap:60,minCap:10,soc:20,busyFull:180,busyLight:60,eveMax:20,tie:[5,4,6,0,3,2,1],ev:{scale:.6,boost:.1,main:2,sup:1,overdue:14}};
+function WF(){const s=((cfg()||{}).wr||{}).sched||{};return Object.assign({},WFDEF,s,{ev:Object.assign({},WFDEF.ev,s.ev||{})})}
+function wfRuns(){const P=S.mpsy;if(!P||!Array.isArray(P.flow))return[];const ws=P.week||monday(todayKey());
+  return P.flow.filter(r=>r&&r.id).map((r,i)=>Object.assign({kind:'theory',min:40,xp:2,ord:i},r,{from:r.from||ws,to:r.to||add(ws,6),min:Math.max(5,+r.min||40)}))}
+function wfTie(d){const o=WF().tie,i=o.indexOf(parse(d).getDay());return i<0?9:i}
+function wfLoad(d,soc){const p=(S.plan||{})[d]||{},c=WF();let m=0;
+  for(const tr of ['mind','body','look']){const T=p[tr];if(!T)continue;for(const k of ['b','p1','p2']){const x=T[k];if(!x||x.rest)continue;m+=qnMin(x,k==='b'?10:k==='p1'?45:30)}}
+  if(soc&&soc.has(d))m+=c.soc;const bl=socBusyLv(d);if(bl==='full')m+=c.busyFull;else if(bl==='light')m+=c.busyLight;return m}
+var WFC={k:'',v:null};
+function wfKey(t){const ps=pst();return t+'|'+JSON.stringify((S.mpsy||{}).flow||[])+'|'+JSON.stringify(ps.wrSch||{})+'|'+JSON.stringify(ps.socSch||{}).length+'|'+Object.keys(S.log||{}).length+'|'+Object.keys(S.plan||{}).join(',').length+'|'+JSON.stringify(Object.keys(S.log||{}).filter(k=>k>=add(t,-7)).map(k=>(S.log[k]||{}).wr||0))}
+function wfPlace(t){t=t||todayKey();const key=wfKey(t);if(WFC.k===key)return WFC.v;
+  const runs=wfRuns(),c=WF(),ps=pst(),sv=(ps.wrSch&&ps.wrSch.at)||{},at={},why={},load={};
+  if(!runs.length){WFC={k:key,v:{at,why,load,runs}};return WFC.v}
+  const hi=runs.reduce((m,r)=>r.to>m?r.to:m,t),soc=new Set(),xs=[];
+  for(let d=t;d<=hi;d=add(d,1)){const r=(ps.socSch||{})[d];if(r){if(r.opt&&r.opt.length)soc.add(d);continue}
+    try{const G=socGate(d,d!==t,xs,true);if(G.ok){xs.push(d);soc.add(d)}}catch(e){}}
+  for(let d=t;d<=hi;d=add(d,1))load[d]=wfLoad(d,soc);
+  const fits=(d,r)=>d>=r.from&&d<=r.to&&d>=t&&socExam(d)!=='paper'&&!(socExam(d)==='eve'&&r.min>c.eveMax);
+  const taken=new Set();
+  for(const r of runs){const s=sv[r.id],dn=wrDone(r.id);
+    if(dn){at[r.id]=s&&s<=dn?s:dn;why[r.id]='done';if(at[r.id]>=t)taken.add(at[r.id]);continue}
+    if(s&&s<=t){at[r.id]=s;why[r.id]=s<t?'missed':'today';taken.add(s)}}
+  /* theory: the N lightest days, then book order */
+  const th=runs.filter(r=>r.kind!=='retention'&&!at[r.id]).sort((a,b)=>a.ord-b.ord);
+  const after=runs.filter(r=>r.kind!=='retention'&&at[r.id]).reduce((m,r)=>at[r.id]>m?at[r.id]:m,'');
+  if(th.length){const cand=[];for(let d=t;d<=hi;d=add(d,1)){if(taken.has(d)||(after&&d<=after))continue;if(th.some(r=>fits(d,r)))cand.push(d)}
+    cand.sort((a,b)=>load[a]-load[b]||wfTie(a)-wfTie(b));const pick=cand.slice(0,th.length).sort();
+    th.forEach((r,i)=>{const d=pick[i];if(d&&fits(d,r)){at[r.id]=d;why[r.id]='light';taken.add(d)}else why[r.id]='nofit'})}
+  /* retention: the one lightest day left, nearest its ideal date */
+  for(const r of runs.filter(r=>r.kind==='retention'&&!at[r.id])){const id=r.ideal||r.to,ord=(a,b)=>load[a]-load[b]||Math.abs(pDays(id,a))-Math.abs(pDays(id,b))||wfTie(a)-wfTie(b);
+    let cand=[];for(let d=t;d<=hi;d=add(d,1))if(!taken.has(d)&&fits(d,r))cand.push(d);
+    if(!cand.length)for(let d=t;d<=hi;d=add(d,1))if(fits(d,r))cand.push(d);
+    cand.sort(ord);if(cand[0]){at[r.id]=cand[0];why[r.id]='light';taken.add(cand[0])}else why[r.id]='nofit'}
+  WFC={k:key,v:{at,why,load,runs}};return WFC.v}
+/* the days with a flow run (from today's placement), minutes per day, for the Social scheduler */
+function wfDays(){const P=wfPlace(todayKey()),m=new Map();for(const r of P.runs||[]){const d=P.at[r.id];if(d)m.set(d,(m.get(d)||0)+r.min)}return m}
+/* lock today's runs (first open of the day, before the Social pick) */
+function wfEnsure(t){t=t||todayKey();const runs=wfRuns();if(!runs.length)return;const ps=pst();if(!Object.keys(ps).length)return;
+  const P=wfPlace(t),ws=(S.mpsy||{}).week||monday(t),cur=ps.wrSch&&ps.wrSch.wk===ws?ps.wrSch:{wk:ws,at:{}};let ch=cur!==ps.wrSch;
+  for(const r of runs)if(P.at[r.id]===t&&cur.at[r.id]!==t){cur.at[r.id]=t;ch=true}
+  if(ch){ps.wrSch=cur;put('panels/state',ps);WFC.k=''}}
+/* hidden Evaluation */
+function wfEval(x){const L=wrLad(),lk=(S.mwr||{}).link||{},c=WF().ev,t=todayKey(),out={};if(!L)return out;x=x||socCalc();
+  for(const tr of L.traits){const m=lk[tr.id];if(!m)continue;const lv=Math.max(0,Math.min(5,+tr.lv||0));let W=20*lv;if(tr.check&&pDays(tr.check,t)>=c.overdue)W=Math.max(0,W-10);
+    let sw=0,sv=0;for(const[ks,w]of [[m.main||[],c.main],[m.sup||[],c.sup]])for(const k of ks)if(x.st&&x.st[k]){sw+=w;sv+=w*Math.min(100,+x.st[k].R||0)}
+    const Sr=sw?sv/sw:0,S1=Math.min(100,Sr/c.scale),E=W+S1>0?2*W*S1/(W+S1):0;out[tr.id]={W,S:Sr,S1,E,G:W-S1,main:m.main||[],sup:m.sup||[]}}
+  return out}
+function wfEvalBoost(x){const E=wfEval(x),c=WF().ev,b={};for(const id in E){const e=E[id];if(!(e.G>0))continue;const g=Math.min(1,e.G/100);
+    for(const k of e.main)b[k]=Math.max(b[k]||0,c.boost*g);for(const k of e.sup)b[k]=Math.max(b[k]||0,c.boost*g*c.sup/c.main)}return b}
+/* the White Room panel's flow cards */
+function wfDayLab(d,t){const k=pDays(t,d);return k===0?'Today':k===1?'Tomorrow':DN[parse(d).getDay()].slice(0,3)+' '+fmtDM(d)}
+function wfFlowHTML(ed){const runs=wfRuns();if(!runs.length)return'';const t=todayKey(),P=wfPlace(t);
+  const rows=runs.slice().sort((a,b)=>(P.at[a.id]||'9')<(P.at[b.id]||'9')?-1:1).map(r=>{const d=P.at[r.id],w=P.why[r.id],dn=wrDone(r.id),kn=r.kind==='retention'?'Retention':'Flow run';
+    const when=dn?'Done':w==='nofit'?'No room this week · moves to next week':!d?'':d<t?'Catch up · from '+DN[parse(d).getDay()].slice(0,3):wfDayLab(d,t);
+    const open=r.pdf?`<button class="btn wfo" data-wfopen="${esc(r.pdf)}|${esc(r.t||kn)}">Open PDF</button>`:'<small class="wfb">PDF being built</small>';
+    return `<div class="wrc wff${dn?' on':''}${d&&d<=t&&!dn?' due':''}"><b>${esc(kn==='Retention'?'R':'F')}</b><div><span class="wtr">${esc(kn)} · ${esc(when)} · ${esc(qnFmt(r.min))}</span><p>${esc(r.t||'')}</p>${open}${wrTask({id:r.id,xp:r.xp,t:dn?'Done':'Mark done'},ed,'mini')}</div></div>`}).join('');
+  return `<div class="wrd wfl"><small>Flow runs this week</small>${rows}</div>`}
+async function wfOpen(path,name){try{const sha=(M.img||{})[path];let c=null;try{c=await caches.open('bp-flow')}catch(e){}
+    const k='https://baseplus.cache/flow/'+(sha||path);let r=c?await c.match(k):null;
+    if(!r&&sha&&G.token&&navigator.onLine){const res=await fetch('https://api.github.com/repos/'+encodeURIComponent(G.owner)+'/'+encodeURIComponent(G.repo)+'/git/blobs/'+sha,{headers:{'Accept':'application/vnd.github.raw+json','Authorization':'Bearer '+G.token,'X-GitHub-Api-Version':'2022-11-28'}});
+      if(res.ok){const b=await res.blob();r=new Response(b,{headers:{'Content-Type':'application/pdf'}});if(c)await c.put(k,r.clone())}}
+    if(!r){toast(navigator.onLine?'That PDF isn’t in your data yet. Pull to refresh, or ask the chat for it.':'Offline, and this PDF isn’t saved on the phone yet.');return}
+    const b=new Blob([await r.blob()],{type:'application/pdf'}),u=URL.createObjectURL(b),a=document.createElement('a');
+    a.href=u;a.download=String(name||'flow-run').replace(/[^\w\- ]+/g,'').trim()+'.pdf';document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),60000);
+    toast('Saved. Open it from downloads in Chrome, Drive or Xodo so its buttons work.')}catch(e){toast('Couldn’t open the PDF.')}}
+document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-wfopen]');if(!b)return;e.preventDefault();const i=b.dataset.wfopen.indexOf('|');wfOpen(b.dataset.wfopen.slice(0,i),b.dataset.wfopen.slice(i+1))});

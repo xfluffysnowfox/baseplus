@@ -105,13 +105,16 @@ function socQuota(t){const s=SCH(),{ix}=socIdx(),all=socChAll();let Q=s.perWeek,
     if(sk>=s.downSkips){Q=Math.max(s.min,Q-1);run=0}else if(dn>=Q&&dn===W.length){run++;if(run>=s.up){Q=Math.min(s.max,Q+1);run=0}}else run=0}
   return Q}
 /* does today get one? never on a paper day; one open challenge at a time; the weekly target, spread out; a full day or the eve of a paper waits unless the week runs out */
-function socGate(t,noOpen,xs){xs=xs||[];const s=SCH();if(t<s.from)return{ok:false,why:'before'};const ex=socExam(t);if(ex==='paper')return{ok:false,why:'paper'};
+function socGate(t,noOpen,xs,noFlow){xs=xs||[];const s=SCH();if(t<s.from)return{ok:false,why:'before'};const ex=socExam(t);if(ex==='paper')return{ok:false,why:'paper'};
   const all=socChAll(),{ix}=socIdx();
   if(!noOpen&&all.some(c=>c.d<=t&&socOut(c,t,ix)==='open'&&!(c.d===t&&c.sch)))return{ok:false,why:'open'};
   if(all.some(c=>c.d===t&&!c.sch))return{ok:false,why:'dated'};
   const Q=socQuota(t),ws=monday(t),n=all.filter(c=>c.d>=ws&&c.d<t&&(c.sch||c.d>=s.from)).length+xs.filter(d=>d>=ws&&d<t).length;if(n>=Q)return{ok:false,why:'quota',Q};
-  const bl=socBusyLv(t),full=bl==='full'||ex==='eve';let R=0;for(let d=t;d<add(ws,7);d=add(d,1)){if(socExam(d)==='paper')continue;if(d!==t&&(socBusyLv(d)==='full'||socExam(d)==='eve'))continue;R++}
+  const FD=noFlow||typeof wfDays!=='function'?new Map():wfDays(t);
+  const bl=socBusyLv(t),full=bl==='full'||ex==='eve';let R=0;for(let d=t;d<add(ws,7);d=add(d,1)){if(socExam(d)==='paper')continue;if(d!==t&&(socBusyLv(d)==='full'||socExam(d)==='eve'||FD.has(d)))continue;R++}
   const cap=ex==='eve'?s.capEve:bl==='full'?s.capBusy:bl==='light'?s.capLight:s.capFree,need=Q-n;
+  /* v39: a White Room flow run today: wait if the week has another free day, else a challenge capped by the run's minutes */
+  const fm=FD.get(t)||0;if(fm){if(need<R)return{ok:false,why:'flow',Q};const W9=WF();return{ok:true,why:'due',cap:Math.min(cap,Math.max(W9.minCap,W9.cap-fm)),Q}}
   if(need>=R)return{ok:true,why:'due',cap,Q};if(full)return{ok:false,why:'busy',Q};
   const last=all.filter(c=>c.d<t).map(c=>c.d).concat(xs.filter(d=>d<t)).sort().pop(),gap=Math.floor(7/Q);if(last&&pDays(last,t)<gap)return{ok:false,why:'spacing',Q};
   return{ok:true,why:'spaced',cap,Q}}
@@ -120,11 +123,11 @@ function socScore(t){const s=SCH(),c=SOC(),x=socCalc(t),o=socD(),SK=socSk(),all=
   const picks=all.filter(z=>z.sch&&z.d<t).sort((a,b)=>a.d<b.d?-1:1),last=picks.length?picks[picks.length-1]:all.filter(z=>z.d<t).sort((a,b)=>a.d<b.d?-1:1).pop(),recent=all.filter(z=>z.d<t).sort((a,b)=>a.d<b.d?-1:1).slice(-3).map(z=>z.sk);
   const NX=socNextOk(x),PB=socPlace(x,c),lastDone=x.ev.filter(e=>e.done).map(e=>e.d).sort().pop(),back=!lastDone||pDays(lastDone,t)>s.back&&x.ev.length>0,stretch=picks.length%s.stretch===s.stretch-1;
   const raw={};for(const k in SK){if(SK[k].auto)continue;let r=0;for(const a of o.areas){const M=socMixOn(a),tot=Object.values(M).reduce((p,w)=>p+(+w||0),0),w=+M[k]||0;if(!w||!tot)continue;const A=x.areas.find(z=>z.id===a.id),g=(100-(A?A.v:0))/100;r+=w/tot*g*(x.low&&x.low.id===a.id?2:1)}raw[k]=r}
-  const mx=Math.max(1e-9,...Object.values(raw)),out={};
+  const mx=Math.max(1e-9,...Object.values(raw)),out={},EB=typeof wfEvalBoost==='function'?wfEvalBoost(x):{};
   for(const k in raw){const X=x.st[k],H=X.hist.filter(e=>!e.comp),dn=H.filter(e=>e.done),h=Math.min(s.hMax,s.hMin*Math.pow(2,dn.length/4)),
     due=X.last?1-Math.pow(2,-pDays(X.last,t)/h):1,l3=H.slice(-3),lp=l3.length?Math.max(0,Math.min(1,l3.reduce((p,e)=>p+(e.R1-e.R0),0)/l3.length/6)):.5,
     fl=dn.filter(e=>e.o&&e.o.pre!=null&&e.o.act!=null),fear=fl.length?Math.max(0,Math.min(1,fl.reduce((p,e)=>p+(+e.o.pre-+e.o.act),0)/fl.length/40)):.5,
-    fresh=last&&last.sk===k?0:recent.includes(k)?.5:1,weak=raw[k]/mx,P=s.w.weak*weak+s.w.due*due+s.w.lp*lp+s.w.fear*fear+s.w.fresh*fresh,
+    fresh=last&&last.sk===k?0:recent.includes(k)?.5:1,weak=raw[k]/mx,P=s.w.weak*weak+s.w.due*due+s.w.lp*lp+s.w.fear*fear+s.w.fresh*fresh+(EB[k]||0),
     le=H[H.length-1],eased=back||(le&&(!le.done||le.s<.4)),E=eased?s.ease:stretch?.5:s.target,De=Math.max(0,X.R-c.scale*Math.log(E/(1-E))),L=socLevel(H,c,lastDone,t,stretch,PB);const D=L.D;/* v35: one difficulty system, the levels; the rating is the score only */
     out[k]={k,P,weak,due,lp,fear,fresh,E,D,R:X.R,idle:X.last?pDays(X.last,t):null,eased,stretch,lv:L,shut:NX[k]===false}}
   return{sc:out,last,low:x.lowSole}}
@@ -164,7 +167,7 @@ function socPickFor(t){const G=socGate(t);if(!G.ok)return{none:G.why};const M=so
   return{opt:R.opt.map(c=>({id:c.b.id,v:c.v.i,sk:c.sk})),p:0,seen:0,E:Math.round(q.E*100)/100,D:Math.round(q.D),why:socWhyTxt(q,socScore(t).low),need:R.need,mode:M,at:new Date().toISOString()}}
 /* the first open of the day saves the pick so it holds all day */
 var socEnsuring=false;
-function socEnsure(t){if(socEnsuring)return;t=t||todayKey();const o=socD(),ps=pst();if(!o||!Array.isArray(o.bank)||!o.bank.length||!Object.keys(ps).length)return;if(t<SCH().from)return;
+function socEnsure(t){if(socEnsuring)return;t=t||todayKey();try{if(typeof wfEnsure==='function')wfEnsure(t)}catch(e){}const o=socD(),ps=pst();if(!o||!Array.isArray(o.bank)||!o.bank.length||!Object.keys(ps).length)return;if(t<SCH().from)return;
   ps.socSch=ps.socSch||{};if(ps.socSch[t])return;socEnsuring=true;try{SOCC=null;const r=socPickFor(t);
     for(const d in ps.socSch)if(pDays(d,t)>70)delete ps.socSch[d];ps.socSch[t]=r;put('panels/state',ps);SOCC=null;MRC=null}finally{socEnsuring=false}}
 /* a guess at the next day that gets one, for the Next line (the real pick is made that morning) */
@@ -179,8 +182,8 @@ function socStrip(t){const s=SCH(),all=socChAll(),xs=[],r0=(pst().socSch||{})[t]
     if(ex==='paper'){st='pa';lab='Paper'}
     else if(dated&&(k===0||!dated.sch)){const o=socOut(dated,t,ix);st=o==='done'?'dn':o==='skip'?'sk':'set';lab=(socSk()[dated.sk]||{}).n||'Set'}
     else if(d<s.from||!(socD()||{}).bank){st='rest';lab=''}
-    else if(k===0&&r0&&r0.none){st=r0.none==='busy'?'bz':'rest';lab=r0.none==='busy'?'Moved':r0.none==='quota'?'Week done':'Rest'}
-    else{const G=socGate(d,true,xs);if(G.ok){xs.push(d);st='lk';lab=(bl==='full'||ex==='eve')?'Short':'Likely'}else{st=G.why==='busy'?'bz':'rest';lab=G.why==='busy'?(ex==='eve'?'Eve':'Busy'):G.why==='quota'?'Week done':'Rest'}}
+    else if(k===0&&r0&&r0.none){st=r0.none==='busy'||r0.none==='flow'?'bz':'rest';lab=r0.none==='busy'?'Moved':r0.none==='flow'?'Flow run':r0.none==='quota'?'Week done':'Rest'}
+    else{const G=socGate(d,true,xs);if(G.ok){xs.push(d);st='lk';lab=(bl==='full'||ex==='eve'||G.cap<30)?'Short':'Likely'}else{st=G.why==='busy'||G.why==='flow'?'bz':'rest';lab=G.why==='busy'?(ex==='eve'?'Eve':'Busy'):G.why==='flow'?'Flow run':G.why==='quota'?'Week done':'Rest'}}
     if(bl&&st!=='pa')lab=lab||(bl==='full'?'Busy':'Light');
     out.push({d,st,lab,bl})}
   return out}
@@ -204,7 +207,7 @@ function socWeekRow(t){if(!socD())return'';const ws=monday(t),all=socChAll(),ix=
     const dl=SODN[new Date(d+'T12:00:00').getDay()];cap=dl+' '+fmtDM(d)+' · '+cap;
     cells.push(`<button class="swd ${cls}${d===t?' tod':''}" data-soday="${esc(cap)}" aria-label="${esc(cap)}" aria-pressed="false"><span>${dl}</span>${cls==='pa'?SOPEN:'<i></i>'}</button>`)}
   return `<div class="sowr"><div class="swh"><span>This week</span>${N?`<b>${N.dn} of ${N.Q} done</b>`:''}</div><div class="swg">${cells.join('')}</div><p class="swcap" aria-live="polite">Filled done · slashed skipped · dashed likely · pen paper. Tap a day.</p></div>`}
-function socNoneTxt(r,t){if(!r||!r.none)return'';const Q=socQuota(t),W=socWeekN(t),wk=W?`; ${W.dn} of ${W.Q} done this week.`:'.';return{spacing:'Nothing today. Challenges are spaced out so each one lands'+wk,quota:`You’ve had this week’s ${Q}. A new week starts on Monday.`,busy:(socExam(add(t,1))==='paper'?'Paper tomorrow':'Full day')+', so today’s challenge moves to a lighter day this week.'}[r.none]||''}
+function socNoneTxt(r,t){if(!r||!r.none)return'';const Q=socQuota(t),W=socWeekN(t),wk=W?`; ${W.dn} of ${W.Q} done this week.`:'.';return{spacing:'Nothing today. Challenges are spaced out so each one lands'+wk,quota:`You’ve had this week’s ${Q}. A new week starts on Monday.`,busy:(socExam(add(t,1))==='paper'?'Paper tomorrow':'Full day')+', so today’s challenge moves to a lighter day this week.',flow:'A White Room flow run is set for today, so the challenge moves to a free day this week.'}[r.none]||''}
 function socPlaceChip(t){const M=socMode(t);return `<button class="soplc${M.own?' own':''}" data-soplace aria-label="Where you are today: ${esc(socModeN(M.mode))}. Tap to change">${SOPIN}<span>${esc(socModeN(M.mode))} · ${M.own?'you set':'from your plan'}</span></button>`}
 /* v32: one quote per skill, from the show's season 1 episode titles */
 var SOQ=[["What is evil? Whatever springs from weakness.","Nietzsche"],["It takes great talent and skill to conceal one’s talent and skill.","La Rochefoucauld"],["Man is an animal that makes bargains.","Adam Smith"],["We should not be upset that others hide the truth from us, when we so often hide it from ourselves.","La Rochefoucauld"],["Hell is other people.","Sartre"],["Nothing is as dangerous as an ignorant friend; a wise enemy is to be preferred.","La Fontaine"],["Man is condemned to be free.","Sartre"],["Every man has in himself the most dangerous traitor of all.","Kierkegaard"],["What people commonly call fate is mostly their own stupidity.","Schopenhauer"]];
