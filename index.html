@@ -2061,6 +2061,11 @@ body.dmode .wrap{max-width:none;padding:0}
 .dlate{color:#ffd166;font-size:12px;flex-basis:100%;text-align:center}
 .dpg{flex-wrap:wrap;justify-content:center}
 #d-pins,#d-ctx{width:100%;box-sizing:border-box;background:var(--p);border:1px solid var(--ln);color:var(--ink);border-radius:10px;padding:8px 10px;font:13px/1.45 system-ui,sans-serif;margin:4px 0 6px}
+#d-askbox{position:fixed;inset:0;z-index:60;background:#000a;display:grid;place-items:center;padding:20px}
+.dab{width:min(560px,100%);background:var(--p2);border:1px solid var(--ln);border-radius:16px;padding:18px 18px 14px;box-shadow:0 20px 60px #000c}
+.dab small{color:#ffd166;font:700 12px var(--fd);letter-spacing:.05em;text-transform:uppercase}.dab p{font-size:17px;line-height:1.45;margin:8px 0 10px}
+.dab textarea{width:100%;box-sizing:border-box;background:var(--p);border:1px solid var(--ln);color:var(--ink);border-radius:10px;padding:9px 10px;font:15px/1.45 system-ui,sans-serif}
+.dab .row{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
 
 .rung .tag .rx{display:block;font:600 9.5px/1 var(--fd);font-style:normal;letter-spacing:.02em;opacity:.8;margin-top:4px;color:var(--ink)}
 .rung.on .tag .rx{opacity:.5}
@@ -2288,7 +2293,7 @@ async function connect(){
 function syncBox(){
   const standalone=matchMedia('(display-mode: standalone)').matches;
   return `<div class="box"><h2>Sync</h2><p class="fb" style="margin-top:0">${esc(statusText()||'Not connected')}</p>
-  <p class="fb">App version v40.3 · 20 Dec</p>
+  <p class="fb">App version v40.4 · 20 Dec</p>
   <p class="fb">Data repo: ${esc(G.owner+'/'+G.repo)}${G.exp?' · token expires '+esc(fmtLong(G.exp)):''}</p>
   <div class="row"><button class="btn" id="sy-now" ${G.token?'':'disabled'}>Sync now</button><button class="btn ghost" id="sy-token">${G.token?'Change token':'Connect'}</button>${installEvt?'<button class="btn ghost" id="sy-install">Install app</button>':''}</div>
   ${standalone||installEvt?'':'<p class="fb">To install: Chrome menu ⋮ → Install app (or Add to Home screen).</p>'}</div>`+sndBox()+diaryBox()}
@@ -5048,8 +5053,10 @@ function dDrawStroke(ctx,s){const p=s.p;if(!p||p.length<3)return;ctx.strokeStyle
   ctx.lineWidth=dW(s,r0);ctx.beginPath();ctx.moveTo(mx,my);ctx.lineTo(x0,y0);ctx.stroke()}
 /* page backgrounds are drawn under the ink, never saved as strokes: ruled (default), blank, dotted, grid, guided (ruled with the four headings) */
 function dStyle(pi){const d=DI.day;return (d&&d.styles&&d.styles[pi])||'ruled'}
-function dTemplate(ctx,pi){const st=dStyle(pi==null?DI.page:pi);ctx.save();ctx.fillStyle='#fffdf7';ctx.fillRect(0,0,DW,DH);ctx.strokeStyle='#dbe4f0';ctx.fillStyle='#c9d4e3';ctx.lineWidth=1.2;
-  if(st==='ruled'||st==='guided')for(let y=110;y<DH-40;y+=46){ctx.beginPath();ctx.moveTo(48,y);ctx.lineTo(DW-48,y);ctx.stroke()}
+function dQLines(ctx,t){const w=DW-104,out=[];let line='';for(const word of String(t).split(/\s+/)){const tr=line?line+' '+word:word;if(ctx.measureText(tr).width>w&&line){out.push(line);line=word}else line=tr}if(line)out.push(line);return out.slice(0,4)}
+function dTemplate(ctx,pi){pi=pi==null?DI.page:pi;const st=dStyle(pi),q=DI.day&&(DI.day.qp||{})[pi];ctx.save();ctx.fillStyle='#fffdf7';ctx.fillRect(0,0,DW,DH);ctx.strokeStyle='#dbe4f0';ctx.fillStyle='#c9d4e3';ctx.lineWidth=1.2;
+  let y0=110;if(q){ctx.fillStyle='#1f4fd1';ctx.font='600 24px system-ui,sans-serif';const L=dQLines(ctx,'Claude asked: '+q.q);L.forEach((l,k)=>ctx.fillText(l,52,104+k*32));y0=104+L.length*32+24;ctx.fillStyle='#c9d4e3'}
+  if(st==='ruled'||st==='guided')for(let y=y0;y<DH-40;y+=46){ctx.beginPath();ctx.moveTo(48,y);ctx.lineTo(DW-48,y);ctx.stroke()}
   else if(st==='dotted')for(let y=110;y<DH-30;y+=40)for(let x=40;x<DW-30;x+=40){ctx.beginPath();ctx.arc(x,y,1.7,0,7);ctx.fill()}
   else if(st==='grid'){ctx.strokeStyle='#e3eaf3';ctx.lineWidth=1;for(let y=110;y<DH-30;y+=40){ctx.beginPath();ctx.moveTo(40,y);ctx.lineTo(DW-40,y);ctx.stroke()}for(let x=40;x<DW-30;x+=40){ctx.beginPath();ctx.moveTo(x,110);ctx.lineTo(x,DH-50);ctx.stroke()}}
   ctx.fillStyle='#9aa9bf';ctx.font='600 22px system-ui,sans-serif';ctx.fillText(DI.day?fmtLong(DI.day.date):'',52,64);ctx.restore()}
@@ -5107,12 +5114,12 @@ function dTools(){const T2=$('#d-tools');if(!T2||!DI.day)return;const d=DI.day;
   const dy=$('#d-day');if(dy){const t=dToday(),y=add(t,-1);dy.innerHTML=[[t,'Today'],[y,'Yesterday']].map(([k,l])=>`<button data-dday="${k}" class="${DI.date===k?'on':''}">${l}<small>${esc(fmtDM(k))}</small></button>`).join('')}
   const tx=$('#d-text');if(tx&&document.activeElement!==tx)tx.value=d.text||''}
 /* the side card: today's forecast and quests (written last night), Claude's questions, and what it read from last night's pages */
-async function dSide(){const el=$('#d-side');if(!el)return;const t=todayKey(),E=(S.eq||{})[t]||null,F=E&&E.forecast,Q=(E&&E.quests)||[],A=(E&&E.ask)||[],d=DI.day;
+async function dSide(){const el=$('#d-side');if(!el)return;const t=todayKey(),E=(S.eq||{})[t]||null,F=E&&E.forecast,Q=(E&&E.quests)||[],A=dAsks(),d=DI.day;
   let h='<button class="dt dsx" id="d-sidex" aria-label="Close">✕</button><h3>Today</h3>';
   if(F){h+=`<div class="dfc">${F.state?`<span class="dms m-${esc(F.state)}">${esc(({rising:'Rising',steady:'Steady',slipping:'Slipping',spiral:'Spiral'})[F.state]||F.state)}${F.m!=null?' · '+Math.round(F.m):''}</span>`:''}${F.holds?`<p><small>What today holds</small>${esc(F.holds)}</p>`:''}${F.move?`<p><small>The move that keeps you going</small>${esc(F.move)}</p>`:''}${F.risk?`<p><small>Watch out for</small>${esc(F.risk)}</p>`:''}</div>`}
   else h+='<p class="dmu">Claude writes today’s forecast at 2:45 AM from last night’s pages.</p>';
   if(Q.length)h+=`<h3>Emergency quests</h3><ul class="deq">${Q.map(q=>`<li><b>${esc(eqTime(q.drop))}</b><span>${esc(q.t)}</span></li>`).join('')}</ul><p class="dmu">They drop on your phone in Base+.</p>`;
-  if(A.length&&DI.date===dToday())h+=`<h3>Claude asks</h3>`+A.map((a,i)=>`<label class="dask"><span>${esc(a)}</span><textarea data-dans="${i}" rows="2" placeholder="Your answer">${esc((d&&d.ans||{})[i]||'')}</textarea></label>`).join('');
+  if(A.length)h+=`<h3>Claude asks about last night</h3>`+A.map((a,i)=>`<label class="dask"><span>${esc(a)}</span><textarea data-dans="${i}" rows="2" placeholder="Your answer">${esc((d&&d.ans||{})[i]||'')}</textarea></label>`).join('');
   h+=`<h3>What Claude read</h3><div id="d-read" class="dmu">Loading…</div>`;
   h+=`<h3>Never forget</h3><p class="dmu">One thing per line. Claude keeps these in its memory of you every night and never drops them.</p><textarea id="d-pins" rows="4" placeholder="e.g. my lab partner's name">${esc((DI.mem||{}).pins||'')}</textarea><button class="btn ghost" id="d-pinsave">Save</button>`;
   h+=`<h3>What Claude remembers</h3><p class="dmu">Its running notes on your life, rebuilt from your pages. Fix anything that’s wrong; it reads your version tomorrow night.</p><textarea id="d-ctx" rows="10" placeholder="Nothing yet. It starts after your first night.">${esc((DI.mem||{}).ctx||'')}</textarea><button class="btn ghost" id="d-ctxsave">Save fixes</button>`;
@@ -5124,14 +5131,25 @@ async function dSide(){const el=$('#d-side');if(!el)return;const t=todayKey(),E=
   else rd.outerHTML=`<div id="d-read"><textarea id="d-fix" rows="7">${esc(R.f||R.r)}</textarea><button class="btn ghost" id="d-fixsave">Save fixes</button><small class="dmu">From ${esc(fmtDM(rk))}. Fix any word Claude got wrong; tonight’s run reads your fixes first.</small></div>`}
 async function dExport(pi){const c=document.createElement('canvas');c.width=DW;c.height=DH;const x=c.getContext('2d');dTemplate(x,pi);dTemplateHeads(x,pi);for(const s of DI.day.pages[pi])dDrawStroke(x,s);
   const b=await new Promise(r=>c.toBlob(r,'image/webp',0.82));const buf=new Uint8Array(await b.arrayBuffer());let s='';for(let i=0;i<buf.length;i+=0x8000)s+=String.fromCharCode.apply(null,buf.subarray(i,i+0x8000));return btoa(s)}
+/* follow-up questions about the night before (eq/<diary date>.json `ask`, up to 3), asked right after Done for today */
+function dAsks(){const E=(S.eq||{})[DI.date];return ((E&&E.ask)||[]).slice(0,3)}
+function dEntryText(d,n,at){const keep=d.pages.map((p,i)=>p.length?i:-1).filter(i=>i>=0),qp={};keep.forEach((pi,j)=>{const q=(d.qp||{})[pi];if(q)qp[j+1]=q});
+  return JSON.stringify({date:d.date,pages:n,taps:d.taps||{},text:d.text||'',asked:dAsks(),ans:d.ans||{},askSkip:d.askSkip||{},qpages:qp,at},null,1)+'\n'}
+function dAskNext(){const d=DI.day,A=dAsks(),qd=new Set(Object.values(d.qp||{}).map(q=>q.i));for(let i=0;i<A.length;i++){if(String((d.ans||{})[i]||'').trim()||qd.has(i)||(d.askSkip||{})[i])continue;return i}return -1}
+function dAskShow(){let o=$('#d-askbox');const i=dAskNext(),A=dAsks();if(i<0){if(o)o.remove();return}
+  if(!o){o=document.createElement('div');o.id='d-askbox';document.body.appendChild(o)}
+  o.innerHTML=`<div class="dab"><small>Claude asks about last night · ${i+1} of ${A.length}</small><p>${esc(A[i])}</p><textarea id="d-askin" rows="3" placeholder="Type your answer"></textarea>
+    <div class="row"><button class="btn" data-dask="save|${i}">Save answer</button><button class="btn ghost" data-dask="pen|${i}">Answer with the pen</button><button class="btn ghost" data-dask="skip|${i}">Skip</button></div></div>`;
+  setTimeout(()=>{const t=$('#d-askin');if(t)t.focus()},60)}
+async function dSendEntry(){const d=DI.day;if(!G.token||!d.up)return;try{const at=new Date().toISOString();await diaCommit([{path:'diary/'+d.date+'/entry.json',text:dEntryText(d,d.upN||0,at)}],'Base+ diary: answers '+d.date);d.up=at;d.edit=at;await diaPut(d.date,d);DI.status='Sent'}catch(e){DI.status='Couldn’t send the answers. They’re saved here; tap Done for today again.'}dStatus()}
 async function dSend(){const d=DI.day;if(!d||DI.busy)return;if(!G.token){await ask({title:'Not connected',text:'Connect this tablet to your data repo first (it saved here meanwhile).',no:null});return}
   const pages=d.pages.filter(p=>p.length);if(!pages.length&&!(d.text||'').trim()){await ask({title:'Nothing to send yet',text:'Write something first.',no:null});return}
   DI.busy=true;dStatus();try{const files=[],base='diary/'+d.date+'/';let n=0;
     for(let i=0;i<d.pages.length;i++){if(!d.pages[i].length)continue;n++;files.push({path:base+'p'+n+'.webp',b64:await dExport(i)})}
     for(let j=n+1;j<=(d.upN||0);j++)files.push({path:base+'p'+j+'.webp',del:true});
     const keep=d.pages.map((p,i)=>p.length?i:-1).filter(i=>i>=0);files.push({path:base+'strokes.json',text:JSON.stringify({v:1,w:DW,h:DH,pages:keep.map(i=>d.pages[i]),styles:keep.map(i=>dStyle(i))})+'\n'});
-    const at=new Date().toISOString();files.push({path:base+'entry.json',text:JSON.stringify({date:d.date,pages:n,taps:d.taps||{},text:d.text||'',ans:d.ans||{},at},null,1)+'\n'});
-    await diaCommit(files,'Base+ diary: '+d.date);d.up=at;d.edit=at;d.upN=n;await diaPut(d.date,d);DI.status='Sent'}
+    const at=new Date().toISOString();files.push({path:base+'entry.json',text:dEntryText(d,n,at)});
+    await diaCommit(files,'Base+ diary: '+d.date);d.up=at;d.edit=at;d.upN=n;await diaPut(d.date,d);DI.status='Sent';setTimeout(dAskShow,300)}
   catch(e){DI.status=e.status===401||e.status===403?'Token rejected. Reconnect in Sync.':'Couldn’t send. It’s saved here; try again.'}
   finally{DI.busy=false;dStatus()}}
 function dRender(){const V=$('#v-diary');document.body.classList.add('dmode');for(const v of ['today','mind','shadow','progress','quests','sunday']){const s=$('#v-'+v);if(s)s.hidden=true}V.hidden=false;
@@ -5147,10 +5165,15 @@ document.addEventListener('click',async e=>{if(!document.body.classList.contains
   if(g('[data-dundo]')){dUndo(false);return}if(g('[data-dredo]')){dUndo(true);return}
   if((b=g('[data-dpg]'))){DI.page=Math.max(0,Math.min(DI.day.pages.length-1,DI.page+(+b.dataset.dpg)));dRedrawBg();dRedrawInk();dTools();return}
   if(g('[data-dadd]')){DI.day.pages.push([]);DI.day.styles=DI.day.styles||[];DI.day.styles[DI.day.pages.length-1]=dStyDef();DI.page=DI.day.pages.length-1;dRedrawBg();dRedrawInk();dTools();dSaveSoon();return}
-  if(g('[data-ddelpg]')){if(!dPage().length&&DI.day.pages.length>1){DI.day.pages.splice(DI.page,1);if(DI.day.styles)DI.day.styles.splice(DI.page,1);DI.page=Math.max(0,DI.page-1);DI.undo=[];DI.redo=[];dRedrawBg();dRedrawInk();dTools();dSaveSoon()}return}
+  if(g('[data-ddelpg]')){if(!dPage().length&&DI.day.pages.length>1){DI.day.pages.splice(DI.page,1);if(DI.day.styles)DI.day.styles.splice(DI.page,1);if(DI.day.qp){const nq={};for(const k in DI.day.qp){const n=+k;if(n<DI.page)nq[n]=DI.day.qp[k];else if(n>DI.page)nq[n-1]=DI.day.qp[k]}DI.day.qp=nq}DI.page=Math.max(0,DI.page-1);DI.undo=[];DI.redo=[];dRedrawBg();dRedrawInk();dTools();dSaveSoon()}return}
   if((b=g('[data-dtap]'))){const[k,n]=b.dataset.dtap.split('|');DI.day.taps=DI.day.taps||{};DI.day.taps[k]=DI.day.taps[k]===+n?undefined:+n;dTools();dSaveSoon();return}
   if((b=g('[data-dday]'))){if(b.dataset.dday!==DI.date){clearTimeout(DI.saveT);try{if(DI.day)await diaPut(DI.day.date,DI.day)}catch(x){}dOpen(b.dataset.dday)}return}
   if(g('#d-send')){dSend();return}
+  if((b=g('[data-dask]'))){const[act,i0]=b.dataset.dask.split('|'),i=+i0,d=DI.day,A=dAsks();
+    if(act==='save'){const v=(($('#d-askin')||{}).value||'').trim();if(!v){$('#d-askin').focus();return}d.ans=d.ans||{};d.ans[i]=v;dSaveSoon();dAskShow();if(dAskNext()<0)dSendEntry();return}
+    if(act==='skip'){d.askSkip=d.askSkip||{};d.askSkip[i]=1;dSaveSoon();dAskShow();if(dAskNext()<0)dSendEntry();return}
+    if(act==='pen'){d.pages.push([]);d.styles=d.styles||[];d.styles[d.pages.length-1]='ruled';d.qp=d.qp||{};d.qp[d.pages.length-1]={i,q:A[i]};DI.page=d.pages.length-1;const o=$('#d-askbox');if(o)o.remove();
+      dRedrawInk();dTools();dSaveSoon();DI.status='Write your answer, then tap Done for today';dStatus();return}}
   if((b=g('#d-fit'))){DI.fit=DI.fit==='page'?'width':'page';try{localStorage.setItem('baseplus-diary-fit',DI.fit)}catch(x){}b.textContent=DI.fit==='page'?'Fit width':'Whole page';dFit();return}
   if((b=g('#d-today'))||g('#d-sidex')){DI.side=!DI.side;const sd=$('#d-side');if(sd)sd.classList.toggle('open',DI.side);const tb=$('#d-today');if(tb)tb.setAttribute('aria-expanded',DI.side);if(DI.side)dSide();return}
   if(g('#d-menu')){const ok=await ask({title:'Diary',text:'This tablet shows only the Diary. Unpair it to use full Base+ here again (needs your PIN).',yes:'Unpair this tablet',no:'Close'});if(ok)diaUnpair();return}
