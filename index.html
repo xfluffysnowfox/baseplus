@@ -4817,7 +4817,7 @@ window.qnDebug=()=>{const t=todayKey(),P=planFor(t),i=info(t),L=logOf(t);return 
 window.qnLogNow=()=>{const L=logOf(todayKey());return{qn:L.qn,lv:L.lv,dose:L.dose,wr:L.wr}};
 
 /* v37 White Room tile on Main, beside Quests: the week's readings and practice, oldest open first, tickable */
-function wrWeekItems(){const P=S.mpsy,t=todayKey();if(!P||!(P.days||P.challenges||(Array.isArray(P.flow)&&P.flow.length)))return null;const ws=P.week||monday(t);if(t<add(ws,-2)||t>add(ws,6))return null;/* v39.3: a new week's file shows from 2 days before its Monday */
+function wrWeekItems(){const P=S.mpsy,t=todayKey();if(!P||!(P.days||P.challenges||(Array.isArray(P.flow)&&P.flow.length)))return null;const ws=P.week||monday(t);if(t>add(ws,6))return null;/* v39.4: a new week's file shows as soon as it arrives */
   const D2=P.days||{},out=[];
   for(const d of Object.keys(D2).sort())for(const x of (D2[d]||[]))if(x.id)out.push({x,d,ch:false});
   for(const x of (P.challenges||[]))if(x.id)out.push({x,d:x.due||add(ws,6),ch:true});
