@@ -9,9 +9,9 @@
    - a run placed on today is locked; a missed run stays where it was and shows as catch-up; a run with no fitting day says so (the Saturday run moves it).
    The Social scheduler waits on a flow-run day if the week still has another free day, else caps that day's challenge at 60 minus the run's minutes (min 10).
    Hidden Evaluation (per trait, never shown): W = 20 x level (-10 if its check is 14+ days overdue), S' = weighted Social rating of its linked skills
-   (whiteroom.json link {trait: {main[], sup[]}}, main 2, support 1) / 0.6, capped at 100; E = 2WS'/(W+S'); G = W - S'. Each linked skill of a trait with
+   (whiteroom.json link {trait: {main[], sup[]}}, main 2, support 1) / 0.6, capped at 100; E = (W+S')/2 x (1 - 0.5 x |W-S'|/100) (v39.1: never stuck at 0 while one side is still at 0; balance scores highest); G = W - S'. Each linked skill of a trait with
    G > 0 gets up to +0.10 x G/100 on its Social pick priority (support half). Numbers in settings wr.sched. Rules in the data README, "White Room flow runs". */
-const WFDEF={cap:60,minCap:10,soc:20,busyFull:180,busyLight:60,eveMax:20,tie:[5,4,6,0,3,2,1],ev:{scale:.6,boost:.1,main:2,sup:1,overdue:14}};
+const WFDEF={cap:60,minCap:10,soc:20,busyFull:180,busyLight:60,eveMax:20,tie:[5,4,6,0,3,2,1],ev:{scale:.6,boost:.1,main:2,sup:1,overdue:14,k:.5}};
 function WF(){const s=((cfg()||{}).wr||{}).sched||{};return Object.assign({},WFDEF,s,{ev:Object.assign({},WFDEF.ev,s.ev||{})})}
 function wfRuns(){const P=S.mpsy;if(!P||!Array.isArray(P.flow))return[];const ws=P.week||monday(todayKey());
   return P.flow.filter(r=>r&&r.id).map((r,i)=>Object.assign({kind:'theory',min:40,xp:2,ord:i},r,{from:r.from||ws,to:r.to||add(ws,6),min:Math.max(5,+r.min||40)}))}
@@ -56,7 +56,7 @@ function wfEnsure(t){t=t||todayKey();const runs=wfRuns();if(!runs.length)return;
 function wfEval(x){const L=wrLad(),lk=(S.mwr||{}).link||{},c=WF().ev,t=todayKey(),out={};if(!L)return out;x=x||socCalc();
   for(const tr of L.traits){const m=lk[tr.id];if(!m)continue;const lv=Math.max(0,Math.min(5,+tr.lv||0));let W=20*lv;if(tr.check&&pDays(tr.check,t)>=c.overdue)W=Math.max(0,W-10);
     let sw=0,sv=0;for(const[ks,w]of [[m.main||[],c.main],[m.sup||[],c.sup]])for(const k of ks)if(x.st&&x.st[k]){sw+=w;sv+=w*Math.min(100,+x.st[k].R||0)}
-    const Sr=sw?sv/sw:0,S1=Math.min(100,Sr/c.scale),E=W+S1>0?2*W*S1/(W+S1):0;out[tr.id]={W,S:Sr,S1,E,G:W-S1,main:m.main||[],sup:m.sup||[]}}
+    const Sr=sw?sv/sw:0,S1=Math.min(100,Sr/c.scale),E=(W+S1)/2*(1-c.k*Math.abs(W-S1)/100);out[tr.id]={W,S:Sr,S1,E,G:W-S1,main:m.main||[],sup:m.sup||[]}}
   return out}
 function wfEvalBoost(x){const E=wfEval(x),c=WF().ev,b={};for(const id in E){const e=E[id];if(!(e.G>0))continue;const g=Math.min(1,e.G/100);
     for(const k of e.main)b[k]=Math.max(b[k]||0,c.boost*g);for(const k of e.sup)b[k]=Math.max(b[k]||0,c.boost*g*c.sup/c.main)}return b}
