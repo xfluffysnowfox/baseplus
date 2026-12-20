@@ -270,7 +270,7 @@ function ladHTML(){const L=wrLad();if(!L)return'';const t=todayKey(),lv=L.levels
 function wrNote(c,d){if(!d||!c.id)return'';const nt=((logOf(d).wrn)||{})[c.id]||'';
   if(nt&&wrEdit!==c.id)return `<button class="wrnt" data-wrne="${esc(c.id)}"><small>Outcome and feedback</small>${esc(nt)}</button>`;
   return `<div class="wrn"><input data-wrn-in="${esc(c.id)}" maxlength="240" value="${esc(nt)}" placeholder="What happened? Who or what gave feedback?" aria-label="Outcome and feedback"><button data-wrn="${esc(c.id)}|${d}">Save</button></div>`}
-function wrHTML(){const C=pc(),M2=C.mind,t=todayKey(),op=M2.psy.opens,dl=pDays(t,op),P=S.mpsy&&(S.mpsy.book||S.mpsy.days||S.mpsy.books)?S.mpsy:null,ed=editable(t);
+function wrHTML(){const C=pc(),M2=C.mind,t=todayKey(),op=M2.psy.opens,dl=pDays(t,op),P=S.mpsy&&(S.mpsy.book||S.mpsy.days||S.mpsy.books||S.mpsy.flow)?S.mpsy:null,ed=editable(t);
   let h=`<section class="wrz" id="mwr" aria-label="White Room"><div class="wrh"><small>Curriculum 2 · Psychology and reading people</small><h3>WHITE ROOM</h3></div>`;
   if(dl>0){h+=`<div class="wrs">${pImg(M2.psy.img)}<div class="wrs-t"><span class="sl">SEALED</span><b>Opens ${esc(fmtDM(op))}</b><small>${pWhen(dl)}</small></div></div>
     <div class="wrg"><div><b>Weekly</b><span>research picks the best book and material for your traits</span></div><div><b>Daily</b><span>reading, only the parts that matter</span></div><div><b>2–3</b><span>real challenges, each with an if-then line</span></div></div>`}

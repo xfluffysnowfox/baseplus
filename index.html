@@ -3828,7 +3828,7 @@ function ladHTML(){const L=wrLad();if(!L)return'';const t=todayKey(),lv=L.levels
 function wrNote(c,d){if(!d||!c.id)return'';const nt=((logOf(d).wrn)||{})[c.id]||'';
   if(nt&&wrEdit!==c.id)return `<button class="wrnt" data-wrne="${esc(c.id)}"><small>Outcome and feedback</small>${esc(nt)}</button>`;
   return `<div class="wrn"><input data-wrn-in="${esc(c.id)}" maxlength="240" value="${esc(nt)}" placeholder="What happened? Who or what gave feedback?" aria-label="Outcome and feedback"><button data-wrn="${esc(c.id)}|${d}">Save</button></div>`}
-function wrHTML(){const C=pc(),M2=C.mind,t=todayKey(),op=M2.psy.opens,dl=pDays(t,op),P=S.mpsy&&(S.mpsy.book||S.mpsy.days||S.mpsy.books)?S.mpsy:null,ed=editable(t);
+function wrHTML(){const C=pc(),M2=C.mind,t=todayKey(),op=M2.psy.opens,dl=pDays(t,op),P=S.mpsy&&(S.mpsy.book||S.mpsy.days||S.mpsy.books||S.mpsy.flow)?S.mpsy:null,ed=editable(t);
   let h=`<section class="wrz" id="mwr" aria-label="White Room"><div class="wrh"><small>Curriculum 2 · Psychology and reading people</small><h3>WHITE ROOM</h3></div>`;
   if(dl>0){h+=`<div class="wrs">${pImg(M2.psy.img)}<div class="wrs-t"><span class="sl">SEALED</span><b>Opens ${esc(fmtDM(op))}</b><small>${pWhen(dl)}</small></div></div>
     <div class="wrg"><div><b>Weekly</b><span>research picks the best book and material for your traits</span></div><div><b>Daily</b><span>reading, only the parts that matter</span></div><div><b>2–3</b><span>real challenges, each with an if-then line</span></div></div>`}
@@ -4810,7 +4810,7 @@ window.qnDebug=()=>{const t=todayKey(),P=planFor(t),i=info(t),L=logOf(t);return 
 window.qnLogNow=()=>{const L=logOf(todayKey());return{qn:L.qn,lv:L.lv,dose:L.dose,wr:L.wr}};
 
 /* v37 White Room tile on Main, beside Quests: the week's readings and practice, oldest open first, tickable */
-function wrWeekItems(){const P=S.mpsy,t=todayKey();if(!P||!(P.days||P.challenges))return null;const ws=P.week||monday(t);if(t<ws||t>add(ws,6))return null;
+function wrWeekItems(){const P=S.mpsy,t=todayKey();if(!P||!(P.days||P.challenges||(Array.isArray(P.flow)&&P.flow.length)))return null;const ws=P.week||monday(t);if(t<ws||t>add(ws,6))return null;
   const D2=P.days||{},out=[];
   for(const d of Object.keys(D2).sort())for(const x of (D2[d]||[]))if(x.id)out.push({x,d,ch:false});
   for(const x of (P.challenges||[]))if(x.id)out.push({x,d:x.due||add(ws,6),ch:true});
