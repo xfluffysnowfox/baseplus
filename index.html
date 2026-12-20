@@ -2027,15 +2027,19 @@ body.dmode .wrap{max-width:none;padding:0}
 .dtap button{width:32px;height:32px;border-radius:8px;border:1px solid var(--ln);background:var(--p2);color:var(--mute);font:600 13px var(--fd)}
 .dtap button.on{color:#070b14;background:#ffd166;border-color:#ffd166}
 .dtap input{background:var(--p2);border:1px solid var(--ln);color:var(--ink);border-radius:8px;padding:5px 8px}
-.dmain{display:flex;gap:14px;align-items:flex-start}
+.dmain{display:block}
 .dpwrap{flex:1 1 auto;min-width:0;display:flex;flex-direction:column;align-items:center;gap:8px}
 .dpaper{position:relative;border-radius:6px;overflow:hidden;box-shadow:0 10px 40px #0008;background:#fffdf7;touch-action:none;user-select:none;-webkit-user-select:none}
 .dpaper canvas{position:absolute;left:0;top:0;touch-action:none}
+.dpaper.pen,.dpaper.pen canvas{touch-action:pan-y}
 .dpg{display:flex;align-items:center;gap:8px;color:var(--mute);font-size:13px}
 .dpg button{background:var(--p2);border:1px solid var(--ln);color:var(--ink);border-radius:9px;padding:6px 12px;font:600 13px var(--fd)}.dpg button:disabled{opacity:.35}
 .dtype{width:100%;max-width:720px}.dtype summary{color:var(--mute);font-size:13px;cursor:pointer}
 .dtype textarea,.dask textarea,#d-fix{width:100%;box-sizing:border-box;background:var(--p2);border:1px solid var(--ln);color:var(--ink);border-radius:10px;padding:8px 10px;font:14px/1.4 system-ui,sans-serif;margin-top:6px}
-.dside{flex:0 0 300px;max-height:calc(100vh - 140px);overflow:auto;background:var(--p2);border:1px solid var(--ln);border-radius:14px;padding:12px 14px}
+.dside{position:fixed;top:0;right:0;bottom:0;width:min(380px,88vw);overflow:auto;background:var(--p2);border-left:1px solid var(--ln);padding:16px 16px 24px;z-index:40;transform:translateX(105%);transition:transform .25s ease;box-shadow:-20px 0 40px #0009}
+.dside.open{transform:none}
+.dsx{float:right;min-width:34px;height:34px;font-size:15px}
+.dtx{font:600 13px var(--fd);padding:0 12px}
 .dside h3{font:700 12px/1 var(--fd);letter-spacing:.08em;text-transform:uppercase;color:var(--mute);margin:14px 0 8px}.dside h3:first-child{margin-top:0}
 .dfc p{margin:0 0 8px;font-size:14px;line-height:1.4}.dfc small,.eqb small{display:block;color:var(--mute);font-size:11px;letter-spacing:.04em;text-transform:uppercase;margin-bottom:2px}
 .dms{display:inline-block;font:700 11px/1 var(--fd);letter-spacing:.06em;text-transform:uppercase;padding:5px 8px;border-radius:7px;margin-bottom:8px;background:#ffffff14}
@@ -2044,7 +2048,6 @@ body.dmode .wrap{max-width:none;padding:0}
 .dmu{color:var(--mute);font-size:13px;line-height:1.4}
 .dask{display:block;margin-bottom:10px;font-size:14px}
 #d-fixsave{margin-top:6px}
-@media (orientation:portrait),(max-width:900px){.dmain{flex-direction:column}.dside{flex:none;width:100%;max-height:none;box-sizing:border-box}}
 /* v40 emergency quests on Main */
 .qnc.t-eq{--tc:var(--bad)}.qnch.t-eq{border-color:#ff5c6c99;color:var(--bad)}
 .qnc.t-eq{box-shadow:0 0 0 1px #ff5c6c66,0 0 24px #ff5c6c22}
@@ -2281,7 +2284,7 @@ async function connect(){
 function syncBox(){
   const standalone=matchMedia('(display-mode: standalone)').matches;
   return `<div class="box"><h2>Sync</h2><p class="fb" style="margin-top:0">${esc(statusText()||'Not connected')}</p>
-  <p class="fb">App version v40 · 20 Dec</p>
+  <p class="fb">App version v40.1 · 20 Dec</p>
   <p class="fb">Data repo: ${esc(G.owner+'/'+G.repo)}${G.exp?' · token expires '+esc(fmtLong(G.exp)):''}</p>
   <div class="row"><button class="btn" id="sy-now" ${G.token?'':'disabled'}>Sync now</button><button class="btn ghost" id="sy-token">${G.token?'Change token':'Connect'}</button>${installEvt?'<button class="btn ghost" id="sy-install">Install app</button>':''}</div>
   ${standalone||installEvt?'':'<p class="fb">To install: Chrome menu ⋮ → Install app (or Add to Home screen).</p>'}</div>`+sndBox()+diaryBox()}
@@ -5012,7 +5015,7 @@ document.addEventListener('click',e=>{if(e.target.closest('#dia-pair'))diaPair()
 
 /* ---------- the Diary page (tablet only) ---------- */
 const DW=1000,DH=1414,DCOL=['#141a26','#1f4fd1','#c8283a'],DWID=[2.2,3.4,5.2],DHEAD=['What happened','People I met','Wins and slips','Tomorrow I must'];
-const DI={built:false,date:null,day:null,page:0,tool:'pen',col:0,wid:1,pen:false,cur:null,undo:[],redo:[],sc:1,dpr:1,saveT:0,status:'',read:null,readFor:null,busy:false};
+const DI={built:false,date:null,day:null,page:0,tool:'pen',col:0,wid:1,pen:(()=>{try{return localStorage.getItem('baseplus-diary-pen')==='1'}catch(e){return false}})(),penT:0,fit:(()=>{try{return localStorage.getItem('baseplus-diary-fit')||'width'}catch(e){return 'width'}})(),side:false,cur:null,undo:[],redo:[],sc:1,dpr:1,saveT:0,status:'',read:null,readFor:null,busy:false};
 /* IndexedDB: one draft per date, on this tablet only */
 let diaDBp=null;
 function diaDB(){if(diaDBp)return diaDBp;diaDBp=new Promise((res,rej)=>{const r=indexedDB.open('baseplus-diary',1);r.onupgradeneeded=()=>r.result.createObjectStore('days');r.onsuccess=()=>res(r.result);r.onerror=()=>rej(r.error)});return diaDBp}
@@ -5042,32 +5045,36 @@ function dTemplate(ctx){ctx.save();ctx.fillStyle='#fffdf7';ctx.fillRect(0,0,DW,D
   ctx.fillStyle='#9aa9bf';ctx.font='600 22px system-ui,sans-serif';ctx.fillText(DI.day?fmtLong(DI.day.date):'',52,64);ctx.restore()}
 function dTemplateHeads(ctx,page){if(page!==0)return;ctx.save();ctx.fillStyle='#b4c0d3';ctx.font='600 19px system-ui,sans-serif';const ys=[150,472,794,1116];DHEAD.forEach((h,i)=>ctx.fillText(h,52,ys[i]-14));ctx.restore()}
 function dPage(){return DI.day.pages[DI.page]}
-function dRedrawInk(){const c=$('#d-ink');if(!c)return;const x=c.getContext('2d');x.setTransform(1,0,0,1,0,0);x.clearRect(0,0,c.width,c.height);x.setTransform(DI.sc*DI.dpr,0,0,DI.sc*DI.dpr,0,0);for(const s of dPage())dDrawStroke(x,s)}
-function dRedrawBg(){const c=$('#d-bg');if(!c)return;const x=c.getContext('2d');x.setTransform(DI.sc*DI.dpr,0,0,DI.sc*DI.dpr,0,0);dTemplate(x);dTemplateHeads(x,DI.page)}
-function dFit(){const box=$('#d-paper');if(!box)return;const r=box.parentElement.getBoundingClientRect(),avW=Math.max(200,r.width-8),avH=Math.max(260,innerHeight-r.top-64);
-  DI.sc=Math.min(avW/DW,avH/DH);DI.dpr=Math.min(3,devicePixelRatio||1);const w=Math.round(DW*DI.sc),h=Math.round(DH*DI.sc);
-  box.style.width=w+'px';box.style.height=h+'px';for(const id of ['d-bg','d-ink','d-live']){const c=$('#'+id);c.style.width=w+'px';c.style.height=h+'px';c.width=Math.round(w*DI.dpr);c.height=Math.round(h*DI.dpr)}
+function dInkCtx(){const c=$('#d-ink');if(!c)return null;if(DI.ictx&&DI.ictx.canvas===c)return DI.ictx;let x=null;try{x=c.getContext('2d',{desynchronized:true,alpha:false})}catch(e){}DI.ictx=x||c.getContext('2d',{alpha:false})||c.getContext('2d');return DI.ictx}
+function dRedrawInk(){const x=dInkCtx();if(!x||!DI.day)return;x.setTransform(DI.sc*DI.dpr,0,0,DI.sc*DI.dpr,0,0);dTemplate(x);dTemplateHeads(x,DI.page);for(const s of dPage())dDrawStroke(x,s)}
+function dRedrawBg(){}
+function dFit(){const box=$('#d-paper');if(!box)return;const r=box.parentElement.getBoundingClientRect(),avW=Math.max(200,r.width-4),avH=Math.max(260,innerHeight-Math.max(0,r.top)-70);
+  DI.sc=DI.fit==='page'?Math.min(avW/DW,avH/DH):avW/DW;let dpr=Math.min(3,devicePixelRatio||1);const px=DW*DI.sc*DH*DI.sc;if(px*dpr*dpr>9e6)dpr=Math.max(1,Math.sqrt(9e6/px));DI.dpr=dpr;
+  box.classList.toggle('pen',!!DI.pen);const w=Math.round(DW*DI.sc),h=Math.round(DH*DI.sc);
+  box.style.width=w+'px';box.style.height=h+'px';for(const id of ['d-ink','d-live']){const c=$('#'+id);c.style.width=w+'px';c.style.height=h+'px';c.width=Math.round(w*DI.dpr);c.height=Math.round(h*DI.dpr)}
   dRedrawBg();dRedrawInk()}
 function dPt(e,c){const r=c.getBoundingClientRect();return[(e.clientX-r.left)/DI.sc,(e.clientY-r.top)/DI.sc,e.pointerType==='pen'?(e.pressure||0.5):0.5]}
 function dSaveSoon(){clearTimeout(DI.saveT);DI.status='Saving on this tablet…';dStatus();DI.saveT=setTimeout(async()=>{try{DI.day.edit=new Date().toISOString();await diaPut(DI.day.date,DI.day);DI.status=DI.day.up&&DI.day.up>=DI.day.edit?'Sent':'Saved on this tablet';}catch(e){DI.status='Could not save on this tablet'}dStatus()},900)}
 function dStatus(){const el=$('#d-st');if(!el||!DI.day)return;const d=DI.day,sent=d.up&&(!d.edit||d.up>=d.edit);el.textContent=DI.busy?'Sending…':sent?'Sent · Claude reads it at 2:45 AM':(DI.status||'Saved on this tablet');el.className=sent?'ok':''}
 function dErase(pt){const pg=dPage(),r=14,hit=[];for(let i=pg.length-1;i>=0;i--){const p=pg[i].p;for(let j=0;j<p.length;j+=3){const dx=p[j]/10-pt[0],dy=p[j+1]/10-pt[1];if(dx*dx+dy*dy<r*r){hit.push([i,pg[i]]);break}}}
   if(!hit.length)return;for(const[i]of hit)pg.splice(i,1);DI.undo.push({a:'del',pg:DI.page,items:hit.reverse()});DI.redo=[];dRedrawInk();dSaveSoon()}
-function dBind(){const c=$('#d-live'),ink=$('#d-ink'),live=c.getContext('2d');let ictx=null;try{ictx=ink.getContext('2d',{desynchronized:true})}catch(e){}ictx=ictx||ink.getContext('2d');
+function dBind(){const c=$('#d-live'),live=c.getContext('2d');
   const clearLive=()=>{live.setTransform(1,0,0,1,0,0);live.clearRect(0,0,c.width,c.height)};
-  c.addEventListener('pointerdown',e=>{if(e.pointerType==='pen')DI.pen=true;if(e.pointerType==='touch'&&DI.pen)return;if(e.button>0&&e.button!==5)return;
+  c.addEventListener('pointerdown',e=>{if(e.pointerType==='pen'){DI.penT=Date.now();if(!DI.pen){DI.pen=true;try{localStorage.setItem('baseplus-diary-pen','1')}catch(x){}const bx=$('#d-paper');if(bx)bx.classList.add('pen')}}if(e.pointerType==='touch'&&DI.pen)return;if(e.button>0&&e.button!==5)return;
     e.preventDefault();c.setPointerCapture(e.pointerId);const pt=dPt(e,c),er=DI.tool==='erase'||(e.buttons&32)||e.button===5;
     DI.cur={id:e.pointerId,er,s:er?null:{c:DI.col,w:DI.wid,p:dEnc(...pt)}};if(er)dErase(pt)});
-  c.addEventListener('pointermove',e=>{const C=DI.cur;if(!C||C.id!==e.pointerId)return;e.preventDefault();const evs=e.getCoalescedEvents?e.getCoalescedEvents():[e],L=evs.length?evs:[e];
+  c.addEventListener('pointermove',e=>{if(e.pointerType==='pen')DI.penT=Date.now();const C=DI.cur;if(!C||C.id!==e.pointerId)return;e.preventDefault();const evs=e.getCoalescedEvents?e.getCoalescedEvents():[e],L=evs.length?evs:[e];
     if(C.er){for(const v of L)dErase(dPt(v,c));return}
-    const s=C.s;ictx.setTransform(DI.sc*DI.dpr,0,0,DI.sc*DI.dpr,0,0);
+    const s=C.s,ictx=dInkCtx();ictx.setTransform(DI.sc*DI.dpr,0,0,DI.sc*DI.dpr,0,0);
     for(const v of L){const pt=dPt(v,c),n=s.p.length,lx=s.p[n-3]/10,ly=s.p[n-2]/10;if(Math.abs(pt[0]-lx)+Math.abs(pt[1]-ly)<0.6)continue;
       ictx.strokeStyle=DCOL[s.c];ictx.lineCap='round';ictx.lineWidth=dW(s,pt[2]);ictx.beginPath();ictx.moveTo(lx,ly);ictx.lineTo(pt[0],pt[1]);ictx.stroke();s.p.push(...dEnc(...pt))}
     clearLive();const pr=e.getPredictedEvents?e.getPredictedEvents():[];if(pr.length){const n=s.p.length;live.setTransform(DI.sc*DI.dpr,0,0,DI.sc*DI.dpr,0,0);live.strokeStyle=DCOL[s.c];live.globalAlpha=.55;live.lineCap='round';live.lineWidth=dW(s,s.p[n-1]/100);
       live.beginPath();live.moveTo(s.p[n-3]/10,s.p[n-2]/10);for(const v of pr){const pt=dPt(v,c);live.lineTo(pt[0],pt[1])}live.stroke();live.globalAlpha=1}});
   const up=e=>{const C=DI.cur;if(!C||C.id!==e.pointerId)return;DI.cur=null;clearLive();if(C.s){dPage().push(C.s);DI.undo.push({a:'add',pg:DI.page,s:C.s});DI.redo=[];dRedrawInk();dSaveSoon()}};
   c.addEventListener('pointerup',up);c.addEventListener('pointercancel',up);
-  c.addEventListener('touchstart',e=>{if(DI.pen)e.preventDefault()},{passive:false});
+  const penBusy=()=>!!DI.cur||Date.now()-DI.penT<700;
+  c.addEventListener('touchstart',e=>{if(DI.pen&&penBusy())e.preventDefault()},{passive:false});
+  c.addEventListener('touchmove',e=>{if(DI.cur||(DI.pen&&penBusy()))e.preventDefault()},{passive:false});
   addEventListener('resize',()=>{if(diaMode())dFit()})}
 function dUndo(redo){const A=redo?DI.redo:DI.undo,B=redo?DI.undo:DI.redo,op=A.pop();if(!op)return;const pg=DI.day.pages[op.pg];
   if(op.a==='add'){if(redo)pg.push(op.s);else{const i=pg.lastIndexOf(op.s);if(i>=0)pg.splice(i,1)}}
@@ -5088,7 +5095,7 @@ function dTools(){const T2=$('#d-tools');if(!T2||!DI.day)return;const d=DI.day;
   const tx=$('#d-text');if(tx&&document.activeElement!==tx)tx.value=d.text||''}
 /* the side card: today's forecast and quests (written last night), Claude's questions, and what it read from last night's pages */
 async function dSide(){const el=$('#d-side');if(!el)return;const t=todayKey(),E=(S.eq||{})[t]||null,F=E&&E.forecast,Q=(E&&E.quests)||[],A=(E&&E.ask)||[],d=DI.day;
-  let h='<h3>Today</h3>';
+  let h='<button class="dt dsx" id="d-sidex" aria-label="Close">✕</button><h3>Today</h3>';
   if(F){h+=`<div class="dfc">${F.state?`<span class="dms m-${esc(F.state)}">${esc(({rising:'Rising',steady:'Steady',slipping:'Slipping',spiral:'Spiral'})[F.state]||F.state)}${F.m!=null?' · '+Math.round(F.m):''}</span>`:''}${F.holds?`<p><small>What today holds</small>${esc(F.holds)}</p>`:''}${F.move?`<p><small>The move that keeps you going</small>${esc(F.move)}</p>`:''}${F.risk?`<p><small>Watch out for</small>${esc(F.risk)}</p>`:''}</div>`}
   else h+='<p class="dmu">Claude writes today’s forecast at 2:45 AM from last night’s pages.</p>';
   if(Q.length)h+=`<h3>Emergency quests</h3><ul class="deq">${Q.map(q=>`<li><b>${esc(eqTime(q.drop))}</b><span>${esc(q.t)}</span></li>`).join('')}</ul><p class="dmu">They drop on your phone in Base+.</p>`;
@@ -5112,8 +5119,8 @@ async function dSend(){const d=DI.day;if(!d||DI.busy)return;if(!G.token){await a
   catch(e){DI.status=e.status===401||e.status===403?'Token rejected. Reconnect in Sync.':'Couldn’t send. It’s saved here; try again.'}
   finally{DI.busy=false;dStatus()}}
 function dRender(){const V=$('#v-diary');document.body.classList.add('dmode');for(const v of ['today','mind','shadow','progress','quests','sunday']){const s=$('#v-'+v);if(s)s.hidden=true}V.hidden=false;
-  if(!DI.built){DI.built=true;V.innerHTML=`<div class="dia"><header class="dhd"><b class="dlogo">Diary</b><div class="dday" id="d-day"></div><div class="dtools" id="d-tools"></div><div class="dright"><span id="d-st"></span><button class="btn" id="d-send">Done for today</button><button class="dt" id="d-menu" aria-label="Diary menu">⋯</button></div></header>
-    <div class="dtaps" id="d-taps"></div><div class="dmain"><div class="dpwrap"><div class="dpaper" id="d-paper"><canvas id="d-bg"></canvas><canvas id="d-ink"></canvas><canvas id="d-live"></canvas></div><div class="dpg" id="d-pg"></div>
+  if(!DI.built){DI.built=true;V.innerHTML=`<div class="dia"><header class="dhd"><b class="dlogo">Diary</b><div class="dday" id="d-day"></div><div class="dtools" id="d-tools"></div><div class="dright"><span id="d-st"></span><button class="dt dtx" id="d-fit" aria-label="Page size">${DI.fit==='page'?'Fit width':'Whole page'}</button><button class="dt dtx" id="d-today" aria-expanded="false">Today</button><button class="btn" id="d-send">Done for today</button><button class="dt" id="d-menu" aria-label="Diary menu">⋯</button></div></header>
+    <div class="dtaps" id="d-taps"></div><div class="dmain"><div class="dpwrap"><div class="dpaper" id="d-paper"><canvas id="d-ink"></canvas><canvas id="d-live"></canvas></div><div class="dpg" id="d-pg"></div>
     <details class="dtype"><summary>Type instead</summary><textarea id="d-text" rows="5" placeholder="Typed notes go with tonight’s pages"></textarea></details></div><aside class="dside" id="d-side"></aside></div></div>`;
     dBind();dOpen(todayKey())}
   else{if(DI.day&&DI.date!==todayKey()&&DI.date!==add(todayKey(),-1))dOpen(todayKey());else{dTools();dStatus();if(document.activeElement&&!document.activeElement.closest('#d-side'))dSide()}}}
@@ -5128,6 +5135,8 @@ document.addEventListener('click',async e=>{if(!document.body.classList.contains
   if((b=g('[data-dtap]'))){const[k,n]=b.dataset.dtap.split('|');DI.day.taps=DI.day.taps||{};DI.day.taps[k]=DI.day.taps[k]===+n?undefined:+n;dTools();dSaveSoon();return}
   if((b=g('[data-dday]'))){if(b.dataset.dday!==DI.date){clearTimeout(DI.saveT);try{if(DI.day)await diaPut(DI.day.date,DI.day)}catch(x){}dOpen(b.dataset.dday)}return}
   if(g('#d-send')){dSend();return}
+  if((b=g('#d-fit'))){DI.fit=DI.fit==='page'?'width':'page';try{localStorage.setItem('baseplus-diary-fit',DI.fit)}catch(x){}b.textContent=DI.fit==='page'?'Fit width':'Whole page';dFit();return}
+  if((b=g('#d-today'))||g('#d-sidex')){DI.side=!DI.side;const sd=$('#d-side');if(sd)sd.classList.toggle('open',DI.side);const tb=$('#d-today');if(tb)tb.setAttribute('aria-expanded',DI.side);if(DI.side)dSide();return}
   if(g('#d-menu')){const ok=await ask({title:'Diary',text:'This tablet shows only the Diary. Unpair it to use full Base+ here again (needs your PIN).',yes:'Unpair this tablet',no:'Close'});if(ok)diaUnpair();return}
   if(g('#d-fixsave')){const v=($('#d-fix')||{}).value||'',k=DI.readFor;if(!k)return;b=g('#d-fixsave');b.disabled=true;b.textContent='Saving…';
     try{await diaCommit([{path:'diary/'+k+'/fix.md',text:v.trim()+'\n'}],'Base+ diary fixes: '+k);DI.read=Object.assign({},DI.read,{f:v});b.textContent='Saved'}catch(x){b.textContent='Couldn’t save. Try again';b.disabled=false}return}});

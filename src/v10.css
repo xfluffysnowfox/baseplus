@@ -21,15 +21,19 @@ body.dmode .wrap{max-width:none;padding:0}
 .dtap button{width:32px;height:32px;border-radius:8px;border:1px solid var(--ln);background:var(--p2);color:var(--mute);font:600 13px var(--fd)}
 .dtap button.on{color:#070b14;background:#ffd166;border-color:#ffd166}
 .dtap input{background:var(--p2);border:1px solid var(--ln);color:var(--ink);border-radius:8px;padding:5px 8px}
-.dmain{display:flex;gap:14px;align-items:flex-start}
+.dmain{display:block}
 .dpwrap{flex:1 1 auto;min-width:0;display:flex;flex-direction:column;align-items:center;gap:8px}
 .dpaper{position:relative;border-radius:6px;overflow:hidden;box-shadow:0 10px 40px #0008;background:#fffdf7;touch-action:none;user-select:none;-webkit-user-select:none}
 .dpaper canvas{position:absolute;left:0;top:0;touch-action:none}
+.dpaper.pen,.dpaper.pen canvas{touch-action:pan-y}
 .dpg{display:flex;align-items:center;gap:8px;color:var(--mute);font-size:13px}
 .dpg button{background:var(--p2);border:1px solid var(--ln);color:var(--ink);border-radius:9px;padding:6px 12px;font:600 13px var(--fd)}.dpg button:disabled{opacity:.35}
 .dtype{width:100%;max-width:720px}.dtype summary{color:var(--mute);font-size:13px;cursor:pointer}
 .dtype textarea,.dask textarea,#d-fix{width:100%;box-sizing:border-box;background:var(--p2);border:1px solid var(--ln);color:var(--ink);border-radius:10px;padding:8px 10px;font:14px/1.4 system-ui,sans-serif;margin-top:6px}
-.dside{flex:0 0 300px;max-height:calc(100vh - 140px);overflow:auto;background:var(--p2);border:1px solid var(--ln);border-radius:14px;padding:12px 14px}
+.dside{position:fixed;top:0;right:0;bottom:0;width:min(380px,88vw);overflow:auto;background:var(--p2);border-left:1px solid var(--ln);padding:16px 16px 24px;z-index:40;transform:translateX(105%);transition:transform .25s ease;box-shadow:-20px 0 40px #0009}
+.dside.open{transform:none}
+.dsx{float:right;min-width:34px;height:34px;font-size:15px}
+.dtx{font:600 13px var(--fd);padding:0 12px}
 .dside h3{font:700 12px/1 var(--fd);letter-spacing:.08em;text-transform:uppercase;color:var(--mute);margin:14px 0 8px}.dside h3:first-child{margin-top:0}
 .dfc p{margin:0 0 8px;font-size:14px;line-height:1.4}.dfc small,.eqb small{display:block;color:var(--mute);font-size:11px;letter-spacing:.04em;text-transform:uppercase;margin-bottom:2px}
 .dms{display:inline-block;font:700 11px/1 var(--fd);letter-spacing:.06em;text-transform:uppercase;padding:5px 8px;border-radius:7px;margin-bottom:8px;background:#ffffff14}
@@ -38,7 +42,6 @@ body.dmode .wrap{max-width:none;padding:0}
 .dmu{color:var(--mute);font-size:13px;line-height:1.4}
 .dask{display:block;margin-bottom:10px;font-size:14px}
 #d-fixsave{margin-top:6px}
-@media (orientation:portrait),(max-width:900px){.dmain{flex-direction:column}.dside{flex:none;width:100%;max-height:none;box-sizing:border-box}}
 /* v40 emergency quests on Main */
 .qnc.t-eq{--tc:var(--bad)}.qnch.t-eq{border-color:#ff5c6c99;color:var(--bad)}
 .qnc.t-eq{box-shadow:0 0 0 1px #ff5c6c66,0 0 24px #ff5c6c22}
