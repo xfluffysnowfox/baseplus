@@ -1775,6 +1775,112 @@ p.mrn{text-transform:none;letter-spacing:0;font:400 13px/1.45 inherit;color:var(
 .srg.on{outline:1px solid #f2f2f2;outline-offset:2px}
 .sld.lk .srg b{font-weight:400}
 .soa .sotl2{background:none;border:0;padding:0 0 0 2px;color:#f2f2f2;font:inherit;letter-spacing:inherit;text-transform:inherit;text-decoration:underline;cursor:pointer}
+/* ===== v34: the Dossier as a tree (black and white; shapes and line weight carry the state) ===== */
+#stree{scroll-margin-top:130px}
+.sxw{margin:12px 0 4px}
+.sxsv{display:block;width:100%;height:auto;overflow:visible}
+.sxsv [role=button]{cursor:pointer;outline:none}
+.sxsv .sxh{fill:transparent}
+.sxrt path{fill:none;stroke:#5a5a5a;stroke-width:1.5;stroke-linecap:round}
+.sxtk{fill:none;stroke:#f2f2f2;stroke-width:7;stroke-linecap:round}
+.sxbp{fill:none;stroke:#6e6e6e;stroke-linecap:round}.sxbp.lit{stroke:#f2f2f2}
+.sxk{stroke:#4a4a4a;stroke-width:1;stroke-dasharray:1 4;stroke-linecap:round}.sxk.on{stroke:#bdbdbd;stroke-dasharray:none}
+.sxx{fill:none;stroke:#4a4a4a;stroke-width:1;stroke-dasharray:3 4}.sxx.on{stroke:#cfcfcf}
+.sxn{fill:#000;stroke:#9a9a9a;stroke-width:1.5}.sxa.lit .sxn{stroke:#f2f2f2;stroke-width:2}
+.sxg{font:700 10.5px/1 var(--fd);fill:#f2f2f2;text-anchor:middle}.sxg.big{font-size:13px;fill:#000}
+.sxl0{font:700 8.5px/1 var(--fd);letter-spacing:.08em;fill:#cfcfcf;text-anchor:middle}
+.sxlw{fill:#f2f2f2}
+.sxw2{stroke:#6b6b6b;stroke-width:1}.sxw2.on,.sxw2.sol{stroke:#f2f2f2}.sxw2.lk{stroke-dasharray:2 2;stroke:#4a4a4a}
+.sxbd{fill:#000;stroke:#9a9a9a;stroke-width:1.2}.sxbd.on{fill:#f2f2f2;stroke:#f2f2f2}.sxbd.sol{fill:#f2f2f2;stroke:#f2f2f2;stroke-width:3}.sxbd.lk{stroke:#4a4a4a;stroke-dasharray:2 1.6}.sxbd.tod{fill:#f2f2f2;stroke:#f2f2f2}
+.sxpu{fill:none;stroke:#f2f2f2;stroke-width:1.2;transform-box:fill-box;transform-origin:center}
+.sxro circle{fill:#f2f2f2}
+.sxc .sxcd{fill:#000;stroke:#9a9a9a;stroke-width:1.5}.sxc.on .sxcd{stroke:#f2f2f2;stroke-width:2}.sxc.won .sxcd{fill:#f2f2f2;stroke:#f2f2f2}
+.sxct{font:700 7.5px/1 var(--fd);letter-spacing:.22em;fill:#8a8a8a;text-anchor:middle}
+.sxa:focus-visible .sxn,.sxc:focus-visible .sxcd{stroke:#fff;stroke-width:3}
+.sxa:hover .sxn{stroke:#fff}
+.sxcap{margin-top:-4px;text-align:center;font:700 10px/1 var(--fd);letter-spacing:.22em;color:#9a9a9a}
+.sxcl{display:grid;gap:4px;width:100%;margin:12px 0 0;padding:10px 12px;border:1px dashed rgba(255,255,255,.3);background:none;color:#f2f2f2;text-align:left;font:inherit;cursor:pointer}
+.sxcl small{font:700 9px/1.3 var(--fd);letter-spacing:.22em;text-transform:uppercase;color:#8a8a8a}.sxcl b{font:700 14px/1.25 var(--fd);letter-spacing:.04em}.sxcl span{font-size:11.5px;line-height:1.4;color:#a8a8a8}
+.sxlg{display:flex;flex-wrap:wrap;gap:6px 12px;margin:10px 0 0;font-size:10.5px;color:#8a8a8a}.sxlg span{display:inline-flex;align-items:center;gap:5px}
+.sxlg i{display:inline-block;width:9px;height:9px;border-radius:50%;box-sizing:border-box;border:1.2px solid #9a9a9a}
+.sxlg i.b.on,.sxlg i.b.tod{background:#f2f2f2;border-color:#f2f2f2}.sxlg i.b.sol{background:#f2f2f2;border:3px solid #f2f2f2;outline:1px solid #f2f2f2}.sxlg i.b.lk{border-style:dashed;border-color:#5a5a5a}.sxlg i.b.tod{box-shadow:0 0 0 2px #000,0 0 0 3px #f2f2f2}
+.sxlg i.x{width:16px;height:0;border-radius:0;border:0;border-top:1px dashed #cfcfcf}
+.sxlg i.e.done{background:#f2f2f2;border-color:#f2f2f2}.sxlg i.e.skip{background:linear-gradient(135deg,transparent 44%,#9a9a9a 44% 56%,transparent 56%)}.sxlg i.e.today{background:#f2f2f2;border-color:#f2f2f2;box-shadow:0 0 0 2px #000,0 0 0 3px #f2f2f2}.sxlg i.e.ahead{border-style:dashed}
+.sxhi{margin:6px 0 0;font-size:11.5px;color:#cfcfcf}
+/* branch view */
+.sxb{margin:12px 0 4px}
+.sxbh{display:grid;grid-template-columns:auto minmax(0,1fr) auto auto;align-items:center;gap:10px;padding-bottom:10px;border-bottom:1px solid rgba(255,255,255,.18)}
+.sxbk{min-height:36px;padding:0 10px;border:1px solid rgba(255,255,255,.35);background:none;color:#f2f2f2;font:700 11px/1 var(--fd);letter-spacing:.08em;cursor:pointer}
+.sxbt{display:grid;gap:2px;min-width:0}.sxbt small{font:700 9px/1.2 var(--fd);letter-spacing:.22em;text-transform:uppercase;color:#8a8a8a}.sxbt b{white-space:nowrap;font:700 15px/1.15 var(--fd);letter-spacing:.12em;text-transform:uppercase;color:#f2f2f2;overflow:hidden;text-overflow:ellipsis}
+.sxbg{font:700 20px/1 var(--fd);color:#f2f2f2}.sxbh>em{font-style:normal;font-size:12px;color:#8a8a8a;min-width:22px;text-align:right}
+.sxbd2{margin:8px 0 0;font-size:12px;line-height:1.45;color:#a8a8a8}
+.sxbr{position:relative;padding:14px 0 6px}
+.sxbr::before{content:'';position:absolute;left:calc(50% - 1.5px);top:0;bottom:18px;width:3px;background:#f2f2f2;transform-origin:top}
+.sxtip{position:relative;width:9px;height:9px;margin:4px auto 0;border-radius:50%;border:1.5px solid #f2f2f2;background:#000}
+.sxs{position:relative;margin:0 0 18px}
+.sxsn{position:relative;z-index:1;display:flex;align-items:center;gap:8px;margin:0 auto 10px;padding:7px 12px;max-width:86%;border:1px solid #f2f2f2;background:#000;color:#f2f2f2;font:inherit;cursor:pointer}
+.sxsn i{flex:none;width:10px;height:10px;border-radius:50%;border:1.5px solid #f2f2f2}.sxsn i.on{background:#f2f2f2}
+.sxsn b{font:700 11px/1.2 var(--fd);letter-spacing:.18em;text-transform:uppercase;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.sxsn span{flex:none;font-size:11px;color:#8a8a8a}
+.sxs.lk .sxsn{border-style:dashed;border-color:#6b6b6b;color:#8a8a8a}.sxs.lk .sxsn i{border-style:dashed;border-color:#6b6b6b}
+.sxlkt{position:relative;z-index:1;max-width:70%;margin:0 auto;padding:6px 10px;background:#000;text-align:center;font-size:11.5px;line-height:1.4;color:#7a7a7a}
+.sxls{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);column-gap:32px;row-gap:14px;align-items:start}
+.sxl{position:relative;min-width:0;box-sizing:border-box;display:grid;gap:6px;padding:8px;border:1px solid rgba(255,255,255,.16);background:#050506}
+.sxl.L{grid-column:1}.sxl.R{grid-column:2;margin-top:38px}
+.sxl::before{content:'';position:absolute;top:2px;width:16px;height:14px;border-bottom:1px solid #f2f2f2}
+.sxl.L::before{right:-17px;border-right:1px solid #f2f2f2;border-bottom-right-radius:12px}
+.sxl.R::before{left:-17px;border-left:1px solid #f2f2f2;border-bottom-left-radius:12px}
+.sxln{display:grid;grid-template-columns:16px minmax(0,1fr);gap:8px;align-items:start;padding:0;background:none;border:0;color:inherit;text-align:left;font:inherit;cursor:pointer}
+.sxln>i{width:14px;height:14px;margin-top:1px;box-sizing:border-box;border-radius:50%;border:1.5px solid #f2f2f2;background:#000;position:relative}
+.sxln span{display:grid;gap:3px;min-width:0}.sxln b{font-size:12.5px;font-weight:600;line-height:1.25;color:#f2f2f2;overflow-wrap:anywhere}.sxln small{font-size:10.5px;line-height:1.3;color:#9a9a9a}
+.sxl.r-mas .sxln>i{background:#f2f2f2}
+.sxl.r-sol .sxln>i{background:conic-gradient(#f2f2f2 0 75%,#000 75%)}
+.sxl.r-clr .sxln>i::after{content:'';position:absolute;left:3.5px;top:1px;width:3px;height:6px;border:solid #f2f2f2;border-width:0 1.5px 1.5px 0;transform:rotate(45deg)}
+.sxl.r-lck{border-style:dashed;border-color:rgba(255,255,255,.14)}.sxl.r-lck .sxln>i{border-style:dashed;border-color:#6b6b6b}.sxl.r-lck b{color:#7a7a7a;font-weight:500}.sxl.r-lck small{color:#6b6b6b}
+.sxl.r-lck::before{border-left:0;border-right:0;border-radius:0;border-bottom:1px dashed #5a5a5a}
+.sxl.r-auto .sxln>i{border-radius:2px}
+.sxl.r-nx{background:#f2f2f2;border-color:#f2f2f2}.sxl.r-nx b,.sxl.r-nx small{color:#000}.sxl.r-nx .sxln>i{border-color:#000;background:#f2f2f2;box-shadow:0 0 0 3px #f2f2f2,0 0 0 4px #000}
+.sxl.r-cap .sxln>i{border-radius:0;transform:rotate(45deg) scale(.85)}
+.sxl.on{outline:1px solid #f2f2f2;outline-offset:3px}
+.sxl.tod{box-shadow:0 0 0 1px #f2f2f2,0 0 18px rgba(255,255,255,.25)}
+.sxfr{display:flex;flex-wrap:wrap;gap:2px 0;padding-top:6px;border-top:1px dotted rgba(255,255,255,.2)}
+.sxl.r-nx .sxfr{border-top-color:rgba(0,0,0,.25)}
+.sxbe{display:grid;justify-items:center;gap:2px;width:20px;padding:2px 0 0;background:none;border:0;color:#9a9a9a;cursor:pointer;position:relative}
+.sxbe::before{content:'';position:absolute;top:-6px;left:50%;height:6px;border-left:1px solid rgba(255,255,255,.25)}
+.sxbe i{width:10px;height:10px;box-sizing:border-box;border-radius:50%;border:1.2px dashed #8a8a8a;position:relative}
+.sxbe em{font-style:normal;font:600 8px/1 var(--fd)}
+.sxbe.done i{background:#f2f2f2;border:1.2px solid #f2f2f2}.sxbe.done em{color:#f2f2f2}
+.sxbe.skip i{border-style:solid;border-color:#8a8a8a;background:linear-gradient(135deg,transparent 42%,#8a8a8a 42% 58%,transparent 58%)}
+.sxbe.today i{background:#f2f2f2;border:1.2px solid #f2f2f2;box-shadow:0 0 0 2px #000,0 0 0 3px #f2f2f2}.sxbe.today em{color:#f2f2f2;font-weight:800}
+.sxbe.one i{border-radius:2px}
+.sxl.r-nx .sxbe{color:#444}.sxl.r-nx .sxbe::before{border-color:rgba(0,0,0,.25)}.sxl.r-nx .sxbe i{border-color:#444}.sxl.r-nx .sxbe.done i,.sxl.r-nx .sxbe.today i{background:#000;border-color:#000}.sxl.r-nx .sxbe.today i{box-shadow:0 0 0 2px #f2f2f2,0 0 0 3px #000}.sxl.r-nx .sxbe.done em,.sxl.r-nx .sxbe.today em{color:#000}
+.sxfr.dim{opacity:.45}
+.sxgs{display:grid;gap:4px}
+.sxgo{padding:4px 0 0;background:none;border:0;border-top:1px dashed rgba(255,255,255,.2);color:#cfcfcf;font:600 10px/1.35 var(--fd);letter-spacing:.02em;text-align:left;cursor:pointer}
+.sxl.r-nx .sxgo{color:#222;border-top-color:rgba(0,0,0,.3)}
+#sosheet .sxpts{margin:8px 0 0;padding-left:18px;font-size:12.5px;line-height:1.5;color:#c9d3e3}
+/* motion: branches grow in when a view opens, today's bud pulses, a leaf blooms after a logged challenge */
+@media (prefers-reduced-motion:no-preference){
+  .sxw.grow .sxtk{stroke-dasharray:1;stroke-dashoffset:1;animation:stgrow .45s ease-out forwards}
+  .sxw.grow .sxbp{stroke-dasharray:1;stroke-dashoffset:1;animation:stgrow .7s .35s ease-out forwards}
+  .sxw.grow .sxx{animation:stfade .6s 1s both}
+  .sxw.grow .sxa,.sxw.grow .sxc{animation:stpop .45s ease-out both}
+  .sxw.grow .sxa{animation-delay:calc(.8s + var(--d,0)*.08s)}.sxw.grow .sxc{animation-delay:1.3s}
+  .sxw.grow .sxcr{animation:stfade .6s 1.3s both}
+  .sxpu{animation:stpulse 1.8s ease-out infinite}
+  .sxb.grow .sxbr::before{animation:ststem .7s ease-out both}
+  .sxb.grow .sxsn,.sxb.grow .sxl{animation:stleaf .4s ease-out both}
+  .sxl.tod .sxbe.today i{animation:stbead 1.8s ease-in-out infinite}
+  .sxl.bloom{animation:stbloom 1.2s ease-out 2}
+}
+@keyframes stgrow{to{stroke-dashoffset:0}}
+@keyframes stfade{from{opacity:0}}
+@keyframes stpop{from{opacity:0;transform:scale(.6)}}
+.sxw.grow .sxa,.sxw.grow .sxc{transform-box:fill-box;transform-origin:center}
+@keyframes stpulse{0%{transform:scale(.5);opacity:1}100%{transform:scale(1.6);opacity:0}}
+@keyframes ststem{from{transform:scaleY(0)}}
+@keyframes stleaf{from{opacity:0;transform:translateY(-6px)}}
+@keyframes stbead{50%{box-shadow:0 0 0 2px #000,0 0 0 5px rgba(242,242,242,.5)}}
+@keyframes stbloom{0%{box-shadow:0 0 0 0 rgba(255,255,255,.7)}100%{box-shadow:0 0 0 14px rgba(255,255,255,0)}}
 
 .rung .tag .rx{display:block;font:600 9.5px/1 var(--fd);font-style:normal;letter-spacing:.02em;opacity:.8;margin-top:4px;color:var(--ink)}
 .rung.on .tag .rx{opacity:.5}
@@ -1997,7 +2103,7 @@ async function connect(){
 function syncBox(){
   const standalone=matchMedia('(display-mode: standalone)').matches;
   return `<div class="box"><h2>Sync</h2><p class="fb" style="margin-top:0">${esc(statusText()||'Not connected')}</p>
-  <p class="fb">App version v33.2 · 20 Dec</p>
+  <p class="fb">App version v34 · 20 Dec</p>
   <p class="fb">Data repo: ${esc(G.owner+'/'+G.repo)}${G.exp?' · token expires '+esc(fmtLong(G.exp)):''}</p>
   <div class="row"><button class="btn" id="sy-now" ${G.token?'':'disabled'}>Sync now</button><button class="btn ghost" id="sy-token">${G.token?'Change token':'Connect'}</button>${installEvt?'<button class="btn ghost" id="sy-install">Install app</button>':''}</div>
   ${standalone||installEvt?'':'<p class="fb">To install: Chrome menu ⋮ → Install app (or Add to Home screen).</p>'}</div>`+sndBox()}
@@ -4226,7 +4332,7 @@ function socAssignHTML(){const o=socD();if(!o)return'';const t=todayKey(),N=socN
   const c=N.cur,sk=SK[c.sk]||{n:c.sk},VN=socVarNow(c,t),V=VN.cur.v,P=pre[c.id]||null,open=socOpen===c.id,lateBy=pDays(c.d,t),ex=socExam(t),M=socMode(t),STR=socIsStretch(c);
   const lab=STR?'Social · stretch day':lateBy>0?'Social · from '+fmtDM(c.d):'Social · today',pill=(STR?'Stretch · ':'')+(V.fun?'Fun · ':'')+['Level '+Math.round(+V.diff||0),V.min?Math.round(V.min)+' min':''].filter(Boolean).join(' · '),ar=sk.ar||[],lw=(socCalc().lowSole||{}).n,a1=lw&&ar.includes(lw)?lw:sk.an&&ar.includes(sk.an)?sk.an:ar[0];
   let h=`<div class="soa${STR?' stretch':''}" id="msoa"><div class="soh"><span class="sohl">${esc(lab)}</span><i class="sohr"></i><em class="sopl">${esc(pill)}</em></div>
-    ${socQuoteHTML(c.sk)}<div class="sohd">${sk.sn?`<small class="sotr">${esc(sk.an)} › ${esc(sk.sn)} · <button class="sotl2" data-soseelad="${esc(c.sk)}">See ladder</button></small>`:''}<h3 class="sotl">${esc(sk.n)}</h3><p class="sot">${esc(V.t)}</p>${STR?'<p class="sostl">Going through with it counts, whatever happens.</p>':''}</div>
+    ${socQuoteHTML(c.sk)}<div class="sohd">${sk.sn?`<small class="sotr">${esc(sk.an)} › ${esc(sk.sn)} · <button class="sotl2" data-soseelad="${esc(c.sk)}">See on tree</button></small>`:''}<h3 class="sotl">${esc(sk.n)}</h3><p class="sot">${esc(V.t)}</p>${STR?'<p class="sostl">Going through with it counts, whatever happens.</p>':''}</div>
     <div class="soc">${ed?socPlaceChip(t):`<span class="soch1">${SOPIN}${esc(socModeN(M.mode))}</span>`}${a1?`<span class="soch1">Raises ${esc(a1)}${ar.length>1?' +'+(ar.length-1):''}</span>`:''}</div>
     ${ex==='eve'?'<p class="sopa">Paper tomorrow, so this is the short version.</p>':''}${VN.cur.fit?'':`<p class="sopa">No ${esc(socModeN(M.mode))} version this time. This is the closest one.</p>`}
     ${V.exit?`<p class="sox"><b>Easy exit:</b> ${esc(V.exit)}</p>`:''}`;
@@ -4257,31 +4363,18 @@ function socTxt(c,o){return((socVars(c)[+(o&&o.v)||0])||c).t||''}
 function socDoneToday(){const t=todayKey(),L=logOf(t).soc||{},ids=Object.keys(L);if(!ids.length)return'';const all=socChAll();
   return ids.map(id=>{const c=all.find(x=>x.id===id),o=L[id];if(!c)return'';return `<div class="sodt"><span>${o.st==='done'?'Logged':o.st==='skip'?'Skipped':'No chance'} · ${esc(socTxt(c,o).slice(0,70))}${socTxt(c,o).length>70?'…':''}</span><button class="lnk" data-soundo="${esc(id)}">Undo</button></div>`}).join('')}
 /* the Dossier: one star per skill on two rings, grouped by home area; the radar shows the areas; tap an area to light the skills that feed it */
-/* v33.2: the Dossier is a set of ladders. Top: the capstone strip (six skill ranks, a tick at D, the Romance road). Then one row per skill;
+/* v33.2 (rungs; v34 draws them as a tree, see socTreeHTML). Top: the capstone strip (six skill ranks, a tick at D, the Romance road). Then one row per skill;
    tapping a row opens its sub-skills, each a ladder of abilities from the bottom rung up. Rung state: mastered 80+, solid 60+, cleared (passed once),
    next (the lowest open rung not yet cleared), open, locked (with what opens it). No radar, no star map. */
-var socLadOpen=null;
 function socBest(X){const c=SOC();return Math.max(0,...(X.hist||[]).filter(e=>e.done&&!e.comp&&e.s>=c.lvPass).map(e=>+e.dff||0))}
 function socRung(k,x,NX,SK,o){const X=x.st[k]||{hist:[],n:0},b=socBest(X),z=(o.skills||[]).find(y=>y.id===k)||{},lk=(z.like&&!o.like)||NX[k]===false;
   const st=SK[k].auto?'r-auto':b>=80?'r-mas':b>=60?'r-sol':b>0?'r-clr':lk?'r-lck':'r-opn';return{k,b,st,lk,tried:X.n>0,z}}
 function socOpensTxt(r,SK,o){const z=r.z;if(z.cap&&!o.like)return'Opens once you’ve told Claude there’s someone you like';if(z.like&&!o.like)return'Opens when there’s someone you like';
   if(z.capMin)return'Opens at rank D in all six skills';if(z.after&&SK[z.after])return'Opens after '+SK[z.after].n+(SK[z.after].an&&SK[z.after].an!==SK[r.k].an?' ('+SK[z.after].an+')':'');return'Opens after the rung below'}
-function socLadHTML(b,x,NX,SK,o,sc){if(b.lock)return `<div class="sld lk"><div class="sldh"><b>${esc(b.n)}</b><span>Locked</span></div><ol class="slr"><li class="srg r-lck"><i></i><div><b>${esc(b.lockTxt||'Locked')}</b></div></li></ol></div>`;
-  const R=b.ks.map(k=>socRung(k,x,NX,SK,o)),done=R.filter(r=>r.b>0).length,nx=R.find(r=>!r.b&&!r.lk&&r.st!=='r-auto');
-  const li=R.slice().reverse().map(r=>{const q=sc&&sc[r.k],isN=nx&&nx.k===r.k,cls=isN?'r-nx':r.st,lab=r.st==='r-auto'?'Moves with every challenge you go through with':r.st==='r-mas'?`Mastered · best ${r.b}`:r.st==='r-sol'?`Solid · best ${r.b}`:r.st==='r-clr'?`Cleared · best ${r.b}`:r.lk?socOpensTxt(r,SK,o):isN?`You are here · next level ${q?Math.round(q.D):''}`:r.tried?'Tried, not cleared yet':'Open';
-    return `<li class="srg ${cls}${r.z.cap?' r-cap':''}${socPick===r.k?' on':''}" data-sosk="${esc(r.k)}" tabindex="0" role="button" aria-label="${esc(SK[r.k].n)}: ${esc(lab)}"><i></i><div><b>${esc(SK[r.k].n)}${r.z.cap?' · capstone':''}</b><small>${esc(lab)}</small><span class="srgb"><em style="width:${Math.min(100,r.b)}%"></em></span></div></li>`}).join('');
-  return `<div class="sld"><div class="sldh"><b>${esc(b.n)}</b><span>${done} of ${R.length}</span></div><ol class="slr">${li}</ol></div>`}
-function socCapHTML(x,o,SK){const cap=(o.skills||[]).find(k=>k.cap);if(!cap)return'';const st=x.st[cap.id],won=st&&socBest(st)>0,road=(o.skills||[]).filter(k=>(k.sub==='attr'||k.sub==='court')&&(o.skills.indexOf(k)<o.skills.indexOf(cap))),rd=road.filter(k=>socBest(x.st[k.id]||{})>0).length,mn=cap.capMin||21;
-  return `<div class="scap${won?' won':''}" data-sosk="${esc(cap.id)}" role="button" tabindex="0"><small>Capstone · Romance › Courtship</small><b>${esc(cap.n)}</b>
-    <div class="scapr">${x.areas.map(a=>`<span class="${a.v>=mn?'r-ok':''}"><i>${esc(a.n.slice(0,3))}</i><em>${esc(grade(Math.round(a.v)))}</em></span>`).join('')}</div>
-    <p>${won?'Done. Whatever she said, you did the hardest thing on the board.':`Romance road: ${rd} of ${road.length} · all six skills at D: ${x.areas.filter(a=>a.v>=mn).length} of 6${o.like?'':' · opens once you’ve told Claude there’s someone you like'}`}</p></div>`}
 function dosHTML(){const o=socD();if(!o)return'';const x=socCalc(),c=SOC(),C=pc(),SK=socSk(),v=Math.round(x.v),NX=socNextOk(x);let sc=null;try{sc=socScore(todayKey()).sc}catch(e){}
-  const subs=x.subs||[],low=x.lowSole;
-  const rows=x.areas.map(a=>{const B=subs.filter(b=>b.ar===a.id&&!b.lock),ks=B.flatMap(b=>b.ks).filter(k=>!SK[k].auto),cl=ks.filter(k=>socBest(x.st[k])>0).length,op=socLadOpen===a.id;
-    return `<div class="srow${op?' op':''}${low&&low.id===a.id?' low':''}"><button class="srh" data-solad="${esc(a.id)}" aria-expanded="${op}"><span class="srn">${esc(a.n)}</span><b>${esc(grade(Math.round(a.v)))}</b><em>${Math.round(a.v)}</em><small>${cl} of ${ks.length} rungs${low&&low.id===a.id?' · weakest':''}</small></button>
-      ${op?`<div class="srb">${subs.filter(b=>b.ar===a.id).map(b=>socLadHTML(b,x,NX,SK,o,sc)).join('')}</div>`:''}</div>`}).join('');
+  const tree=socTreeV?socBranchHTML(socTreeV,x,o,SK,NX,sc):socTreeHTML(x,o,SK);socTreeAnim=false;
   return `<div class="dos" id="mdos"><div class="dosh"><div class="dph">${pImg(C&&C.mind?C.mind.photo:'')}</div><div><small>Student file · Social Contribution</small><b>${grade(v)}</b><em>${v} / 100</em></div></div>
-    ${socCapHTML(x,o,SK)}<div class="srows">${rows}</div>
+    ${tree}
     ${socUpHTML()}${x.capped?`<p class="dcn">${esc(x.low.n)} is capping you at ${Math.round(x.low.v+c.cap)}. Raise your weakest skill to lift the rest.</p>`:''}
     <div class="dsts"><div><b>${Math.round(x.mastery)}</b><span>Mastery</span></div><div><b>${Math.round(x.practice)}</b><span>Practice</span></div><div><b>${x.gap==null?'–':(x.gap>0?'+':'')+Math.round(x.gap)}</b><span>Fear gap${x.gapN?' · '+x.gapN:''}</span></div>${x.cameN?`<div><b>${x.cameY}/${x.cameN}</b><span>Fears came true</span></div>`:''}</div>
     ${x.gap!=null?`<p class="snote">${x.gap>0?`On average it felt ${Math.round(x.gap)} points easier than you feared.`:x.gap<0?`On average it felt ${Math.round(-x.gap)} points harder than you expected.`:'Your predictions are spot on.'}</p>`:''}
@@ -4314,7 +4407,7 @@ function socNotice(){try{requestAnimationFrame(socSpy)}catch(e){}const o=socD();
   x.innerHTML=`<div class="soxw"><div class="soxt"><b style="--n:${ttl.length}">${ttl}</b></div>${o.focus?`<p class="soxf">${esc(o.focus)}</p>`:''}<ol>${L.map(c=>`<li><span>${esc(fmtDM(c.d))} · ${esc((SK[c.sk]||{}).n||'')}</span><b>${esc(c.t)}</b>${c.why?`<small>${esc(c.why)}</small>`:''}</li>`).join('')}</ol><button class="btn" data-soxclose>Understood</button></div>`;
   document.body.appendChild(x);x.addEventListener('click',e=>{if(e.target.closest('[data-soxclose]')||e.target===x)x.remove()})}
 /* the reveal after a save: the star flares, the rating moves, the prediction is checked */
-function socReveal(id,before){SOCC=null;MRC=null;const x=socCalc(),c=socChAll().find(y=>y.id===id);if(!c)return;const X=x.st[c.sk],SK=socSk()[c.sk],e=X.hist.find(h=>h.ch.id===id),o=(socLog(id)||{}).o||{};
+function socReveal(id,before){SOCC=null;MRC=null;const x=socCalc(),c=socChAll().find(y=>y.id===id);if(!c)return;socBloom=c.sk;setTimeout(()=>{if(socBloom===c.sk)socBloom=null},6000);const X=x.st[c.sk],SK=socSk()[c.sk],e=X.hist.find(h=>h.ch.id===id),o=(socLog(id)||{}).o||{};
   const a=Math.round(before.R),b=Math.round(X.R),best=X.R>before.best+.05&&o.st==='done';
   try{SFX.play(best?'rank':o.st==='done'?'clear':'hit')}catch(er){}
   if(PCALM()){toast(`${esc(SK.n)} ${a} → <b>${b}</b>`);return}
@@ -4355,13 +4448,79 @@ document.addEventListener('click',e=>{const box=e.target.closest('#v-mind,#soshe
     setLog(todayKey(),L=>{SOCC=null;MRC=null;L.soc=L.soc||{};L.soc[id]=o});if(ps.socPre)delete ps.socPre[id];if(ps.socAlt)delete ps.socAlt[id];put('panels/state',ps);socOpen=null;SOCC=null;MRC=null;
     if(o.st==='none'){SFX.play('sys');toast('Set aside. It doesn’t count either way.');return}setTimeout(()=>socReveal(id,before),80);return}
   const un=e.target.closest('[data-soundo]');if(un){const id=un.dataset.soundo;setLog(todayKey(),L=>{SOCC=null;MRC=null;if(L.soc){delete L.soc[id];if(!Object.keys(L.soc).length)delete L.soc}});SOCC=null;MRC=null;SFX.play('hit');return}
-  const lad=e.target.closest('[data-solad]');if(lad){const id=lad.dataset.solad;socLadOpen=socLadOpen===id?null:id;const d=$('#mdos');if(d)d.outerHTML=dosHTML();SFX.play('hit');return}
-  const sel=e.target.closest('[data-soseelad]');if(sel){const k=sel.dataset.soseelad,SKx=socSk()[k];if(SKx){socLadOpen=SKx.a;socPick=k;const d=$('#mdos');if(d){d.outerHTML=dosHTML();const r=document.querySelector('#mdos .srg.on');if(r)r.scrollIntoView({behavior:PCALM()?'auto':'smooth',block:'center'})}}SFX.play('hit');return}
+  const sel=e.target.closest('[data-soseelad]');if(sel){const k=sel.dataset.soseelad,SKx=socSk()[k];if(SKx)socTreeGo(SKx.a,k);SFX.play('hit');return}
   const sbb=e.target.closest('[data-sosub]');if(sbb){const id=sbb.dataset.sosub,hh=socSubHTML(id);if(!hh)return;socPick=id;const d=$('#mdos');if(d)d.outerHTML=dosHTML();socSheet('Sub-skill','',hh);SFX.play('hit');return}
   const sk=e.target.closest('[data-sosk]');if(sk){const id=sk.dataset.sosk,hh=socSkHTML(id);if(!hh)return;socPick=id;const d=$('#mdos');if(d)d.outerHTML=dosHTML();socSheet('Ability','',hh);SFX.play('hit');return}
   const ia=e.target.closest('[data-soint]');if(ia){const a=(($('#soi-a')||{}).value||'').replace(/\s+/g,' ').trim().slice(0,400);if(a.length<10){toast('Answer in a sentence or two');return}const id=ia.dataset.soint;setLog(todayKey(),L=>{SOCC=null;MRC=null;L.socI=L.socI||{};L.socI[id]={a}});SOCC=null;SFX.play('clear');toast('Answer saved. The Saturday research reads it.');return}
   const ic=e.target.closest('[data-socant]');if(ic){const id=ic.dataset.socant;setLog(todayKey(),L=>{SOCC=null;MRC=null;L.socI=L.socI||{};L.socI[id]={cant:true}});SOCC=null;MRC=null;SFX.play('drop');toast('Log set aside. It no longer counts.');return}});
-document.addEventListener('keydown',e=>{const g=e.target.closest&&e.target.closest('[data-sosk],[data-sosub],[data-solad]');if(g&&(e.key==='Enter'||e.key===' ')){e.preventDefault();g.dispatchEvent(new MouseEvent('click',{bubbles:true}))}});
+document.addEventListener('keydown',e=>{const g=e.target.closest&&e.target.closest('[data-sosk],[data-sosub],[data-sotree]');if(g&&(e.key==='Enter'||e.key===' ')){e.preventDefault();g.dispatchEvent(new MouseEvent('click',{bubbles:true}))}});
+/* ===== v34 (Dec 20): the Dossier as a tree. Whole tree: you at the root, a trunk, six skill branches (thicker and brighter as the skill rises),
+   sub-skill buds, faint links where an ability in one skill opens one in another, and the capstone at the crown with a line from every skill
+   (solid once that skill is at D). Tap a branch and it grows down the screen: sub-skills sit on the stem, abilities are leaves alternating left
+   and right, and each leaf's challenges hang under it as beads (done, skipped, today, ahead). A challenge's text stays hidden until it is set,
+   so the bank can't be planned around. Every number comes from socCalc, socRung and the bank; nothing here changes a rule. ===== */
+var socTreeV=null,socTreeAnim=true,socBloom=null;
+const SOTP=[[52,234],[98,126],[146,206],[214,178],[262,126],[308,234]],SOTT=[180,272],SOTR=[180,352],SOTC=[180,38];
+function socTodayCh(){try{return socNow().cur||null}catch(e){return null}}
+function socBeads(k){const t=todayKey(),{ix}=socIdx(),all=socChAll(),cur=socTodayCh(),one=c=>{const r=socOut(c,t,ix);return r==='done'?'done':r==='skip'?'skip':cur&&cur.id===c.id?'today':'ahead'},rk={done:3,today:2,skip:1,ahead:0};
+  const bank=socBank().filter(b=>b.sk===k).sort((p,q)=>(+p.diff||0)-(+q.diff||0)).map(b=>{let st='ahead',d=null;
+    for(const c of all.filter(z=>z.bid===b.id)){const s=one(c);if(rk[s]>rk[st]){st=s;d=c.d}}return{id:b.id,lv:Math.round(+b.diff||0),st,d,c:b}});
+  const extra=all.filter(c=>!c.bid&&c.sk===k).map(c=>({id:c.id,lv:Math.round(+c.diff||0),st:one(c),d:c.d,c,one:true})).filter(z=>z.st!=='ahead');
+  return extra.concat(bank)}
+function socRungLab(r,SK,o,sc,isN){const q=sc&&sc[r.k];return r.st==='r-auto'?'Moves with every challenge you go through with':r.st==='r-mas'?`Mastered · best ${r.b}`:r.st==='r-sol'?`Solid · best ${r.b}`:r.st==='r-clr'?`Cleared · best ${r.b}`:r.lk?socOpensTxt(r,SK,o):isN?`You are here · next level ${q?Math.round(q.D):''}`:r.tried?'Tried, not cleared yet':'Open'}
+function socTreeHTML(x,o,SK){const A=x.areas,subs=x.subs||[],cur=socTodayCh(),tsk=cur&&SK[cur.sk],cap=(o.skills||[]).find(z=>z.cap),mn=cap?(cap.capMin||21):21,low=x.lowSole,v=Math.round(x.v);
+  const[tx,ty]=SOTT,[rx,ry]=SOTR,[cx,cy]=SOTC,pos={};A.forEach((a,i)=>pos[a.id]=SOTP[i%6]);
+  const clr=a=>subs.filter(b=>b.ar===a.id&&!b.lock).flatMap(b=>b.ks).filter(k=>!SK[k].auto&&socBest(x.st[k]||{})>0).length;
+  let lk='',crn='',br='',nd='';const L={};
+  for(const z of o.skills||[]){if(!z.after||!SK[z.id]||!SK[z.after])continue;const a=SK[z.id].a,b=SK[z.after].a;if(a===b||!pos[a]||!pos[b])continue;const key=[a,b].sort().join('|');L[key]=L[key]||socBest(x.st[z.after]||{})>0}
+  for(const key in L){const[a,b]=key.split('|'),P=pos[a],Q=pos[b],my=(P[1]+Q[1])/2+16;lk+=`<path class="sxx${L[key]?' on':''}" d="M${P[0]} ${P[1]} Q${(P[0]+Q[0])/2} ${Math.round(my)} ${Q[0]} ${Q[1]}" pathLength="1"/>`}
+  for(const a of A){const[px,py]=pos[a.id],n=clr(a),w=(1.6+3.4*Math.min(1,a.v/100)+(n?1:0)).toFixed(1),ok=a.v>=mn;
+    crn+=`<line class="sxk${ok?' on':''}" x1="${px}" y1="${py-15}" x2="${cx}" y2="${cy+12}"/>`;
+    br+=`<path class="sxbp${n?' lit':''}" style="stroke-width:${w}" d="M${tx} ${ty} C${tx} ${ty-50} ${Math.round(px+(tx-px)*.5)} ${py+10} ${px} ${py}" pathLength="1"/>`;
+    const B=subs.filter(b=>b.ar===a.id),th0=Math.atan2(py-ty,px-tx),th=(th0-Math.PI/2)/2,sp=B.length>1?1.7:0;let buds='';
+    B.forEach((b,i)=>{const an=th-sp/2+(B.length>1?i*sp/(B.length-1):0),bx=px+31*Math.cos(an),by=py+31*Math.sin(an),ex=px+15*Math.cos(an),ey=py+15*Math.sin(an),
+      on=b.ks.some(k=>!SK[k].auto&&socBest(x.st[k]||{})>0),cls=b.lock?'lk':b.v>=60?'sol':on?'on':'op',td=tsk&&tsk.sub===b.id;
+      buds+=`<line class="sxw2 ${cls}" x1="${ex.toFixed(1)}" y1="${ey.toFixed(1)}" x2="${bx.toFixed(1)}" y2="${by.toFixed(1)}"/>${td?`<circle class="sxpu" cx="${bx.toFixed(1)}" cy="${by.toFixed(1)}" r="9"/>`:''}<circle class="sxbd ${cls}${td?' tod':''}" cx="${bx.toFixed(1)}" cy="${by.toFixed(1)}" r="4.5"><title>${esc(b.n)}</title></circle>`});
+    const lw=low&&low.id===a.id,g=grade(Math.round(a.v)),nm=a.n.toUpperCase(),here=!!(tsk&&tsk.a===a.id);
+    nd+=`<g class="sxa${n?' lit':''}${lw?' low':''}" style="--d:${A.indexOf(a)}" data-sotree="${esc(a.id)}" role="button" tabindex="0" aria-label="${esc(a.n)}: ${esc(g)}, ${Math.round(a.v)} of 100${lw?', weakest':''}${here?', today’s challenge is here':''}. Open the branch"><circle class="sxh" cx="${px}" cy="${py}" r="30"/>${buds}
+      <circle class="sxn" cx="${px}" cy="${py}" r="15"/><text class="sxg" x="${px}" y="${py+4}">${esc(g)}</text><text class="sxl0" x="${px}" y="${py+29}">${esc(nm)}</text>${lw?`<rect class="sxlw" x="${px-3}" y="${py+34}" width="6" height="6"/>`:''}</g>`}
+  const won=cap&&socBest(x.st[cap.id]||{})>0,road=cap?(o.skills||[]).filter(k=>(k.sub==='attr'||k.sub==='court')&&o.skills.indexOf(k)<o.skills.indexOf(cap)):[],rd=road.filter(k=>socBest(x.st[k.id]||{})>0).length,atD=A.filter(a=>a.v>=mn).length;
+  const crown=cap?`<g class="sxc${won?' won':atD===A.length?' on':''}" data-sosk="${esc(cap.id)}" role="button" tabindex="0" aria-label="Capstone: ${esc(cap.n)}"><circle class="sxh" cx="${cx}" cy="${cy}" r="22"/><path class="sxcd" d="M${cx} ${cy-12} L${cx+12} ${cy} L${cx} ${cy+12} L${cx-12} ${cy} Z"/><text class="sxct" x="${cx}" y="${cy-20}">CAPSTONE</text></g>`:'';
+  const svg=`<svg class="sxsv" viewBox="0 0 360 410" role="group" aria-label="Your social skill tree">
+    <g class="sxrt"><path d="M${rx} ${ry+20} C${rx-10} ${ry+34} ${rx-40} ${ry+36} ${rx-62} ${ry+46}"/><path d="M${rx} ${ry+20} C${rx+12} ${ry+34} ${rx+44} ${ry+34} ${rx+66} ${ry+44}"/><path d="M${rx} ${ry+22} C${rx-2} ${ry+36} ${rx+6} ${ry+44} ${rx+2} ${ry+54}"/></g>
+    <g class="sxcr">${crn}</g><g class="sxxs">${lk}</g><path class="sxtk" d="M${rx} ${ry-20} L${tx} ${ty}" pathLength="1"/><g class="sxbs">${br}</g>${crown}${nd}
+    <g class="sxro"><circle cx="${rx}" cy="${ry}" r="20"/><text class="sxg big" x="${rx}" y="${ry+5}">${esc(grade(v))}</text></g></svg>`;
+  return `<div class="sxw${socTreeAnim&&!PCALM()?' grow':''}" id="stree">${svg}
+    <div class="sxcap"><span>YOU · ${v} / 100</span></div>
+    ${cap?`<button class="sxcl" data-sosk="${esc(cap.id)}"><small>Crown · Romance › Courtship</small><b>${esc(cap.n)}</b><span>${won?'Done. Whatever she said, you did the hardest thing on the board.':`All six skills at D: ${atD} of 6 · Romance road: ${rd} of ${road.length}${o.like?'':' · opens once you’ve told Claude there’s someone you like'}`}</span></button>`:''}
+    <p class="sxlg"><span><i class="b on"></i>Started</span><span><i class="b sol"></i>Solid</span><span><i class="b lk"></i>Locked</span>${cur?'<span><i class="b tod"></i>Today’s challenge</span>':''}<span><i class="x"></i>Opens another skill</span></p>
+    <p class="sxhi">Tap a branch to grow it out.</p></div>`}
+function socBranchHTML(id,x,o,SK,NX,sc){const a=x.areas.find(z=>z.id===id),ad=(o.areas||[]).find(z=>z.id===id);if(!a)return socTreeHTML(x,o,SK);
+  const B=(x.subs||[]).filter(b=>b.ar===id),cur=socTodayCh(),L=o.skills||[],nm=k=>SK[k]?SK[k].n:'',low=x.lowSole&&x.lowSole.id===id;
+  const secs=B.map(b=>{if(b.lock)return `<section class="sxs lk"><button class="sxsn" data-sosub="${esc(b.id)}"><i></i><b>${esc(b.n)}</b><span>Locked</span></button><p class="sxlkt">${esc(b.lockTxt||'Locked')}</p></section>`;
+    const R=b.ks.map(k=>socRung(k,x,NX,SK,o)),dn=R.filter(r=>r.b>0).length,nx=R.find(r=>!r.b&&!r.lk&&r.st!=='r-auto');
+    const leaves=R.map((r,j)=>{const k=r.k,isN=nx&&nx.k===k,cls=isN?'r-nx':r.st,lab=socRungLab(r,SK,o,sc,isN),me=L.find(z=>z.id===k)||{},bd=SK[k].auto?[]:socBeads(k),tod=cur&&cur.sk===k;
+      const go=[];if(me.after&&SK[me.after]&&SK[me.after].a!==id)go.push(`<button class="sxgo" data-sotgo="${esc(me.after)}">← from ${esc(nm(me.after))} · ${esc(SK[me.after].an)}</button>`);
+      for(const z of L.filter(z=>z.after===k&&SK[z.id]&&SK[z.id].a!==id))go.push(`<button class="sxgo" data-sotgo="${esc(z.id)}">→ ${esc(nm(z.id))} · ${esc(SK[z.id].an)}</button>`);
+      const beads=bd.map(e=>`<button class="sxbe ${e.st}${e.one?' one':''}" data-sobead="${esc(k)}|${esc(e.id)}" aria-label="Challenge, level ${e.lv}: ${e.st==='done'?'done':e.st==='skip'?'skipped':e.st==='today'?'today':'ahead'}"><i></i><em>${e.lv}</em></button>`).join('');
+      return `<div class="sxl ${j%2?'R':'L'} ${cls}${r.z.cap?' r-cap':''}${tod?' tod':''}${socPick===k?' on':''}${socBloom===k?' bloom':''}"><button class="sxln" data-sosk="${esc(k)}" aria-label="${esc(SK[k].n)}: ${esc(lab)}"><i></i><span><b>${esc(SK[k].n)}${r.z.cap?' · capstone':''}</b><small>${esc(lab)}</small></span></button>
+        ${beads?`<div class="sxfr${r.lk?' dim':''}">${beads}</div>`:''}${go.length?`<div class="sxgs">${go.join('')}</div>`:''}</div>`}).join('');
+    return `<section class="sxs"><button class="sxsn" data-sosub="${esc(b.id)}"><i class="${dn?'on':''}"></i><b>${esc(b.n)}</b><span>${dn} of ${R.length}</span></button><div class="sxls">${leaves}</div></section>`}).join('');
+  return `<div class="sxb${socTreeAnim&&!PCALM()?' grow':''}" id="stree"><div class="sxbh"><button class="sxbk" data-sotree="">← Whole tree</button><div class="sxbt"><small>Branch${low?' · weakest':''}</small><b>${esc(a.n)}</b></div><b class="sxbg">${esc(grade(Math.round(a.v)))}</b><em>${Math.round(a.v)}</em></div>
+    ${ad&&ad.d?`<p class="sxbd2">${esc(ad.d)}</p>`:''}<div class="sxbr">${secs}<div class="sxtip"></div></div>
+    <p class="sxlg"><span><i class="e done"></i>Done</span><span><i class="e skip"></i>Skipped</span><span><i class="e today"></i>Today</span><span><i class="e ahead"></i>Ahead</span><span>Number = level</span></p></div>`}
+function socBeadHTML(k,id){const SK=socSk()[k];if(!SK)return'';const e=socBeads(k).find(z=>z.id===id);if(!e)return'';const c=e.c,sc=(()=>{try{return socScore(todayKey()).sc}catch(er){return null}})(),q=sc&&sc[k];
+  const head=`<div class="dsk"><div class="dskh"><b>${esc(SK.n)}</b><em>${e.lv}</em></div><small class="dskf">${esc((SK.an||'')+(SK.sn?' › '+SK.sn:''))} · level ${e.lv}</small>`;
+  if(e.st==='ahead')return head+`<p class="dskd">Not set yet. The scheduler picks it on a day when it fits your level${q?` (next level here: ${Math.round(q.D)})`:''}, your time and where you are.</p><p class="dskd">The task stays hidden until then, so you meet it fresh and can’t plan around it.</p></div>`;
+  const st=e.st==='done'?'Done':e.st==='skip'?'Skipped':'Today';
+  return head+`<div class="dskr"><span>${st}${e.d?' · '+esc(fmtDM(e.d)):''}</span>${e.one?'<span>One-off</span>':''}</div><p class="dskd">${esc(c.t||'')}</p>${Array.isArray(c.pts)&&c.pts.length?`<ul class="sxpts">${c.pts.map(p=>`<li>${esc(p)}</li>`).join('')}</ul>`:''}${e.st==='today'?'<p class="dskd">It’s on today’s Social card.</p>':''}</div>`}
+function socTreeGo(v,k){socTreeV=v||null;socTreeAnim=true;if(k!==undefined)socPick=k;const d=$('#mdos');if(!d)return;d.outerHTML=dosHTML();
+  const el=k?document.querySelector('#mdos .sxl.on'):document.getElementById('stree');if(el)el.scrollIntoView({behavior:PCALM()?'auto':'smooth',block:k?'center':'start'})}
+document.addEventListener('click',e=>{
+  const tr=e.target.closest('[data-sotree]');if(tr){socTreeGo(tr.dataset.sotree,undefined);SFX.play('hit');return}
+  const tg=e.target.closest('[data-sotgo]');if(tg){const k=tg.dataset.sotgo,S0=socSk()[k];if(S0){socTreeGo(S0.a,k);setTimeout(()=>{if(socPick===k&&!socSh){socPick=null;const d=$('#mdos .sxl.on');if(d)d.classList.remove('on')}},2400)}SFX.play('hit');return}
+  const bb=e.target.closest('[data-sobead]');if(bb){const[k,id]=bb.dataset.sobead.split('|'),hh=socBeadHTML(k,id);if(hh){socSheet('Challenge','',hh);SFX.play('hit')}return}});
+document.addEventListener('keydown',e=>{const g=e.target.closest&&e.target.closest('svg [data-sotree],svg [data-sosk]');if(g&&(e.key==='Enter'||e.key===' ')){e.preventDefault();e.stopPropagation();g.dispatchEvent(new MouseEvent('click',{bubbles:true}))}},true);
 
 mergeAdds();
 
