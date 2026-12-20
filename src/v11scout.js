@@ -70,3 +70,28 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-sco]');if(
   if(act==='took'){const i=+arg;m.took=m.took||{};if(m.took[i])return;m.took[i]=todayKey();scoSave();scoLog(id+'|r'+i,scoFinal(o,i)?4:3);try{SFX.play('base')}catch(x){}render();return}
   if(act==='fin'){m.fin=todayKey();scoSave();render();return}});
 window.scoDebug=()=>({pending:scoPending().map(o=>o.id),open:scoOpen().map(o=>o.id),mine:scoIn().map(o=>o.id),main:scoItems(todayKey()).map(x=>x.id)});
+
+/* ===================== QUEST ALERTS (v42, Dec 20, 2026, his "Build"): Web Push on his phone =====================
+   The phone subscribes once (gear → Quest alerts); the subscription goes to meta/push.json in the private data repo.
+   Each night the forecast run encrypts that day's emergency quests for this phone only (scripts/push_build.mjs in the data
+   repo) and puts them on the app repo's `push` branch; a GitHub Actions job ("Quest alerts", every 10 minutes from about
+   6:30 AM to 11:30 PM IST) sends each one at its drop time. Never on the diary tablet. */
+const PUSH_VAPID='BNIZWbbDVLexbLU6Q8aQtJipDciwXR6KcGiUJxZhG3lDnn9Hyr0lhCk6gGTpwAqDJ8gCZpx3SA6C2VWSdS0QKYg';
+let pushState=null;
+function pushOK(){return 'serviceWorker' in navigator&&'PushManager' in window&&'Notification' in window}
+async function pushCheck(){if(!pushOK()){pushState='unsupported';return}try{const r=await navigator.serviceWorker.ready,s=await r.pushManager.getSubscription();const mine=((S.push||{}).subs||[]).some(x=>x.dev===diaDev());
+  pushState=Notification.permission==='denied'?'blocked':s&&mine?'on':'off'}catch(e){pushState='off'}}
+function pushBox(){if(diaMode())return '';if(pushState==null){pushCheck().then(()=>{if(view==='sunday')render()})}
+  const st=pushState,txt={on:'On. Emergency quests reach this phone at their drop time.',off:'Off. Turn it on to get each emergency quest at its drop time.',blocked:'Blocked. Allow notifications for Base+ in Chrome’s site settings, then come back.',unsupported:'This browser can’t show alerts. Install Base+ from Chrome.'}[st]||'Checking…';
+  return `<div class="box"><h2>Quest alerts</h2><p class="fb" style="margin-top:0">${esc(txt)}</p><p class="fb">Only emergency quests, only on this phone. The text is encrypted for this phone, and the lock screen shows just the quest title.</p>
+  <div class="row">${st==='on'?'<button class="btn ghost" id="push-off">Turn off on this phone</button>':st==='off'?'<button class="btn" id="push-on">Turn on alerts on this phone</button>':''}</div></div>`}
+function pushKey(){const s=PUSH_VAPID.replace(/-/g,'+').replace(/_/g,'/'),b=atob(s+'='.repeat((4-s.length%4)%4));return Uint8Array.from(b,c=>c.charCodeAt(0))}
+async function pushOn(){if(!G.token){await ask({title:'Connect first',text:'Connect this phone to your data repo (Sync) first, so the night run can find it.',no:null});return}
+  try{const p=await Notification.requestPermission();if(p!=='granted'){pushState=p==='denied'?'blocked':'off';render();return}
+    const r=await navigator.serviceWorker.ready;let s=await r.pushManager.getSubscription();if(!s)s=await r.pushManager.subscribe({userVisibleOnly:true,applicationServerKey:pushKey()});
+    const j=s.toJSON(),P=S.push&&Array.isArray(S.push.subs)?S.push:{subs:[]};P.subs=P.subs.filter(x=>x.dev!==diaDev());P.subs.push({dev:diaDev(),endpoint:j.endpoint,keys:j.keys,at:new Date().toISOString()});S.push=P;put('meta/push',P);pushState='on';
+    try{r.showNotification('Quest alerts are on',{body:'Emergency quests will reach this phone at their drop time.',icon:'icon-192.png',badge:'icon-192.png',tag:'push-on'})}catch(e){}}
+  catch(e){await ask({title:'Couldn’t turn alerts on',text:'Open Base+ from its home-screen icon and try again.',no:null})}render()}
+async function pushOff(){try{const r=await navigator.serviceWorker.ready,s=await r.pushManager.getSubscription();if(s)await s.unsubscribe()}catch(e){}
+  const P=S.push&&Array.isArray(S.push.subs)?S.push:{subs:[]};P.subs=P.subs.filter(x=>x.dev!==diaDev());S.push=P;put('meta/push',P);pushState='off';render()}
+document.addEventListener('click',e=>{if(e.target.closest('#push-on'))pushOn();else if(e.target.closest('#push-off'))pushOff()});

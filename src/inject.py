@@ -43,11 +43,11 @@ s = s[:m.start()] + nav + s[m.end():]
 # 6. opening overlay
 rep('<div id="qv" hidden', '<div id="op" hidden></div>\n<div id="qv" hidden')
 # 7. state + data files
-rep('qc:{},qs:{}};', 'qc:{},qs:{},pc:{},ps:{},sh:{},mpsy:{},mres:{},mwr:{},msoc:{},eq:{},dia:{},sco:null,scm:{}};')
+rep('qc:{},qs:{}};', 'qc:{},qs:{},pc:{},ps:{},sh:{},mpsy:{},mres:{},mwr:{},msoc:{},eq:{},dia:{},sco:null,scm:{},push:{}};')
 rep("/^(plan|log|sunday|meta|runs|hype|quests)\\/[^/]+\\.json$/", "/^(plan|log|sunday|meta|runs|hype|quests|panels|shadow|mind|eq|scout)\\/[^/]+\\.json$/")
 rep("/^quests\\/img\\/[^/]+\\.webp$/.test(x.path)", "/^(quests\\/img\\/[^/]+\\.webp|panels\\/(img|vid)\\/.+\\.(webp|mp4)|mind\\/flow\\/[^/]+\\.pdf)$/.test(x.path)")  # v39: flow-run PDFs too
-rep("  else if(p==='hype/sources.json')S.hsrc=o;", "  else if(p==='hype/sources.json')S.hsrc=o;\n  else if(p==='panels/content.json')S.pc=o;\n  else if(p==='panels/state.json')S.ps=o;\n  else if(p==='shadow/state.json')S.sh=o;\n  else if(p==='mind/psych.json')S.mpsy=o;\n  else if(p==='mind/results.json')S.mres=o;\n  else if(p==='mind/whiteroom.json')S.mwr=o;\n  else if(p==='mind/social.json')S.msoc=o;\n  else if(p==='meta/diary.json')S.dia=o;\n  else if(p==='scout/opps.json')S.sco=o;\n  else if(p==='scout/mine.json')S.scm=o;\n  else if((m=p.match(/^eq\\/(\\d{4}-\\d\\d-\\d\\d)\\.json$/)))S.eq[m[1]]=o;")
-rep("  else if(p==='hype/sources.json')S.hsrc={};", "  else if(p==='hype/sources.json')S.hsrc={};\n  else if(p==='panels/content.json')S.pc={};\n  else if(p==='panels/state.json')S.ps={};\n  else if(p==='shadow/state.json')S.sh={};\n  else if(p==='mind/psych.json')S.mpsy={};\n  else if(p==='mind/results.json')S.mres={};\n  else if(p==='mind/whiteroom.json')S.mwr={};\n  else if(p==='mind/social.json')S.msoc={};\n  else if(p==='meta/diary.json')S.dia={};\n  else if(p==='scout/opps.json')S.sco=null;\n  else if(p==='scout/mine.json')S.scm={};\n  else if((m=p.match(/^eq\\/(.+)\\.json$/)))delete S.eq[m[1]];")
+rep("  else if(p==='hype/sources.json')S.hsrc=o;", "  else if(p==='hype/sources.json')S.hsrc=o;\n  else if(p==='panels/content.json')S.pc=o;\n  else if(p==='panels/state.json')S.ps=o;\n  else if(p==='shadow/state.json')S.sh=o;\n  else if(p==='mind/psych.json')S.mpsy=o;\n  else if(p==='mind/results.json')S.mres=o;\n  else if(p==='mind/whiteroom.json')S.mwr=o;\n  else if(p==='mind/social.json')S.msoc=o;\n  else if(p==='meta/diary.json')S.dia=o;\n  else if(p==='scout/opps.json')S.sco=o;\n  else if(p==='scout/mine.json')S.scm=o;\n  else if(p==='meta/push.json')S.push=o;\n  else if((m=p.match(/^eq\\/(\\d{4}-\\d\\d-\\d\\d)\\.json$/)))S.eq[m[1]]=o;")
+rep("  else if(p==='hype/sources.json')S.hsrc={};", "  else if(p==='hype/sources.json')S.hsrc={};\n  else if(p==='panels/content.json')S.pc={};\n  else if(p==='panels/state.json')S.ps={};\n  else if(p==='shadow/state.json')S.sh={};\n  else if(p==='mind/psych.json')S.mpsy={};\n  else if(p==='mind/results.json')S.mres={};\n  else if(p==='mind/whiteroom.json')S.mwr={};\n  else if(p==='mind/social.json')S.msoc={};\n  else if(p==='meta/diary.json')S.dia={};\n  else if(p==='scout/opps.json')S.sco=null;\n  else if(p==='scout/mine.json')S.scm={};\n  else if(p==='meta/push.json')S.push={};\n  else if((m=p.match(/^eq\\/(.+)\\.json$/)))delete S.eq[m[1]];")
 
 # 8. trackCard refactor
 a = s.index('  for(const tr of T){\n    const pt=P.tracks[tr.id]')
@@ -171,14 +171,14 @@ rep("<dt>INT, STR, CHA</dt><dd>Rungs ticked in Mind, Body and Look.</dd>",
     "<dt>INT, STR, CHA</dt><dd>XP you keep in Mind, Body and Look, shown as kept of earned. Earned is every XP that track has ever given you. Each track's rust and missed Bases come off its own stat, and sun marks come off CHA; the lost part shows in red, and no stat goes below 0. Together they make your Rank XP.</dd>")
 
 # 10b. version you can see, and an open app that reloads itself when a new version lands
-APPV = 'v41 · 20 Dec'
+APPV = 'v42 · 20 Dec'
 rep("<p class=\"fb\">Data repo: ", "<p class=\"fb\">App version " + APPV + "</p>\n  <p class=\"fb\">Data repo: ")
 rep("if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});",
     "if('serviceWorker' in navigator){const had=!!navigator.serviceWorker.controller;let rl=false;navigator.serviceWorker.addEventListener('controllerchange',()=>{if(had&&!rl){rl=true;location.reload()}});navigator.serviceWorker.register('sw.js').then(r=>{r.update().catch(()=>{});document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')r.update().catch(()=>{})})}).catch(()=>{})}")
 
 # v40 diary (tablet only) and emergency quests
 rep('<section id="v-today">', '<section id="v-diary" hidden></section>\n    <section id="v-today">')
-rep("(or Add to Home screen).</p>'}</div>`+sndBox()}", "(or Add to Home screen).</p>'}</div>`+sndBox()+diaryBox()}")
+rep("(or Add to Home screen).</p>'}</div>`+sndBox()}", "(or Add to Home screen).</p>'}</div>`+sndBox()+pushBox()+diaryBox()}")
 rep("  $('#lock').hidden=new Date().getHours()>=5;\n", "  $('#lock').hidden=new Date().getHours()>=5;\n  if(diaMode()){$('#lock').hidden=true;dRender();return}\n  if(document.body.classList.contains('dmode')){document.body.classList.remove('dmode');$('#v-diary').hidden=true;$('#v-diary').innerHTML='';DI.built=false}\n")
 rep("function route(){const hsh=", "function route(){if(diaMode()){render();return}const hsh=")
 # 11. JS module before boot
@@ -193,7 +193,24 @@ open(P, 'w').write(s)
 
 sw = open(REPO+'/sw.js').read()
 assert "'baseplus-v10'" in sw
-open(REPO+'/sw.js', 'w').write(sw.replace("'baseplus-v10'", "'baseplus-v41'"))
+SWPUSH = r'''
+// v42 quest alerts: show the emergency quest the night run encrypted for this phone; a tap opens Base+ on Main.
+self.addEventListener('push', e => {
+  let d = {};
+  try { d = e.data ? e.data.json() : {}; } catch (x) { d = {}; }
+  const title = d.title || 'Emergency quest';
+  e.waitUntil(self.registration.showNotification(title, { body: d.body || 'Open Base+ for your quest.', tag: d.tag || 'eq', renotify: true, icon: 'icon-192.png', badge: 'icon-192.png', data: { url: d.url || './#today' } }));
+});
+self.addEventListener('notificationclick', e => {
+  e.notification.close();
+  const url = new URL((e.notification.data && e.notification.data.url) || './#today', self.registration.scope).href;
+  e.waitUntil(self.clients.matchAll({ type: 'window', includeUncontrolled: true }).then(cs => {
+    for (const c of cs) { if (c.url.startsWith(self.registration.scope)) { c.focus(); return c.navigate(url).catch(() => {}); } }
+    return self.clients.openWindow(url);
+  }));
+});
+'''
+open(REPO+'/sw.js', 'w').write(sw.replace("'baseplus-v10'", "'baseplus-v42'") + SWPUSH)
 
 js_all = '\n'.join(re.findall(r'<script>(.*?)</script>', s, re.S))
 open('/tmp/app.js', 'w').write(js_all)
