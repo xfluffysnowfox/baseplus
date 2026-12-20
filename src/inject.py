@@ -171,7 +171,7 @@ rep("<dt>INT, STR, CHA</dt><dd>Rungs ticked in Mind, Body and Look.</dd>",
     "<dt>INT, STR, CHA</dt><dd>XP you keep in Mind, Body and Look, shown as kept of earned. Earned is every XP that track has ever given you. Each track's rust and missed Bases come off its own stat, and sun marks come off CHA; the lost part shows in red, and no stat goes below 0. Together they make your Rank XP.</dd>")
 
 # 10b. version you can see, and an open app that reloads itself when a new version lands
-APPV = 'v40.1 · 20 Dec'
+APPV = 'v40.2 · 20 Dec'
 rep("<p class=\"fb\">Data repo: ", "<p class=\"fb\">App version " + APPV + "</p>\n  <p class=\"fb\">Data repo: ")
 rep("if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});",
     "if('serviceWorker' in navigator){const had=!!navigator.serviceWorker.controller;let rl=false;navigator.serviceWorker.addEventListener('controllerchange',()=>{if(had&&!rl){rl=true;location.reload()}});navigator.serviceWorker.register('sw.js').then(r=>{r.update().catch(()=>{});document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')r.update().catch(()=>{})})}).catch(()=>{})}")
@@ -179,7 +179,7 @@ rep("if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').c
 # v40 diary (tablet only) and emergency quests
 rep('<section id="v-today">', '<section id="v-diary" hidden></section>\n    <section id="v-today">')
 rep("(or Add to Home screen).</p>'}</div>`+sndBox()}", "(or Add to Home screen).</p>'}</div>`+sndBox()+diaryBox()}")
-rep("  $('#lock').hidden=new Date().getHours()>=5;\n", "  $('#lock').hidden=new Date().getHours()>=5;\n  if(diaMode()){dRender();return}\n  if(document.body.classList.contains('dmode')){document.body.classList.remove('dmode');$('#v-diary').hidden=true;$('#v-diary').innerHTML='';DI.built=false}\n")
+rep("  $('#lock').hidden=new Date().getHours()>=5;\n", "  $('#lock').hidden=new Date().getHours()>=5;\n  if(diaMode()){$('#lock').hidden=true;dRender();return}\n  if(document.body.classList.contains('dmode')){document.body.classList.remove('dmode');$('#v-diary').hidden=true;$('#v-diary').innerHTML='';DI.built=false}\n")
 rep("function route(){const hsh=", "function route(){if(diaMode()){render();return}const hsh=")
 # 11. JS module before boot
 rep('mergeAdds();\n\nroute();', js + '\nmergeAdds();\n\nroute();')
@@ -192,7 +192,7 @@ open(P, 'w').write(s)
 
 sw = open(REPO+'/sw.js').read()
 assert "'baseplus-v10'" in sw
-open(REPO+'/sw.js', 'w').write(sw.replace("'baseplus-v10'", "'baseplus-v40.1'"))
+open(REPO+'/sw.js', 'w').write(sw.replace("'baseplus-v10'", "'baseplus-v40.2'"))
 
 js_all = '\n'.join(re.findall(r'<script>(.*?)</script>', s, re.S))
 open('/tmp/app.js', 'w').write(js_all)

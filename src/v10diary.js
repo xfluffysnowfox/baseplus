@@ -33,6 +33,8 @@ function diaryBox(){const D=S.dia||{},mine=D.tablet&&D.tablet===diaDev();
 document.addEventListener('click',e=>{if(e.target.closest('#dia-pair'))diaPair()});
 
 /* ---------- the Diary page (tablet only) ---------- */
+const DSTY=[['ruled','Ruled'],['blank','Blank'],['dotted','Dotted'],['grid','Grid'],['guided','Guided (headings)']];
+const dStyDef=()=>{try{return localStorage.getItem('baseplus-diary-style')||'ruled'}catch(e){return 'ruled'}};
 const DW=1000,DH=1414,DCOL=['#141a26','#1f4fd1','#c8283a'],DWID=[2.2,3.4,5.2],DHEAD=['What happened','People I met','Wins and slips','Tomorrow I must'];
 const DI={built:false,date:null,day:null,page:0,tool:'pen',col:0,wid:1,pen:(()=>{try{return localStorage.getItem('baseplus-diary-pen')==='1'}catch(e){return false}})(),penT:0,fit:(()=>{try{return localStorage.getItem('baseplus-diary-fit')||'width'}catch(e){return 'width'}})(),side:false,cur:null,undo:[],redo:[],sc:1,dpr:1,saveT:0,status:'',read:null,readFor:null,busy:false};
 /* IndexedDB: one draft per date, on this tablet only */
@@ -40,7 +42,7 @@ let diaDBp=null;
 function diaDB(){if(diaDBp)return diaDBp;diaDBp=new Promise((res,rej)=>{const r=indexedDB.open('baseplus-diary',1);r.onupgradeneeded=()=>r.result.createObjectStore('days');r.onsuccess=()=>res(r.result);r.onerror=()=>rej(r.error)});return diaDBp}
 async function diaGet(k){const db=await diaDB();return new Promise((res,rej)=>{const q=db.transaction('days').objectStore('days').get(k);q.onsuccess=()=>res(q.result||null);q.onerror=()=>rej(q.error)})}
 async function diaPut(k,v){const db=await diaDB();return new Promise((res,rej)=>{const tx=db.transaction('days','readwrite');tx.objectStore('days').put(v,k);tx.oncomplete=()=>res();tx.onerror=()=>rej(tx.error)})}
-function diaEmpty(k){return{date:k,pages:[[]],taps:{},text:'',ans:{},up:null,upN:0,edit:null}}
+function diaEmpty(k){return{date:k,styles:[dStyDef()],pages:[[]],taps:{},text:'',ans:{},up:null,upN:0,edit:null}}
 /* the repo side: read a file (contents API, blob fallback over 1 MB) and write several in one commit */
 async function diaRead(path){try{const c=await gh('GET','/contents/'+path.split('/').map(encodeURIComponent).join('/')+'?ref='+encodeURIComponent(G.branch));
     if(c&&c.content)return dec(c.content);if(c&&c.sha){const b=await gh('GET','/git/blobs/'+c.sha);return dec(b.content)}}catch(e){if(e.status===404)return null;throw e}return null}
@@ -59,13 +61,20 @@ function dDrawStroke(ctx,s){const p=s.p;if(!p||p.length<3)return;ctx.strokeStyle
   let[x0,y0,r0]=P(0),mx=x0,my=y0;
   for(let i=3;i<p.length;i+=3){const[x,y,pr]=P(i),nx=(x0+x)/2,ny=(y0+y)/2;ctx.lineWidth=dW(s,(r0+pr)/2);ctx.beginPath();ctx.moveTo(mx,my);ctx.quadraticCurveTo(x0,y0,nx,ny);ctx.stroke();mx=nx;my=ny;x0=x;y0=y;r0=pr}
   ctx.lineWidth=dW(s,r0);ctx.beginPath();ctx.moveTo(mx,my);ctx.lineTo(x0,y0);ctx.stroke()}
-function dTemplate(ctx){ctx.save();ctx.fillStyle='#fffdf7';ctx.fillRect(0,0,DW,DH);ctx.strokeStyle='#dbe4f0';ctx.lineWidth=1.2;
-  for(let y=110;y<DH-40;y+=46){ctx.beginPath();ctx.moveTo(48,y);ctx.lineTo(DW-48,y);ctx.stroke()}
+/* page backgrounds are drawn under the ink, never saved as strokes: ruled (default), blank, dotted, grid, guided (ruled with the four headings) */
+function dStyle(pi){const d=DI.day;return (d&&d.styles&&d.styles[pi])||'ruled'}
+function dTemplate(ctx,pi){const st=dStyle(pi==null?DI.page:pi);ctx.save();ctx.fillStyle='#fffdf7';ctx.fillRect(0,0,DW,DH);ctx.strokeStyle='#dbe4f0';ctx.fillStyle='#c9d4e3';ctx.lineWidth=1.2;
+  if(st==='ruled'||st==='guided')for(let y=110;y<DH-40;y+=46){ctx.beginPath();ctx.moveTo(48,y);ctx.lineTo(DW-48,y);ctx.stroke()}
+  else if(st==='dotted')for(let y=110;y<DH-30;y+=40)for(let x=40;x<DW-30;x+=40){ctx.beginPath();ctx.arc(x,y,1.7,0,7);ctx.fill()}
+  else if(st==='grid'){ctx.strokeStyle='#e3eaf3';ctx.lineWidth=1;for(let y=110;y<DH-30;y+=40){ctx.beginPath();ctx.moveTo(40,y);ctx.lineTo(DW-40,y);ctx.stroke()}for(let x=40;x<DW-30;x+=40){ctx.beginPath();ctx.moveTo(x,110);ctx.lineTo(x,DH-50);ctx.stroke()}}
   ctx.fillStyle='#9aa9bf';ctx.font='600 22px system-ui,sans-serif';ctx.fillText(DI.day?fmtLong(DI.day.date):'',52,64);ctx.restore()}
-function dTemplateHeads(ctx,page){if(page!==0)return;ctx.save();ctx.fillStyle='#b4c0d3';ctx.font='600 19px system-ui,sans-serif';const ys=[150,472,794,1116];DHEAD.forEach((h,i)=>ctx.fillText(h,52,ys[i]-14));ctx.restore()}
+function dTemplateHeads(ctx,page){if(dStyle(page)!=='guided')return;ctx.save();ctx.fillStyle='#b4c0d3';ctx.font='600 19px system-ui,sans-serif';const ys=[150,472,794,1116];DHEAD.forEach((h,i)=>ctx.fillText(h,52,ys[i]-14));ctx.restore()}
+/* the Diary never locks; midnight to 5 AM still counts as the day before */
+function dToday(){return new Date().getHours()<5?add(todayKey(),-1):todayKey()}
+function dLate(){const d=new Date(),m=d.getHours()*60+d.getMinutes();return m>=165&&m<300}
 function dPage(){return DI.day.pages[DI.page]}
 function dInkCtx(){const c=$('#d-ink');if(!c)return null;if(DI.ictx&&DI.ictx.canvas===c)return DI.ictx;let x=null;try{x=c.getContext('2d',{desynchronized:true,alpha:false})}catch(e){}DI.ictx=x||c.getContext('2d',{alpha:false})||c.getContext('2d');return DI.ictx}
-function dRedrawInk(){const x=dInkCtx();if(!x||!DI.day)return;x.setTransform(DI.sc*DI.dpr,0,0,DI.sc*DI.dpr,0,0);dTemplate(x);dTemplateHeads(x,DI.page);for(const s of dPage())dDrawStroke(x,s)}
+function dRedrawInk(){const x=dInkCtx();if(!x||!DI.day)return;x.setTransform(DI.sc*DI.dpr,0,0,DI.sc*DI.dpr,0,0);dTemplate(x,DI.page);dTemplateHeads(x,DI.page);for(const s of dPage())dDrawStroke(x,s)}
 function dRedrawBg(){}
 function dFit(){const box=$('#d-paper');if(!box)return;const r=box.parentElement.getBoundingClientRect(),avW=Math.max(200,r.width-4),avH=Math.max(260,innerHeight-Math.max(0,r.top)-70);
   DI.sc=DI.fit==='page'?Math.min(avW/DW,avH/DH):avW/DW;let dpr=Math.min(3,devicePixelRatio||1);const px=DW*DI.sc*DH*DI.sc;if(px*dpr*dpr>9e6)dpr=Math.max(1,Math.sqrt(9e6/px));DI.dpr=dpr;
@@ -100,17 +109,17 @@ function dUndo(redo){const A=redo?DI.redo:DI.undo,B=redo?DI.undo:DI.redo,op=A.po
   else{if(redo){for(const[,s]of op.items){const i=pg.indexOf(s);if(i>=0)pg.splice(i,1)}}else{for(const[i,s]of op.items)pg.splice(Math.min(i,pg.length),0,s)}}
   B.push(op);if(op.pg!==DI.page){DI.page=op.pg;dRedrawBg()}dRedrawInk();dTools();dSaveSoon()}
 async function dOpen(k){DI.date=k;DI.page=0;DI.undo=[];DI.redo=[];let d=null;try{d=await diaGet(k)}catch(e){}
-  if(!d&&G.token&&navigator.onLine){try{const s=await diaRead('diary/'+k+'/strokes.json'),en=await diaRead('diary/'+k+'/entry.json');if(s){const o=JSON.parse(s),E=en?JSON.parse(en):{};d=Object.assign(diaEmpty(k),{pages:o.pages||[[]],taps:E.taps||{},text:E.text||'',ans:E.ans||{},up:E.at||null,upN:(o.pages||[]).length})}}catch(e){}}
+  if(!d&&G.token&&navigator.onLine){try{const s=await diaRead('diary/'+k+'/strokes.json'),en=await diaRead('diary/'+k+'/entry.json');if(s){const o=JSON.parse(s),E=en?JSON.parse(en):{};d=Object.assign(diaEmpty(k),{pages:o.pages||[[]],styles:o.styles||[],taps:E.taps||{},text:E.text||'',ans:E.ans||{},up:E.at||null,upN:(o.pages||[]).length})}}catch(e){}}
   DI.day=d||diaEmpty(k);if(!DI.day.pages.length)DI.day.pages=[[]];dFit();dTools();dStatus();dSide()}
 function dTools(){const T2=$('#d-tools');if(!T2||!DI.day)return;const d=DI.day;
   T2.innerHTML=`<button class="dt${DI.tool==='pen'?' on':''}" data-dtool="pen" aria-label="Pen">✎</button><button class="dt${DI.tool==='erase'?' on':''}" data-dtool="erase" aria-label="Eraser">⌫</button><i class="dsep"></i>`+
     DCOL.map((c,i)=>`<button class="dc${DI.col===i&&DI.tool==='pen'?' on':''}" data-dcol="${i}" style="--c:${c}" aria-label="Colour ${i+1}"></button>`).join('')+'<i class="dsep"></i>'+
     DWID.map((w,i)=>`<button class="dwd${DI.wid===i?' on':''}" data-dwid="${i}" aria-label="Width ${i+1}"><b style="--w:${(w*1.6).toFixed(1)}px"></b></button>`).join('')+'<i class="dsep"></i>'+
     `<button class="dt" data-dundo ${DI.undo.length?'':'disabled'} aria-label="Undo">↶</button><button class="dt" data-dredo ${DI.redo.length?'':'disabled'} aria-label="Redo">↷</button>`;
-  const pg=$('#d-pg');if(pg)pg.innerHTML=`<button data-dpg="-1" ${DI.page>0?'':'disabled'} aria-label="Previous page">‹</button><span>Page ${DI.page+1} of ${d.pages.length}</span><button data-dpg="1" ${DI.page<d.pages.length-1?'':'disabled'} aria-label="Next page">›</button><button data-dadd>+ Page</button>`+(d.pages.length>1&&!d.pages[DI.page].length?'<button data-ddelpg>Remove empty page</button>':'');
+  const pg=$('#d-pg');if(pg)pg.innerHTML=`<button data-dpg="-1" ${DI.page>0?'':'disabled'} aria-label="Previous page">‹</button><span>Page ${DI.page+1} of ${d.pages.length}</span><button data-dpg="1" ${DI.page<d.pages.length-1?'':'disabled'} aria-label="Next page">›</button><button data-dadd>+ Page</button>${dLate()&&DI.date===dToday()?'<span class="dlate">Tonight’s forecast already ran at 2:45 AM. Pages you send now are read tomorrow night.</span>':''}<label class="dsty"><span>Page</span><select id="d-style">${DSTY.map(([k,l])=>`<option value="${k}" ${dStyle(DI.page)===k?'selected':''}>${l}</option>`).join('')}</select></label>`+(d.pages.length>1&&!d.pages[DI.page].length?'<button data-ddelpg>Remove empty page</button>':'');
   const tp=$('#d-taps');if(tp){const T3=d.taps||{},row=(k,lab)=>`<span class="dtap"><small>${lab}</small>${[1,2,3,4,5].map(n=>`<button data-dtap="${k}|${n}" class="${T3[k]===n?'on':''}">${n}</button>`).join('')}</span>`;
     tp.innerHTML=row('en','Energy')+row('mo','Mood')+`<label class="dtap"><small>Slept at (last night)</small><input type="time" id="d-bed" value="${esc(T3.bed||'')}"></label>`}
-  const dy=$('#d-day');if(dy){const t=todayKey(),y=add(t,-1);dy.innerHTML=[[t,'Today'],[y,'Yesterday']].map(([k,l])=>`<button data-dday="${k}" class="${DI.date===k?'on':''}">${l}<small>${esc(fmtDM(k))}</small></button>`).join('')}
+  const dy=$('#d-day');if(dy){const t=dToday(),y=add(t,-1);dy.innerHTML=[[t,'Today'],[y,'Yesterday']].map(([k,l])=>`<button data-dday="${k}" class="${DI.date===k?'on':''}">${l}<small>${esc(fmtDM(k))}</small></button>`).join('')}
   const tx=$('#d-text');if(tx&&document.activeElement!==tx)tx.value=d.text||''}
 /* the side card: today's forecast and quests (written last night), Claude's questions, and what it read from last night's pages */
 async function dSide(){const el=$('#d-side');if(!el)return;const t=todayKey(),E=(S.eq||{})[t]||null,F=E&&E.forecast,Q=(E&&E.quests)||[],A=(E&&E.ask)||[],d=DI.day;
@@ -118,21 +127,21 @@ async function dSide(){const el=$('#d-side');if(!el)return;const t=todayKey(),E=
   if(F){h+=`<div class="dfc">${F.state?`<span class="dms m-${esc(F.state)}">${esc(({rising:'Rising',steady:'Steady',slipping:'Slipping',spiral:'Spiral'})[F.state]||F.state)}${F.m!=null?' · '+Math.round(F.m):''}</span>`:''}${F.holds?`<p><small>What today holds</small>${esc(F.holds)}</p>`:''}${F.move?`<p><small>The move that keeps you going</small>${esc(F.move)}</p>`:''}${F.risk?`<p><small>Watch out for</small>${esc(F.risk)}</p>`:''}</div>`}
   else h+='<p class="dmu">Claude writes today’s forecast at 2:45 AM from last night’s pages.</p>';
   if(Q.length)h+=`<h3>Emergency quests</h3><ul class="deq">${Q.map(q=>`<li><b>${esc(eqTime(q.drop))}</b><span>${esc(q.t)}</span></li>`).join('')}</ul><p class="dmu">They drop on your phone in Base+.</p>`;
-  if(A.length&&DI.date===t)h+=`<h3>Claude asks</h3>`+A.map((a,i)=>`<label class="dask"><span>${esc(a)}</span><textarea data-dans="${i}" rows="2" placeholder="Your answer">${esc((d&&d.ans||{})[i]||'')}</textarea></label>`).join('');
+  if(A.length&&DI.date===dToday())h+=`<h3>Claude asks</h3>`+A.map((a,i)=>`<label class="dask"><span>${esc(a)}</span><textarea data-dans="${i}" rows="2" placeholder="Your answer">${esc((d&&d.ans||{})[i]||'')}</textarea></label>`).join('');
   h+=`<h3>What Claude read</h3><div id="d-read" class="dmu">Loading…</div>`;
   el.innerHTML=h;
   const rk=add(t,-1);if(DI.readFor!==rk){DI.readFor=rk;DI.read=null;try{if(G.token&&navigator.onLine){const r=await diaRead('diary/'+rk+'/read.md'),f=await diaRead('diary/'+rk+'/fix.md');DI.read={r,f}}}catch(e){DI.read={err:1}}}
   const rd=$('#d-read');if(!rd)return;const R=DI.read||{};
   if(!R.r)rd.innerHTML=R.err?'Couldn’t load it. Check your connection.':'Nothing yet. After you send a night’s pages, Claude writes here what it read, so you can fix a misread word.';
   else rd.outerHTML=`<div id="d-read"><textarea id="d-fix" rows="7">${esc(R.f||R.r)}</textarea><button class="btn ghost" id="d-fixsave">Save fixes</button><small class="dmu">From ${esc(fmtDM(rk))}. Fix any word Claude got wrong; tonight’s run reads your fixes first.</small></div>`}
-async function dExport(pi){const c=document.createElement('canvas');c.width=DW;c.height=DH;const x=c.getContext('2d');const sp=DI.page;DI.page=pi;dTemplate(x);dTemplateHeads(x,pi);DI.page=sp;for(const s of DI.day.pages[pi])dDrawStroke(x,s);
+async function dExport(pi){const c=document.createElement('canvas');c.width=DW;c.height=DH;const x=c.getContext('2d');dTemplate(x,pi);dTemplateHeads(x,pi);for(const s of DI.day.pages[pi])dDrawStroke(x,s);
   const b=await new Promise(r=>c.toBlob(r,'image/webp',0.82));const buf=new Uint8Array(await b.arrayBuffer());let s='';for(let i=0;i<buf.length;i+=0x8000)s+=String.fromCharCode.apply(null,buf.subarray(i,i+0x8000));return btoa(s)}
 async function dSend(){const d=DI.day;if(!d||DI.busy)return;if(!G.token){await ask({title:'Not connected',text:'Connect this tablet to your data repo first (it saved here meanwhile).',no:null});return}
   const pages=d.pages.filter(p=>p.length);if(!pages.length&&!(d.text||'').trim()){await ask({title:'Nothing to send yet',text:'Write something first.',no:null});return}
   DI.busy=true;dStatus();try{const files=[],base='diary/'+d.date+'/';let n=0;
     for(let i=0;i<d.pages.length;i++){if(!d.pages[i].length)continue;n++;files.push({path:base+'p'+n+'.webp',b64:await dExport(i)})}
     for(let j=n+1;j<=(d.upN||0);j++)files.push({path:base+'p'+j+'.webp',del:true});
-    files.push({path:base+'strokes.json',text:JSON.stringify({v:1,w:DW,h:DH,pages:d.pages.filter(p=>p.length)})+'\n'});
+    const keep=d.pages.map((p,i)=>p.length?i:-1).filter(i=>i>=0);files.push({path:base+'strokes.json',text:JSON.stringify({v:1,w:DW,h:DH,pages:keep.map(i=>d.pages[i]),styles:keep.map(i=>dStyle(i))})+'\n'});
     const at=new Date().toISOString();files.push({path:base+'entry.json',text:JSON.stringify({date:d.date,pages:n,taps:d.taps||{},text:d.text||'',ans:d.ans||{},at},null,1)+'\n'});
     await diaCommit(files,'Base+ diary: '+d.date);d.up=at;d.edit=at;d.upN=n;await diaPut(d.date,d);DI.status='Sent'}
   catch(e){DI.status=e.status===401||e.status===403?'Token rejected. Reconnect in Sync.':'Couldn’t send. It’s saved here; try again.'}
@@ -141,16 +150,16 @@ function dRender(){const V=$('#v-diary');document.body.classList.add('dmode');fo
   if(!DI.built){DI.built=true;V.innerHTML=`<div class="dia"><header class="dhd"><b class="dlogo">Diary</b><div class="dday" id="d-day"></div><div class="dtools" id="d-tools"></div><div class="dright"><span id="d-st"></span><button class="dt dtx" id="d-fit" aria-label="Page size">${DI.fit==='page'?'Fit width':'Whole page'}</button><button class="dt dtx" id="d-today" aria-expanded="false">Today</button><button class="btn" id="d-send">Done for today</button><button class="dt" id="d-menu" aria-label="Diary menu">⋯</button></div></header>
     <div class="dtaps" id="d-taps"></div><div class="dmain"><div class="dpwrap"><div class="dpaper" id="d-paper"><canvas id="d-ink"></canvas><canvas id="d-live"></canvas></div><div class="dpg" id="d-pg"></div>
     <details class="dtype"><summary>Type instead</summary><textarea id="d-text" rows="5" placeholder="Typed notes go with tonight’s pages"></textarea></details></div><aside class="dside" id="d-side"></aside></div></div>`;
-    dBind();dOpen(todayKey())}
-  else{if(DI.day&&DI.date!==todayKey()&&DI.date!==add(todayKey(),-1))dOpen(todayKey());else{dTools();dStatus();if(document.activeElement&&!document.activeElement.closest('#d-side'))dSide()}}}
+    dBind();dOpen(dToday())}
+  else{if(DI.day&&DI.date!==dToday()&&DI.date!==add(dToday(),-1))dOpen(dToday());else{dTools();dStatus();if(document.activeElement&&!document.activeElement.closest('#d-side'))dSide()}}}
 document.addEventListener('click',async e=>{if(!document.body.classList.contains('dmode'))return;const g=x=>e.target.closest(x);let b;
   if((b=g('[data-dtool]'))){DI.tool=b.dataset.dtool;dTools();return}
   if((b=g('[data-dcol]'))){DI.col=+b.dataset.dcol;DI.tool='pen';dTools();return}
   if((b=g('[data-dwid]'))){DI.wid=+b.dataset.dwid;DI.tool='pen';dTools();return}
   if(g('[data-dundo]')){dUndo(false);return}if(g('[data-dredo]')){dUndo(true);return}
   if((b=g('[data-dpg]'))){DI.page=Math.max(0,Math.min(DI.day.pages.length-1,DI.page+(+b.dataset.dpg)));dRedrawBg();dRedrawInk();dTools();return}
-  if(g('[data-dadd]')){DI.day.pages.push([]);DI.page=DI.day.pages.length-1;dRedrawBg();dRedrawInk();dTools();dSaveSoon();return}
-  if(g('[data-ddelpg]')){if(!dPage().length&&DI.day.pages.length>1){DI.day.pages.splice(DI.page,1);DI.page=Math.max(0,DI.page-1);DI.undo=[];DI.redo=[];dRedrawBg();dRedrawInk();dTools();dSaveSoon()}return}
+  if(g('[data-dadd]')){DI.day.pages.push([]);DI.day.styles=DI.day.styles||[];DI.day.styles[DI.day.pages.length-1]=dStyDef();DI.page=DI.day.pages.length-1;dRedrawBg();dRedrawInk();dTools();dSaveSoon();return}
+  if(g('[data-ddelpg]')){if(!dPage().length&&DI.day.pages.length>1){DI.day.pages.splice(DI.page,1);if(DI.day.styles)DI.day.styles.splice(DI.page,1);DI.page=Math.max(0,DI.page-1);DI.undo=[];DI.redo=[];dRedrawBg();dRedrawInk();dTools();dSaveSoon()}return}
   if((b=g('[data-dtap]'))){const[k,n]=b.dataset.dtap.split('|');DI.day.taps=DI.day.taps||{};DI.day.taps[k]=DI.day.taps[k]===+n?undefined:+n;dTools();dSaveSoon();return}
   if((b=g('[data-dday]'))){if(b.dataset.dday!==DI.date){clearTimeout(DI.saveT);try{if(DI.day)await diaPut(DI.day.date,DI.day)}catch(x){}dOpen(b.dataset.dday)}return}
   if(g('#d-send')){dSend();return}
@@ -160,6 +169,7 @@ document.addEventListener('click',async e=>{if(!document.body.classList.contains
   if(g('#d-fixsave')){const v=($('#d-fix')||{}).value||'',k=DI.readFor;if(!k)return;b=g('#d-fixsave');b.disabled=true;b.textContent='Saving…';
     try{await diaCommit([{path:'diary/'+k+'/fix.md',text:v.trim()+'\n'}],'Base+ diary fixes: '+k);DI.read=Object.assign({},DI.read,{f:v});b.textContent='Saved'}catch(x){b.textContent='Couldn’t save. Try again';b.disabled=false}return}});
 document.addEventListener('input',e=>{if(!document.body.classList.contains('dmode')||!DI.day)return;const el=e.target;
+  if(el.id==='d-style'){DI.day.styles=DI.day.styles||[];DI.day.styles[DI.page]=el.value;try{localStorage.setItem('baseplus-diary-style',el.value)}catch(x){}dRedrawInk();dSaveSoon();return}
   if(el.id==='d-text'){DI.day.text=el.value;dSaveSoon()}else if(el.id==='d-bed'){DI.day.taps=DI.day.taps||{};DI.day.taps.bed=el.value;dSaveSoon()}
   else if(el.dataset&&el.dataset.dans!=null){DI.day.ans=DI.day.ans||{};DI.day.ans[el.dataset.dans]=el.value;dSaveSoon()}});
 document.addEventListener('visibilitychange',()=>{if(document.hidden&&DI.day){clearTimeout(DI.saveT);diaPut(DI.day.date,DI.day).catch(()=>{})}});
