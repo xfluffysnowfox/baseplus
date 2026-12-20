@@ -5,7 +5,7 @@ function renderQuests(){const o=$('#v-quests');
   if(a==='pick'||(!a&&fresh)){o.innerHTML=qPickHTML();mode='pick'}
   else if(a&&qLine(a)&&b!=null&&qLine(a).levels[+b]){o.innerHTML=qLevelHTML(+a,+b);mode='level'}
   else if(a&&qLine(a)){o.innerHTML=qLineHTML(+a);mode='line'}
-  else o.innerHTML=qBoardHTML();
+  else o.innerHTML=scoutHTML()+qBoardHTML()+scoutLowHTML();
   o.dataset.mode=mode;qHydrate(o);pHydrate(o);qMount(o);
   const act=qActive(),lc=a&&qLine(a)?qChar(qLine(a).owner):act.length?qChar(act[0]):null,amb=$('#amb');if(amb&&lc)amb.style.setProperty('--qcol',lc.c);
   if(qDraw){qDraw=false;o.classList.remove('qdraw');void o.offsetWidth;o.classList.add('qdraw');setTimeout(()=>o.classList.remove('qdraw'),1600)}

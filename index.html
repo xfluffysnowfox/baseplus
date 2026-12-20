@@ -2067,6 +2067,25 @@ body.dmode .wrap{max-width:none;padding:0}
 .dab textarea{width:100%;box-sizing:border-box;background:var(--p);border:1px solid var(--ln);color:var(--ink);border-radius:10px;padding:9px 10px;font:15px/1.45 system-ui,sans-serif}
 .dab .row{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
 
+/* v41 recommended side quests: scouted contests */
+.scout{margin:0 0 18px}.scout h2{font:700 13px/1 var(--fd);letter-spacing:.08em;text-transform:uppercase;color:#ffd166;margin:4px 0 8px}
+.scout.low h2{color:var(--mute)}.scmu{color:var(--mute);font-size:13px;line-height:1.4;margin:0 0 10px}
+.scc{background:var(--p2);border:1px solid var(--ln);border-radius:14px;padding:12px 14px;margin-bottom:10px}
+.scout.top .scc{border-color:#ffd16655;box-shadow:0 0 22px #ffd16614}
+.sch b{display:block;font:700 16px/1.25 var(--fd)}.sch small{color:var(--mute);font-size:12px}
+.scwhy{font-size:14px;line-height:1.4;margin:8px 0}
+.scf{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:13px}.scf small{display:block;color:var(--mute);font-size:11px;text-transform:uppercase;letter-spacing:.04em}
+.scrounds{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}.scr{display:inline-flex;align-items:center;gap:5px;font-size:12px;padding:4px 8px;border-radius:8px;background:#ffffff0d}
+.scr i{width:8px;height:8px;border-radius:50%;background:#6fd3ff}.scr.k-off i{background:#ffd166}.scr.clash{color:var(--bad);background:#ff5c6c1a}.scr.clash i{background:var(--bad)}.scr.past{opacity:.5}
+.scdue{display:block;font-size:12px;color:var(--mute);margin:4px 0 2px}.scdue.hot{color:var(--bad);font-weight:600}
+.scact{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}.scact .btn{text-decoration:none}
+.scno{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-top:8px}.scno small{color:var(--mute);font-size:12px;width:100%}
+.scform{display:grid;gap:8px;margin-top:10px}.scform label{display:grid;gap:3px;font-size:13px}.scform span{color:var(--mute);font-size:12px}
+.scform input,.scform select{background:var(--p);border:1px solid var(--ln);color:var(--ink);border-radius:9px;padding:8px 9px;font-size:14px}
+.scsteps{list-style:none;margin:10px 0 4px;padding:0}.scsteps li{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:7px 0;border-bottom:1px solid var(--ln);font-size:14px}
+.scsteps li.done span{color:var(--mute);text-decoration:line-through}.scsteps em{font-style:normal;color:#3fe0a8;font-size:12px}
+#t-quests.scdot{position:relative}#t-quests.scdot::after{content:'';position:absolute;top:6px;right:22%;width:8px;height:8px;border-radius:50%;background:#ffd166;box-shadow:0 0 8px #ffd166}
+
 .rung .tag .rx{display:block;font:600 9.5px/1 var(--fd);font-style:normal;letter-spacing:.02em;opacity:.8;margin-top:4px;color:var(--ink)}
 .rung.on .tag .rx{opacity:.5}
 </style>
@@ -2138,7 +2157,7 @@ const DEF={start:'2026-12-07',skips:2,
   skipCost:"Write one line on why, and tomorrow that track's Base comes first, before your phone",
   cue:{mind:'After breakfast, before the phone',body:'Exam days: right after waking · gap days: your gym slot',look:'Morning: sunscreen and the first minoxidil · Night: second minoxidil and finasteride, then the +1'},
   look:{b:{t:'Minoxidil morning and night, finasteride once, as prescribed. Morning: wash your face, sunscreen on face and neck. Tick Base once all three doses are in',in:'doses',doses:['Minoxidil, morning','Minoxidil, night','Finasteride']},p1:{t:'Night: Yoga, then wash your face and moisturise; brush and floss'},p2:{t:'+1, plus about 110 g protein (protein first at every meal) and 3 portions of fruit or veg'}}};
-const S={plan:{},log:{},set:{},sun:{},park:{items:[]},chg:{items:[]},runs:{},hlib:{on:true,items:[],hist:[]},hfind:{items:[]},hadd:{items:[]},hwhy:{},hsrc:{},qc:{},qs:{},pc:{},ps:{},sh:{},mpsy:{},mres:{},mwr:{},msoc:{},eq:{},dia:{}};
+const S={plan:{},log:{},set:{},sun:{},park:{items:[]},chg:{items:[]},runs:{},hlib:{on:true,items:[],hist:[]},hfind:{items:[]},hadd:{items:[]},hwhy:{},hsrc:{},qc:{},qs:{},pc:{},ps:{},sh:{},mpsy:{},mres:{},mwr:{},msoc:{},eq:{},dia:{},sco:null,scm:{}};
 const LS='baseplus.v1';
 try{const c=JSON.parse(localStorage.getItem(LS)||'null');if(c)for(const k in S)if(c[k])S[k]=c[k]}catch(e){}
 const persist=()=>{try{localStorage.setItem(LS,JSON.stringify(S))}catch(e){}};
@@ -2202,6 +2221,8 @@ function applyFile(p,o){let m;
   else if(p==='mind/whiteroom.json')S.mwr=o;
   else if(p==='mind/social.json')S.msoc=o;
   else if(p==='meta/diary.json')S.dia=o;
+  else if(p==='scout/opps.json')S.sco=o;
+  else if(p==='scout/mine.json')S.scm=o;
   else if((m=p.match(/^eq\/(\d{4}-\d\d-\d\d)\.json$/)))S.eq[m[1]]=o;
   else if(p==='quests/content.json')S.qc=o;
   else if(p==='quests/state.json')S.qs=o;
@@ -2228,6 +2249,8 @@ function dropFile(p){let m;
   else if(p==='mind/whiteroom.json')S.mwr={};
   else if(p==='mind/social.json')S.msoc={};
   else if(p==='meta/diary.json')S.dia={};
+  else if(p==='scout/opps.json')S.sco=null;
+  else if(p==='scout/mine.json')S.scm={};
   else if((m=p.match(/^eq\/(.+)\.json$/)))delete S.eq[m[1]];
   else if(p==='quests/content.json')S.qc={};
   else if(p==='quests/state.json')S.qs={}}
@@ -2246,7 +2269,7 @@ async function pushPending(){
   const e=new Error('conflict');e.status=409;throw e}
 async function pull(){
   const t=await gh('GET','/git/trees/'+G.branch+'?recursive=1');
-  const files=(t.tree||[]).filter(x=>x.type==='blob'&&/^(plan|log|sunday|meta|runs|hype|quests|panels|shadow|mind|eq)\/[^/]+\.json$/.test(x.path));
+  const files=(t.tree||[]).filter(x=>x.type==='blob'&&/^(plan|log|sunday|meta|runs|hype|quests|panels|shadow|mind|eq|scout)\/[^/]+\.json$/.test(x.path));
   const seen=new Set(files.map(x=>x.path)),im={};
   for(const x of t.tree||[])if(x.type==='blob'&&/^(quests\/img\/[^/]+\.webp|panels\/(img|vid)\/.+\.(webp|mp4)|mind\/flow\/[^/]+\.pdf)$/.test(x.path))im[x.path]=x.sha;
   if(!t.truncated||Object.keys(im).length)M.img=im;
@@ -2293,7 +2316,7 @@ async function connect(){
 function syncBox(){
   const standalone=matchMedia('(display-mode: standalone)').matches;
   return `<div class="box"><h2>Sync</h2><p class="fb" style="margin-top:0">${esc(statusText()||'Not connected')}</p>
-  <p class="fb">App version v40.6 · 20 Dec</p>
+  <p class="fb">App version v41 · 20 Dec</p>
   <p class="fb">Data repo: ${esc(G.owner+'/'+G.repo)}${G.exp?' · token expires '+esc(fmtLong(G.exp)):''}</p>
   <div class="row"><button class="btn" id="sy-now" ${G.token?'':'disabled'}>Sync now</button><button class="btn ghost" id="sy-token">${G.token?'Change token':'Connect'}</button>${installEvt?'<button class="btn ghost" id="sy-install">Install app</button>':''}</div>
   ${standalone||installEvt?'':'<p class="fb">To install: Chrome menu ⋮ → Install app (or Add to Home screen).</p>'}</div>`+sndBox()+diaryBox()}
@@ -2486,7 +2509,7 @@ function render(){
   else if(panel){if(cur!==t)cur=t;$('#home').hidden=true;view==='mind'?renderMind():renderShadow();pHeroes()}
   else{const qh=view==='quests'?qHead():null;$('#dname').textContent=qh?qh[0]:view==='progress'?'Progress':'Sunday and settings';$('#dlabel').textContent=qh?qh[1]:view==='progress'?'Rank, stats, Chain and the last 4 weeks':'Weekly check, rules, task changes and edits';$('#home').hidden=true;
     if(view==='progress')renderProgress();else if(view==='quests')renderQuests();else renderSunday()}
-  ambApply();if(view==='today')mainAfter();mindRankCheck();v8After()}
+  ambApply();if(view==='today')mainAfter();mindRankCheck();v8After();try{scoDot()}catch(e){}}
 function route(){if(diaMode()){render();return}const hsh=location.hash.slice(1).split('/'),nv=['today','mind','shadow','progress','sunday','quests'].includes(hsh[0])?hsh[0]:'today';
   const go=()=>v8Swap(nv,()=>{if(view!==nv)pPopped.clear();view=nv;qPath=nv==='quests'?hsh.slice(1).filter(Boolean):[];render();scrollTo(0,0)});
   if((nv==='mind'||nv==='shadow')&&lastView!==nv&&opPlay(nv,go)){lastView=nv;return}
@@ -2593,7 +2616,7 @@ let shownXP=null;
 const xpOfLv=(lv,ix)=>ix===0?1:Math.max(1,Math.min(4,Math.round(+(lv&&lv.xp)||1)));
 function trackXP(k,id,v){if(v<2)return Math.max(0,v);const pt=planFor(k).tracks[id]||{};let x=0;for(let j=0;j<Math.min(3,v);j++)x+=xpOfLv(pt[LV[j]],j);return x}
 function baseTotals(){const c=cfg(),t=todayKey(),daily=[],by={mind:0,body:0,look:0};let tot=0;
-  for(let k=c.start;k<=t;k=add(k,1)){const lv=logOf(k).lv||{},dt={};let n=0,r=0;for(const tr of T){const v=Math.max(0,Math.min(3,lv[tr.id]||0)),x=trackXP(k,tr.id,v)+(tr.id==='mind'?Object.values(logOf(k).wr||{}).reduce((a,y)=>a+Math.max(0,Math.min(4,+y||0)),0)+eqXP(logOf(k)):0);by[tr.id]+=x;dt[tr.id]=x;n+=x;r+=v}tot+=n;daily.push([k,n,tot,r,dt])}
+  for(let k=c.start;k<=t;k=add(k,1)){const lv=logOf(k).lv||{},dt={};let n=0,r=0;for(const tr of T){const v=Math.max(0,Math.min(3,lv[tr.id]||0)),x=trackXP(k,tr.id,v)+(tr.id==='mind'?Object.values(logOf(k).wr||{}).reduce((a,y)=>a+Math.max(0,Math.min(4,+y||0)),0)+eqXP(logOf(k))+scoXP(logOf(k)):0);by[tr.id]+=x;dt[tr.id]=x;n+=x;r+=v}tot+=n;daily.push([k,n,tot,r,dt])}
   return{tot,daily,by}}
 const RING=2*Math.PI*46,ringDash=n=>(RING*Math.min(9,n)/9).toFixed(1)+' '+RING.toFixed(1);
 const pctIn=(xp,L)=>Math.max(0,Math.min(100,100*(xp-L.at)/(L.next-L.at)));
@@ -3016,7 +3039,7 @@ function renderQuests(){const o=$('#v-quests');
   if(a==='pick'||(!a&&fresh)){o.innerHTML=qPickHTML();mode='pick'}
   else if(a&&qLine(a)&&b!=null&&qLine(a).levels[+b]){o.innerHTML=qLevelHTML(+a,+b);mode='level'}
   else if(a&&qLine(a)){o.innerHTML=qLineHTML(+a);mode='line'}
-  else o.innerHTML=qBoardHTML();
+  else o.innerHTML=scoutHTML()+qBoardHTML()+scoutLowHTML();
   o.dataset.mode=mode;qHydrate(o);pHydrate(o);qMount(o);
   const act=qActive(),lc=a&&qLine(a)?qChar(qLine(a).owner):act.length?qChar(act[0]):null,amb=$('#amb');if(amb&&lc)amb.style.setProperty('--qcol',lc.c);
   if(qDraw){qDraw=false;o.classList.remove('qdraw');void o.offsetWidth;o.classList.add('qdraw');setTimeout(()=>o.classList.remove('qdraw'),1600)}
@@ -4007,7 +4030,7 @@ function rDay(k,papers,Lo){const L=Lo||logOf(k),P=planFor(k),lv=L.lv||{},sk=L.sk
     for(let ix=0;ix<v;ix++){const r=pt[LV[ix]]||{},x=ix===0?1:(v<2?0:xpOfLv(r,ix)),tg=rTags(tr.id,ix,r);if(!x)continue;for(const g of tg)cr[g]=(cr[g]||0)+x/tg.length}}
   let wx=0;for(const y of Object.values(L.wr||{})){const x=Math.max(0,Math.min(4,+y||0));wx+=x}
   if(wx){xt.mind+=wx;cr.wr=(cr.wr||0)+wx}
-  {const ex=typeof eqXP==='function'?eqXP(L):0;if(ex)xt.mind+=ex} // v40: emergency quests passed count toward Mind XP
+  {const ex=(typeof eqXP==='function'?eqXP(L):0)+(typeof scoXP==='function'?scoXP(L):0);if(ex)xt.mind+=ex} // v40: emergency quests passed count toward Mind XP
   const lk=P.tracks.look||{},si=rSunIdx(lk),dz=((L.dose||{}).look)||[];
   const sun=si>=0?!!dz[si]:(lv.look||0)>=1;
   const s=L.sick&&L.sick.k?L.sick.k:null;
@@ -4767,6 +4790,8 @@ function qnItems(P,i,L){const t=todayKey(),out=[],strip=[];let ord=0;const qa=o=
     else{const k=Object.keys(lg)[0];if(k){const cc=socChAll().find(z=>z.id===k)||{};qa({id:'s-'+k,kind:'soc',track:'soc',slot:'day',pr:1,min:0,title:(SK[cc.sk]||{}).n||'Social challenge',sub:'Logged today',done:true})}}}catch(e){}
   /* v40: emergency quests from last night's diary (eq/<date>.json); live ones go to the front */
   try{for(const q of eqItems(t,L))qa(q)}catch(e){}
+  /* v41: scouted contests he accepted: registration deadline and round days only */
+  try{for(const q of scoItems(t))qa(q)}catch(e){}
   /* the White Room is weekly work: it lives in its own tile on Main (wrTile), not in the daily queue */
   /* quests: every running level of an active line */
   try{if(qOn()&&qc())for(const n of qActiveLines()){const Ln=qLine(n);Ln.levels.forEach((lv,ix)=>{const st=qStatus(n,ix);if(st!=='go'&&st!=='due'&&st!=='re')return;
@@ -4792,6 +4817,7 @@ function qnCard(x,ed,L){const Q=qnLogQ(),sd=(Q.st||{})[x.id]||0,steps=x.steps||[
   else if(x.kind==='wr'){if(x.ifthen)body+=`<p class="qnif"><small>If… then</small>${esc(x.ifthen)}</p>`;const xp=Math.max(1,Math.min(4,Math.round(+x.x.xp||1)));
     act=`<button class="qnb" data-qnwr="${esc(x.x.id)}|${xp}" ${ed?'':'disabled'}>Done · ${xp} XP</button>`;open=`<button class="qno" data-qnjump="mind|#mwr">Open the White Room ›</button>`}
   else if(x.kind==='eq'){body+=eqBody(x,L);act=eqAct(x)}
+  else if(x.kind==='sco'){if(x.sub)body+=`<p class="qnsub2">${esc(x.sub)}</p>`;act=scoQAct(x)}
   else if(x.kind==='quest'){act=x.plus?`<button class="qnb" data-qlog="${x.n}|${x.ix}">+1 today</button>`:`<a class="qnb" href="#quests/${x.n}/${x.ix}">Open the level ›</a>`;open=x.plus?`<a class="qno" href="#quests/${x.n}/${x.ix}">Open in Quests ›</a>`:''}
   const more=x.more?`<details class="qnmore"><summary>Full task</summary><p>${esc(x.more)}</p></details>`:'';
   return `<article class="qnc t-${x.track}" data-qnid="${esc(x.id)}"><div class="qnh"><span class="qnsl">${esc(x.slotLab||(QN_SLOTS.find(s=>s[0]===x.slot)||['', ''])[1])}</span>${qnBadge(x)}${x.min?`<span class="qnm">${qnFmt(x.min)}</span>`:''}</div>
@@ -5218,6 +5244,79 @@ $('#v-today').addEventListener('click',e=>{const d=e.target.closest('[data-eqdon
 $('#v-today').addEventListener('change',e=>{const c=e.target.closest('[data-eqhit]');if(!c)return;const[id,i]=c.dataset.eqhit.split('|');setLog(todayKey(),L=>{L.eq=L.eq||{};const r=L.eq[id]=L.eq[id]||{};r.hit=r.hit||[0,0,0];r.hit[+i]=c.checked?1:0;if(!r.st)r.st='open'},false)});
 $('#v-today').addEventListener('input',e=>{const n=e.target.closest('[data-eqnote]');if(!n)return;const id=n.dataset.eqnote;later('eqn'+id,()=>setLog(todayKey(),L=>{L.eq=L.eq||{};const r=L.eq[id]=L.eq[id]||{};r.n=n.value.trim();if(!r.st)r.st='open'},false))});
 window.eqDebug=()=>{const t=todayKey();return eqItems(t,logOf(t)).map(x=>[x.id,x.slot,x.live?'LIVE':x.wait?'WAIT':x.missed?'MISSED':x.done?'DONE':'-',x.title])};
+
+/* ===================== RECOMMENDED SIDE QUESTS: SCOUTED CONTESTS (v41, Dec 20, 2026, his "Build") =====================
+   The Sunday "scout" run writes scout/opps.json {found, seen, blackout}. Quests tab: "Scouted this week" at the top on Sundays
+   (and whenever a Maybe is within 7 days of its deadline), with a dot on the Quests tab until he decides; "Your contests"
+   (accepted ones, tracked as side quests); "Open contests" lower down the rest of the week. His decisions and what he fills in:
+   scout/mine.json {id: {st in|maybe|no, why, reg true|'later', team, with, track, hours, at, took {round index: date}, res, fin}}.
+   Main gets only dated cards: register (the day before and the day of the deadline, if not registered) and each round day.
+   XP in log/<date>.json `sco` {"id|reg": 2, "id|r<i>": 3, or 4 for the last offline round}, counted toward Mind.
+   Never emergency quests: the forecast run ignores scout/. Rules in the data README, "Scouted contests and hackathons". */
+const SCO_UI={form:new Set(),no:new Set()};
+function scoAll(){return ((S.sco||{}).found||[]).filter(o=>o&&o.id&&o.name)}
+function scoMine(){S.scm=S.scm&&typeof S.scm==='object'?S.scm:{};return S.scm}
+function scoSave(){put('scout/mine',scoMine())}
+function scoDays(a,b){return Math.round((parse(b)-parse(a))/864e5)}
+function scoUrl(u){return /^https:\/\/[^\s"'<>]+$/.test(String(u||''))?u:''}
+function scoBlack(d){return ((S.sco||{}).blackout||[]).find(b=>b&&b.from&&d>=b.from&&d<=(b.to||b.from))}
+function scoFinal(o,i){const R=o.rounds||[];let last=-1;R.forEach((r,j)=>{if(r.kind==='offline')last=j});return i===last}
+/* which cards need a decision now: new this week (Sunday's run) or a Maybe within 7 days of its deadline */
+function scoPending(){const t=todayKey(),M=scoMine();return scoAll().filter(o=>{const m=M[o.id];if(o.deadline&&o.deadline<t)return false;
+  if(!m)return !o.added||scoDays(o.added,t)<=6;if(m.st==='maybe')return o.deadline&&scoDays(t,o.deadline)<=7&&!m.asked7;return false})}
+function scoOpen(){const t=todayKey(),M=scoMine(),P=new Set(scoPending().map(o=>o.id));return scoAll().filter(o=>!P.has(o.id)&&(!o.deadline||o.deadline>=t)&&(!M[o.id]||M[o.id].st==='maybe'))}
+function scoIn(){const M=scoMine();return scoAll().filter(o=>M[o.id]&&M[o.id].st==='in'&&!M[o.id].fin)}
+function scoLine(o){const t=todayKey(),R=(o.rounds||[]).map((r,i)=>{const bl=r.date&&scoBlack(r.date);return `<span class="scr k-${r.kind==='offline'?'off':'on'}${bl?' clash':''}${r.date&&r.date<t?' past':''}" title="${bl?esc('Clashes with '+(bl.why||'your blocked dates')):''}"><i></i>${esc(r.kind==='offline'?'Offline':'Online')}${r.date?' · '+esc(fmtDM(r.date)):''}${bl?' · clash':''}</span>`}).join('');
+  return R?`<div class="scrounds">${R}</div>`:''}
+function scoDue(o){if(!o.deadline)return '';const t=todayKey(),n=scoDays(t,o.deadline);return `<span class="scdue${n<=3?' hot':''}">${n<0?'Registration closed':n===0?'Registration closes today':n===1?'Registration closes tomorrow':'Registration closes in '+n+' days'} · ${esc(fmtDM(o.deadline))}</span>`}
+function scoCard(o,mode){const M=scoMine(),m=M[o.id]||{},u=scoUrl(o.url);
+  let h=`<article class="scc" data-scid="${esc(o.id)}"><div class="sch"><b>${esc(o.name)}</b><small>${esc(o.organiser||'')}</small></div>`;
+  if(o.why)h+=`<p class="scwhy">${esc(o.why)}</p>`;
+  h+=`<div class="scf">${o.incentive?`<span><small>Prize</small>${esc(o.incentive)}</span>`:''}${o.travel?`<span><small>Travel</small>${esc(o.travel)}</span>`:''}</div>`+scoLine(o)+scoDue(o);
+  if(mode==='decide'){if(SCO_UI.form.has(o.id))h+=scoForm(o);
+    else h+=`<div class="scact">${u?`<a class="btn ghost" href="${esc(u)}" target="_blank" rel="noopener noreferrer">Open the page</a>`:''}<button class="btn" data-sco="in|${esc(o.id)}">I'm in</button><button class="btn ghost" data-sco="maybe|${esc(o.id)}">Maybe</button><button class="btn ghost" data-sco="no|${esc(o.id)}">Not for me</button></div>`+(SCO_UI.no.has(o.id)?scoNoHTML(o):'')}
+  return h+'</article>'}
+function scoNoHTML(o){return `<div class="scno"><small>Why not? It helps the next picks.</small>${[['dates','Dates don’t work'],['field','Not my field'],['far','Too far'],['other','Other']].map(([k,l])=>`<button class="chip" data-sco="why|${esc(o.id)}|${k}">${l}</button>`).join('')}</div>`}
+function scoForm(o){const m=scoMine()[o.id]||{};return `<div class="scform"><label><span>Registered?</span><select data-scf="reg"><option value="later" ${m.reg!==true?'selected':''}>Not yet, I’ll register by the deadline</option><option value="yes" ${m.reg===true?'selected':''}>Yes, registered</option></select></label>
+  <label><span>Team</span><select data-scf="team"><option value="solo" ${m.team!=='team'?'selected':''}>Solo</option><option value="team" ${m.team==='team'?'selected':''}>With others</option></select></label>
+  <label><span>Teammates (optional)</span><input type="text" data-scf="with" value="${esc(m.with||'')}" placeholder="New people only; names are optional"></label>
+  <label><span>Track or problem</span><input type="text" data-scf="track" value="${esc(m.track||'')}" placeholder="What you’ll build or solve"></label>
+  <label><span>Prep hours a week</span><input type="number" inputmode="numeric" min="1" max="20" data-scf="hours" value="${esc(m.hours||4)}"></label>
+  <div class="scact"><button class="btn" data-sco="save|${esc(o.id)}">Add to my quests</button><button class="btn ghost" data-sco="cancel|${esc(o.id)}">Cancel</button></div></div>`}
+/* an accepted contest as a side quest: register, each round, result */
+function scoQuest(o){const m=scoMine()[o.id]||{},t=todayKey(),u=scoUrl(o.url),took=m.took||{};
+  let h=`<article class="scc scq" data-scid="${esc(o.id)}"><div class="sch"><b>${esc(o.name)}</b><small>${esc(o.organiser||'')}${m.track?' · '+esc(m.track):''}</small></div><ol class="scsteps">`;
+  h+=`<li class="${m.reg===true?'done':''}"><span>Register${o.deadline?' by '+esc(fmtDM(o.deadline)):''}</span>${m.reg===true?'<em>Done</em>':`<button class="chip" data-sco="reg|${esc(o.id)}">I registered</button>`}</li>`;
+  (o.rounds||[]).forEach((r,i)=>{const dn=!!took[i],can=r.date&&r.date<=t;h+=`<li class="${dn?'done':''}"><span>${esc(r.kind==='offline'?'Offline':'Online')} round${r.date?' · '+esc(fmtDM(r.date)):''}${scoFinal(o,i)?' · final':''}</span>${dn?'<em>Done</em>':can&&m.reg===true?`<button class="chip" data-sco="took|${esc(o.id)}|${i}">I took part</button>`:''}</li>`});
+  h+=`</ol>${m.hours?`<p class="scmu">Prep: about ${esc(m.hours)} h a week.</p>`:''}<div class="scact">${u?`<a class="btn ghost" href="${esc(u)}" target="_blank" rel="noopener noreferrer">Open the page</a>`:''}<button class="btn ghost" data-sco="fin|${esc(o.id)}">Finished or dropped</button></div></article>`;return h}
+function scoutHTML(){if(!S.sco||!scoAll().length)return '';const P=scoPending(),I=scoIn(),O=scoOpen(),sun=parse(todayKey()).getDay()===0;let h='';
+  if(P.length&&(sun||P.some(o=>(scoMine()[o.id]||{}).st==='maybe')))h+=`<section class="scout top"><h2>Scouted this week</h2><p class="scmu">Recommended side quests from Sunday’s search. Decide on each; nothing is added until you say I’m in.</p>${P.map(o=>scoCard(o,'decide')).join('')}</section>`;
+  if(I.length)h+=`<section class="scout"><h2>Your contests</h2>${I.map(scoQuest).join('')}</section>`;
+  return h}
+function scoutLowHTML(){if(!S.sco)return '';const sun=parse(todayKey()).getDay()===0,P=sun?[]:scoPending().filter(o=>(scoMine()[o.id]||{}).st!=='maybe'),O=scoOpen().concat(P);
+  return O.length?`<section class="scout low"><h2>Open contests</h2>${O.map(o=>scoCard(o,'decide')).join('')}</section>`:''}
+function scoDot(){const tq=$('#t-quests');if(tq)tq.classList.toggle('scdot',scoPending().some(o=>parse(todayKey()).getDay()===0||(scoMine()[o.id]||{}).st==='maybe'))}
+function scoXP(L){let x=0;for(const v of Object.values((L&&L.sco)||{}))x+=Math.max(0,Math.min(4,+v||0));return x}
+function scoLog(key,xp){setLog(todayKey(),L=>{L.sco=L.sco||{};L.sco[key]=xp},false)}
+/* Main's queue: registration deadline (day before and day of, if not registered) and each round day */
+function scoItems(t){const out=[];for(const o of scoIn()){const m=scoMine()[o.id]||{};
+    if(m.reg!==true&&o.deadline&&(o.deadline===t||o.deadline===add(t,1)))out.push({id:'c-'+o.id+'-reg',kind:'sco',track:'quest',o,act:'reg',slot:'day',pr:1,min:10,title:'Register for '+o.name,sub:o.deadline===t?'Registration closes today':'Registration closes tomorrow',done:false});
+    (o.rounds||[]).forEach((r,i)=>{if(r.date===t&&m.reg===true)out.push({id:'c-'+o.id+'-r'+i,kind:'sco',track:'quest',o,act:'took',ri:i,slot:'day',pr:1,min:60,title:o.name+': '+(r.kind==='offline'?'offline':'online')+' round today',sub:scoFinal(o,i)?'The final':'',done:!!(m.took||{})[i]})})}
+  return out}
+function scoQAct(x){const u=scoUrl(x.o.url);return (x.act==='reg'?`<button class="qnb" data-sco="reg|${esc(x.o.id)}">I registered · 2 XP</button>`:`<button class="qnb" data-sco="took|${esc(x.o.id)}|${x.ri}">I took part · ${scoFinal(x.o,x.ri)?4:3} XP</button>`)+(u?`<a class="qnb ghost" href="${esc(u)}" target="_blank" rel="noopener noreferrer">Open the page</a>`:'')}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-sco]');if(!b||b.disabled)return;const[act,id,arg]=b.dataset.sco.split('|'),M=scoMine(),o=scoAll().find(z=>z.id===id);if(!o)return;const m=M[id]||(M[id]={});
+  if(act==='in'){SCO_UI.form.add(id);SCO_UI.no.delete(id);if(!m.st)delete M[id];render();return}
+  if(act==='cancel'){SCO_UI.form.delete(id);if(!m.st)delete M[id];render();return}
+  if(act==='maybe'){m.st='maybe';m.at=new Date().toISOString();if(o.deadline&&scoDays(todayKey(),o.deadline)<=7)m.asked7=true;SCO_UI.form.delete(id);scoSave();render();return}
+  if(act==='no'){SCO_UI.no.add(id);if(!m.st)delete M[id];render();return}
+  if(act==='why'){m.st='no';m.why=arg;m.at=new Date().toISOString();SCO_UI.no.delete(id);SCO_UI.form.delete(id);scoSave();render();return}
+  if(act==='save'){const card=b.closest('.scc'),v=k=>{const el=card.querySelector(`[data-scf="${k}"]`);return el?el.value:''};
+    m.st='in';m.reg=v('reg')==='yes'?true:'later';m.team=v('team');m.with=v('with').trim();m.track=v('track').trim();m.hours=Math.max(1,Math.min(20,Math.round(+v('hours')||4)));m.at=new Date().toISOString();SCO_UI.form.delete(id);
+    if(m.reg===true)scoLog(id+'|reg',2);scoSave();try{SFX.play('base')}catch(x){}render();return}
+  if(act==='reg'){if(m.reg===true)return;m.reg=true;scoSave();scoLog(id+'|reg',2);try{SFX.play('base')}catch(x){}render();return}
+  if(act==='took'){const i=+arg;m.took=m.took||{};if(m.took[i])return;m.took[i]=todayKey();scoSave();scoLog(id+'|r'+i,scoFinal(o,i)?4:3);try{SFX.play('base')}catch(x){}render();return}
+  if(act==='fin'){m.fin=todayKey();scoSave();render();return}});
+window.scoDebug=()=>({pending:scoPending().map(o=>o.id),open:scoOpen().map(o=>o.id),mine:scoIn().map(o=>o.id),main:scoItems(todayKey()).map(x=>x.id)});
 
 mergeAdds();
 

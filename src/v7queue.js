@@ -40,6 +40,8 @@ function qnItems(P,i,L){const t=todayKey(),out=[],strip=[];let ord=0;const qa=o=
     else{const k=Object.keys(lg)[0];if(k){const cc=socChAll().find(z=>z.id===k)||{};qa({id:'s-'+k,kind:'soc',track:'soc',slot:'day',pr:1,min:0,title:(SK[cc.sk]||{}).n||'Social challenge',sub:'Logged today',done:true})}}}catch(e){}
   /* v40: emergency quests from last night's diary (eq/<date>.json); live ones go to the front */
   try{for(const q of eqItems(t,L))qa(q)}catch(e){}
+  /* v41: scouted contests he accepted: registration deadline and round days only */
+  try{for(const q of scoItems(t))qa(q)}catch(e){}
   /* the White Room is weekly work: it lives in its own tile on Main (wrTile), not in the daily queue */
   /* quests: every running level of an active line */
   try{if(qOn()&&qc())for(const n of qActiveLines()){const Ln=qLine(n);Ln.levels.forEach((lv,ix)=>{const st=qStatus(n,ix);if(st!=='go'&&st!=='due'&&st!=='re')return;
@@ -65,6 +67,7 @@ function qnCard(x,ed,L){const Q=qnLogQ(),sd=(Q.st||{})[x.id]||0,steps=x.steps||[
   else if(x.kind==='wr'){if(x.ifthen)body+=`<p class="qnif"><small>If… then</small>${esc(x.ifthen)}</p>`;const xp=Math.max(1,Math.min(4,Math.round(+x.x.xp||1)));
     act=`<button class="qnb" data-qnwr="${esc(x.x.id)}|${xp}" ${ed?'':'disabled'}>Done · ${xp} XP</button>`;open=`<button class="qno" data-qnjump="mind|#mwr">Open the White Room ›</button>`}
   else if(x.kind==='eq'){body+=eqBody(x,L);act=eqAct(x)}
+  else if(x.kind==='sco'){if(x.sub)body+=`<p class="qnsub2">${esc(x.sub)}</p>`;act=scoQAct(x)}
   else if(x.kind==='quest'){act=x.plus?`<button class="qnb" data-qlog="${x.n}|${x.ix}">+1 today</button>`:`<a class="qnb" href="#quests/${x.n}/${x.ix}">Open the level ›</a>`;open=x.plus?`<a class="qno" href="#quests/${x.n}/${x.ix}">Open in Quests ›</a>`:''}
   const more=x.more?`<details class="qnmore"><summary>Full task</summary><p>${esc(x.more)}</p></details>`:'';
   return `<article class="qnc t-${x.track}" data-qnid="${esc(x.id)}"><div class="qnh"><span class="qnsl">${esc(x.slotLab||(QN_SLOTS.find(s=>s[0]===x.slot)||['', ''])[1])}</span>${qnBadge(x)}${x.min?`<span class="qnm">${qnFmt(x.min)}</span>`:''}</div>
