@@ -1,6 +1,6 @@
 /* ===================== NEXT QUEUE (v36, Dec 20, 2026, his "Build") =====================
    Main shows one task at a time, in order, from everything he has today: Mind, Body and Look rungs (Base, +1, +2),
-   the Look doses, today's Social challenge, the White Room (today's reading, catch-up, practice) and active quest levels.
+   the Look doses, today's Social challenge and active quest levels. The White Room (readings, practice with its if-then) is weekly and has its own tile beside Quests (v37).
    Order: time-of-day slot (rung `at`, else a cue in the text, else a default), then Bases, anything due today,
    big blocks before quick ones, White Room, quests. Later pushes a card to the end of its slot; any task can be picked
    from the full list. Nothing is ticked here that isn't the panels' own tick: rungs use .rung, doses [data-dose],
@@ -38,13 +38,7 @@ function qnItems(P,i,L){const t=todayKey(),out=[],strip=[];let ord=0;const qa=o=
   try{const N=socNow(),SK=socSk(),c=N.cur,lg=logOf(t).soc||{};
     if(c&&c.d<=t){const B=socBankMap?socBankMap():{},b=B[c.bid]||{};qa({id:'s-'+c.id,kind:'soc',track:'soc',slot:qnSlot(c.at||b.at,'', 'day'),pr:1,min:+c.min||+b.min||10,title:(SK[c.sk]||{}).n||'Social challenge',sub:c.t||b.t||'',done:false})}
     else{const k=Object.keys(lg)[0];if(k){const cc=socChAll().find(z=>z.id===k)||{};qa({id:'s-'+k,kind:'soc',track:'soc',slot:'day',pr:1,min:0,title:(SK[cc.sk]||{}).n||'Social challenge',sub:'Logged today',done:true})}}}catch(e){}
-  /* White Room: today's reading, catch-up (oldest first), practice still open this week */
-  const W=S.mpsy,wk0=W&&W.week?W.week:null;if(W&&(W.days||W.challenges)&&(!wk0||(t>=wk0&&t<=add(wk0,6)))){const D2=W.days||{};
-    const past=Object.keys(D2).filter(d=>d<t).sort().flatMap(d=>(D2[d]||[]).filter(x=>x.id&&(!wrDone(x.id)||wrDone(x.id)===t)).map(x=>Object.assign({},x,{from:d})));
-    for(const x of past)qa({id:'w-'+x.id,kind:'wr',track:'wr',x,slot:qnSlot(x.at,'', 'evening'),pr:3,min:qnMin(x,15),title:qnTitle(x.t),more:qnRest(x.t),sub:'From '+fmtDM(x.from),done:!!wrDone(x.id)});
-    for(const x of (D2[t]||[]).filter(x=>x.id))qa({id:'w-'+x.id,kind:'wr',track:'wr',x,slot:qnSlot(x.at,'', 'evening'),pr:3,min:qnMin(x,15),title:qnTitle(x.t),more:qnRest(x.t),done:!!wrDone(x.id)});
-    for(const x of (W.challenges||[]).filter(x=>x.id)){const d=wrDone(x.id),due=x.due&&x.due<=t;if(d&&d!==t)continue;if(!d&&x.due&&pDays(x.due,t)>1)continue;
-      qa({id:'w-'+x.id,kind:'wr',track:'wr',x,slot:qnSlot(x.at,'', 'day'),pr:due?1:3,min:qnMin(x,10),title:qnTitle(x.t),more:qnRest(x.t),sub:x.due?(x.due<t?'Was due '+fmtDM(x.due):x.due===t?'Due today':'Due '+fmtDM(x.due)):'',ifthen:x.ifthen||'',done:!!d})}}
+  /* the White Room is weekly work: it lives in its own tile on Main (wrTile), not in the daily queue */
   /* quests: every running level of an active line */
   try{if(qOn()&&qc())for(const n of qActiveLines()){const Ln=qLine(n);Ln.levels.forEach((lv,ix)=>{const st=qStatus(n,ix);if(st!=='go'&&st!=='due'&&st!=='re')return;
       const v=qVw(n,ix),p=qProg(n,ix),today=(v.pl||[]).some(z=>z.k===t&&z.d>0);
@@ -96,3 +90,22 @@ $('#v-today').addEventListener('click',e=>{
 });
 window.qnDebug=()=>{const t=todayKey(),P=planFor(t),i=info(t),L=logOf(t);return qnItems(P,i,L).items.map(x=>[x.slot,x.track,x.kind,x.done?'D':x.wait?'W':x.skip?'S':'-',x.min,String(x.title).slice(0,60),x.id])};
 window.qnLogNow=()=>{const L=logOf(todayKey());return{qn:L.qn,lv:L.lv,dose:L.dose,wr:L.wr}};
+
+/* v37 White Room tile on Main, beside Quests: the week's readings and practice, oldest open first, tickable */
+function wrWeekItems(){const P=S.mpsy,t=todayKey();if(!P||!(P.days||P.challenges))return null;const ws=P.week||monday(t);if(t<ws||t>add(ws,6))return null;
+  const D2=P.days||{},out=[];
+  for(const d of Object.keys(D2).sort())for(const x of (D2[d]||[]))if(x.id)out.push({x,d,ch:false});
+  for(const x of (P.challenges||[]))if(x.id)out.push({x,d:x.due||add(ws,6),ch:true});
+  for(const o of out)o.done=!!wrDone(o.x.id);
+  return{ws,end:add(ws,6),items:out}}
+function wrTile(half){const W=wrWeekItems(),C=(typeof v3C==='function'&&v3C())||pc()||{},img=(C.mind&&C.mind.psy&&C.mind.psy.img)||'',t=todayKey();
+  const head=`<a class="thd" href="#mind" data-qnjump="mind|#mwr"><b>White Room</b><span>Ayanokoji · this week</span><i class="go" aria-hidden="true">›</i></a>`;
+  if(!W)return `<div class="ptile twr${half?' half':''}"><div class="tbg">${img?pImg(img):''}</div>${head}<div class="tqr"><a href="#mind" data-qnjump="mind|#mwr"><b>Next file</b><span>Arrives Sunday night</span></a></div></div>`;
+  const all=W.items,dn=all.filter(o=>o.done).length,open=all.filter(o=>!o.done),left=pDays(t,W.end);
+  const rank=o=>o.ch?(o.d<=t?1:2):(o.d<=t?0:3);open.sort((p,q)=>rank(p)-rank(q)||(p.d<q.d?-1:p.d>q.d?1:0));
+  const u=open.length?Math.min(1,Math.max(0,(6-left)/6)):0;
+  let body;
+  if(!open.length)body=`<div class="tqr"><a href="#mind" data-qnjump="mind|#mwr"><b>Week cleared</b><span>Every reading and practice is done</span><div class="qbar"><i style="--w:100%"></i></div><small>${dn} / ${all.length} this week</small></a></div>`;
+  else{const o=open[0],x=o.x,xp=Math.max(1,Math.min(4,Math.round(+x.xp||1))),min=qnMin(x,o.ch?10:15),when=o.ch?(o.d<t?'Was due '+fmtDM(o.d):o.d===t?'Due today':'Due '+DN[parse(o.d).getDay()].slice(0,3)):o.d<t?'From '+DN[parse(o.d).getDay()].slice(0,3):o.d===t?'Today':DN[parse(o.d).getDay()].slice(0,3)+' · ahead';
+    body=`<div class="tqr"><a href="#mind" data-qnjump="mind|#mwr"><b>${esc(o.ch?'Practice':'Reading')} · ${esc(when)}</b><span>${esc(qnTitle(x.t))}${min?' · '+qnFmt(min):''}</span><div class="qbar"><i style="--w:${all.length?Math.round(100*dn/all.length):0}%"></i></div><small>${dn} / ${all.length} this week · ${left>0?left+' day'+(left===1?'':'s')+' left':'last day'}${open.length>1?' · +'+(open.length-1)+' more':''}</small></a><button class="qplus wrok" data-qnwr="${esc(x.id)}|${xp}" aria-label="Done: ${esc(qnTitle(x.t))}">✓</button></div>`}
+  return `<div class="ptile twr${half?' half':''}${open.length?' miss':''}${open.length&&left<=1?' late':''}" style="--u:${u.toFixed(2)}"><div class="tbg">${img?pImg(img):''}</div>${head}${body}</div>`}

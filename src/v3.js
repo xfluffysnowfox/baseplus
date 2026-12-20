@@ -105,14 +105,14 @@ function mainTiles(P,i,L,c){const C=v3C(),u=v3Urg(),late=new Date().getHours()>=
   let h=`<section class="ptiles" aria-label="Today's panels">`;
   h+=tile('tmind','#mind','Mind','Ayanokoji · INT',C.mind&&C.mind.top+'.webp',row('mind','Study')+socTileRow(),mm,'Mind, '+line('mind'));
   h+=tile('tshadow','#shadow','Shadow','Cid · STR · CHA',C.shadow&&C.shadow.top+'.webp',row('body','Body')+row('look','Look'),sm,'Shadow, Body '+line('body')+', Look '+line('look'));
-  if(qOn()&&qc())h+=mainQuestTile();
+  {const qt=qOn()&&qc(),wt=typeof wrTile==='function'?wrTile(qt):'';if(qt)h+=mainQuestTile(!!wt);h+=wt}
   h+='</section>';
   const n=mm.length+sm.length;V3.miss=n;return h}
-function mainQuestTile(){const C=v3C(),act=qActive(),c=act.length?qChar(act[0]):null,loop=c&&(C.quests||{}).loops?(C.quests.loops[c.id]):null,rows=[];
+function mainQuestTile(half){const C=v3C(),act=qActive(),c=act.length?qChar(act[0]):null,loop=c&&(C.quests||{}).loops?(C.quests.loops[c.id]):null,rows=[];
   for(const n of qActiveLines()){const L=qLine(n);L.levels.forEach((lv,i)=>{const st=qStatus(n,i);if(st!=='go'&&st!=='due'&&st!=='re')return;const p=qProg(n,i),pc2=Math.min(100,Math.round(100*p/lv.u.n));
     rows.push(`<div class="tqr"><a href="#quests/${n}/${i}"><b>Line ${n} · ${esc(lv.id==='Boss'?'Boss':lv.id)}</b><span>${esc(lv.name)}</span><div class="qbar"><i style="--w:${st==='go'?pc2:100}%"></i></div><small>${st==='go'?`${p} / ${lv.u.n} ${esc(lv.u.l)}`:st==='due'?'Retention check due':'Re-pass before the Boss'}</small></a>${st==='go'&&!lv.fc?`<button class="qplus" data-qlog="${n}|${i}" aria-label="Log one ${esc(lv.u.l)}">+1</button>`:''}</div>`)})}
-  const body=rows.length?rows.slice(0,2).join(''):`<div class="tqr"><a href="#quests"><b>${act.length?'No level running':'Choose a character'}</b><span>${act.length?'Start a line in Quests':'Your quest lines open after that'}</span></a></div>`;
-  return `<div class="ptile tquest" style="--qc:${c?c.c:'#ffd166'}"><div class="tbg">${loop?pImg(loop+'.webp'):''}</div><a class="thd" href="#quests"><b>Quests</b><span>${c?esc(c.name)+' · '+esc(c.title):'Side quest lines'}</span><i class="go" aria-hidden="true">›</i></a>${body}</div>`}
+  const body=rows.length?rows.slice(0,half?1:2).join(''):`<div class="tqr"><a href="#quests"><b>${act.length?'No level running':'Choose a character'}</b><span>${act.length?'Start a line in Quests':'Your quest lines open after that'}</span></a></div>`;
+  return `<div class="ptile tquest${half?' half':''}" style="--qc:${c?c.c:'#ffd166'}"><div class="tbg">${loop?pImg(loop+'.webp'):''}</div><a class="thd" href="#quests"><b>Quests</b><span>${c?esc(c.name)+' · '+esc(c.title):'Side quest lines'}</span><i class="go" aria-hidden="true">›</i></a>${body}</div>`}
 const V3={miss:0};
 function mainAfter(){const a=$('#amb');if(!a)return;const lc=$('#arena')&&$('#arena').style.getPropertyValue('--lc');if(lc)a.style.setProperty('--lc',lc.slice(0,7));
   if(view!=='today'||cur!==todayKey()){a.classList.remove('hz-on','hz-late');return}

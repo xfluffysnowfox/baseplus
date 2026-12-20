@@ -52,3 +52,11 @@
 .qnr.on{opacity:.5}.qnr.on i{background:#3fe0a8;border-color:#3fe0a8}
 .qnr.cur{border-color:color-mix(in srgb,var(--sys) 60%,transparent)}.qnr.off{opacity:.4}
 .qnr b{font-weight:500;font-size:.74rem;color:var(--mut,#9fb0c8)}
+
+/* v37 White Room tile beside Quests */
+.ptile.tquest.half,.ptile.twr.half{grid-column:auto}
+.ptile.twr{--tc:#e6ecf7;--qc:#e6ecf7;grid-column:1/-1;min-height:0}
+.ptile.twr .tbg img{object-position:50% 25%;filter:grayscale(.35) brightness(.7)}
+.ptile.half .tqr a span{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.ptile.half .thd span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.qplus.wrok{font-size:16px;font-weight:800}
