@@ -60,4 +60,3 @@ body.dmode .wrap{max-width:none;padding:0}
 .dab small{color:#ffd166;font:700 12px var(--fd);letter-spacing:.05em;text-transform:uppercase}.dab p{font-size:17px;line-height:1.45;margin:8px 0 10px}
 .dab textarea{width:100%;box-sizing:border-box;background:var(--p);border:1px solid var(--ln);color:var(--ink);border-radius:10px;padding:9px 10px;font:15px/1.45 system-ui,sans-serif}
 .dab .row{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
-#d-und{width:100%;box-sizing:border-box;background:var(--p);border:1px solid var(--ln);color:var(--ink);border-radius:10px;padding:8px 10px;font:13px/1.45 system-ui,sans-serif;margin:4px 0 6px}
