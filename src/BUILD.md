@@ -31,6 +31,10 @@ Before every release, bump the cache name in `src/inject.py` (search for `basepl
 | `v10diary.js`, `v10.css` | Diary and emergency quests (v40, Dec 20, 2026): tablet-only Diary (pairing behind his PIN in Sunday → Diary tablet; `diaMode()` makes the paired install show only the Diary via `dRender()` at the top of `render()` and `route()`), pen canvas with pressure, coalesced and predicted pointer events, palm rejection, eraser, pages, undo; draft in IndexedDB; "Done for today" commits `diary/<date>/` straight to the data repo (`diaCommit`); the side card (forecast, quest times, Claude's questions, yesterday's `read.md` with fixes). Emergency quests from `eq/<date>.json` in Main's Next queue (`eqItems`, `eqBody`), logged as `eq`, Mind XP via `eqXP`, and `eqSocToday` makes the Social scheduler skip that day. Rules in the data README, "Diary and emergency quests" |
 | `v12eq.js`, `v12.css` | Emergency quest banner (v43, Dec 21, 2026, his "Build"): while a quest from `eq/<date>.json` is live (from `drop` to `until`, not done or skipped) Main shows it in its own all-red section at the very top, above the Arena (`#eqtopw`, filled by `eqTopHTML` in `renderToday`), with the countdown, minutes, XP, Social skill and the whole quest (where, who, what to say, easy exit, ticks, why, note, Done and Skip, the same `eq` log). A live quest leaves the Next queue while the banner shows it; a 30-second timer (`eqTopTick`) re-renders when one drops or closes and keeps the countdown current |
 
+## Notification image
+
+`eq-alert.jpg` (1024×512, original art, at the repo root) is the large picture on every quest alert (`image` in the service worker's `showNotification`; a payload `image` overrides it). Android shows it when the notification is expanded; iPhones don't show notification images.
+
 ## Test
 
 `src/tests/` holds Playwright checks. Set `APP` and `DATA` at the top of `tests/harness.py` to your clones of this repo and of `baseplus-data`, then run a test, for example `python3 src/tests/test_lad.py`. Each prints what it expected next to what it got, plus any console errors. The tests use fixed dates, so they keep working after those dates pass.

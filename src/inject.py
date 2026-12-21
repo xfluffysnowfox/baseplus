@@ -202,7 +202,7 @@ self.addEventListener('push', e => {
   let d = {};
   try { d = e.data ? e.data.json() : {}; } catch (x) { d = {}; }
   const title = d.title || 'Emergency quest';
-  e.waitUntil(self.registration.showNotification(title, { body: d.body || 'Open Base+ for your quest.', tag: d.tag || 'eq', renotify: true, icon: 'icon-192.png', badge: 'icon-192.png', data: { url: d.url || './#today' } }));
+  e.waitUntil(self.registration.showNotification(title, { body: d.body || 'Open Base+ for your quest.', tag: d.tag || 'eq', renotify: true, image: d.image || 'eq-alert.jpg', icon: 'icon-192.png', badge: 'icon-192.png', data: { url: d.url || './#today' } }));
 });
 self.addEventListener('notificationclick', e => {
   e.notification.close();
@@ -213,7 +213,7 @@ self.addEventListener('notificationclick', e => {
   }));
 });
 '''
-open(REPO+'/sw.js', 'w').write(sw.replace("'baseplus-v10'", "'baseplus-v43'") + SWPUSH)
+open(REPO+'/sw.js', 'w').write(sw.replace("'baseplus-v10'", "'baseplus-v44'") + SWPUSH)
 
 js_all = '\n'.join(re.findall(r'<script>(.*?)</script>', s, re.S))
 open('/tmp/app.js', 'w').write(js_all)

@@ -4427,7 +4427,7 @@ function socQuota(t){const s=SCH(),{ix}=socIdx(),all=socChAll();let Q=s.perWeek,
     if(sk>=s.downSkips){Q=Math.max(s.min,Q-1);run=0}else if(dn>=Q&&dn===W.length){run++;if(run>=s.up){Q=Math.min(s.max,Q+1);run=0}}else run=0}
   return Q}
 /* does today get one? never on a paper day; one open challenge at a time; the weekly target, spread out; a full day or the eve of a paper waits unless the week runs out */
-function socGate(t,noOpen,xs,noFlow){xs=xs||[];const s=SCH();if(t<s.from)return{ok:false,why:'before'};if(typeof eqSocToday==='function'&&eqSocToday(t))return{ok:false,why:'eq'};const ex=socExam(t);if(ex==='paper')return{ok:false,why:'paper'};
+function socGate(t,noOpen,xs,noFlow){xs=xs||[];const s=SCH();if(t<s.from)return{ok:false,why:'before'};/* v44: an emergency quest no longer takes the day's Social challenge (his ask, Dec 21) */const ex=socExam(t);if(ex==='paper')return{ok:false,why:'paper'};
   const all=socChAll(),{ix}=socIdx();
   if(!noOpen&&all.some(c=>c.d<=t&&socOut(c,t,ix)==='open'&&!(c.d===t&&c.sch)))return{ok:false,why:'open'};
   if(all.some(c=>c.d===t&&!c.sch))return{ok:false,why:'dated'};
