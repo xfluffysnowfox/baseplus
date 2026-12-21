@@ -33,7 +33,7 @@ Before every release, bump the cache name in `src/inject.py` (search for `basepl
 
 ## Notification image
 
-`eq-alert.jpg` (1024×512, original art, at the repo root) is the large picture on every quest alert (`image` in the service worker's `showNotification`; a payload `image` overrides it). Android shows it when the notification is expanded; iPhones don't show notification images.
+`eq-alert.jpg` (1024×512, original art, at the repo root) is the large picture on every quest alert (`image` in the service worker's `showNotification`; a payload `image` overrides it). Android shows it when the notification is expanded; iPhones don't show notification images. Since v45 the alert's `icon` is `eq-icon-192.png` (the Base+ bars in white on red) and its `badge` is `badge-96.png` (the bars in white on transparent: Android draws the status-bar icon from the badge's transparency only, so an opaque badge shows as a white square).
 
 ## Test
 
