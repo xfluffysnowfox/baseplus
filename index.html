@@ -2194,7 +2194,7 @@ const pad=n=>String(n).padStart(2,'0');
 const key=d=>d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate());
 const parse=k=>{const a=k.split('-').map(Number);return new Date(a[0],a[1]-1,a[2])};
 const add=(k,n)=>{const d=parse(k);d.setDate(d.getDate()+n);return key(d)};
-const DAYEND=2,LATEUNTIL='2027-01-04',nowMin=()=>{const d=new Date(),m=d.getHours()*60+d.getMinutes();return d.getHours()<DAYEND?m+1440:m},todayKey=()=>{const d=new Date();if(d.getHours()<DAYEND)d.setDate(d.getDate()-1);return key(d)},lateCut=def=>todayKey()<=LATEUNTIL?25*60+30:def,pastCut=def=>nowMin()>=lateCut(def),cutLbl=def=>todayKey()<=LATEUNTIL?'1:30 am':def===22*60?'10 pm':'10:30 pm',nightLock=()=>{const h=new Date().getHours();return h>=DAYEND&&h<5};
+const todayKey=()=>key(new Date());
 const monday=k=>add(k,-((parse(k).getDay()+6)%7));
 const DN=['Sun','Mon','Tue','Wed','Thu','Fri','Sat'],MN=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
 const fmtLong=k=>{const d=parse(k);return DN[d.getDay()]+' '+d.getDate()+' '+MN[d.getMonth()]};
@@ -2522,7 +2522,7 @@ function render(){
   if(a&&a.matches&&a.matches('main input[type=text],main input[type=number],main textarea')){pending=true;return}
   pending=false;MRC=null;RUST=null;SOCC=null;const t=todayKey();
   if(t!==lastToday){if(cur===lastToday)cur=t;lastToday=t}
-  $('#lock').hidden=!nightLock();
+  $('#lock').hidden=new Date().getHours()>=5;
   if(diaMode()){$('#lock').hidden=true;dRender();return}
   if(document.body.classList.contains('dmode')){document.body.classList.remove('dmode');$('#v-diary').hidden=true;$('#v-diary').innerHTML='';DI.built=false}
   const qo=qOn();if(view==='quests'&&!qo)view='today';
@@ -2566,10 +2566,10 @@ const onTrackClick=async e=>{
   if(rb){const p=rb.dataset.run.split('|');openPre(p[0],p[1],+p[2]);return}
   const r=e.target.closest('.rung');
   if(r&&!r.disabled){const t=r.dataset.t,l=+r.dataset.l,k=cur,cv=(logOf(k).lv||{})[t]||0,nv=cv===l?l-1:l;
-    if(nv===3&&cv<3&&k===todayKey()&&pastCut(22*60)){
-      const ok=await ask({title:"+2 can't start after "+cutLbl(22*60),text:'Log it only if you finished it before '+cutLbl(22*60)+'. If not, it waits for tomorrow; sleep is the +2 now.',yes:'Finished before '+cutLbl(22*60),no:'Not yet'});if(!ok)return}
+    if(nv===3&&cv<3&&k===todayKey()&&new Date().getHours()>=22){
+      const ok=await ask({title:"+2 can't start after 10 pm",text:'Log it only if you finished it before 10. If not, it waits for tomorrow; sleep is the +2 now.',yes:'Finished before 10',no:'Not yet'});if(!ok)return}
     const hy=logOf(k).hy||{},fresh=[];for(let x=Math.max(2,cv+1);x<=nv;x++)if(!hy[t+'.'+x])fresh.push(x);
-    const now=new Date(),want=nv>cv&&nv>=2&&k===todayKey()&&fresh.length>0&&hLib().on&&edReady(),late=want&&pastCut(HCUT);
+    const now=new Date(),want=nv>cv&&nv>=2&&k===todayKey()&&fresh.length>0&&hLib().on&&edReady(),late=want&&now.getHours()*60+now.getMinutes()>=HCUT;
     let note=null;
     if(want&&!late)note=await ask({title:T.find(x=>x.id===t).n+' '+LN[nv-1]+' done. What did you do?',text:'One line. It unlocks your edit and goes in your log.',input:'e.g. EMT L1, both runs, 24 of 31 right',yes:'Save and play',no:'Just tick'});
     try{navigator.vibrate&&navigator.vibrate(12)}catch(x){}
@@ -2629,7 +2629,7 @@ $('#v-sunday').addEventListener('click',async e=>{
 $('#v-sunday').addEventListener('keydown',e=>{if(e.target.id==='p-in'&&e.key==='Enter'){e.preventDefault();$('#p-add').click()}});
 
 /* clock: day rollover and night lock */
-setInterval(()=>{const t=todayKey(),lk=nightLock();if(t!==lastToday||lk!==!$('#lock').hidden)render()},30000);
+setInterval(()=>{const t=todayKey(),lk=new Date().getHours()<5;if(t!==lastToday||lk!==!$('#lock').hidden)render()},30000);
 document.addEventListener('visibilitychange',()=>{if(!document.hidden)render()});
 
 /* STATUS: every rung ticked (Base, +1 or +2, any track) is 1 XP, for good.
@@ -2735,7 +2735,7 @@ function tipFor(t){
 function firstStep(){const t=todayKey(),rs=runsOf(t).filter(r=>r.next);if(rs.length)return rs[rs.length-1].next;return logOf(add(t,-1)).next||''}
 function openPre(t,lk,ix){
   const lv=(planFor(todayKey()).tracks[t]||{})[lk];if(!lv)return;
-  if(ix===2&&pastCut(22*60)){ask({title:"+2 can't start after "+cutLbl(22*60),text:'Sleep is the +2 now. A Base or +1 run is still fine.',yes:'OK',no:null});return}
+  if(ix===2&&new Date().getHours()>=22){ask({title:"+2 can't start after 10 pm",text:'Sleep is the +2 now. A Base or +1 run is still fine.',yes:'OK',no:null});return}
   R={phase:'pre',t,lk,ix,task:lv.t,min:t==='mind'&&ix===0?25:50,chk:[0,0,0,0]};saveR();showRun()}
 function showRun(){$('#run').hidden=!R;document.body.classList.toggle('noscroll',!!R);if(R)drawRun()}
 function closeRun(){R=null;saveR();clearInterval(rtick);rtick=null;relLock();showRun();render()}
@@ -3549,7 +3549,7 @@ function renderShadow(){const C=pc();const body=$('#shadow-body');if(!C){body.in
   const hi=HRANK.indexOf(st.hunter||st.rank||'E'),due=(Sh.ranks||[]).find(x=>HRANK.indexOf(x.r)===hi+1),miss=due&&due.d&&due.d<t?due:null;
   const nx=(miss?`<div class="nx held"><i></i><span>Rank ${esc(miss.r)} test missed (${esc(fmtDM(miss.d))}) · set a new date in a training chat</span></div>`:'')+(next?`<div class="nx"><i></i><span>Next test · Rank ${esc(next.r)} · ${esc(fmtDM(next.d))} · <em>${pWhen(pDays(t,next.d))}</em></span></div>`:'');
   let h=`<div class="idc"><div class="ph">${pImg(Sh.photo)}<b>${esc(st.rank||'E')}</b></div><div><div class="k">Hunter license · ${esc(st.job||'No class yet')}</div><div class="sts"><div>${rKeptHTML('body')}<span>STR kept</span></div><div>${rKeptHTML('look')}<span>CHA kept</span></div><div><b>${streak}</b><span>Streak</span></div></div>${rLicHTML()}${nx}${mrI(st.mindR)<mrI(st.hunter)?`<div class="nx held"><i></i><span>Hunter test passed at ${esc(st.hunter)} · held at ${esc(st.rank)} by your Mind rank</span></div>`:''}</div></div>`;
-  {const pz=rPZone().filter(x=>x!=='mind');if(pz.length){h+=`<div class="sys pen" role="alert"><div class="syh">[ Warning ] Penalty Zone</div><p>${esc(rPZText(pz))} Clear it ${nowMin()>=5*60&&nowMin()<12*60?'this morning, before phone or food':'now'}.</p></div>`;rTone('pzs','pzone')}}
+  {const pz=rPZone().filter(x=>x!=='mind');if(pz.length){h+=`<div class="sys pen" role="alert"><div class="syh">[ Warning ] Penalty Zone</div><p>${esc(rPZText(pz))} Clear it ${new Date().getHours()<12?'this morning, before phone or food':'now'}.</p></div>`;rTone('pzs','pzone')}}
   for(const x of rSickBan())h+=`<div class="ban ${x[0]}">${esc(x[1])}</div>`;
   h+=rSickHTML();
   // FIGHT
@@ -3712,12 +3712,12 @@ function phudClear(){const p=$('#phud');if(p){p.classList.remove('on');p.innerHT
 function jumpTabs(list){return `<nav class="jt">${list.map(x=>`<button data-jump="#${x[0]}">${esc(x[1])}</button>`).join('')}</nav>`}
 
 /* ---- time helpers ---- */
-function v3Left(){const m=Math.max(0,(24+DAYEND)*60-nowMin());return String(Math.floor(m/60)).padStart(2,'0')+':'+String(m%60).padStart(2,'0')}
-function v3Urg(){const m=nowMin();return m<12*60?0:Math.min(1,.15+.85*(m-12*60)/(8*60))}
+function v3Left(){const d=new Date(),m=24*60-(d.getHours()*60+d.getMinutes());return String(Math.floor(m/60)).padStart(2,'0')+':'+String(m%60).padStart(2,'0')}
+function v3Urg(){const d=new Date(),m=d.getHours()*60+d.getMinutes();return m<12*60?0:Math.min(1,.15+.85*(m-12*60)/(8*60))}
 function covered(id,k,i){k=k||todayKey();i=i||info(k);if((i.lv[id]||0)>=1||i.sk[id])return true;const b=(planFor(k).tracks[id]||{}).b||{};return!!b.rest}
 
 /* ===================== MAIN ===================== */
-function mainTiles(P,i,L,c){const C=v3C(),u=v3Urg(),late=nowMin()>=20*60,t=todayKey();
+function mainTiles(P,i,L,c){const C=v3C(),u=v3Urg(),late=new Date().getHours()>=20,t=todayKey();
   const seg=id=>{const pt=P.tracks[id]||{},v=i.lv[id]||0;return LV.map((lk,ix)=>pt[lk]&&!(L.rough&&ix>0)?`<i class="${v>ix||(ix===0&&covered(id,t,i))?'on':''}"></i>`:'').join('')};
   const line=id=>{const v=i.lv[id]||0,pt=P.tracks[id]||{};if(i.sk[id])return 'Skipped today';if(v>=3)return 'All three rungs';if(v===2)return '+2 open';if(v===1)return pt.p1&&!L.rough?'Base in · +1 open':'Base in';if((pt.b||{}).rest)return 'Rest day';return 'Base missing'};
   const miss=ids=>ids.filter(id=>!covered(id,t,i));
@@ -3740,7 +3740,7 @@ const V3={miss:0};
 function mainAfter(){const a=$('#amb');if(!a)return;const lc=$('#arena')&&$('#arena').style.getPropertyValue('--lc');if(lc)a.style.setProperty('--lc',lc.slice(0,7));
   if(view!=='today'||cur!==todayKey()){a.classList.remove('hz-on','hz-late');return}
   const u=v3Urg(),n=V3.miss,hz=n?u*(n===1?.42:n===2?.66:.85):0;a.style.setProperty('--hz',hz.toFixed(3));
-  a.classList.toggle('hz-on',hz>.05);a.classList.toggle('hz-late',hz>.05&&nowMin()>=20*60);
+  a.classList.toggle('hz-on',hz>.05);a.classList.toggle('hz-late',hz>.05&&new Date().getHours()>=20);
   if(hz>.05){const C=v3C();const hv=a.querySelector('.a-hz video');hv.dataset.want='1';if(C.main&&C.main.haze)v3Vid(hv,C.main.haze,false)}v3Play()}
 setInterval(()=>{if(document.hidden)return;if(view==='today'&&cur===todayKey()){const u=v3Urg();document.querySelectorAll('.ptile.miss').forEach(x=>x.style.setProperty('--u',u.toFixed(2)));mainAfter()}
   if(view==='shadow')shHud()},30000);
@@ -5118,7 +5118,7 @@ function dTemplate(ctx,pi){pi=pi==null?DI.page:pi;const st=dStyle(pi),q=DI.day&&
   ctx.fillStyle='#9aa9bf';ctx.font='600 22px system-ui,sans-serif';ctx.fillText(DI.day?fmtLong(DI.day.date):'',52,64);ctx.restore()}
 function dTemplateHeads(ctx,page){if(dStyle(page)!=='guided')return;ctx.save();ctx.fillStyle='#b4c0d3';ctx.font='600 19px system-ui,sans-serif';const ys=[150,472,794,1116];DHEAD.forEach((h,i)=>ctx.fillText(h,52,ys[i]-14));ctx.restore()}
 /* the Diary never locks; midnight to 5 AM still counts as the day before */
-function dToday(){const k=key(new Date());return new Date().getHours()<5?add(k,-1):k}
+function dToday(){return new Date().getHours()<5?add(todayKey(),-1):todayKey()}
 function dLate(){const d=new Date(),m=d.getHours()*60+d.getMinutes();return m>=165&&m<300}
 function dPage(){return DI.day.pages[DI.page]}
 function dInkCtx(){const c=$('#d-ink');if(!c)return null;if(DI.ictx&&DI.ictx.canvas===c)return DI.ictx;let x=null;try{x=c.getContext('2d',{desynchronized:true,alpha:false})}catch(e){}DI.ictx=x||c.getContext('2d',{alpha:false})||c.getContext('2d');return DI.ictx}
@@ -5249,7 +5249,7 @@ document.addEventListener('visibilitychange',()=>{if(document.hidden&&DI.day){cl
 function eqDay(k){return (S.eq||{})[k]||null}
 function eqTime(hm){if(!hm)return '';const[h,m]=String(hm).split(':').map(Number);if(isNaN(h))return String(hm);const ap=h<12?'AM':'PM',h12=h%12||12;return h12+(m?':'+String(m).padStart(2,'0'):'')+' '+ap}
 function eqMin(hm){const[h,m]=String(hm||'').split(':').map(Number);return isNaN(h)?null:h*60+(m||0)}
-function eqNowMin(){return nowMin()}
+function eqNowMin(){const d=new Date();return d.getHours()*60+d.getMinutes()}
 function eqSlot(hm){const m=eqMin(hm);if(m==null)return 'day';return m<9*60?'morning':m<11*60?'breakfast':m<17*60?'day':m<21*60?'evening':'night'}
 function eqPass(r){return !!r&&r.st==='done'&&(r.hit||[]).filter(Boolean).length>=2}
 function eqXP(L){let x=0;for(const r of Object.values((L&&L.eq)||{}))if(eqPass(r))x+=Math.max(1,Math.min(4,Math.round(+r.xp||2)));return x}

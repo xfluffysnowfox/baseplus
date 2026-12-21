@@ -194,16 +194,6 @@ rep("mindRankCheck();v8After()}", "mindRankCheck();v8After();try{scoDot()}catch(
 rep("if(ph){const show=!!hb&&hb.getBoundingClientRect().bottom<70&&!OP;", "if(ph){const show=hb?hb.getBoundingClientRect().bottom<70&&!OP:(view==='progress'&&ph.dataset.v==='progress'&&scrollY>300&&!OP);")
 # 13. v46: hero loops wait until the opening has gone, so two videos never decode at once
 rep("&&!PCALM()&&!vAsleep;", "&&!PCALM()&&!vAsleep&&!OP;", 2)
-# 14. v47: the day ends at 2 am (his ask, Dec 21): open until 2, ticks before 2 count for the evening before; late cutoffs 1:30 am through Jan 4
-rep("const todayKey=()=>key(new Date());", "const DAYEND=2,LATEUNTIL='2027-01-04',nowMin=()=>{const d=new Date(),m=d.getHours()*60+d.getMinutes();return d.getHours()<DAYEND?m+1440:m},todayKey=()=>{const d=new Date();if(d.getHours()<DAYEND)d.setDate(d.getDate()-1);return key(d)},lateCut=def=>todayKey()<=LATEUNTIL?25*60+30:def,pastCut=def=>nowMin()>=lateCut(def),cutLbl=def=>todayKey()<=LATEUNTIL?'1:30 am':def===22*60?'10 pm':'10:30 pm',nightLock=()=>{const h=new Date().getHours();return h>=DAYEND&&h<5};")
-rep("  $('#lock').hidden=new Date().getHours()>=5;\n", "  $('#lock').hidden=!nightLock();\n")
-rep("lk=new Date().getHours()<5;", "lk=nightLock();")
-rep("""if(nv===3&&cv<3&&k===todayKey()&&new Date().getHours()>=22){
-      const ok=await ask({title:"+2 can't start after 10 pm",text:'Log it only if you finished it before 10. If not, it waits for tomorrow; sleep is the +2 now.',yes:'Finished before 10',no:'Not yet'});if(!ok)return}""",
-"""if(nv===3&&cv<3&&k===todayKey()&&pastCut(22*60)){
-      const ok=await ask({title:"+2 can't start after "+cutLbl(22*60),text:'Log it only if you finished it before '+cutLbl(22*60)+'. If not, it waits for tomorrow; sleep is the +2 now.',yes:'Finished before '+cutLbl(22*60),no:'Not yet'});if(!ok)return}""")
-rep("late=want&&now.getHours()*60+now.getMinutes()>=HCUT;", "late=want&&pastCut(HCUT);")
-rep("""if(ix===2&&new Date().getHours()>=22){ask({title:"+2 can't start after 10 pm",""", """if(ix===2&&pastCut(22*60)){ask({title:"+2 can't start after "+cutLbl(22*60),""")
 open(P, 'w').write(s)
 
 sw = open(REPO+'/sw.js').read()
@@ -225,7 +215,7 @@ self.addEventListener('notificationclick', e => {
   }));
 });
 '''
-open(REPO+'/sw.js', 'w').write(sw.replace("'baseplus-v10'", "'baseplus-v47'") + SWPUSH)
+open(REPO+'/sw.js', 'w').write(sw.replace("'baseplus-v10'", "'baseplus-v46'") + SWPUSH)
 
 js_all = '\n'.join(re.findall(r'<script>(.*?)</script>', s, re.S))
 open('/tmp/app.js', 'w').write(js_all)

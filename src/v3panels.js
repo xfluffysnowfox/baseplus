@@ -44,7 +44,7 @@ function renderShadow(){const C=pc();const body=$('#shadow-body');if(!C){body.in
   const hi=HRANK.indexOf(st.hunter||st.rank||'E'),due=(Sh.ranks||[]).find(x=>HRANK.indexOf(x.r)===hi+1),miss=due&&due.d&&due.d<t?due:null;
   const nx=(miss?`<div class="nx held"><i></i><span>Rank ${esc(miss.r)} test missed (${esc(fmtDM(miss.d))}) · set a new date in a training chat</span></div>`:'')+(next?`<div class="nx"><i></i><span>Next test · Rank ${esc(next.r)} · ${esc(fmtDM(next.d))} · <em>${pWhen(pDays(t,next.d))}</em></span></div>`:'');
   let h=`<div class="idc"><div class="ph">${pImg(Sh.photo)}<b>${esc(st.rank||'E')}</b></div><div><div class="k">Hunter license · ${esc(st.job||'No class yet')}</div><div class="sts"><div>${rKeptHTML('body')}<span>STR kept</span></div><div>${rKeptHTML('look')}<span>CHA kept</span></div><div><b>${streak}</b><span>Streak</span></div></div>${rLicHTML()}${nx}${mrI(st.mindR)<mrI(st.hunter)?`<div class="nx held"><i></i><span>Hunter test passed at ${esc(st.hunter)} · held at ${esc(st.rank)} by your Mind rank</span></div>`:''}</div></div>`;
-  {const pz=rPZone().filter(x=>x!=='mind');if(pz.length){h+=`<div class="sys pen" role="alert"><div class="syh">[ Warning ] Penalty Zone</div><p>${esc(rPZText(pz))} Clear it ${nowMin()>=5*60&&nowMin()<12*60?'this morning, before phone or food':'now'}.</p></div>`;rTone('pzs','pzone')}}
+  {const pz=rPZone().filter(x=>x!=='mind');if(pz.length){h+=`<div class="sys pen" role="alert"><div class="syh">[ Warning ] Penalty Zone</div><p>${esc(rPZText(pz))} Clear it ${new Date().getHours()<12?'this morning, before phone or food':'now'}.</p></div>`;rTone('pzs','pzone')}}
   for(const x of rSickBan())h+=`<div class="ban ${x[0]}">${esc(x[1])}</div>`;
   h+=rSickHTML();
   // FIGHT
