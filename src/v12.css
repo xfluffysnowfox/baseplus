@@ -1,0 +1,21 @@
+/* v43 emergency quest banner: all red, top of Main */
+.eqtop{position:relative;margin:10px 12px 14px;padding:14px 14px 12px;border-radius:16px;color:#fff;background:linear-gradient(160deg,#d0142c 0%,#8a0716 55%,#4d030b 100%);border:1px solid #ff5c6c;box-shadow:0 0 0 1px #ff5c6c55,0 0 28px #ff1f3a55;animation:eqPulse 2.4s ease-in-out infinite}
+.eqtop-hd{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:6px}
+.eqtop-hd b{display:flex;align-items:center;gap:7px;font:800 12px var(--fd);letter-spacing:.14em}
+.eqtop-hd b i{width:9px;height:9px;border-radius:50%;background:#fff;box-shadow:0 0 8px #fff;animation:eqDot 1.2s ease-in-out infinite}
+.eqtop-hd span{font:700 12px var(--fd);background:#00000040;border:1px solid #ffffff40;border-radius:99px;padding:3px 9px}
+.eqtop h2{margin:2px 0 4px;font:800 21px/1.2 var(--fd);color:#fff;text-wrap:balance}
+.eqtop-meta{margin:0 0 10px;font-size:13px;color:#ffd6db}
+.eqtop .eqb small{color:#ffc2c9}
+.eqtop .eqb p,.eqtop .eqs ol,.eqtop .eqt label{color:#fff}
+.eqtop .eqw{display:none}
+.eqtop .eqy{color:#ffe3e6}
+.eqtop .eqs,.eqtop .eqt{background:#00000033;border:1px solid #ffffff2e;border-radius:11px;padding:8px 10px;margin:0 0 8px}
+.eqtop .eqt input{accent-color:#fff}
+.eqtop .eqn{background:#00000045;border-color:#ffffff55;color:#fff}.eqtop .eqn::placeholder{color:#ffc2c9}
+.eqtop-act{display:flex;gap:8px;margin-top:10px}
+.eqtop-act .qnb{flex:1;background:#fff;color:#b0001b;border:0;font-weight:800}
+.eqtop-act .qnb.ghost{flex:0 0 auto;background:transparent;color:#fff;border:1px solid #ffffff80}
+@keyframes eqPulse{0%,100%{box-shadow:0 0 0 1px #ff5c6c55,0 0 22px #ff1f3a44}50%{box-shadow:0 0 0 2px #ff5c6c99,0 0 40px #ff1f3a88}}
+@keyframes eqDot{0%,100%{opacity:1}50%{opacity:.25}}
+@media (prefers-reduced-motion:reduce){.eqtop,.eqtop-hd b i{animation:none}}

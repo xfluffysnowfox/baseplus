@@ -6,8 +6,8 @@ P = REPO+'/index.html'
 subprocess.run(['git', '-C', REPO, 'show', '068c2ae:index.html'], check=True, stdout=open(REPO+'/index.html','w'))
 subprocess.run(['git', '-C', REPO, 'show', '068c2ae:sw.js'], check=True, stdout=open(REPO+'/sw.js','w'))
 s = open(P).read()
-css = open(SRC+'/panels.css').read() + '\n' + open(SRC+'/v3.css').read() + '\n' + open(SRC+'/v4.css').read() + '\n' + open(SRC+'/v5.css').read() + '\n' + open(SRC+'/v6.css').read() + '\n' + open(SRC+'/v7.css').read() + '\n' + open(SRC+'/v8.css').read() + '\n' + open(SRC+'/v9.css').read() + '\n' + open(SRC+'/v10.css').read() + '\n' + open(SRC+'/v11.css').read()
-js = open(SRC+'/panels_v3.js').read() + '\n' + open(SRC+'/v3.js').read() + '\n' + open(SRC+'/v4mind.js').read() + '\n' + open(SRC+'/v5rust.js').read() + '\n' + open(SRC+'/v6social.js').read() + '\n' + open(SRC+'/v7queue.js').read() + '\n' + open(SRC+'/v8polish.js').read() + '\n' + open(SRC+'/v9flow.js').read() + '\n' + open(SRC+'/v10diary.js').read() + '\n' + open(SRC+'/v11scout.js').read()
+css = open(SRC+'/panels.css').read() + '\n' + open(SRC+'/v3.css').read() + '\n' + open(SRC+'/v4.css').read() + '\n' + open(SRC+'/v5.css').read() + '\n' + open(SRC+'/v6.css').read() + '\n' + open(SRC+'/v7.css').read() + '\n' + open(SRC+'/v8.css').read() + '\n' + open(SRC+'/v9.css').read() + '\n' + open(SRC+'/v10.css').read() + '\n' + open(SRC+'/v11.css').read() + '\n' + open(SRC+'/v12.css').read()
+js = open(SRC+'/panels_v3.js').read() + '\n' + open(SRC+'/v3.js').read() + '\n' + open(SRC+'/v4mind.js').read() + '\n' + open(SRC+'/v5rust.js').read() + '\n' + open(SRC+'/v6social.js').read() + '\n' + open(SRC+'/v7queue.js').read() + '\n' + open(SRC+'/v8polish.js').read() + '\n' + open(SRC+'/v9flow.js').read() + '\n' + open(SRC+'/v10diary.js').read() + '\n' + open(SRC+'/v11scout.js').read() + '\n' + open(SRC+'/v12eq.js').read()
 
 def rep(old, new, count=1):
     global s
@@ -181,6 +181,9 @@ rep('<section id="v-today">', '<section id="v-diary" hidden></section>\n    <sec
 rep("(or Add to Home screen).</p>'}</div>`+sndBox()}", "(or Add to Home screen).</p>'}</div>`+sndBox()+pushBox()+diaryBox()}")
 rep("  $('#lock').hidden=new Date().getHours()>=5;\n", "  $('#lock').hidden=new Date().getHours()>=5;\n  if(diaMode()){$('#lock').hidden=true;dRender();return}\n  if(document.body.classList.contains('dmode')){document.body.classList.remove('dmode');$('#v-diary').hidden=true;$('#v-diary').innerHTML='';DI.built=false}\n")
 rep("function route(){const hsh=", "function route(){if(diaMode()){render();return}const hsh=")
+# v43 emergency quest banner at the very top of Main
+rep('<div class="arena" id="arena" hidden></div><div id="tbody"></div>', '<div id="eqtopw"></div><div class="arena" id="arena" hidden></div><div id="tbody"></div>')
+rep("  $('#tbody').innerHTML=h;renderArena(k===t);", "  $('#tbody').innerHTML=h;$('#eqtopw').innerHTML=k===t?eqTopHTML(L):'';renderArena(k===t);")
 # 11. JS module before boot
 rep('mergeAdds();\n\nroute();', js + '\nmergeAdds();\n\nroute();')
 # 12. v38 polish hooks: tab slides, render tail, HUD on Progress
@@ -210,7 +213,7 @@ self.addEventListener('notificationclick', e => {
   }));
 });
 '''
-open(REPO+'/sw.js', 'w').write(sw.replace("'baseplus-v10'", "'baseplus-v42'") + SWPUSH)
+open(REPO+'/sw.js', 'w').write(sw.replace("'baseplus-v10'", "'baseplus-v43'") + SWPUSH)
 
 js_all = '\n'.join(re.findall(r'<script>(.*?)</script>', s, re.S))
 open('/tmp/app.js', 'w').write(js_all)

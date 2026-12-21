@@ -39,7 +39,7 @@ function qnItems(P,i,L){const t=todayKey(),out=[],strip=[];let ord=0;const qa=o=
     if(c&&c.d<=t){const B=socBankMap?socBankMap():{},b=B[c.bid]||{};qa({id:'s-'+c.id,kind:'soc',track:'soc',slot:qnSlot(c.at||b.at,'', 'day'),pr:1,min:+c.min||+b.min||10,title:(SK[c.sk]||{}).n||'Social challenge',sub:c.t||b.t||'',done:false})}
     else{const k=Object.keys(lg)[0];if(k){const cc=socChAll().find(z=>z.id===k)||{};qa({id:'s-'+k,kind:'soc',track:'soc',slot:'day',pr:1,min:0,title:(SK[cc.sk]||{}).n||'Social challenge',sub:'Logged today',done:true})}}}catch(e){}
   /* v40: emergency quests from last night's diary (eq/<date>.json); live ones go to the front */
-  try{for(const q of eqItems(t,L))qa(q)}catch(e){}
+  try{for(const q of eqItems(t,L))if(!q.live)qa(q)}catch(e){}
   /* v41: scouted contests he accepted: registration deadline and round days only */
   try{for(const q of scoItems(t))qa(q)}catch(e){}
   /* the White Room is weekly work: it lives in its own tile on Main (wrTile), not in the daily queue */

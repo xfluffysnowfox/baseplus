@@ -2086,6 +2086,28 @@ body.dmode .wrap{max-width:none;padding:0}
 .scsteps li.done span{color:var(--mute);text-decoration:line-through}.scsteps em{font-style:normal;color:#3fe0a8;font-size:12px}
 #t-quests.scdot{position:relative}#t-quests.scdot::after{content:'';position:absolute;top:6px;right:22%;width:8px;height:8px;border-radius:50%;background:#ffd166;box-shadow:0 0 8px #ffd166}
 
+/* v43 emergency quest banner: all red, top of Main */
+.eqtop{position:relative;margin:10px 12px 14px;padding:14px 14px 12px;border-radius:16px;color:#fff;background:linear-gradient(160deg,#d0142c 0%,#8a0716 55%,#4d030b 100%);border:1px solid #ff5c6c;box-shadow:0 0 0 1px #ff5c6c55,0 0 28px #ff1f3a55;animation:eqPulse 2.4s ease-in-out infinite}
+.eqtop-hd{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:6px}
+.eqtop-hd b{display:flex;align-items:center;gap:7px;font:800 12px var(--fd);letter-spacing:.14em}
+.eqtop-hd b i{width:9px;height:9px;border-radius:50%;background:#fff;box-shadow:0 0 8px #fff;animation:eqDot 1.2s ease-in-out infinite}
+.eqtop-hd span{font:700 12px var(--fd);background:#00000040;border:1px solid #ffffff40;border-radius:99px;padding:3px 9px}
+.eqtop h2{margin:2px 0 4px;font:800 21px/1.2 var(--fd);color:#fff;text-wrap:balance}
+.eqtop-meta{margin:0 0 10px;font-size:13px;color:#ffd6db}
+.eqtop .eqb small{color:#ffc2c9}
+.eqtop .eqb p,.eqtop .eqs ol,.eqtop .eqt label{color:#fff}
+.eqtop .eqw{display:none}
+.eqtop .eqy{color:#ffe3e6}
+.eqtop .eqs,.eqtop .eqt{background:#00000033;border:1px solid #ffffff2e;border-radius:11px;padding:8px 10px;margin:0 0 8px}
+.eqtop .eqt input{accent-color:#fff}
+.eqtop .eqn{background:#00000045;border-color:#ffffff55;color:#fff}.eqtop .eqn::placeholder{color:#ffc2c9}
+.eqtop-act{display:flex;gap:8px;margin-top:10px}
+.eqtop-act .qnb{flex:1;background:#fff;color:#b0001b;border:0;font-weight:800}
+.eqtop-act .qnb.ghost{flex:0 0 auto;background:transparent;color:#fff;border:1px solid #ffffff80}
+@keyframes eqPulse{0%,100%{box-shadow:0 0 0 1px #ff5c6c55,0 0 22px #ff1f3a44}50%{box-shadow:0 0 0 2px #ff5c6c99,0 0 40px #ff1f3a88}}
+@keyframes eqDot{0%,100%{opacity:1}50%{opacity:.25}}
+@media (prefers-reduced-motion:reduce){.eqtop,.eqtop-hd b i{animation:none}}
+
 .rung .tag .rx{display:block;font:600 9.5px/1 var(--fd);font-style:normal;letter-spacing:.02em;opacity:.8;margin-top:4px;color:var(--ink)}
 .rung.on .tag .rx{opacity:.5}
 </style>
@@ -2100,7 +2122,7 @@ body.dmode .wrap{max-width:none;padding:0}
   <p id="note" hidden></p>
   <main>
     <section id="v-diary" hidden></section>
-    <section id="v-today"><div class="arena" id="arena" hidden></div><div id="tbody"></div></section>
+    <section id="v-today"><div id="eqtopw"></div><div class="arena" id="arena" hidden></div><div id="tbody"></div></section>
     <section id="v-mind" class="pv" hidden><div class="hero" id="hero-mind"></div><div id="mind-body"></div></section>
     <section id="v-shadow" class="pv" hidden><div class="hero" id="hero-shadow"></div><div id="shadow-body"></div></section>
     <section id="v-progress" hidden></section>
@@ -2399,7 +2421,7 @@ function renderToday(){
   if(k<=t)h+=`<label class="rough"><input type="checkbox" id="rough" ${L.rough?'checked':''} ${ed?'':'disabled'}> Slept under 5 h: rough day, Base only</label>`;
   if(k!==t)for(const tr of T)h+=trackCard(tr,k,P,i,L,c,ed,t);
   if(k<=t)h+=`<div class="nxt"><label for="nx">${k===t?"Tomorrow's first step":'Next day’s first step'}</label><input id="nx" type="text" value="${esc(L.next||'')}" placeholder="Stop mid-task and name where to restart, e.g. EMT Q7" ${ed?'':'disabled'}></div>`;
-  $('#tbody').innerHTML=h;renderArena(k===t);if(k===t)animateBase()}
+  $('#tbody').innerHTML=h;$('#eqtopw').innerHTML=k===t?eqTopHTML(L):'';renderArena(k===t);if(k===t)animateBase()}
 function trackCard(tr,k,P,i,L,c,ed,t){
     const pt=P.tracks[tr.id],v=i.lv[tr.id]||0,sk=i.sk[tr.id];
     const rows=LV.map((lk,ix)=>{
@@ -4791,7 +4813,7 @@ function qnItems(P,i,L){const t=todayKey(),out=[],strip=[];let ord=0;const qa=o=
     if(c&&c.d<=t){const B=socBankMap?socBankMap():{},b=B[c.bid]||{};qa({id:'s-'+c.id,kind:'soc',track:'soc',slot:qnSlot(c.at||b.at,'', 'day'),pr:1,min:+c.min||+b.min||10,title:(SK[c.sk]||{}).n||'Social challenge',sub:c.t||b.t||'',done:false})}
     else{const k=Object.keys(lg)[0];if(k){const cc=socChAll().find(z=>z.id===k)||{};qa({id:'s-'+k,kind:'soc',track:'soc',slot:'day',pr:1,min:0,title:(SK[cc.sk]||{}).n||'Social challenge',sub:'Logged today',done:true})}}}catch(e){}
   /* v40: emergency quests from last night's diary (eq/<date>.json); live ones go to the front */
-  try{for(const q of eqItems(t,L))qa(q)}catch(e){}
+  try{for(const q of eqItems(t,L))if(!q.live)qa(q)}catch(e){}
   /* v41: scouted contests he accepted: registration deadline and round days only */
   try{for(const q of scoItems(t))qa(q)}catch(e){}
   /* the White Room is weekly work: it lives in its own tile on Main (wrTile), not in the daily queue */
@@ -5344,6 +5366,24 @@ async function pushOn(){if(!G.token){await ask({title:'Connect first',text:'Conn
 async function pushOff(){try{const r=await navigator.serviceWorker.ready,s=await r.pushManager.getSubscription();if(s)await s.unsubscribe()}catch(e){}
   const P=S.push&&Array.isArray(S.push.subs)?S.push:{subs:[]};P.subs=P.subs.filter(x=>x.dev!==diaDev());S.push=P;put('meta/push',P);pushState='off';render()}
 document.addEventListener('click',e=>{if(e.target.closest('#push-on'))pushOn();else if(e.target.closest('#push-off'))pushOff()});
+
+/* ===================== EMERGENCY QUEST BANNER (v43, Dec 21, 2026, his "Build") =====================
+   His ask: when an emergency quest drops, Main shows it in its own all-red space at the very top, above everything,
+   with the whole task spelled out. Shown only while a quest is live (from `drop` to `until`, not yet done or skipped);
+   while it is up it leaves the Next queue so it never shows twice. Ticks, note, Done and Skip are the same eq log as before. */
+let eqTopSig='';
+function eqLive(t,L){try{return eqItems(t,L).filter(x=>x.live)}catch(e){return[]}}
+function eqLeft(hm){const u=eqMin(hm);if(u==null)return '';const m=u-eqNowMin();if(m<=0)return 'closing now';return (m<60?m+' min':Math.floor(m/60)+' h'+(m%60?' '+(m%60)+' min':''))+' left'}
+function eqTopHTML(L){const t=todayKey(),xs=eqLive(t,L);eqTopSig=xs.map(x=>x.id).join(',');if(!xs.length)return '';
+  let sk={};try{sk=socSk()||{}}catch(e){}
+  return xs.map(x=>{const q=x.q,xp=Math.max(1,Math.min(4,Math.round(+q.xp||2))),meta=[q.min?'about '+q.min+' min':'',xp+' XP',q.soc?'Social: '+((sk[q.soc]||{}).n||q.soc):''].filter(Boolean).join(' · ');
+    return `<section class="eqtop" role="alert" aria-label="Emergency quest"><div class="eqtop-hd"><b><i></i>EMERGENCY QUEST</b>${q.until?`<span data-eqleft="${esc(q.until)}">${esc(eqLeft(q.until))} · until ${esc(eqTime(q.until))}</span>`:''}</div>
+      <h2>${esc(q.t||'Emergency quest')}</h2>${meta?`<p class="eqtop-meta">${esc(meta)}</p>`:''}${eqBody(x,L)}<div class="eqtop-act">${eqAct(x)}</div></section>`}).join('')}
+function eqTopTick(){if(document.hidden||typeof view==='undefined'||view!=='today'||cur!==todayKey())return;const t=todayKey(),sig=eqLive(t,logOf(t)).map(x=>x.id).join(',');
+  if(sig!==eqTopSig){render();return}
+  document.querySelectorAll('[data-eqleft]').forEach(s=>{const u=s.dataset.eqleft;s.textContent=eqLeft(u)+' · until '+eqTime(u)})}
+setInterval(eqTopTick,30000);
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)setTimeout(eqTopTick,300)});
 
 mergeAdds();
 
