@@ -171,7 +171,7 @@ rep("<dt>INT, STR, CHA</dt><dd>Rungs ticked in Mind, Body and Look.</dd>",
     "<dt>INT, STR, CHA</dt><dd>XP you keep in Mind, Body and Look, shown as kept of earned. Earned is every XP that track has ever given you. Each track's rust and missed Bases come off its own stat, and sun marks come off CHA; the lost part shows in red, and no stat goes below 0. Together they make your Rank XP.</dd>")
 
 # 10b. version you can see, and an open app that reloads itself when a new version lands
-APPV = 'v42 · 20 Dec'
+APPV = 'v46 · 21 Dec'
 rep("<p class=\"fb\">Data repo: ", "<p class=\"fb\">App version " + APPV + "</p>\n  <p class=\"fb\">Data repo: ")
 rep("if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});",
     "if('serviceWorker' in navigator){const had=!!navigator.serviceWorker.controller;let rl=false;navigator.serviceWorker.addEventListener('controllerchange',()=>{if(had&&!rl){rl=true;location.reload()}});navigator.serviceWorker.register('sw.js').then(r=>{r.update().catch(()=>{});document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')r.update().catch(()=>{})})}).catch(()=>{})}")
@@ -192,6 +192,8 @@ rep("const go=()=>{if(view!==nv)pPopped.clear();view=nv;qPath=nv==='quests'?hsh.
 rep("  ambApply();if(view==='today')mainAfter();mindRankCheck()}", "  ambApply();if(view==='today')mainAfter();mindRankCheck();v8After()}")
 rep("mindRankCheck();v8After()}", "mindRankCheck();v8After();try{scoDot()}catch(e){}}")
 rep("if(ph){const show=!!hb&&hb.getBoundingClientRect().bottom<70&&!OP;", "if(ph){const show=hb?hb.getBoundingClientRect().bottom<70&&!OP:(view==='progress'&&ph.dataset.v==='progress'&&scrollY>300&&!OP);")
+# 13. v46: hero loops wait until the opening has gone, so two videos never decode at once
+rep("&&!PCALM()&&!vAsleep;", "&&!PCALM()&&!vAsleep&&!OP;", 2)
 open(P, 'w').write(s)
 
 sw = open(REPO+'/sw.js').read()
@@ -213,7 +215,7 @@ self.addEventListener('notificationclick', e => {
   }));
 });
 '''
-open(REPO+'/sw.js', 'w').write(sw.replace("'baseplus-v10'", "'baseplus-v45'") + SWPUSH)
+open(REPO+'/sw.js', 'w').write(sw.replace("'baseplus-v10'", "'baseplus-v46'") + SWPUSH)
 
 js_all = '\n'.join(re.findall(r'<script>(.*?)</script>', s, re.S))
 open('/tmp/app.js', 'w').write(js_all)

@@ -27,6 +27,11 @@ body::before{content:"";position:fixed;left:0;right:0;top:0;height:env(safe-area
 #phud .v8ph span{flex:1;color:var(--mute);letter-spacing:.08em;text-align:right;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 #phud .v8ph button{all:unset;cursor:pointer;color:var(--sys);letter-spacing:.08em}
 
+/* while an opening plays, the tab bar steps out of the way */
+.tabs{transition:opacity .25s}
+body.v8op .tabs{opacity:0;pointer-events:none}
+#op .m{will-change:transform,opacity}
+
 /* tick burst */
 .v8b{position:fixed;left:0;top:0;width:0;height:0;z-index:40;pointer-events:none}
 .v8b i{position:absolute;left:-3px;top:-3px;width:6px;height:6px;border-radius:50%;background:var(--c);box-shadow:0 0 8px var(--c)}

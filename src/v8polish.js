@@ -3,7 +3,7 @@ const V8ORD=['mind','shadow','today','quests','progress','sunday'];
 var v8Prev={view:null,cur:null};
 /* route() calls this to swap views: a short slide in the direction of the tab */
 function v8Swap(nv,fn){
-  const from=view,can=document.startViewTransition&&!PCALM()&&from&&from!==nv&&!document.hidden;
+  const from=view,can=document.startViewTransition&&!PCALM()&&from&&from!==nv&&!document.hidden&&!OP&&!document.querySelector('.zoomer,#op:not([hidden])');
   if(!can){fn();return}
   document.documentElement.dataset.vt=V8ORD.indexOf(nv)>V8ORD.indexOf(from)?'fwd':'back';
   try{const t=document.startViewTransition(fn),end=()=>{delete document.documentElement.dataset.vt};t.ready.catch(()=>{});t.updateCallbackDone.catch(()=>{});t.finished.then(end,end)}
