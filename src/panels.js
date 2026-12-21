@@ -119,7 +119,7 @@ function renderShadow(){const C=pc();const body=$('#shadow-body');if(!C){body.in
   const nx=next?`<div class="nx"><i></i><span>Next test · Rank ${esc(next.r)} · ${esc(fmtDM(next.d))} · <em>${pWhen(pDays(t,next.d))}</em></span></div>`:'';
   let h=`<div class="idc"><div class="ph">${pImg(Sh.photo)}<b>${esc(st.rank||'E')}</b></div><div><div class="k">Hunter license · ${esc(st.job||'No class yet')}</div><div class="sts"><div><b>${by.body}</b><span>STR rungs</span></div><div><b>${by.look}</b><span>CHA rungs</span></div><div><b>${streak}</b><span>Streak</span></div></div>${nx}</div></div>`;
   const y=add(t,-1),Ly=logOf(y),zero=y>=cfg().start&&!((Ly.lv||{}).body>=1)&&!(Ly.skip||{}).body&&!(planFor(y).tracks.body.b||{}).rest,todayB=((logOf(t).lv||{}).body||0)>=1;
-  if(zero&&!todayB)h+=`<div class="sys pen" role="alert"><div class="syh">[ Warning ] Penalty Zone</div><p>Yesterday was a zero day. Clear the 5-minute minimum ${new Date().getHours()<12?'this morning, before phone or food':'now'}. Until then: no Shorts or Instagram.</p></div>`;
+  if(zero&&!todayB)h+=`<div class="sys pen" role="alert"><div class="syh">[ Warning ] Penalty Zone</div><p>Yesterday was a zero day. Clear the 5-minute minimum ${nowMin()>=5*60&&nowMin()<12*60?'this morning, before phone or food':'now'}. Until then: no Shorts or Instagram.</p></div>`;
   h+=shWin('Daily Quest',pTracks(['body','look']));
   // Status
   const keys=Object.keys(Sh.stats||{}),sv=keys.map(k=>+((st.stats||{})[k])||10),pow=sv.reduce((a,b)=>a+b,0),mx=Math.max(30,...sv);

@@ -89,12 +89,12 @@ function phudClear(){const p=$('#phud');if(p){p.classList.remove('on');p.innerHT
 function jumpTabs(list){return `<nav class="jt">${list.map(x=>`<button data-jump="#${x[0]}">${esc(x[1])}</button>`).join('')}</nav>`}
 
 /* ---- time helpers ---- */
-function v3Left(){const d=new Date(),m=24*60-(d.getHours()*60+d.getMinutes());return String(Math.floor(m/60)).padStart(2,'0')+':'+String(m%60).padStart(2,'0')}
-function v3Urg(){const d=new Date(),m=d.getHours()*60+d.getMinutes();return m<12*60?0:Math.min(1,.15+.85*(m-12*60)/(8*60))}
+function v3Left(){const m=Math.max(0,(24+DAYEND)*60-nowMin());return String(Math.floor(m/60)).padStart(2,'0')+':'+String(m%60).padStart(2,'0')}
+function v3Urg(){const m=nowMin();return m<12*60?0:Math.min(1,.15+.85*(m-12*60)/(8*60))}
 function covered(id,k,i){k=k||todayKey();i=i||info(k);if((i.lv[id]||0)>=1||i.sk[id])return true;const b=(planFor(k).tracks[id]||{}).b||{};return!!b.rest}
 
 /* ===================== MAIN ===================== */
-function mainTiles(P,i,L,c){const C=v3C(),u=v3Urg(),late=new Date().getHours()>=20,t=todayKey();
+function mainTiles(P,i,L,c){const C=v3C(),u=v3Urg(),late=nowMin()>=20*60,t=todayKey();
   const seg=id=>{const pt=P.tracks[id]||{},v=i.lv[id]||0;return LV.map((lk,ix)=>pt[lk]&&!(L.rough&&ix>0)?`<i class="${v>ix||(ix===0&&covered(id,t,i))?'on':''}"></i>`:'').join('')};
   const line=id=>{const v=i.lv[id]||0,pt=P.tracks[id]||{};if(i.sk[id])return 'Skipped today';if(v>=3)return 'All three rungs';if(v===2)return '+2 open';if(v===1)return pt.p1&&!L.rough?'Base in · +1 open':'Base in';if((pt.b||{}).rest)return 'Rest day';return 'Base missing'};
   const miss=ids=>ids.filter(id=>!covered(id,t,i));
@@ -117,7 +117,7 @@ const V3={miss:0};
 function mainAfter(){const a=$('#amb');if(!a)return;const lc=$('#arena')&&$('#arena').style.getPropertyValue('--lc');if(lc)a.style.setProperty('--lc',lc.slice(0,7));
   if(view!=='today'||cur!==todayKey()){a.classList.remove('hz-on','hz-late');return}
   const u=v3Urg(),n=V3.miss,hz=n?u*(n===1?.42:n===2?.66:.85):0;a.style.setProperty('--hz',hz.toFixed(3));
-  a.classList.toggle('hz-on',hz>.05);a.classList.toggle('hz-late',hz>.05&&new Date().getHours()>=20);
+  a.classList.toggle('hz-on',hz>.05);a.classList.toggle('hz-late',hz>.05&&nowMin()>=20*60);
   if(hz>.05){const C=v3C();const hv=a.querySelector('.a-hz video');hv.dataset.want='1';if(C.main&&C.main.haze)v3Vid(hv,C.main.haze,false)}v3Play()}
 setInterval(()=>{if(document.hidden)return;if(view==='today'&&cur===todayKey()){const u=v3Urg();document.querySelectorAll('.ptile.miss').forEach(x=>x.style.setProperty('--u',u.toFixed(2)));mainAfter()}
   if(view==='shadow')shHud()},30000);

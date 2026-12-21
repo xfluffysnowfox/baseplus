@@ -72,7 +72,7 @@ function dTemplate(ctx,pi){pi=pi==null?DI.page:pi;const st=dStyle(pi),q=DI.day&&
   ctx.fillStyle='#9aa9bf';ctx.font='600 22px system-ui,sans-serif';ctx.fillText(DI.day?fmtLong(DI.day.date):'',52,64);ctx.restore()}
 function dTemplateHeads(ctx,page){if(dStyle(page)!=='guided')return;ctx.save();ctx.fillStyle='#b4c0d3';ctx.font='600 19px system-ui,sans-serif';const ys=[150,472,794,1116];DHEAD.forEach((h,i)=>ctx.fillText(h,52,ys[i]-14));ctx.restore()}
 /* the Diary never locks; midnight to 5 AM still counts as the day before */
-function dToday(){return new Date().getHours()<5?add(todayKey(),-1):todayKey()}
+function dToday(){const k=key(new Date());return new Date().getHours()<5?add(k,-1):k}
 function dLate(){const d=new Date(),m=d.getHours()*60+d.getMinutes();return m>=165&&m<300}
 function dPage(){return DI.day.pages[DI.page]}
 function dInkCtx(){const c=$('#d-ink');if(!c)return null;if(DI.ictx&&DI.ictx.canvas===c)return DI.ictx;let x=null;try{x=c.getContext('2d',{desynchronized:true,alpha:false})}catch(e){}DI.ictx=x||c.getContext('2d',{alpha:false})||c.getContext('2d');return DI.ictx}
@@ -203,7 +203,7 @@ document.addEventListener('visibilitychange',()=>{if(document.hidden&&DI.day){cl
 function eqDay(k){return (S.eq||{})[k]||null}
 function eqTime(hm){if(!hm)return '';const[h,m]=String(hm).split(':').map(Number);if(isNaN(h))return String(hm);const ap=h<12?'AM':'PM',h12=h%12||12;return h12+(m?':'+String(m).padStart(2,'0'):'')+' '+ap}
 function eqMin(hm){const[h,m]=String(hm||'').split(':').map(Number);return isNaN(h)?null:h*60+(m||0)}
-function eqNowMin(){const d=new Date();return d.getHours()*60+d.getMinutes()}
+function eqNowMin(){return nowMin()}
 function eqSlot(hm){const m=eqMin(hm);if(m==null)return 'day';return m<9*60?'morning':m<11*60?'breakfast':m<17*60?'day':m<21*60?'evening':'night'}
 function eqPass(r){return !!r&&r.st==='done'&&(r.hit||[]).filter(Boolean).length>=2}
 function eqXP(L){let x=0;for(const r of Object.values((L&&L.eq)||{}))if(eqPass(r))x+=Math.max(1,Math.min(4,Math.round(+r.xp||2)));return x}
