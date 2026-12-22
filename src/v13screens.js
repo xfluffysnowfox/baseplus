@@ -58,6 +58,8 @@ function x13Level(){const tot=Math.round(rust().rx),was=x13xp,grew=was!=null&&to
   checkLevel(tot,grew?1400:250)}
 
 /* the Next card: one job, three buttons */
+/* whose voice a task speaks in */
+const x14V=x=>({mind:'mind',body:'shadow',look:'shadow',soc:'room',wr:'room',quest:'quests'}[x.track]||(x.kind==='quest'?'quests':x.kind==='eq'?'shadow':'mind'));
 const X13C={mind:'var(--mind)',body:'var(--body)',look:'var(--look)',soc:'#e9f2ff',wr:'#e9f2ff',quest:'var(--gold)',eq:'var(--miss)'};
 function x13Who(x){return (QN_TN[x.track]||'')+(x.kind==='rung'?' '+LN[x.ix]:'')}
 function qnCard(x,ed,L){const Q=qnLogQ(),sd=(Q.st||{})[x.id]||0,steps=x.steps||[],left=steps.length&&sd<steps.length,dis=ed?'':'disabled';
@@ -72,11 +74,11 @@ function qnCard(x,ed,L){const Q=qnLogQ(),sd=(Q.st||{})[x.id]||0,steps=x.steps||[
   else if(x.kind==='sco')act=scoQAct(x);
   else if(x.kind==='quest')act=x.plus?`<button class="x-btn" data-qlog="${x.n}|${x.ix}">Log today</button><a class="x-btn q" href="#quests/${x.n}/${x.ix}">Open</a>`:`<a class="x-btn" href="#quests/${x.n}/${x.ix}">Open the level</a>`;
   if(x.more)low=`<details class="x-fold" id="qnm-${esc(x.id)}" ${openDet.has('qnm-'+x.id)?'open':''}><summary>Full task</summary><div>${esc(x.more)}</div></details>`+low;
-  return `<div class="x-one" data-qnid="${esc(x.id)}"><div class="x-who" style="--tc:${X13C[x.track]||'var(--xa)'}"><i></i>${esc(x13Who(x))}${x.min?', about '+qnFmt(x.min):''}</div>
-   <h2>${esc(x.title)}</h2>${sub?`<p class="x-soft x-clip">${esc(sub)}</p>`:''}${body}
+  return `<div class="x-one v-${x14V(x)}" data-qnid="${esc(x.id)}"><div class="x-who" style="--tc:${X13C[x.track]||'var(--xa)'}"><i></i>${esc(x13Who(x))}${x.min?', about '+qnFmt(x.min):''}</div>
+   <h2>${esc(x.title).replace(/(\d)–(\d)/g,'$1\u2060–\u2060$2')}</h2>${sub?`<p class="x-soft x-clip">${esc(sub)}</p>`:''}${body}
    <div class="qna x-btns">${act}<button class="x-btn q" data-qnlater="${esc(x.id)}" aria-label="Later: move it to the next part of the day">Later</button></div>${low}</div>`}
 function x13Then(x,cls){const w=x.missed?'missed':x.skip?'skipped':x.rest?'rest day':x.done?'done':x.wait?(x.waitTxt||'after the rung before'):x.min?qnFmt(x.min):'';
-  return `<button class="x-who${cls||''}" data-qnpin="${esc(x.id)}" style="--tc:${X13C[x.track]||'var(--xa)'}" aria-label="${esc(x13Who(x)+': '+x.title+(w?', '+w:''))}" ${x.done||x.skip||x.rest?'disabled':''}><i></i><span>${esc(x.title)}</span><em>${esc(w)}</em></button>`}
+  return `<button class="x-who t-${x14V(x)}${cls||''}" data-qnpin="${esc(x.id)}" style="--tc:${X13C[x.track]||'var(--xa)'}" aria-label="${esc(x13Who(x)+': '+x.title+(w?', '+w:''))}" ${x.done||x.skip||x.rest?'disabled':''}><i></i><span>${esc(x.title)}</span><em>${esc(w)}</em></button>`}
 function qnHTML(P,i,L,c){try{const t=todayKey(),ed=editable(t),{items,strip}=qnItems(P,i,L),cnt=items.filter(x=>!x.skip&&!x.rest),dn=cnt.filter(x=>x.done).length,nx=qnNext(items),X=rust(),lv=levelOf(Math.round(X.rx));
     let h=`<section class="qn x-next" aria-label="Next task"><div class="x-lvl"><b>Level ${lv.l}, rank ${esc(RANKS[X.rank][0])}</b><div class="x-meter" style="--p:${cnt.length?(100*dn/cnt.length).toFixed(1):0}%"><i></i></div><span>${dn} of ${cnt.length} done</span></div>`;
     if(nx){h+=qnCard(nx,ed,L)+'<div class="x-then">';if(!qnOpen)h+=items.filter(x=>x!==nx&&!x.done&&!x.skip&&!x.rest).slice(0,2).map(x=>x13Then(x)).join('')}
@@ -109,6 +111,8 @@ function x13Hero(){return !X13A[view]||x13First(view,x13tab)}
 function x13Tabs(){const is=(e,s)=>e.matches(s);
   for(const w of ['mind','shadow']){const on=view===w&&x13Hero();$('#hero-'+w).hidden=!on;const g=$('#v-'+w+' .hglow');if(g)g.hidden=!on}
   pHeroes()}
+/* apps already in the new look */
+const X14ON=['today'];
 /* render() calls this just before the background and the end-of-render hooks */
-function x13After(){const th=x13Theme(),b=document.body.classList;for(const c of X13TH)b.toggle(c,c===th);b.toggle('x-plain',view==='today'&&cur!==todayKey());
+function x13After(){const th=x13Theme(),b=document.body.classList;for(const c of X13TH)b.toggle(c,c===th);b.toggle('x-plain',view==='today'&&cur!==todayKey());b.toggle('x14',X14ON.includes(view));document.body.dataset.xt=x13tab||'';
   const h=$('#x13bar');h.classList.toggle('over',(view==='mind'&&(x13tab==='room'||x13Hero()))||(view==='shadow'&&(x13tab==='army'||x13Hero()))||(view==='quests'&&x13tab==='active'&&!!$('#v-quests .x-qh')));x13Bar();x13Tabs();x13Dock()}

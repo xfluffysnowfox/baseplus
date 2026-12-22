@@ -1,0 +1,61 @@
+/* ===================== v14: shared parts ===================== */
+.x14{--fd:var(--f-main);--fc:'Barlow Condensed',sans-serif}
+.x14 .x-btn,.x14 .x-link,.x14 .x-task .m,.x14 .x-h span,.x14 .x-row .lv small,.x14 .x-row .tx small,.x14 .x-soft.k{font-family:var(--fc)!important;letter-spacing:0!important}
+.x14 .x-task h3,.x14 .x-card h2,.x14 .x-card h3{font:900 32px/1.04 var(--fd)!important;font-stretch:62.5%!important;letter-spacing:-.005em;text-wrap:pretty!important}
+.x14 .x-task .m{font-size:18px!important;font-weight:600!important;line-height:1.2!important}
+.x14 .x-task .m span:first-child{color:var(--xa)}
+.x14 .x-link{font-size:18px!important;font-weight:600!important}
+.x14 .x-task,.x14 .x-card{background:none!important;border:0!important;box-shadow:none!important;border-radius:0!important;padding-left:0!important;padding-right:0!important;clip-path:none!important}
+.x14 .x-card::before,.x14 .x-card::after{display:none!important}
+.x14 .x-btns{margin:16px -16px 0!important;gap:4px!important;flex-wrap:nowrap!important}
+.x14 .x-btns .x-btn{min-height:64px!important;font-size:25px!important;font-weight:800!important;border-radius:0!important;clip-path:none!important;transform:none;box-shadow:none!important}
+.x14 .x-btns .x-btn:first-child{justify-content:flex-start;padding-left:16px!important;flex:1 1 auto}
+.x14 .x-btns .x-btn.q{flex:0 0 122px;background:var(--xi)!important;color:var(--xg)!important;padding:0!important}
+.x14 .x-btns .x-btn::before,.x14 .x-btns .x-btn::after{display:none!important}
+.x14 .x-row .lv small{font-size:15px!important;font-weight:600!important;margin-top:4px!important}
+.x14 .x-row .tx small{font-size:17px!important;font-weight:600!important;margin-top:4px!important}
+.x14 .x-tick{width:40px!important;justify-items:end!important}
+.x14 .x-tick .tick{border-radius:0!important;width:28px!important;height:28px!important}
+.x14 .x-h,.x14 .x-fold summary{font:900 28px/1.1 var(--fd)!important;font-stretch:62.5%!important}
+.x14 .x-h span{font-size:18px!important;font-weight:600!important;font-stretch:100%}
+.x14 .hero::after,.x14 .hero::before,.x14 .x-hero::after{background:none!important}
+.x14 .hero,.x14 .x-hero{overflow:visible!important;contain:none!important}
+.x14 .hero .ht,.x14 .x-hero h2{top:100%!important;bottom:auto!important}
+.x14 .hero .ht h2,.x14 .x-hero h2,.x14 .x-bar.over h1{font:900 92px/104px var(--fd)!important;font-stretch:62.5%!important;letter-spacing:-.02em!important;text-shadow:none!important;text-align:left!important}
+.x14 .x-bar.over{height:104px!important;padding-top:0!important}
+.x14 .x-bar.over .x-badge{background:none!important;padding:0!important;height:104px!important;gap:10px!important;font:600 18px/1 var(--fc)!important;color:var(--xj)!important}
+.x14 .x-bar.over .x-badge b{border:0!important;background:none!important;min-width:0!important;height:auto!important;padding:0!important;font:900 92px/104px var(--fd)!important;font-stretch:62.5%!important;color:var(--xa)}
+.x14 .x-dock a,.x14 .x-dock button{font:700 15px/1 var(--fc)!important}
+.x14 .x-dock .on svg{filter:none!important}
+.x14 .x-dock .on{box-shadow:inset 0 4px 0 var(--xa)}
+.x14 .x-orb span{width:46px!important;height:46px!important;margin-top:-10px!important;border-radius:0!important;transform:rotate(45deg);background:var(--xa)!important;color:var(--xoa);box-shadow:none!important}
+.x14 .x-orb span svg{transform:rotate(-45deg)}
+.x14 .hero .ht{height:104px}
+.x14 .hero .ht h2{position:static!important}
+.x14 .x-row:has(.lv){align-items:start!important}
+.x14 .x-row .tx{justify-content:flex-start!important}
+.x14 .x-row.x-go .lv{padding-top:4px}
+.x14 .x-hero:has(h2){margin-bottom:84px!important}
+.x14 .x-hero h2{font-size:62px!important;line-height:80px!important;white-space:nowrap}
+.x14 .x-row .lv{font:900 40px/.9 var(--fd)!important;font-stretch:62.5%!important;font-size:30px!important;letter-spacing:-.02em}
+.x14 .x-row{padding:14px 0!important;gap:8px!important;grid-template-columns:64px minmax(0,1fr) 40px!important}
+.x14 .x-bar:not(.over){height:72px!important}
+.x14 .x-bar:not(.over) h1{font:900 46px/1.1 var(--fd)!important;font-stretch:62.5%!important}
+.x14 .x-bar:not(.over) .x-badge{font:600 18px/1 var(--fc)!important;color:var(--xj)!important}
+.x14 .x-bar:not(.over) .x-badge b{border:0!important;background:none!important;font:900 46px/1 var(--fd)!important;font-stretch:62.5%!important;color:var(--xa);height:auto!important}
+.x14 .x-stats{background:none!important;box-shadow:none!important;border-top:1px solid var(--xl)!important;padding:0!important;gap:0!important}
+.x14 .x-stats div{background:none!important;padding:14px 0!important}
+.x14 .x-stats b{font:900 44px/1 var(--fd)!important;font-stretch:62.5%!important}
+.x14 .x-bar.over h1{overflow:visible!important}
+.x14 .x-dock .x-orb span{box-sizing:border-box}
+body.x14.v8op main *,body.x14.v8op main *::before,body.x14.v8op main *::after,body.x14.v8op #x13bar *,body.x14.v8op::before,body.x14.v8op::after{animation:none!important}
+.x14 .x-fold summary::after{border-width:0 1px 1px 0!important}
+.x14 #sheet .sh{aspect-ratio:auto!important;overflow:visible!important}
+body.x14[data-still] .x-row:not(.done)::after{animation:none!important}
+body.x14[data-still] .x-task::after,body.x14[data-still]:not([data-tk]) .x-row::after{animation:none!important}
+.x14 .x-dock{left:0!important;bottom:0!important;transform:none!important;width:100%!important;height:68px!important;border-radius:0!important;background:var(--xg)!important;box-shadow:inset 0 1px 0 var(--xl)!important;backdrop-filter:none!important;view-transition-name:x-dock}
+::view-transition-group(*){animation-duration:.5s;animation-timing-function:cubic-bezier(.2,.8,.2,1)}
+::view-transition-old(root),::view-transition-new(root){animation-duration:.4s}
+::view-transition-group(x-dock){z-index:9}
+/* wide screens: the bar runs edge to edge, its buttons stay under the page */
+@media (min-width:600px){.x14 .x-dock{padding-left:calc(50% - 280px)!important;padding-right:calc(50% - 280px)!important}}

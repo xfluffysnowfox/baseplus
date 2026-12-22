@@ -1,0 +1,10 @@
+/* ===================== v14: faces. A page takes the new look when its view is in X14ON (v13screens.js) ===================== */
+@font-face{font-family:"Barlow Condensed";font-weight:600;font-display:swap;src:url(fonts/barlow-condensed-latin-600.woff2) format("woff2")}
+@font-face{font-family:"Barlow Condensed";font-weight:700;font-display:swap;src:url(fonts/barlow-condensed-latin-700.woff2) format("woff2")}
+@font-face{font-family:"Barlow Condensed";font-weight:800;font-display:swap;src:url(fonts/barlow-condensed-latin-800.woff2) format("woff2")}
+@font-face{font-family:"Noto Serif Display";font-weight:300;font-display:swap;src:url(fonts/noto-serif-display-latin-300.woff2) format("woff2")}
+@font-face{font-family:"Grenze Gotisch";font-weight:600;font-display:swap;src:url(fonts/grenze-gotisch-latin-600.woff2) format("woff2")}
+@font-face{font-family:"Geist";font-weight:200 600;font-display:swap;src:url(fonts/geist-latin-var.woff2) format("woff2")}
+@font-face{font-family:"IM Fell";font-weight:400;font-display:swap;src:url(fonts/im-fell-dw-pica-latin-400.woff2) format("woff2")}
+@font-face{font-family:"Chakra Petch";font-weight:600;font-display:swap;src:url(fonts/chakra-petch-latin-600-normal.woff2) format("woff2")}
+.x14{--f-mind:"Noto Serif Display",serif;--f-shadow:"Grenze Gotisch",serif;--f-sys:"Chakra Petch",sans-serif;--f-room:"Geist",sans-serif;--f-deck:"IM Fell",serif;--f-iron:"Saira XC",sans-serif;--f-main:"Barlow Condensed",sans-serif}

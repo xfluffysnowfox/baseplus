@@ -1861,6 +1861,220 @@ button.x-row{width:100%;border:0;border-top:1px solid var(--xl);background:none;
 .x-fm{display:grid;grid-template-columns:20px repeat(3,minmax(0,1fr));gap:var(--s1);align-items:center;font-size:var(--t2);color:var(--xj);text-align:center}.x-fm b{display:grid;place-items:center;height:44px;border-radius:8px;background:color-mix(in srgb,var(--xa) var(--o),var(--xr));font:700 var(--t3)/1 var(--fd);color:#fff}.x-fm .zone{box-shadow:inset 0 0 0 2px var(--look)}
 .x-fw{display:grid;grid-template-columns:104px minmax(0,1fr) auto 48px;gap:var(--s3);align-items:center;min-height:44px;border-top:1px solid var(--xl);font-size:var(--t2)}.x-fw small{font-size:var(--t2);color:var(--xj)}.x-fw b{font:700 var(--t3)/1 var(--fd)}.x-fw.best{--xa:var(--gold)}.x-soft+.x-fw{margin-top:var(--s2)}
 
+/* ===================== v14: faces. A page takes the new look when its view is in X14ON (v13screens.js) ===================== */
+@font-face{font-family:"Barlow Condensed";font-weight:600;font-display:swap;src:url(fonts/barlow-condensed-latin-600.woff2) format("woff2")}
+@font-face{font-family:"Barlow Condensed";font-weight:700;font-display:swap;src:url(fonts/barlow-condensed-latin-700.woff2) format("woff2")}
+@font-face{font-family:"Barlow Condensed";font-weight:800;font-display:swap;src:url(fonts/barlow-condensed-latin-800.woff2) format("woff2")}
+@font-face{font-family:"Noto Serif Display";font-weight:300;font-display:swap;src:url(fonts/noto-serif-display-latin-300.woff2) format("woff2")}
+@font-face{font-family:"Grenze Gotisch";font-weight:600;font-display:swap;src:url(fonts/grenze-gotisch-latin-600.woff2) format("woff2")}
+@font-face{font-family:"Geist";font-weight:200 600;font-display:swap;src:url(fonts/geist-latin-var.woff2) format("woff2")}
+@font-face{font-family:"IM Fell";font-weight:400;font-display:swap;src:url(fonts/im-fell-dw-pica-latin-400.woff2) format("woff2")}
+@font-face{font-family:"Chakra Petch";font-weight:600;font-display:swap;src:url(fonts/chakra-petch-latin-600-normal.woff2) format("woff2")}
+.x14{--f-mind:"Noto Serif Display",serif;--f-shadow:"Grenze Gotisch",serif;--f-sys:"Chakra Petch",sans-serif;--f-room:"Geist",sans-serif;--f-deck:"IM Fell",serif;--f-iron:"Saira XC",sans-serif;--f-main:"Barlow Condensed",sans-serif}
+
+/* ===================== v14: shared parts ===================== */
+.x14{--fd:var(--f-main);--fc:'Barlow Condensed',sans-serif}
+.x14 .x-btn,.x14 .x-link,.x14 .x-task .m,.x14 .x-h span,.x14 .x-row .lv small,.x14 .x-row .tx small,.x14 .x-soft.k{font-family:var(--fc)!important;letter-spacing:0!important}
+.x14 .x-task h3,.x14 .x-card h2,.x14 .x-card h3{font:900 32px/1.04 var(--fd)!important;font-stretch:62.5%!important;letter-spacing:-.005em;text-wrap:pretty!important}
+.x14 .x-task .m{font-size:18px!important;font-weight:600!important;line-height:1.2!important}
+.x14 .x-task .m span:first-child{color:var(--xa)}
+.x14 .x-link{font-size:18px!important;font-weight:600!important}
+.x14 .x-task,.x14 .x-card{background:none!important;border:0!important;box-shadow:none!important;border-radius:0!important;padding-left:0!important;padding-right:0!important;clip-path:none!important}
+.x14 .x-card::before,.x14 .x-card::after{display:none!important}
+.x14 .x-btns{margin:16px -16px 0!important;gap:4px!important;flex-wrap:nowrap!important}
+.x14 .x-btns .x-btn{min-height:64px!important;font-size:25px!important;font-weight:800!important;border-radius:0!important;clip-path:none!important;transform:none;box-shadow:none!important}
+.x14 .x-btns .x-btn:first-child{justify-content:flex-start;padding-left:16px!important;flex:1 1 auto}
+.x14 .x-btns .x-btn.q{flex:0 0 122px;background:var(--xi)!important;color:var(--xg)!important;padding:0!important}
+.x14 .x-btns .x-btn::before,.x14 .x-btns .x-btn::after{display:none!important}
+.x14 .x-row .lv small{font-size:15px!important;font-weight:600!important;margin-top:4px!important}
+.x14 .x-row .tx small{font-size:17px!important;font-weight:600!important;margin-top:4px!important}
+.x14 .x-tick{width:40px!important;justify-items:end!important}
+.x14 .x-tick .tick{border-radius:0!important;width:28px!important;height:28px!important}
+.x14 .x-h,.x14 .x-fold summary{font:900 28px/1.1 var(--fd)!important;font-stretch:62.5%!important}
+.x14 .x-h span{font-size:18px!important;font-weight:600!important;font-stretch:100%}
+.x14 .hero::after,.x14 .hero::before,.x14 .x-hero::after{background:none!important}
+.x14 .hero,.x14 .x-hero{overflow:visible!important;contain:none!important}
+.x14 .hero .ht,.x14 .x-hero h2{top:100%!important;bottom:auto!important}
+.x14 .hero .ht h2,.x14 .x-hero h2,.x14 .x-bar.over h1{font:900 92px/104px var(--fd)!important;font-stretch:62.5%!important;letter-spacing:-.02em!important;text-shadow:none!important;text-align:left!important}
+.x14 .x-bar.over{height:104px!important;padding-top:0!important}
+.x14 .x-bar.over .x-badge{background:none!important;padding:0!important;height:104px!important;gap:10px!important;font:600 18px/1 var(--fc)!important;color:var(--xj)!important}
+.x14 .x-bar.over .x-badge b{border:0!important;background:none!important;min-width:0!important;height:auto!important;padding:0!important;font:900 92px/104px var(--fd)!important;font-stretch:62.5%!important;color:var(--xa)}
+.x14 .x-dock a,.x14 .x-dock button{font:700 15px/1 var(--fc)!important}
+.x14 .x-dock .on svg{filter:none!important}
+.x14 .x-dock .on{box-shadow:inset 0 4px 0 var(--xa)}
+.x14 .x-orb span{width:46px!important;height:46px!important;margin-top:-10px!important;border-radius:0!important;transform:rotate(45deg);background:var(--xa)!important;color:var(--xoa);box-shadow:none!important}
+.x14 .x-orb span svg{transform:rotate(-45deg)}
+.x14 .hero .ht{height:104px}
+.x14 .hero .ht h2{position:static!important}
+.x14 .x-row:has(.lv){align-items:start!important}
+.x14 .x-row .tx{justify-content:flex-start!important}
+.x14 .x-row.x-go .lv{padding-top:4px}
+.x14 .x-hero:has(h2){margin-bottom:84px!important}
+.x14 .x-hero h2{font-size:62px!important;line-height:80px!important;white-space:nowrap}
+.x14 .x-row .lv{font:900 40px/.9 var(--fd)!important;font-stretch:62.5%!important;font-size:30px!important;letter-spacing:-.02em}
+.x14 .x-row{padding:14px 0!important;gap:8px!important;grid-template-columns:64px minmax(0,1fr) 40px!important}
+.x14 .x-bar:not(.over){height:72px!important}
+.x14 .x-bar:not(.over) h1{font:900 46px/1.1 var(--fd)!important;font-stretch:62.5%!important}
+.x14 .x-bar:not(.over) .x-badge{font:600 18px/1 var(--fc)!important;color:var(--xj)!important}
+.x14 .x-bar:not(.over) .x-badge b{border:0!important;background:none!important;font:900 46px/1 var(--fd)!important;font-stretch:62.5%!important;color:var(--xa);height:auto!important}
+.x14 .x-stats{background:none!important;box-shadow:none!important;border-top:1px solid var(--xl)!important;padding:0!important;gap:0!important}
+.x14 .x-stats div{background:none!important;padding:14px 0!important}
+.x14 .x-stats b{font:900 44px/1 var(--fd)!important;font-stretch:62.5%!important}
+.x14 .x-bar.over h1{overflow:visible!important}
+.x14 .x-dock .x-orb span{box-sizing:border-box}
+body.x14.v8op main *,body.x14.v8op main *::before,body.x14.v8op main *::after,body.x14.v8op #x13bar *,body.x14.v8op::before,body.x14.v8op::after{animation:none!important}
+.x14 .x-fold summary::after{border-width:0 1px 1px 0!important}
+.x14 #sheet .sh{aspect-ratio:auto!important;overflow:visible!important}
+body.x14[data-still] .x-row:not(.done)::after{animation:none!important}
+body.x14[data-still] .x-task::after,body.x14[data-still]:not([data-tk]) .x-row::after{animation:none!important}
+.x14 .x-dock{left:0!important;bottom:0!important;transform:none!important;width:100%!important;height:68px!important;border-radius:0!important;background:var(--xg)!important;box-shadow:inset 0 1px 0 var(--xl)!important;backdrop-filter:none!important;view-transition-name:x-dock}
+::view-transition-group(*){animation-duration:.5s;animation-timing-function:cubic-bezier(.2,.8,.2,1)}
+::view-transition-old(root),::view-transition-new(root){animation-duration:.4s}
+::view-transition-group(x-dock){z-index:9}
+/* wide screens: the bar runs edge to edge, its buttons stay under the page */
+@media (min-width:600px){.x14 .x-dock{padding-left:calc(50% - 280px)!important;padding-right:calc(50% - 280px)!important}}
+
+/* ===================== v14 Main: page parts ===================== */
+.x14 .x-who,.x14 .x-lvl,.x14 #top .sub,.x14 #top .chainc,.x14 #top .wd{font-family:var(--fc)!important;letter-spacing:0!important}
+.x14 .x-who,.x14 .x-lvl{font-size:18px!important;font-weight:600!important;line-height:1.2!important}
+.x14.x-main .x-btns .x-btn.q{background:#2b2c40!important;color:#f4f2ff!important}
+.x14 #top h1{font:900 38px/1 var(--fd)!important;font-stretch:62.5%!important}
+.x14 #top .sub,.x14 #top .chainc{font-size:17px!important;font-weight:600!important}
+.x14 #top .hd.g3{min-height:68px!important}
+.x14 #top .wk{margin:0!important}
+.x14 #top .wk>button{width:20px}
+.x14 #top .wd{border-radius:0!important;font-size:22px!important;font-weight:800!important}
+.x14 #top .wd small{font:600 14px/1 var(--fc)!important}
+.x14 #top .wd.on{background:#f4f2ff!important;color:#040409!important;box-shadow:none!important}
+.x14 #v-today .arena{height:220px!important}
+.x14 #v-today .arena::after{display:none!important}
+.x14 .shard.lead .sl b{background:#f4f2ff!important;color:#040409!important;font:800 18px/1 var(--fc)!important}
+.x14 #arena:not([hidden])~#tbody>.x-next:first-child{margin-top:0!important}
+.x14 .x-next{background:none!important;border:0!important;box-shadow:none!important;border-radius:0!important;padding-left:0!important;padding-right:0!important;clip-path:none!important;padding-top:16px!important}
+.x14 .x-lvl b{font:800 18px/1.2 var(--fc)!important}
+.x14 .x-who i{border-radius:0!important;width:8px!important;height:20px!important}
+.x14 .x-then .x-who{grid-template-columns:8px minmax(0,1fr) auto!important;min-height:56px!important;font:400 16px/1.3 var(--fb)!important}
+.x14 .x-then .x-who em{font:600 18px/1 var(--fc)}
+.x14 .x-then .x-all{padding-left:0!important;font:800 20px/1 var(--fc)!important}
+.x14 .x-tiles{margin:24px -16px 0!important;gap:4px!important}
+.x14 .x-tile{border-radius:0!important;box-shadow:none!important}
+.x14 .x-tile.miss::before{border-radius:0!important;right:0!important;top:0!important;width:32px!important;height:32px!important;font:800 22px/1 var(--fc)!important}
+.x14 .x-tile div{padding:10px 16px!important}
+.x14 .x-tile b{font:900 40px/1 var(--fd)!important;font-stretch:62.5%!important}
+.x14 .x-tile div span{font:600 17px/1.2 var(--fc)!important}
+.x14 .x-next h2{font:900 32px/1.04 var(--fd)!important;font-stretch:62.5%!important;letter-spacing:-.005em;text-wrap:balance!important;font-size:38px!important}
+.x14.x-main,.x14 .x-dock.x-main{--xg:#040409;--xr:transparent;--xl:#2b2c40;--xi:#f4f2ff;--xa:#f4f2ff;--xoa:#040409;--xc:0px;--xj:#cfd0e2}
+/* ===================== v14 Main: two halves, one line between them ===================== */
+.x14.x-main,.x14 .x-dock.x-main{--xg:#050508;--xr:transparent;--xl:#2a2a33;--xi:#f3f1ec;--xj:#c3c1bd;--xa:#f3f1ec;--xoa:#050508;--fd:var(--f-main);--fb:"Geist",sans-serif;--fc:var(--f-main)}
+.x14 #top h1{font:800 34px/1 var(--f-main)!important;letter-spacing:0!important}
+.x14 #v-today .arena{height:338px!important;margin:0 -16px;background:#050508;--k:34px;--e1:37% 38%;--e2:58% 37.5%}
+.x14 .arena::before{display:none}
+.x14 .arena .shard{inset:0 0 58px 0;width:auto;background:#050508;--s:0px}
+.x14 .arena .shard::after{background:linear-gradient(0deg,#050508 0,rgba(5,5,8,.72) 14%,transparent 46%)}
+.x14 .arena .shard::before{display:none!important}
+.x14 .shard.hm{clip-path:polygon(0 0,calc(var(--x) + var(--k)) 0,calc(var(--x) - var(--k)) 100%,0 100%)}
+.x14 .shard.hs{clip-path:polygon(calc(var(--x) + var(--k)) 0,100% 0,100% 100%,calc(var(--x) - var(--k)) 100%)}
+.x14 .shard .im{inset:0;animation:none}
+.x14 .shard.hm .im{right:auto;width:calc(var(--x) + var(--k))}
+.x14 .shard.hs .im{left:calc(var(--x) - var(--k))}
+.x14 .shard.hm .im::after{content:"";position:absolute;inset:0;background:radial-gradient(9% 9% at var(--e1),#ff2a1a 0 45%,transparent),radial-gradient(11% 15% at var(--e2),#ff2a1a 0 45%,transparent);mix-blend-mode:color}
+.x14 .shard.hm img{filter:grayscale(1) contrast(1.2) brightness(1.12)}
+.x14 .shard.hs img{filter:saturate(1.15) contrast(1.05)}
+.x14 .shard .sl,.x14 .shard:not(.lead) .sl,.x14 .shard.lead .sl{display:block;top:auto;bottom:12px;left:16px;right:16px}
+.x14 .shard.hs .sl{text-align:right}
+.x14 .shard .sl b,.x14 .shard.lead .sl b{display:block;padding:0!important;background:none!important;color:#fff!important;overflow:visible;text-transform:none;letter-spacing:0;text-shadow:none}
+.x14 .shard.hm .sl b{font:300 34px/1 var(--f-mind)!important;letter-spacing:-.02em!important}
+.x14 .shard.hs .sl b{font:600 52px/.8 var(--f-shadow)!important}
+.x14 .shard .sl b::after{content:none!important}
+.x14 .shard .sl span,.x14 .shard.lead .sl span{display:block!important;margin:0 0 6px;font:600 17px/1 var(--f-main)!important;letter-spacing:0;text-transform:none;color:#d8d6d1}
+.x14 .shard.lead .sl span{color:#fff}
+.x14 .arena .cut{position:absolute;inset:0 0 58px;z-index:3;pointer-events:none}
+.x14 .arena .cut i{position:absolute;inset:0;background:#fff;clip-path:polygon(calc(var(--x) + var(--k) - 1px) 0,calc(var(--x) + var(--k) + 4px) 0,calc(var(--x) - var(--k) + 1px) 100%,calc(var(--x) - var(--k) - 1px) 100%)}
+.x14 .arena .cut::before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#ff3a26,#8d43ff);clip-path:polygon(calc(var(--x) + var(--k) - 7px) 0,calc(var(--x) + var(--k) + 9px) 0,calc(var(--x) - var(--k) + 5px) 100%,calc(var(--x) - var(--k) - 5px) 100%);opacity:.75}
+/* the others only watch */
+.x14 .arena .eyes{position:absolute;left:0;right:0;bottom:0;height:54px;display:grid;grid-template-columns:repeat(var(--n),1fr);gap:4px}
+.x14 .arena .eyes button{position:relative;padding:0;border:0;background:#0c0c10;overflow:hidden;cursor:pointer}
+.x14 .arena .eyes .im{position:absolute;inset:0}
+.x14 .arena .eyes img{position:absolute;left:var(--ex,-40%);top:var(--ey,-60%);width:var(--ew,190%);height:auto;filter:brightness(.92);transition:filter .3s}
+.x14 .arena .eyes button:active img{filter:brightness(1.4)}
+.x14 .arena.intro .shard{animation:none}
+.x14 .arena.intro .shard img.ld{animation:none}
+.x14 .arena.intro .hm{animation:hL .5s cubic-bezier(.2,.9,.2,1) backwards}
+.x14 .arena.intro .hs{animation:hR .5s cubic-bezier(.2,.9,.2,1) backwards}
+.x14 .arena.intro .cut{animation:hCut .7s .3s cubic-bezier(.1,.9,.2,1) backwards}
+.x14 .arena.intro .eyes button{animation:hEye .28s calc(.75s + var(--i)*.09s) cubic-bezier(.2,.9,.2,1) backwards}
+@keyframes hL{from{transform:translate(-60%,0)}}
+@keyframes hR{from{transform:translate(60%,0)}}
+@keyframes hCut{0%{clip-path:polygon(0 0,100% 0,100% 0,0 0);filter:brightness(3) drop-shadow(0 0 22px #fff)}55%{clip-path:polygon(0 0,100% 0,100% 100%,0 100%);filter:brightness(3) drop-shadow(0 0 22px #fff)}100%{clip-path:polygon(0 0,100% 0,100% 100%,0 100%);filter:none}}
+@keyframes hEye{from{clip-path:inset(50% 0)}to{clip-path:inset(0)}}
+/* the day so far */
+.x14 #tbody{background:#050508}
+.x14 #tbody::before{content:"";position:absolute;z-index:-1;inset:0 -16px;background:#050508}
+.x14 .x-next{padding-top:20px!important}
+.x14 .x-lvl{border:0!important;padding:0 0 16px!important;font:600 18px/1.2 var(--f-main)!important}
+.x14 .x-lvl .x-meter{height:4px;border-radius:0;background:var(--xl)}.x14 .x-lvl .x-meter i{border-radius:0;background:#fff}
+/* the next task speaks in the voice of the app it belongs to */
+.x14 .x-one{position:relative}
+.x14 .x-one .x-who{margin:0;font:600 18px/1.2 var(--f-main)!important;color:var(--xj)}.x14 .x-one .x-who i{display:none}
+.x14 .x-one h2{margin:10px 0 0!important;text-wrap:balance}
+.x14 .v-mind h2{font:300 40px/1.08 var(--f-mind)!important;letter-spacing:-.02em;color:#ece7dd}
+.x14 .v-mind .x-who{color:#ff5a45}
+.x14 .v-mind .x-btns{margin:22px 0 0!important;gap:22px!important;align-items:center}
+.x14 .v-mind .x-btns .x-btn:first-child{flex:0 1 auto;min-width:190px;justify-content:center;padding:0 34px!important;border-radius:40px!important;background:#ece7dd!important;color:#09090a!important;font:500 19px/1 var(--f-room)!important}
+.x14 .v-mind .x-btns .x-btn.q{flex:0 0 auto;background:none!important;color:#ece7dd!important;font:400 18px/1 var(--f-room)!important;padding:0 4px!important}
+.x14 .v-shadow{margin:0 -4px;padding:22px 18px 18px;border:2px solid #a566ff;outline:1px solid #a566ff;outline-offset:-8px;background:linear-gradient(180deg,rgba(110,40,230,.30),rgba(60,14,130,.16));animation:winB 3.4s ease-in-out infinite}
+.x14 .v-shadow h2{font:600 27px/1.18 var(--f-sys)!important;letter-spacing:-.01em}
+.x14 .v-shadow .x-who{color:#cda9ff;font:600 16px/1.2 var(--f-sys)!important}
+.x14 .v-shadow .x-btns{margin:20px 0 0!important;gap:10px!important}
+.x14 .v-shadow .x-btns .x-btn:first-child{background:#a566ff!important;color:#0a0315!important;font:700 21px/1 var(--f-sys)!important;clip-path:polygon(0 0,100% 0,calc(100% - 18px) 100%,0 100%)!important}
+.x14 .v-shadow .x-btns .x-btn.q{flex:0 0 96px;background:none!important;color:#f0e8ff!important;font:600 18px/1 var(--f-sys)!important}
+@keyframes winB{50%{box-shadow:0 0 34px rgba(150,80,255,.55),inset 0 0 40px rgba(150,80,255,.18)}0%,100%{box-shadow:0 0 14px rgba(150,80,255,.28),inset 0 0 24px rgba(150,80,255,.10)}}
+.x14 .v-room h2{font:200 34px/1.15 var(--f-room)!important;letter-spacing:-.02em}
+.x14 .v-room .x-btns{margin:20px 0 0!important;gap:10px!important}
+.x14 .v-room .x-btns .x-btn:first-child{background:#f4f4f5!important;color:#000!important;font:500 19px/1 var(--f-room)!important}
+.x14 .v-room .x-btns .x-btn.q{background:none!important;color:#fff!important;font:400 18px/1 var(--f-room)!important}
+.x14 .v-quests h2{font:400 36px/1.08 var(--f-deck)!important}
+.x14 .v-quests .x-who{color:#8fdcff}
+.x14 .v-quests .x-btns{margin:20px 0 0!important;gap:10px!important}
+.x14 .v-quests .x-btns .x-btn:first-child{background:#8fdcff!important;color:#03131b!important;font:400 24px/1 var(--f-deck)!important}
+.x14 .v-quests .x-btns .x-btn.q{background:none!important;color:#fff!important;font:400 21px/1 var(--f-deck)!important}
+.x14 .x-then{margin-top:22px}
+.x14 .x-then .x-who{grid-template-columns:14px minmax(0,1fr) auto!important;gap:12px!important;min-height:54px!important;border-color:var(--xl)!important;font:400 17px/1.3 "Geist",sans-serif!important}
+.x14 .x-then .x-who i{width:9px!important;height:9px!important;justify-self:center;background:none!important;border:2px solid #ece7dd;border-radius:50%!important}
+.x14 .x-then .x-who.t-shadow i{border-color:#a566ff;border-radius:0!important;transform:rotate(45deg)}
+.x14 .x-then .x-who.t-room i{border-color:#f4f4f5;border-radius:0!important}
+.x14 .x-then .x-who.t-quests i{border:0;width:9px!important;height:14px!important;background:#8fdcff!important;border-radius:0!important}
+.x14 .x-then .x-all{font:700 20px/1 var(--f-main)!important;color:#fff}
+/* four doors */
+.x14 .x-tiles{margin:28px -16px 0!important;gap:6px 0!important}
+.x14 .x-tile{min-height:0!important;height:212px;background:#0b0b10!important}
+.x14 .x-tile img{position:absolute;inset:0;width:100%;height:100%!important}
+.x14 .x-tile::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(3,3,6,.94) 6%,rgba(3,3,6,.55) 34%,transparent 62%)}
+.x14 .x-tile:nth-child(odd){margin-right:-17px;clip-path:polygon(0 0,100% 0,calc(100% - 40px) 100%,0 100%)}
+.x14 .x-tile:nth-child(even){margin-left:-17px;clip-path:polygon(40px 0,100% 0,100% 100%,0 100%)}
+.x14 .x-tile div{position:absolute;z-index:1;left:0;right:0;bottom:0;padding:0 16px 14px!important;display:block}
+.x14 .x-tile:nth-child(even) div{padding-left:26px!important}
+.x14 .x-tile div span{display:block;margin-top:4px;font:600 17px/1.2 var(--f-main)!important;color:#d8d6d1}
+.x14 .x-tile.miss{box-shadow:none!important}
+.x14 .x-tile.miss::before{content:none!important}
+.x14 .x-tile.miss div span{color:#ff8b7b!important}
+.x14 .x-tile b{display:block;white-space:nowrap}
+.x14 .x-tile[href="#mind"] b{font:300 44px/1 var(--f-mind)!important;letter-spacing:-.02em}
+.x14 .x-tile[href="#shadow"] b{font:600 50px/.86 var(--f-shadow)!important}
+.x14 .x-tile[href="#quests"] b{font:400 42px/1 var(--f-deck)!important}
+.x14 .x-tile[href="#mind/room"] b{font:200 32px/1.15 var(--f-room)!important;letter-spacing:-.02em}
+.x14.x-main #tbody>.x-sec .x-h{font:700 24px/1.1 var(--f-main)!important}
+.x14.x-main #nx{border-radius:0}
+.x14 .v-mind h2{font-size:36px!important;text-wrap:pretty}
+.x14 .x-one .x-soft{margin-top:10px;font:400 16px/1.45 "Geist",sans-serif}
+/* his light shafts stay in view behind the page; only the reading part is dimmed */
+.x14 #tbody,.x14 #tbody::before{background:none!important}
+.x14.x-main .x-next{margin:0 -16px;padding-left:16px!important;padding-right:16px!important;padding-bottom:6px!important;background:rgba(5,5,8,.74)!important}
+.x14.x-main #tbody>.x-check,.x14.x-main #tbody>.x-sec{margin-left:-16px;margin-right:-16px;padding-left:16px;padding-right:16px;background:rgba(5,5,8,.6)}
+.x14.x-main #tbody>.x-sec{margin-top:0;padding-top:16px;padding-bottom:20px}
+@media (max-width:380px){.x14 .shard.hm .sl b{font-size:29px!important}.x14 .x-tile[href="#mind/room"] b{font-size:27px!important}.x14 .v-shadow .x-btns .x-btn.q{flex-basis:78px!important}}
+.x14 #home{border-radius:0!important;background:#f3f1ec!important;color:#050508!important;border:0!important;box-shadow:none!important;font:700 18px/1 var(--f-main)!important}
+
 .rung .tag .rx{display:block;font:600 9.5px/1 var(--fd);font-style:normal;letter-spacing:.02em;opacity:.8;margin-top:4px;color:var(--ink)}
 .rung.on .tag .rx{opacity:.5}
 </style>
@@ -2089,7 +2303,7 @@ async function connect(){
 function syncBox(){
   const standalone=matchMedia('(display-mode: standalone)').matches;
   return `<div class="box"><h2>Sync</h2><p class="fb" style="margin-top:0">${esc(statusText()||'Not connected')}</p>
-  <p class="fb">App version v52 · 22 Dec</p>
+  <p class="fb">App version v53 · 22 Dec</p>
   <p class="fb">Data repo: ${esc(G.owner+'/'+G.repo)}${G.exp?' · token expires '+esc(fmtLong(G.exp)):''}</p>
   <div class="row"><button class="btn" id="sy-now" ${G.token?'':'disabled'}>Sync now</button><button class="btn ghost" id="sy-token">${G.token?'Change token':'Connect'}</button>${installEvt?'<button class="btn ghost" id="sy-install">Install app</button>':''}</div>
   ${standalone||installEvt?'':'<p class="fb">To install: Chrome menu ⋮ → Install app (or Add to Home screen).</p>'}</div>`+sndBox()+pushBox()+diaryBox()}
@@ -2918,17 +3132,17 @@ function arenaScores(){const t=todayKey(),days=Array.from({length:7},(_,i)=>add(
     else sc[a.id]=Math.min(1,(act[a.id]||0)/7)}
   return sc}
 const CRACK='<svg class="ck" viewBox="0 0 100 300" preserveAspectRatio="none" aria-hidden="true"><path d="M58 0 L50 52 L63 88 L44 140 L57 182 L41 236 L49 300 M50 52 L28 70 M44 140 L70 156 M41 236 L22 252" fill="none" stroke="rgba(255,255,255,.55)" stroke-width=".8" vector-effect="non-scaling-stroke"/></svg>';
+/* only Mind's Ayanokoji and Shadow's Cid can lead; the line between them leans on whoever trained less. The others watch */
+const X14EY={alastor:['-50%','-28%','170%'],lelouch:['-48%','-68%','205%'],jinwoo:['-47%','-40%','210%']};
 function renderArena(show){const el=$('#arena');if(!el)return;const R=arenaRoster();el.hidden=!show||!R.length;if(el.hidden)return;
-  const sc=arenaScores(),ranked=R.map((a,i)=>[a,sc[a.id]||0,i]).sort((x,y)=>y[1]-x[1]||x[2]-y[2]),n=ranked.length;
-  const order=n>=5?[3,1,0,2,4]:n===4?[3,1,0,2]:n===3?[1,0,2]:n===2?[0,1]:[0];
-  const key=ranked.map(r=>r[0].id+':'+r[1].toFixed(2)).join('|');
-  if(key===arenaKey&&el.childElementCount)return;arenaKey=key;
-  const lw=n>1?34:100,ow=n>1?(100-lw)/(n-1):0,low=n>2?ranked[n-1]:null;let x=0,h='';
-  order.forEach((ri,pos)=>{const[a,s]=ranked[ri],w=ri===0?lw:ow,isLow=low&&ri===n-1&&s<.2,d=(n-1-ri)*70;
-    h+=`<button class="shard${ri===0?' lead':''}${isLow?' low':''}" data-go="${a.go}" data-id="${a.id}" aria-label="${esc(a.name)}, ${esc(a.role)}, place ${ri+1}" style="left:calc(${x.toFixed(2)}% - 11px);width:calc(${w.toFixed(2)}% + 19px);--c:${a.c};--d:${d}ms;--from:${pos%2?'110%':'-110%'}"><div class="im">${pImg(a.img,'',a.pos)}</div>${isLow?CRACK:''}<span class="rk">#${ri+1}</span><span class="sl"><b>${esc(a.name)}</b><span>${esc(a.role)}</span><i style="--p:${Math.round(s*100)}%"></i></span></button>`;x+=w});
-  el.style.setProperty('--lc',ranked[0][0].c+'44');
-  const intro=!arenaPlayed&&!PCALM();el.classList.toggle('intro',intro);el.innerHTML=h;pHydrate(el);
-  if(intro){arenaPlayed=true;setTimeout(()=>el.classList.remove('intro'),1400)}}
+  const sc=arenaScores(),m=R.find(a=>a.go==='mind'),s=R.find(a=>a.go==='shadow'),W=R.filter(a=>a.quest),a=sc[(m||{}).id]||0,b=sc[(s||{}).id]||0,
+    key=R.map(r=>r.id+':'+(sc[r.id]||0).toFixed(2)).join('|');if(key===arenaKey&&el.childElementCount)return;arenaKey=key;
+  const x=50+Math.max(-9,Math.min(9,(a-b)*30)),lead=a>b?m:s;
+  const half=(r,c)=>r?`<button class="shard ${c}${r===lead?' lead':''}" data-go="${r.go}" data-id="${r.id}" style="--c:${r.c}" aria-label="${esc(r.name)}, ${esc(r.role)}${r===lead?', leads':''}"><div class="im">${pImg(r.img,'',r.pos)}</div><span class="sl"><span>${r===lead?'Leads this week':''}</span><b>${esc(r.name)}</b></span></button>`:'';
+  el.style.setProperty('--x',x.toFixed(1)+'%');el.style.setProperty('--lc',(lead||R[0]).c+'44');
+  const intro=!arenaPlayed&&!PCALM();el.classList.toggle('intro',intro);
+  el.innerHTML=half(m,'hm')+half(s,'hs')+'<div class="cut" aria-hidden="true"><i></i></div>'+(W.length?`<div class="eyes" style="--n:${W.length}">${W.map((r,i)=>{const l=qLoop(r.id),e=X14EY[r.id]||['0','-40%','100%'];return `<button data-go="${r.go}" data-id="${r.id}" aria-label="${esc(r.name)}, Quests" style="--i:${i};--ex:${e[0]};--ey:${e[1]};--ew:${e[2]}"><div class="im">${pImg(l?l+'.webp':r.img)}</div></button>`}).join('')}</div>`:'');pHydrate(el);
+  if(intro){arenaPlayed=true;setTimeout(()=>el.classList.remove('intro'),1700)}}
 function arenaGo(btn){const go=btn.dataset.go,img=btn.querySelector('img');
   if(PCALM()||!img||!img.src){location.hash=go;return}
   const r=btn.getBoundingClientRect(),z=document.createElement('div');z.className='zoomer';
@@ -4698,6 +4912,8 @@ function x13Level(){const tot=Math.round(rust().rx),was=x13xp,grew=was!=null&&to
   checkLevel(tot,grew?1400:250)}
 
 /* the Next card: one job, three buttons */
+/* whose voice a task speaks in */
+const x14V=x=>({mind:'mind',body:'shadow',look:'shadow',soc:'room',wr:'room',quest:'quests'}[x.track]||(x.kind==='quest'?'quests':x.kind==='eq'?'shadow':'mind'));
 const X13C={mind:'var(--mind)',body:'var(--body)',look:'var(--look)',soc:'#e9f2ff',wr:'#e9f2ff',quest:'var(--gold)',eq:'var(--miss)'};
 function x13Who(x){return (QN_TN[x.track]||'')+(x.kind==='rung'?' '+LN[x.ix]:'')}
 function qnCard(x,ed,L){const Q=qnLogQ(),sd=(Q.st||{})[x.id]||0,steps=x.steps||[],left=steps.length&&sd<steps.length,dis=ed?'':'disabled';
@@ -4712,11 +4928,11 @@ function qnCard(x,ed,L){const Q=qnLogQ(),sd=(Q.st||{})[x.id]||0,steps=x.steps||[
   else if(x.kind==='sco')act=scoQAct(x);
   else if(x.kind==='quest')act=x.plus?`<button class="x-btn" data-qlog="${x.n}|${x.ix}">Log today</button><a class="x-btn q" href="#quests/${x.n}/${x.ix}">Open</a>`:`<a class="x-btn" href="#quests/${x.n}/${x.ix}">Open the level</a>`;
   if(x.more)low=`<details class="x-fold" id="qnm-${esc(x.id)}" ${openDet.has('qnm-'+x.id)?'open':''}><summary>Full task</summary><div>${esc(x.more)}</div></details>`+low;
-  return `<div class="x-one" data-qnid="${esc(x.id)}"><div class="x-who" style="--tc:${X13C[x.track]||'var(--xa)'}"><i></i>${esc(x13Who(x))}${x.min?', about '+qnFmt(x.min):''}</div>
-   <h2>${esc(x.title)}</h2>${sub?`<p class="x-soft x-clip">${esc(sub)}</p>`:''}${body}
+  return `<div class="x-one v-${x14V(x)}" data-qnid="${esc(x.id)}"><div class="x-who" style="--tc:${X13C[x.track]||'var(--xa)'}"><i></i>${esc(x13Who(x))}${x.min?', about '+qnFmt(x.min):''}</div>
+   <h2>${esc(x.title).replace(/(\d)–(\d)/g,'$1\u2060–\u2060$2')}</h2>${sub?`<p class="x-soft x-clip">${esc(sub)}</p>`:''}${body}
    <div class="qna x-btns">${act}<button class="x-btn q" data-qnlater="${esc(x.id)}" aria-label="Later: move it to the next part of the day">Later</button></div>${low}</div>`}
 function x13Then(x,cls){const w=x.missed?'missed':x.skip?'skipped':x.rest?'rest day':x.done?'done':x.wait?(x.waitTxt||'after the rung before'):x.min?qnFmt(x.min):'';
-  return `<button class="x-who${cls||''}" data-qnpin="${esc(x.id)}" style="--tc:${X13C[x.track]||'var(--xa)'}" aria-label="${esc(x13Who(x)+': '+x.title+(w?', '+w:''))}" ${x.done||x.skip||x.rest?'disabled':''}><i></i><span>${esc(x.title)}</span><em>${esc(w)}</em></button>`}
+  return `<button class="x-who t-${x14V(x)}${cls||''}" data-qnpin="${esc(x.id)}" style="--tc:${X13C[x.track]||'var(--xa)'}" aria-label="${esc(x13Who(x)+': '+x.title+(w?', '+w:''))}" ${x.done||x.skip||x.rest?'disabled':''}><i></i><span>${esc(x.title)}</span><em>${esc(w)}</em></button>`}
 function qnHTML(P,i,L,c){try{const t=todayKey(),ed=editable(t),{items,strip}=qnItems(P,i,L),cnt=items.filter(x=>!x.skip&&!x.rest),dn=cnt.filter(x=>x.done).length,nx=qnNext(items),X=rust(),lv=levelOf(Math.round(X.rx));
     let h=`<section class="qn x-next" aria-label="Next task"><div class="x-lvl"><b>Level ${lv.l}, rank ${esc(RANKS[X.rank][0])}</b><div class="x-meter" style="--p:${cnt.length?(100*dn/cnt.length).toFixed(1):0}%"><i></i></div><span>${dn} of ${cnt.length} done</span></div>`;
     if(nx){h+=qnCard(nx,ed,L)+'<div class="x-then">';if(!qnOpen)h+=items.filter(x=>x!==nx&&!x.done&&!x.skip&&!x.rest).slice(0,2).map(x=>x13Then(x)).join('')}
@@ -4749,8 +4965,10 @@ function x13Hero(){return !X13A[view]||x13First(view,x13tab)}
 function x13Tabs(){const is=(e,s)=>e.matches(s);
   for(const w of ['mind','shadow']){const on=view===w&&x13Hero();$('#hero-'+w).hidden=!on;const g=$('#v-'+w+' .hglow');if(g)g.hidden=!on}
   pHeroes()}
+/* apps already in the new look */
+const X14ON=['today'];
 /* render() calls this just before the background and the end-of-render hooks */
-function x13After(){const th=x13Theme(),b=document.body.classList;for(const c of X13TH)b.toggle(c,c===th);b.toggle('x-plain',view==='today'&&cur!==todayKey());
+function x13After(){const th=x13Theme(),b=document.body.classList;for(const c of X13TH)b.toggle(c,c===th);b.toggle('x-plain',view==='today'&&cur!==todayKey());b.toggle('x14',X14ON.includes(view));document.body.dataset.xt=x13tab||'';
   const h=$('#x13bar');h.classList.toggle('over',(view==='mind'&&(x13tab==='room'||x13Hero()))||(view==='shadow'&&(x13tab==='army'||x13Hero()))||(view==='quests'&&x13tab==='active'&&!!$('#v-quests .x-qh')));x13Bar();x13Tabs();x13Dock()}
 
 /* ===================== MIND (v50, his "Build") =====================

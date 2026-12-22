@@ -35,17 +35,17 @@ function arenaScores(){const t=todayKey(),days=Array.from({length:7},(_,i)=>add(
     else sc[a.id]=Math.min(1,(act[a.id]||0)/7)}
   return sc}
 const CRACK='<svg class="ck" viewBox="0 0 100 300" preserveAspectRatio="none" aria-hidden="true"><path d="M58 0 L50 52 L63 88 L44 140 L57 182 L41 236 L49 300 M50 52 L28 70 M44 140 L70 156 M41 236 L22 252" fill="none" stroke="rgba(255,255,255,.55)" stroke-width=".8" vector-effect="non-scaling-stroke"/></svg>';
+/* only Mind's Ayanokoji and Shadow's Cid can lead; the line between them leans on whoever trained less. The others watch */
+const X14EY={alastor:['-50%','-28%','170%'],lelouch:['-48%','-68%','205%'],jinwoo:['-47%','-40%','210%']};
 function renderArena(show){const el=$('#arena');if(!el)return;const R=arenaRoster();el.hidden=!show||!R.length;if(el.hidden)return;
-  const sc=arenaScores(),ranked=R.map((a,i)=>[a,sc[a.id]||0,i]).sort((x,y)=>y[1]-x[1]||x[2]-y[2]),n=ranked.length;
-  const order=n>=5?[3,1,0,2,4]:n===4?[3,1,0,2]:n===3?[1,0,2]:n===2?[0,1]:[0];
-  const key=ranked.map(r=>r[0].id+':'+r[1].toFixed(2)).join('|');
-  if(key===arenaKey&&el.childElementCount)return;arenaKey=key;
-  const lw=n>1?34:100,ow=n>1?(100-lw)/(n-1):0,low=n>2?ranked[n-1]:null;let x=0,h='';
-  order.forEach((ri,pos)=>{const[a,s]=ranked[ri],w=ri===0?lw:ow,isLow=low&&ri===n-1&&s<.2,d=(n-1-ri)*70;
-    h+=`<button class="shard${ri===0?' lead':''}${isLow?' low':''}" data-go="${a.go}" data-id="${a.id}" aria-label="${esc(a.name)}, ${esc(a.role)}, place ${ri+1}" style="left:calc(${x.toFixed(2)}% - 11px);width:calc(${w.toFixed(2)}% + 19px);--c:${a.c};--d:${d}ms;--from:${pos%2?'110%':'-110%'}"><div class="im">${pImg(a.img,'',a.pos)}</div>${isLow?CRACK:''}<span class="rk">#${ri+1}</span><span class="sl"><b>${esc(a.name)}</b><span>${esc(a.role)}</span><i style="--p:${Math.round(s*100)}%"></i></span></button>`;x+=w});
-  el.style.setProperty('--lc',ranked[0][0].c+'44');
-  const intro=!arenaPlayed&&!PCALM();el.classList.toggle('intro',intro);el.innerHTML=h;pHydrate(el);
-  if(intro){arenaPlayed=true;setTimeout(()=>el.classList.remove('intro'),1400)}}
+  const sc=arenaScores(),m=R.find(a=>a.go==='mind'),s=R.find(a=>a.go==='shadow'),W=R.filter(a=>a.quest),a=sc[(m||{}).id]||0,b=sc[(s||{}).id]||0,
+    key=R.map(r=>r.id+':'+(sc[r.id]||0).toFixed(2)).join('|');if(key===arenaKey&&el.childElementCount)return;arenaKey=key;
+  const x=50+Math.max(-9,Math.min(9,(a-b)*30)),lead=a>b?m:s;
+  const half=(r,c)=>r?`<button class="shard ${c}${r===lead?' lead':''}" data-go="${r.go}" data-id="${r.id}" style="--c:${r.c}" aria-label="${esc(r.name)}, ${esc(r.role)}${r===lead?', leads':''}"><div class="im">${pImg(r.img,'',r.pos)}</div><span class="sl"><span>${r===lead?'Leads this week':''}</span><b>${esc(r.name)}</b></span></button>`:'';
+  el.style.setProperty('--x',x.toFixed(1)+'%');el.style.setProperty('--lc',(lead||R[0]).c+'44');
+  const intro=!arenaPlayed&&!PCALM();el.classList.toggle('intro',intro);
+  el.innerHTML=half(m,'hm')+half(s,'hs')+'<div class="cut" aria-hidden="true"><i></i></div>'+(W.length?`<div class="eyes" style="--n:${W.length}">${W.map((r,i)=>{const l=qLoop(r.id),e=X14EY[r.id]||['0','-40%','100%'];return `<button data-go="${r.go}" data-id="${r.id}" aria-label="${esc(r.name)}, Quests" style="--i:${i};--ex:${e[0]};--ey:${e[1]};--ew:${e[2]}"><div class="im">${pImg(l?l+'.webp':r.img)}</div></button>`}).join('')}</div>`:'');pHydrate(el);
+  if(intro){arenaPlayed=true;setTimeout(()=>el.classList.remove('intro'),1700)}}
 function arenaGo(btn){const go=btn.dataset.go,img=btn.querySelector('img');
   if(PCALM()||!img||!img.src){location.hash=go;return}
   const r=btn.getBoundingClientRect(),z=document.createElement('div');z.className='zoomer';

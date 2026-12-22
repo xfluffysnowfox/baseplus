@@ -1,6 +1,6 @@
 // Base+ service worker: the app opens offline; online, every open fetches the newest version.
-const C = 'baseplus-v52';
-const SHELL = ['./', './index.html', './manifest.webmanifest', './icon-192.png', './icon-512.png', './icon-maskable-512.png', './icon-180.png', './fonts/chakra-petch-latin-500-normal.woff2', './fonts/chakra-petch-latin-700-normal.woff2'];
+const C = 'baseplus-v53';
+const SHELL = ['./', './index.html', './manifest.webmanifest', './icon-192.png', './icon-512.png', './icon-maskable-512.png', './icon-180.png', './fonts/chakra-petch-latin-500-normal.woff2', './fonts/chakra-petch-latin-700-normal.woff2', './fonts/barlow-condensed-latin-600.woff2', './fonts/barlow-condensed-latin-700.woff2', './fonts/barlow-condensed-latin-800.woff2', './fonts/chakra-petch-latin-600-normal.woff2', './fonts/geist-latin-var.woff2', './fonts/grenze-gotisch-latin-600.woff2', './fonts/im-fell-dw-pica-latin-400.woff2', './fonts/noto-serif-display-latin-300.woff2'];
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(C).then(c => c.addAll(SHELL)).then(() => self.skipWaiting()));
 });
