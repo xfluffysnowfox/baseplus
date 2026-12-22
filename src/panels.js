@@ -91,7 +91,6 @@ function pHeroes(){for(const w of ['mind','shadow']){const box=$('#hero-'+w),v=b
 document.addEventListener('visibilitychange',pHeroes);
 function pDays(a,b){return Math.round((parse(b)-parse(a))/864e5)}
 function pWhen(n){return n===0?'today':n===1?'tomorrow':'in '+n+' days'}
-function pTracks(ids){const k=todayKey(),t=k,c=cfg(),P=planFor(k),i=info(k),L=i.L,ed=editable(k);return ids.map(id=>trackCard(T.find(x=>x.id===id),k,P,i,L,c,ed,t)).join('')}
 const pPopped=new Set();
 function pPop(root){if(PCALM()||!('IntersectionObserver' in window))return;const io=new IntersectionObserver(es=>{for(const e of es)if(e.isIntersecting){e.target.classList.add('pop');pPopped.add(e.target.dataset.k);io.unobserve(e.target)}},{threshold:.15});root.querySelectorAll('.sys:not(.pen)').forEach(x=>{x.dataset.k=x.querySelector('.syh').textContent;if(!pPopped.has(x.dataset.k))io.observe(x)})}
 

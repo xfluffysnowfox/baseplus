@@ -11,7 +11,6 @@ p.mrn{text-transform:none;font:400 14px/1.45 inherit;color:var(--ink)}
 .mrr{display:grid;grid-template-columns:18px minmax(0,1fr);gap:6px;align-items:start;padding:4px 0;font-size:14px;line-height:1.4;color:var(--mute)}
 .mrr i{font-style:normal;font:700 12px/1.4 var(--fd);color:var(--mute);text-align:center}
 .mrr.ok{color:var(--ink)}.mrr.ok i{color:#3fe0a8}
-.idc .nx.held span{color:#ffcf80}
 /* White Room tasks (Dec 9) */
 
 /* White Room: trait chip, outcome note, trait ladder */

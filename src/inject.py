@@ -7,7 +7,7 @@ subprocess.run(['git', '-C', REPO, 'show', '068c2ae:index.html'], check=True, st
 subprocess.run(['git', '-C', REPO, 'show', '068c2ae:sw.js'], check=True, stdout=open(REPO+'/sw.js','w'))
 s = open(P).read()
 css = open(SRC+'/panels.css').read() + '\n' + open(SRC+'/v3.css').read() + '\n' + open(SRC+'/v4.css').read() + '\n' + open(SRC+'/v5.css').read() + '\n' + open(SRC+'/v6.css').read() + '\n' + open(SRC+'/v7.css').read() + '\n' + open(SRC+'/v8.css').read() + '\n' + open(SRC+'/v9.css').read() + '\n' + open(SRC+'/v10.css').read() + '\n' + open(SRC+'/v11.css').read() + '\n' + open(SRC+'/v12.css').read() + '\n' + open(SRC+'/v13.css').read()
-js = open(SRC+'/panels_v3.js').read() + '\n' + open(SRC+'/v3.js').read() + '\n' + open(SRC+'/v4mind.js').read() + '\n' + open(SRC+'/v5rust.js').read() + '\n' + open(SRC+'/v6social.js').read() + '\n' + open(SRC+'/v7queue.js').read() + '\n' + open(SRC+'/v8polish.js').read() + '\n' + open(SRC+'/v9flow.js').read() + '\n' + open(SRC+'/v10diary.js').read() + '\n' + open(SRC+'/v11scout.js').read() + '\n' + open(SRC+'/v12eq.js').read() + '\n' + open(SRC+'/v13shell.js').read() + '\n' + open(SRC+'/v13screens.js').read() + '\n' + open(SRC+'/v13mind.js').read()
+js = open(SRC+'/panels_v3.js').read() + '\n' + open(SRC+'/v3.js').read() + '\n' + open(SRC+'/v4mind.js').read() + '\n' + open(SRC+'/v5rust.js').read() + '\n' + open(SRC+'/v6social.js').read() + '\n' + open(SRC+'/v7queue.js').read() + '\n' + open(SRC+'/v8polish.js').read() + '\n' + open(SRC+'/v9flow.js').read() + '\n' + open(SRC+'/v10diary.js').read() + '\n' + open(SRC+'/v11scout.js').read() + '\n' + open(SRC+'/v12eq.js').read() + '\n' + open(SRC+'/v13shell.js').read() + '\n' + open(SRC+'/v13screens.js').read() + '\n' + open(SRC+'/v13mind.js').read() + '\n' + open(SRC+'/v13shadow.js').read() + '\n' + open(SRC+'/v13session.js').read()
 
 def rep(old, new, count=1):
     global s
@@ -166,7 +166,7 @@ rep("<dt>INT, STR, CHA</dt><dd>Rungs ticked in Mind, Body and Look.</dd>",
     "<dt>INT, STR, CHA</dt><dd>XP you keep in Mind, Body and Look, shown as kept of earned. Earned is every XP that track has ever given you. Each track's rust and missed Bases come off its own stat, and sun marks come off CHA; the lost part shows in red, and no stat goes below 0. Together they make your Rank XP.</dd>")
 
 # 10b. version you can see, and an open app that reloads itself when a new version lands
-CACHE = 50  # raise with every release: sw.js and Settings both show it
+CACHE = 51  # raise with every release: sw.js and Settings both show it
 APPV = f'v{CACHE} · 22 Dec'
 rep("<p class=\"fb\">Data repo: ", "<p class=\"fb\">App version " + APPV + "</p>\n  <p class=\"fb\">Data repo: ")
 rep("if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});",
@@ -193,7 +193,10 @@ m = re.search(r'<nav class="tabs p5" aria-label="Sections">.*?</nav>', s, re.S)
 assert m
 s = s[:m.start()] + '<div class="x-sw" id="x13sw" hidden role="dialog" aria-label="Switch app"><div></div></div>\n<nav class="x-dock x-main" id="dock" aria-label="Apps"></nav>' + s[m.end():]
 rep('  <p id="note" hidden></p>', '  <header class="x-bar" id="x13bar" hidden></header>\n  <p id="note" hidden></p>')
-a = s.index('function renderToday(){'); b = s.index('function trackCard(', a); s = s[:a] + s[b:]
+a = s.index('function renderToday(){'); b = s.index('function trackCard(', a); b = s.index('\nfunction ', b)+1; print('cut', s[b:b+40].split('(')[0]); s = s[:a] + s[b:]
+# v51: the session screen lives in v13session.js
+for fn, nx in (('openPre', 'function showRun('), ('drawRun', 'function tickRun('), ('tickRun', 'function saveRun(')):
+    a = s.index('function '+fn+'('); s = s[:a] + s[s.index(nx, a):]
 rep("const want=view===w&&", "const want=view===w&&x13Hero()&&")
 open(P, 'w').write(s)
 

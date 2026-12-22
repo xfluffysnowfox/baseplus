@@ -264,9 +264,6 @@ function rSickBan(){const t=todayKey(),s=(logOf(t).sick||{}).k,o=[];if(!s)return
   else if(s==='cold')o.push(['kind','Cold day: Body Base is stretching plus a 20-minute walk. Nothing freezes.']);
   else if(s==='injury')o.push(['kind',`Injury${logOf(t).sick.part?' ('+logOf(t).sick.part+')':''}: Body clocks are frozen. Work that doesn’t load it still counts.`]);
   return o}
-function rSickHTML(){const t=todayKey(),L=logOf(t),s=(L.sick||{}).k,R=RC().sick,used=rSickDays();
-  const fix=s==='fever'&&((L.lv||{}).body||0)>=2?`<div class="rs-fix"><p>You declared a fever but ticked a Body +1. Training with a fever is the real risk. Which one is wrong?</p><div class="row"><button class="btn ghost" data-sickfix="undo">Undo the sick day</button><button class="btn" data-sickfix="untick">Untick the workout</button></div></div>`:'';
-  return `<div class="rsick"><button class="btn ghost" data-sick>${s?'Sick day logged · change':'Not well or injured?'}</button><span>Sick days: ${used} of ${R.per56} in 8 weeks</span></div>${fix}`}
 async function rSickAsk(){const t=todayKey(),L=logOf(t),now=new Date().toISOString();
   if(L.sick){const ok=await ask({title:'Undo today’s sick day?',text:'Your clocks start running again from today.',yes:'Undo it',no:'Keep it'});if(ok)setLog(t,x=>{delete x.sick});return}
   const f=await ask({title:'Fever, chest, body aches or a stomach bug?',text:'Symptoms below the neck. Rest is the training: every clock freezes today and nothing counts as a miss.',yes:'Yes, I’m sick',no:'No'});
@@ -288,18 +285,6 @@ function rReportHTML(ws){const w=rWeek(ws),f=rForecast(),X=rust(),cut=x=>Math.ro
 
 /* ===== Shadow: stats with rust, licence, Look chips ===== */
 function rStatShown(k,earned){const p=rust().pools[k];if(!p)return earned;return Math.round((10+(earned-10)*rRet(k))*10)/10}
-function rStatCell(k,earned,desc){const sh=rStatShown(k,earned),rc=sh<earned-.04,gl=earned>10?rGraceLeft(k):null;
-  return `<div class="sv${rc?' rusty':''}"><span>${k}</span><b>${rc?sh.toFixed(1):sh}</b><small>${esc(desc)}</small>${rc?`<em class="peak">peak ${earned}</em>`:gl?`<em class="safe">safe ${gl} more day${gl===1?'':'s'}</em>`:''}</div>`}
-function rLicHTML(){const h=hunterLic(),R=RC().lic;
-  const txt=h.st==='valid'?(h.idle>=R.lapsing-3?`Valid · ${h.left} day${h.left===1?'':'s'} to a Body +1 or +2 before it starts lapsing`:'Valid'):
-    h.st==='lapsing'?`Lapsing · lapses in ${h.left} day${h.left===1?'':'s'} without a Body +1 or +2`:
-    h.st==='lapsed'?`Lapsed · counts as ${h.gate} in rank gates · STR and AGI back to ${Math.round(R.restore*100)}% and ${R.sessions} Body +1 or +2 sessions in 7 days restore it`:
-    `Dropped ${h.raw} → ${h.eff} · retake the Rank ${h.raw} test whenever you’re ready`;
-  return `<div class="nx lic ${h.st}"><i></i><span>Licence · ${esc(txt)}</span></div>`}
-function rLookHTML(){const X=rust(),t=todayKey(),m=t.slice(0,7),sun=X.rows.filter(z=>z.sunC&&z.k.slice(0,7)===m).length,pc3=n=>Math.round(rRet(n)*100);
-  const chip=(n,v,s)=>`<div class="rlc${v<100?' rusty':''}"><span>${n}</span><b>${v}%</b><small>${s}</small></div>`;
-  const nights=(()=>{let n=0,k=add(t,-1);while(k>=RC().start&&((logOf(k).lv||{}).look||0)<2&&n<30){n++;k=add(k,-1)}return n})();
-  return shWin('Look',`<div class="rlook">${chip('Skin',pc3('skin'),nights?`${nights} night${nights===1?'':'s'} missed`:'Night routine on track')}<div class="rlc sun${sun?' rusty':''}"><span>Sun</span><b>${sun}</b><small>marks this month · for good</small></div>${chip('Face',pc3('face'),'Face yoga')}${chip('Hair',pc3('hair'),'Doses, as prescribed')}</div>`)}
 /* ===== Mind: skill chips ===== */
 function rSkillHTML(){const X=rust(),ks=['code','build','talk','focus','wr'];
   return `<div class="rskills">${ks.map(k=>{const p=X.pools[k],r=Math.round(rRet(k)*100),dbt=p?p.debt:0,n=Math.ceil(dbt/2);

@@ -5,15 +5,17 @@ let mPrev=null;
 function x13Fold(id,title,inner){return `<details class="x-fold" id="${id}" ${openDet.has(id)?'open':''}><summary>${title}</summary><div>${inner}</div></details>`}
 function renderMind(){const C=pc(),body=$('#mind-body');if(!C){body.innerHTML='<p class="x-soft">Mind is loading. Pull to sync.</p>';return}
   pHero('mind');const t=todayKey(),M2=C.mind;if(socD())socNow();wfEnsure(t); /* today's Social pick and flow-run days are saved from every tab */
-  body.innerHTML=x13tab==='study'?x13Study(M2):x13tab==='social'?socAssignHTML()+dosHTML():x13tab==='room'?wrHTML():x13MindDay();pHydrate(body);
+  /* a half-filled 'How did it go?' form keeps its answers when something else redraws the page */
+  const pick=body.querySelector('[data-socur] [data-sost][aria-pressed="true"]'),form=pick&&pick.closest('[data-socur]');
+  body.innerHTML=x13tab==='study'?x13Study(M2):x13tab==='social'?socAssignHTML()+dosHTML():x13tab==='room'?wrHTML():x13MindDay();if(form){const n=[...body.querySelectorAll('[data-socur]')].find(x=>x.dataset.socur===form.dataset.socur);if(n)n.replaceWith(form)}pHydrate(body);
   const v=(logOf(t).lv||{}).mind||0;if(mPrev&&mPrev.d===t&&v>mPrev.v)SFX.play(v===1?'base':'hit');mPrev={d:t,v};
   socNotice();ambScroll()}
 
 /* ---- Today: the first open rung is the job, the rest are lines ---- */
 function x13Job(tr,o){const{k,t,P,i,L,ed}=o,pt=P.tracks[tr.id]||{},v=i.lv[tr.id]||0,ix=i.sk[tr.id]?-1:LV.findIndex((lk,j)=>pt[lk]&&!pt[lk].rest&&j>=v&&!(L.rough&&j>0));if(ix<0)return{ix,html:''};
   const lk=LV[ix],lv=pt[lk],[ti,more]=qnSplit(lv.t),d=lv.d||[],id='det-'+tr.id+lk,open=openDet.has(id),run=k===t&&ed&&(tr.id==='mind'||(tr.id==='body'&&ix>0)),dis=ed?'':'disabled';
-  return{ix,html:`<article class="x-task"><div class="m"><span>${LN[ix]}, ${xpOfLv(lv,ix)} XP</span>${lv.min?`<span>about ${qnFmt(lv.min)}</span>`:''}</div><h3>${esc(ti)}</h3>${more?`<p class="x-soft">${esc(more)}</p>`:''}${ix===0&&lv.in&&lv.in!=='doses'?x13In(tr.id,lv,L,ed,'in-'+tr.id):''}
-   <div class="x-btns">${run?`<button class="x-btn runb" data-run="${tr.id}|${lk}|${ix}">Start focus</button>`:''}<button class="x-btn rung${run?' q':''}" data-t="${tr.id}" data-l="${ix+1}" ${dis}>Tick it</button></div>
+  return{ix,html:`<article class="x-task"><div class="m"><span>${LN[ix]}, ${xpOfLv(lv,ix)} XP</span>${lv.min?`<span>about ${qnFmt(lv.min)}</span>`:''}</div><h3>${esc(ti)}</h3>${more?`<p class="x-soft">${esc(more)}</p>`:''}${run&&tr.id==='body'&&sessionBlocks(d).blocks.length?`<p class="x-soft">${sessionBlocks(d).blocks.length} blocks. No typing until the end.</p>`:''}${ix===0&&lv.in&&lv.in!=='doses'?x13In(tr.id,lv,L,ed,'in-'+tr.id):''}
+   <div class="x-btns">${run?`<button class="x-btn runb" data-run="${tr.id}|${lk}|${ix}">${tr.id==='body'?'Enter the gate':'Start focus'}</button>`:''}<button class="x-btn rung${run?' q':''}" data-t="${tr.id}" data-l="${ix+1}" ${dis}>Tick it</button></div>
    ${d.length?`<button type="button" class="x-link" data-x13det="${id}" aria-expanded="${open}" aria-controls="${id}">${d.length} step${d.length===1?'':'s'}</button><div class="x-steps" id="${id}"${open?'':' hidden'}><ol>${d.map(x=>`<li>${esc(x)}</li>`).join('')}</ol></div>`:''}</article>`}}
 /* nothing left to tick: say so, and what tomorrow opens with */
 function x13Calm(tr,o){const{t,i,L}=o,v=i.lv[tr.id]||0,nx=planFor(add(t,1)).tracks[tr.id]||{},f=(tr.id==='mind'&&(L.next||'').trim())||(nx.b&&!nx.b.rest?qnTitle(nx.b.t):'');

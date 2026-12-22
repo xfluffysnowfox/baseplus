@@ -109,20 +109,9 @@ function shFight(){const t=todayKey(),i=info(t),P=planFor(t),L=i.L,hits=[];
   return{hits,done,avail:hits.length,won,perfect,pips,hp,gate:g?g.name:'Today',gid:g?g.id:'day',combo:bodyStreak()}}
 function gateHP(f){if(f.won)return f.avail?Math.round(100*f.done/f.avail):100;const b=f.hits.filter(x=>x.ix===0),bd=b.filter(x=>x.done).length;return b.length?Math.round(100*(1-bd/b.length)):100}
 function shPen(){return rPZone().some(x=>x!=='mind')}
-function shHud(){const box=$('#hero-shadow');if(!box||view!=='shadow')return;const f=shFight(),pen=shPen();let h=box.querySelector('.fhud');
-  if(!h){h=document.createElement('div');h.className='fhud';h.innerHTML=`<div class="hxb hxy"><span class="hxn">YOU</span><div class="hxbar"><i class="hxc"></i><i class="hxf"></i></div></div><div class="hxm"><b class="hxt"></b><span>LEFT TODAY</span><div class="hxp"></div></div><div class="hxb hxg"><span class="hxn"></span><div class="hxbar"><i class="hxc"></i><i class="hxf"></i></div></div><div class="hxk"><b></b><span>DAY<br>COMBO</span></div>`;box.appendChild(h)}
-  const hp=Math.round(f.hp*100),ghp=gateHP(f);
-  h.classList.toggle('pen',pen);h.classList.toggle('won',f.won);
-  const set=(sel,w)=>{const fl=h.querySelector(sel+' .hxf'),ch=h.querySelector(sel+' .hxc');fl.style.width=w+'%';setTimeout(()=>{ch.style.width=w+'%'},PCALM()?0:420)};
-  set('.hxy',hp);set('.hxg',ghp);
-  h.querySelector('.hxg .hxn').textContent=f.won?(f.perfect?'PERFECT':'K.O.'):f.gate.toUpperCase();h.querySelector('.hxt').textContent=v3Left();
-  h.querySelector('.hxp').innerHTML=f.pips.map((p,j)=>`<i class="${p}" title="${DN[(j+1)%7]}"></i>`).join('');
-  const cb=h.querySelector('.hxk');cb.querySelector('b').textContent=f.combo;cb.hidden=f.combo<2;
-
-  return f}
 function shFX(f){const t=todayKey();if(!shPrev||shPrev.day!==t){shPrev={day:t,done:f.done,won:f.won,perfect:f.perfect};return}
   const gained=f.done-shPrev.done;
-  if(gained>0){SFX.play('hit');const hud=$('#hero-shadow .fhud');if(hud&&!PCALM()){hud.classList.remove('shake');void hud.offsetWidth;hud.classList.add('shake')}
+  if(gained>0){SFX.play('hit');const hud=$('#hero-shadow .x-hud');if(hud&&!PCALM()){hud.classList.remove('shake');void hud.offsetWidth;hud.classList.add('shake')}
     const p=shTap&&Date.now()-shTap.t<4000?shTap:{x:innerWidth/2,y:innerHeight*.4};const fl=document.createElement('div');fl.className='dmg';fl.textContent=gained>1?'+'+gained+' HITS':'+1 HIT';fl.style.left=p.x+'px';fl.style.top=p.y+'px';document.body.appendChild(fl);setTimeout(()=>fl.remove(),1100)}
   if(f.won&&!shPrev.won&&v3Once('ko-'+t))setTimeout(()=>shSting(f.perfect?'PERFECT':'K.O.',f.perfect?'Every rung, Body and Look':'Day won · chain safe'),gained>0?350:0);
   else if(f.perfect&&!shPrev.perfect&&v3Once('pf-'+t))setTimeout(()=>shSting('PERFECT','Every rung, Body and Look'),350);
@@ -160,7 +149,7 @@ function bodyMap(sum){const f=r=>{const v=sum[r]||0;return `class="bm${v>.05?' l
     <polygon ${f('glutes')} points="45,99 60,104 75,99 76,118 60,122 44,118"/>
     <polygon ${f('legs')} points="45,121 58,125 56,152 46,152"/><polygon ${f('legs')} points="75,121 62,125 64,152 74,152"/>
     <polygon ${f('calves')} points="46,156 56,156 54,192 48,192"/><polygon ${f('calves')} points="74,156 64,156 66,192 72,192"/></g>`;
-  return `<svg class="bmap" viewBox="10 4 230 196" role="img" aria-label="Muscles trained this week">${F}${B}<text x="60" y="202" class="bl">FRONT</text><text x="190" y="202" class="bl">BACK</text></svg>`}
+  return `<svg class="bmap" viewBox="10 4 230 204" role="img" aria-label="Muscles trained this week">${F}${B}<text x="60" y="202" class="bl">Front</text><text x="190" y="202" class="bl">Back</text></svg>`}
 
 /* round timer: rounds of work and rest with soft System tones */
 const RT={on:false};

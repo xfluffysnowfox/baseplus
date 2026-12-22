@@ -30,6 +30,7 @@ with sync_playwright() as p:
     if n('[data-soplan]'):
         pg.locator('[data-soplan]').click(); pg.wait_for_timeout(300); pg.locator('[data-soopen]').click(); pg.wait_for_timeout(500)
     pg.locator('[data-sost="done"]').click(); check('Done opens the questions',pg.locator('#so-act').is_visible())
+    J('render()'); check('the form keeps its answers after a render',pg.locator('#so-act').is_visible())
     pg.locator('#so-les').fill('Ask sooner'); pg.locator('[data-sosave]').click(); pg.wait_for_timeout(3500)
     s=list((log().get('soc') or {}).values()); check('the challenge is logged',len(s)==1 and s[0]['st']=='done' and s[0]['les']=='Ask sooner',s)
     if n('.sorv'): pg.locator('.sorv').click()

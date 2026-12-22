@@ -4,14 +4,14 @@
 
 /* ---- shared: one rung as a line. The text opens the steps, the square ticks it ---- */
 function x13Row(tr,lk,ix,o){const{k,t,P,i,L,ed}=o,pt=P.tracks[tr.id]||{},lv=pt[lk];if(!lv||(L.rough&&ix>0))return '';
-  const on=(i.lv[tr.id]||0)>ix,sk=i.sk[tr.id],id='det-'+tr.id+lk,open=openDet.has(id),dose=ix===0&&lv.in==='doses',[ti,more]=dose?['Every dose below, taken','']:qnSplit(lv.t),d=lv.d||[],
+  const on=(i.lv[tr.id]||0)>ix,sk=i.sk[tr.id],id='det-'+tr.id+lk,open=openDet.has(id),dose=ix===0&&lv.in==='doses',[ti,more]=dose?['Every dose '+(o.dosed?'above':'below')+', taken','']:qnSplit(lv.t),d=lv.d||[],
     canRun=k===t&&ed&&!lv.rest&&!sk&&(tr.id==='mind'||(tr.id==='body'&&ix>0)),has=d.length||more||canRun||dose;
   let ex='';
-  if(dose){const dz=((L.dose||{})[tr.id])||[];ex=`<div class="x-doses" role="group" aria-label="Doses">${(lv.doses||[]).map((n,j)=>x13Dose(tr.id,j,n,!!dz[j],ed)).join('')}</div>`}
-  else if(ix===0&&lv.in)ex=x13In(tr.id,lv,L,ed,'in-'+tr.id);
+  if(dose&&!o.dosed){const dz=((L.dose||{})[tr.id])||[];ex=`<div class="x-doses" role="group" aria-label="Doses">${(lv.doses||[]).map((n,j)=>x13Dose(tr.id,j,n,!!dz[j],ed)).join('')}</div>`}
+  else if(ix===0&&lv.in&&!dose)ex=x13In(tr.id,lv,L,ed,'in-'+tr.id);
   const sub=lv.rest?'Rest day':[d.length?d.length+' step'+(d.length===1?'':'s'):'',lv.min?'about '+qnFmt(lv.min):''].filter(Boolean).join(', '),tx=esc(ti)+(sub?`<small>${esc(sub)}</small>`:'');
   return `<div class="x-row${on?' done':''}"><span class="lv">${LN[ix]}<small class="rx">${xpOfLv(lv,ix)} XP</small></span>${has?`<button type="button" class="tx" data-x13det="${id}" aria-expanded="${open}" aria-controls="${id}">${tx}</button>`:`<span class="tx">${tx}</span>`}<button class="rung x-tick" data-t="${tr.id}" data-l="${ix+1}" aria-pressed="${on}" aria-label="${esc(tr.n+' '+LN[ix])}: ${on?'done, untick it':'tick it'}" ${(!ed||lv.rest||sk)?'disabled':''}><span class="tick"></span></button></div>
-   ${has?`<div class="x-steps" id="${id}"${open?'':' hidden'}>${dose?`<p>${esc(lv.t)}</p>`:more?`<p>${esc(more)}</p>`:''}${d.length?`<ol>${d.map(x=>`<li>${esc(x)}</li>`).join('')}</ol>`:''}${canRun?`<button class="runb x-btn q" data-run="${tr.id}|${lk}|${ix}">Start focus</button>`:''}</div>`:''}${ex}`}
+   ${has?`<div class="x-steps" id="${id}"${open?'':' hidden'}>${dose?`<p>${esc(lv.t)}</p>`:more?`<p>${esc(more)}</p>`:''}${d.length?`<ol>${d.map(x=>`<li>${esc(x)}</li>`).join('')}</ol>`:''}${canRun?`<button class="runb x-btn q" data-run="${tr.id}|${lk}|${ix}">${tr.id==='body'?'Enter the gate':'Start focus'}</button>`:''}</div>`:''}${ex}`}
 function x13Dose(id,j,n,on,ed){const m=String(n).split(/,\s*/),a=m.shift();return `<button class="x-dose" data-dose="${id}|${j}" aria-pressed="${on}" ${ed?'':'disabled'}><span class="x-tick" aria-hidden="true"><span class="tick"></span></span><span>${esc(a)}</span><small>${esc(m.join(', '))}</small></button>`}
 function x13In(id,lv,L,ed,eid){return lv.in==='pct'
   ?`<div class="x-inp"><input type="number" inputmode="decimal" min="0" max="100" ${eid?`id="${eid}" `:''}data-kind="pct" data-t="${id}" value="${esc((L.pct||{})[id]??'')}" placeholder="%" ${ed?'':'disabled'}><span>% ${esc(lv.inl||'blank sheet')}, any number counts</span></div>`
@@ -111,13 +111,11 @@ function x13Keep(box,first,of){let run=first;for(const el of [...box.children]){
 function x13Hero(){return !X13A[view]||x13First(view,x13tab)}
 function x13Tabs(){const is=(e,s)=>e.matches(s);
   for(const w of ['mind','shadow']){const on=view===w&&x13Hero();$('#hero-'+w).hidden=!on;const g=$('#v-'+w+' .hglow');if(g)g.hidden=!on}
-  if(view==='shadow'){const b=$('#shadow-body'),off=b.querySelector(x13tab==='look'?'.card.body':'.card.look');if(off)off.remove();
-    x13Keep(b,'status',e=>is(e,'.sys.pen,.ban')?'fight':is(e,'.sys')&&e.querySelector('.card')?(x13tab==='look'?'look':'fight'):is(e,'.sys')&&e.querySelector('.rlook')?'look':is(e,'#sf-fight')?'fight>':is(e,'#sf-status')?'status>':is(e,'#sf-army')?'army>':'')}
-  else if(view==='progress')x13Keep($('#v-progress'),'stats',e=>is(e,'.st,.pgh,.pgroad')||is(e,'.pgrec:not(.rx2)')?'rank':is(e,'.prust,.prw,.rx2')?'rust':is(e,'.pgflow')?'flow':'stats');
+  if(view==='progress')x13Keep($('#v-progress'),'stats',e=>is(e,'.st,.pgh,.pgroad')||is(e,'.pgrec:not(.rx2)')?'rank':is(e,'.prust,.prw,.rx2')?'rust':is(e,'.pgflow')?'flow':'stats');
   pHeroes()}
 /* render() calls this just before the background and the end-of-render hooks */
 function x13After(){const th=x13Theme(),b=document.body.classList;for(const c of X13TH)b.toggle(c,c===th);b.toggle('x-plain',view==='today'&&cur!==todayKey());
-  const h=$('#x13bar');h.classList.toggle('over',(view==='mind'&&(x13tab==='room'||x13Hero()))||(view==='shadow'&&x13Hero()));x13Bar();x13Tabs();x13Dock()}
+  const h=$('#x13bar');h.classList.toggle('over',(view==='mind'&&(x13tab==='room'||x13Hero()))||(view==='shadow'&&(x13tab==='army'||x13Hero())));x13Bar();x13Tabs();x13Dock()}
 /* Quests, Titles: each line's last title, then the Hall */
 function x13Titles(){const L=qc().lines||[],got=L.filter(l=>qV(l.n,l.levels.length-1).ok);
   return `<h2 class="qh2">Titles<small>${got.length} of ${L.length} earned</small></h2><div class="x-rows">${L.map(l=>{const b=l.levels[l.levels.length-1],on=qV(l.n,l.levels.length-1).ok;return `<a class="x-ttl${on?' got':''}" href="#quests/${l.n}">${qPic(l.img,'',null,1.4)}<span class="tx"><b>${esc(b.title||l.name)}</b><small>${esc(l.name)}${on?'':', clear the Boss'}</small></span></a>`}).join('')}</div>`+qHallHTML()}

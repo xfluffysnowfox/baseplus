@@ -39,8 +39,8 @@ ps3=dict(ps); ps3['mrank']={'r':'D','at':'2026-12-10'}
 def s3(pg,repo):
     print('linked',J(pg,"linkedRank()"),'shS rank',J(pg,"shS().rank"))
     go(pg,'shadow/status',5500)
-    c=pg.locator('.idc'); c.scroll_into_view_if_needed(); pg.wait_for_timeout(400); c.screenshot(path=OUT+'/shadow-held.png')
-    print('idc',J(pg,"document.querySelector('.idc').innerText.replace(/\\n+/g,' | ')"))
+    c=pg.locator('#x-rank'); c.scroll_into_view_if_needed(); pg.wait_for_timeout(400); pg.screenshot(path=OUT+'/shadow-held.png')
+    print('idc',J(pg,"document.querySelector('#x-rank').innerText.replace(/\\n+/g,' | ')"))
 run('Hunter C held by Mind D',{'panels/state.json':ps3,'quests/state.json':qs,'shadow/state.json':sh},'2026-12-10T21:00:00+05:30',s3)
 # 4: Dec 16: score boxes for past papers; save one
 def s4(pg,repo):
