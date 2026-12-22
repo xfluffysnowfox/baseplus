@@ -4,7 +4,6 @@ Missed-Base costs are switched off here because the model predates them; test_ru
 import sys,os,json,shutil,random,datetime; sys.path.insert(0,os.path.dirname(os.path.abspath(__file__)))
 from harness import *
 import rust_model as M
-sys.path.insert(0,'/home/claude/work')
 D0=datetime.date(2026,9,7)  # model day -55, a Monday
 def dk(d): return (D0+datetime.timedelta(days=d+55)).isoformat()
 # ---- reference model without the course pool (the app banks it here: no course tags)
@@ -81,4 +80,8 @@ with sync_playwright() as p:
             if bad<=8: print('DIFF',a['k'],'model',round(r['rank_xp'],3),round(r['rust'],3),round(r['repaid'],3),r['rank'],r['hold'],'| app',round(a['rx'],3),round(a['rust'],3),round(a['rep'],3),RK[a['rank']],a['hold'])
     print('days',len(app),'model',len(rows),'mismatched',bad,'worst Rank XP gap',round(worst,6))
     last=app[-1]; print('end: app rx',round(last['rx'],2),'model',round(rows[-1]['rank_xp'],2),'life',last['life'])
-    print('ERRORS',[e for e in errs if 'vibrate' not in e]); b.close()
+    real=[e for e in errs if 'vibrate' not in e]; print('ERRORS',real); b.close()
+assert len(rows)==91 and len(app)>=91 and not bad,'the app and the model disagree'
+assert sum(r['rust'] for r in rows)>20 and sum(r['repaid'] for r in rows)>5 and max(r['hold'] for r in rows)==6 and any(a['rank']=='C' and b['rank']=='D' for a,b in zip(rows,rows[1:])),'the month has to rust, win back and drop a rank after its hold, or it proves nothing'
+assert not real,real
+print('OK')

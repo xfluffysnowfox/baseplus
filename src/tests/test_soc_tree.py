@@ -6,6 +6,13 @@ H.APP=os.environ.get('APP',H.APP); H.DATA=os.environ.get('DATA',H.DATA)
 from harness import sync_playwright
 srv=H.serve(); repo=H.Repo(H.DATA)
 soc=json.loads(repo.files['mind/social.json']); SUBS=[b for b in soc['subs']]; SK=soc['skills']
+# a skill marked `like` stays locked until soc.like is set, and a sub-skill whose skills are all locked is locked too
+AR={b['id']:b['ar'] for b in SUBS}; shut=lambda k: bool(k.get('like')) and not soc.get('like')
+LK={b['id'] for b in SUBS if b.get('lock') or all(shut(k) for k in SK if k['sub']==b['id'])}
+# the button between two linked skills needs a link across two branches: add one if the data has none today
+OPEN=[k for k in SK if k['sub'] not in LK and not shut(k)]; BY={k['id']:k for k in SK}
+if not any(k.get('after') in BY and AR[BY[k['after']]['sub']]!=AR[k['sub']] for k in OPEN):
+    one=OPEN[0]; two=next(k for k in reversed(OPEN) if AR[k['sub']]!=AR[one['sub']]); two['after']=one['id']; repo.files['mind/social.json']=json.dumps(soc).encode()
 J=lambda pg,e: pg.evaluate(e); bad=[]
 def check(name,got,want):
     ok=got==want; print(('ok   ' if ok else 'FAIL ')+name,'got',got,'want',want)
@@ -20,7 +27,7 @@ with sync_playwright() as p:
     pg.goto(f'http://127.0.0.1:{H.PORT}/#today'); pg.wait_for_timeout(3500); H.go(pg,'mind/social',4500)
     check('whole tree: branches',pg.locator('#stree g.sxa').count(),len(soc['areas']))
     check('whole tree: sub-skill buds',pg.locator('#stree circle.sxbd').count(),len(SUBS))
-    check('whole tree: locked buds',pg.locator('#stree circle.sxbd.lk').count(),sum(1 for x in SUBS if x.get('lock')))
+    check('whole tree: locked buds',pg.locator('#stree circle.sxbd.lk').count(),len(LK))
     check('whole tree: capstone at the crown',pg.locator('#stree g.sxc').count(),1)
     check('old ladder rows gone',pg.locator('#mdos .srow').count(),0)
     leaves=0; beads=0; mism=[]
@@ -32,8 +39,8 @@ with sync_playwright() as p:
         mism+=r
         check(a['n']+': no sideways overflow',J(pg,"document.documentElement.scrollWidth<=innerWidth"),True)
         pg.locator('#stree .sxbk').click(); pg.wait_for_timeout(200)
-    check('leaves across all branches = abilities in open sub-skills',leaves,sum(1 for k in SK if not next(x for x in SUBS if x['id']==k['sub']).get('lock')))
-    want_beads=J(pg,"(()=>{const SK=socSk(),o=socD(),lk=new Set((o.subs||[]).filter(b=>b.lock).map(b=>b.id));return Object.keys(SK).filter(k=>!SK[k].auto&&!lk.has(SK[k].sub)).reduce((s,k)=>s+socBeads(k).length,0)})()")
+    check('leaves across all branches = abilities in open sub-skills',leaves,sum(1 for k in SK if k['sub'] not in LK))
+    want_beads=J(pg,"(()=>{const SK=socSk(),o=socD(),lk=new Set(socCalc().subs.filter(b=>b.lock).map(b=>b.id));return Object.keys(SK).filter(k=>!SK[k].auto&&!lk.has(SK[k].sub)).reduce((s,k)=>s+socBeads(k).length,0)})()")
     check('beads = bank challenges (plus one-offs done)',beads,want_beads)
     check('bank challenges all shown',J(pg,"socBank().filter(b=>!socD().subs.find(s=>s.id===socSk()[b.sk].sub).lock).length")<=beads,True)
     check('leaf states match the rung rules',mism,[])
@@ -48,6 +55,10 @@ with sync_playwright() as p:
         pg.locator('#stree .sxbe.done').first.click(); pg.wait_for_timeout(250)
         check('done bead: shows the task',len(pg.locator('#sosheet .dskd').first.inner_text())>20,True); pg.keyboard.press('Escape'); pg.wait_for_timeout(200)
     # cross-skill stub jumps to the other branch and marks the leaf
+    for a in soc['areas']:
+        if pg.locator('#stree .sxgo').count(): break
+        if pg.locator('#stree .sxbk').count(): pg.locator('#stree .sxbk').click(); pg.wait_for_timeout(200)
+        pg.locator(f'#stree g[data-sotree="{a["id"]}"]').dispatch_event('click'); pg.wait_for_timeout(250)
     st=pg.locator('#stree .sxgo').first; tgt=st.get_attribute('data-sotgo'); st.click(); pg.wait_for_timeout(300)
     check('stub jumps to the right branch',J(pg,"socTreeV"),J(pg,f"socSk()['{tgt}'].a"))
     check('stub marks the target leaf',pg.locator(f'#stree .sxl.on [data-sosk="{tgt}"]').count(),1)
@@ -65,3 +76,4 @@ with sync_playwright() as p:
     check('console errors',errs,[])
     b.close()
 print('ALL OK' if not bad else 'FAILED: '+', '.join(bad))
+sys.exit(1 if bad else 0)
