@@ -1,0 +1,102 @@
+name: Quest alerts on time
+# Starts when the night's forecast run pushes a queue to this branch, waits, and sends each alert at its drop time.
+# "Quest alerts" on main (every 10 minutes, when GitHub gets to it) stays as the backup.
+on:
+  push:
+    branches: [push]
+permissions:
+  contents: write
+concurrency:
+  group: quest-alerts-wait
+  cancel-in-progress: true
+jobs:
+  wait1:
+    runs-on: ubuntu-latest
+    timeout-minutes: 355
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: push
+          path: q
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          path: app
+          sparse-checkout: .github
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+      - name: Wait and send
+        run: |
+          git -C q config user.name "Base+ quest alerts"
+          git -C q config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          node app/.github/push-wait.mjs q --max 340
+  wait2:
+    needs: wait1
+    if: ${{ !cancelled() }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 355
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: push
+          path: q
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          path: app
+          sparse-checkout: .github
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+      - name: Wait and send
+        run: |
+          git -C q config user.name "Base+ quest alerts"
+          git -C q config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          node app/.github/push-wait.mjs q --max 340
+  wait3:
+    needs: wait2
+    if: ${{ !cancelled() }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 355
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: push
+          path: q
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          path: app
+          sparse-checkout: .github
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+      - name: Wait and send
+        run: |
+          git -C q config user.name "Base+ quest alerts"
+          git -C q config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          node app/.github/push-wait.mjs q --max 340
+  wait4:
+    needs: wait3
+    if: ${{ !cancelled() }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 355
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: push
+          path: q
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          path: app
+          sparse-checkout: .github
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+      - name: Wait and send
+        run: |
+          git -C q config user.name "Base+ quest alerts"
+          git -C q config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          node app/.github/push-wait.mjs q --max 340

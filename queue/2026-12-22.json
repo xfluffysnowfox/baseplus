@@ -1,0 +1,20 @@
+{
+ "date": "2026-12-23",
+ "items": [
+  {
+   "id": "test-1797980074@33776d91-335f-466d-908b-b079874b1a54",
+   "drop": "2026-12-23T04:28:00+05:30",
+   "until": "2026-12-23T05:54:00+05:30",
+   "endpoint": "https://fcm.googleapis.com/fcm/send/dGIIZGGU1rM:APA91bEzSYJBAZgIV9nJjklomwmMx1wZdilluuZwNoudNrIikI9rJ873dvRpT0tRfnh5cj4VC8cKsRiJB5NcM22-GezFLbRFrqQkKOfG4zLubujGF-xIuEYMpUAkeL7zyAM8Csnnyi9y",
+   "headers": {
+    "Content-Encoding": "aes128gcm",
+    "Content-Type": "application/octet-stream",
+    "TTL": "5160",
+    "Urgency": "high",
+    "Topic": "eqtest-1797980074",
+    "Authorization": "vapid t=eyJ0eXAiOiJKV1QiLCJhbGciOiJFUzI1NiJ9.eyJhdWQiOiJodHRwczovL2ZjbS5nb29nbGVhcGlzLmNvbSIsImV4cCI6MTc5Nzk4NzI0MCwic3ViIjoiaHR0cHM6Ly94Zmx1ZmZ5c25vd2ZveC5naXRodWIuaW8vYmFzZXBsdXMvIn0.djqsOxddQwo1dler3FwC9vVGV3xBr8ZbCDaJlsDcNjgU86fzkAiUmkK4FQDnCxeL4btuJTOLjRl33InLflcimw, k=BNIZWbbDVLexbLU6Q8aQtJipDciwXR6KcGiUJxZhG3lDnn9Hyr0lhCk6gGTpwAqDJ8gCZpx3SA6C2VWSdS0QKYg"
+   },
+   "body": "fkqgktyX3daGJvKmWtpPcQAAEABBBHZTC6bOZPkfo3vjiqzyggjb5vkmCiQEpGDxt9AxyX8845s2vGQPkUoi0FJpRZooBeMnrp+9vbIlDojbTD27yFASvKdjP5ox0g2/r9KkYzPXUArQCPO/0Ugnd1SaGgKLIHfqcsH5fiur4v9GvVI3Dl58OELOjNGB/S0JkTy41zFAf0SWODGsLhWcbLumIP+ZgB7fnRTgH0BYiaDBWQjcdoleQOGtGywanhmzRSihracySmx43AV9PVjnnHZmbqDjej1/on+WapZdetoB//0oLQ=="
+  }
+ ]
+}
