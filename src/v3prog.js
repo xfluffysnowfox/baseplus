@@ -53,4 +53,4 @@ function renderProgress(){
     const a=S.sun[ks2[0]],old=ks2.find(k=>k<=add(ks2[0],-28))||ks2[ks2.length-1],o=S.sun[old];
     if(old!==ks2[0]&&a.waist&&o.waist){const d=a.waist-o.waist;h+=`<p class="trend">Waist ${d<=0?'down':'up'} ${Math.abs(d).toFixed(1)} cm since ${fmtDM(old)}. The waist moves before the scale does.</p>`}}
   h+='</section><p class="clock">A gym habit takes about six months to set; one missed day barely changes that.</p>';
-  $('#v-progress').innerHTML=h;const am=$('#amb');if(am)am.style.setProperty('--rkc',r.c)}
+  $('#v-progress').innerHTML=(x13tab==='rank'?statusHTML():'')+h;if(x13tab==='rank')animateBase();const am=$('#amb');if(am)am.style.setProperty('--rkc',r.c)}

@@ -6,8 +6,8 @@ P = REPO+'/index.html'
 subprocess.run(['git', '-C', REPO, 'show', '068c2ae:index.html'], check=True, stdout=open(REPO+'/index.html','w'))
 subprocess.run(['git', '-C', REPO, 'show', '068c2ae:sw.js'], check=True, stdout=open(REPO+'/sw.js','w'))
 s = open(P).read()
-css = open(SRC+'/panels.css').read() + '\n' + open(SRC+'/v3.css').read() + '\n' + open(SRC+'/v4.css').read() + '\n' + open(SRC+'/v5.css').read() + '\n' + open(SRC+'/v6.css').read() + '\n' + open(SRC+'/v7.css').read() + '\n' + open(SRC+'/v8.css').read() + '\n' + open(SRC+'/v9.css').read() + '\n' + open(SRC+'/v10.css').read() + '\n' + open(SRC+'/v11.css').read() + '\n' + open(SRC+'/v12.css').read()
-js = open(SRC+'/panels_v3.js').read() + '\n' + open(SRC+'/v3.js').read() + '\n' + open(SRC+'/v4mind.js').read() + '\n' + open(SRC+'/v5rust.js').read() + '\n' + open(SRC+'/v6social.js').read() + '\n' + open(SRC+'/v7queue.js').read() + '\n' + open(SRC+'/v8polish.js').read() + '\n' + open(SRC+'/v9flow.js').read() + '\n' + open(SRC+'/v10diary.js').read() + '\n' + open(SRC+'/v11scout.js').read() + '\n' + open(SRC+'/v12eq.js').read()
+css = open(SRC+'/panels.css').read() + '\n' + open(SRC+'/v3.css').read() + '\n' + open(SRC+'/v4.css').read() + '\n' + open(SRC+'/v5.css').read() + '\n' + open(SRC+'/v6.css').read() + '\n' + open(SRC+'/v7.css').read() + '\n' + open(SRC+'/v8.css').read() + '\n' + open(SRC+'/v9.css').read() + '\n' + open(SRC+'/v10.css').read() + '\n' + open(SRC+'/v11.css').read() + '\n' + open(SRC+'/v12.css').read() + '\n' + open(SRC+'/v13.css').read()
+js = open(SRC+'/panels_v3.js').read() + '\n' + open(SRC+'/v3.js').read() + '\n' + open(SRC+'/v4mind.js').read() + '\n' + open(SRC+'/v5rust.js').read() + '\n' + open(SRC+'/v6social.js').read() + '\n' + open(SRC+'/v7queue.js').read() + '\n' + open(SRC+'/v8polish.js').read() + '\n' + open(SRC+'/v9flow.js').read() + '\n' + open(SRC+'/v10diary.js').read() + '\n' + open(SRC+'/v11scout.js').read() + '\n' + open(SRC+'/v12eq.js').read() + '\n' + open(SRC+'/v13shell.js').read() + '\n' + open(SRC+'/v13screens.js').read()
 
 def rep(old, new, count=1):
     global s
@@ -82,23 +82,18 @@ new_render = r'''function render(){
   if(t!==lastToday){if(cur===lastToday)cur=t;lastToday=t}
   $('#lock').hidden=new Date().getHours()>=5;
   const qo=qOn();if(view==='quests'&&!qo)view='today';
-  $('#t-quests').hidden=!qo;const tb=document.querySelector('.tabs');tb.classList.toggle('p5',qo);tb.classList.toggle('p4',!qo);
-  for(const v of ['today','mind','shadow','progress','quests','sunday']){$('#v-'+v).hidden=v!==view;const tl=$('#t-'+v);if(tl)tl.classList.toggle('on',v===view)}
+  for(const v of ['today','mind','shadow','progress','quests','sunday'])$('#v-'+v).hidden=v!==view;
   const panel=view==='mind'||view==='shadow',qhero=view==='quests'&&!!qc()&&!(qPath[0]&&qLine(qPath[0])&&qPath[1]!=null);
   for(const v of ['today','mind','shadow','quests','progress','sunday'])document.body.classList.toggle('pv-'+v,view===v);
   document.body.classList.toggle('qtop',qhero);if(view!=='mind')document.body.classList.remove('in-wr');
-  $('#top').hidden=panel||qhero||view==='progress';if(!panel)phudClear();$('#wk').hidden=$('#chain').hidden=view!=='today';$('#gear').hidden=view!=='today';
+  $('#top').hidden=view!=='today';$('#wk').hidden=$('#chain').hidden=view!=='today';$('#gear').hidden=view!=='today';
   if(view!=='today')$('#tbody').innerHTML='';if(view!=='mind')$('#mind-body').innerHTML='';if(view!=='shadow')$('#shadow-body').innerHTML='';
   pPreload();pHeroes();
   if(view==='today')renderToday();
   else if(panel){if(cur!==t)cur=t;$('#home').hidden=true;view==='mind'?renderMind():renderShadow();pHeroes()}
-  else{const qh=view==='quests'?qHead():null;$('#dname').textContent=qh?qh[0]:view==='progress'?'Progress':'Sunday and settings';$('#dlabel').textContent=qh?qh[1]:view==='progress'?'Rank, stats, Chain and the last 4 weeks':'Weekly check, rules, task changes and edits';$('#home').hidden=true;
+  else{$('#home').hidden=true;
     if(view==='progress')renderProgress();else if(view==='quests')renderQuests();else renderSunday()}
-  ambApply();if(view==='today')mainAfter();mindRankCheck()}
-function route(){const hsh=location.hash.slice(1).split('/'),nv=['today','mind','shadow','progress','sunday','quests'].includes(hsh[0])?hsh[0]:'today';
-  const go=()=>{if(view!==nv)pPopped.clear();view=nv;qPath=nv==='quests'?hsh.slice(1).filter(Boolean):[];render();scrollTo(0,0)};
-  if((nv==='mind'||nv==='shadow')&&lastView!==nv&&opPlay(nv,go)){lastView=nv;return}
-  if(OP)opEnd();lastView=nv;go()}
+  x13After();ambApply();if(view==='today')mainAfter();mindRankCheck()}
 '''
 s = s[:a] + new_render + s[c:]
 
@@ -171,7 +166,8 @@ rep("<dt>INT, STR, CHA</dt><dd>Rungs ticked in Mind, Body and Look.</dd>",
     "<dt>INT, STR, CHA</dt><dd>XP you keep in Mind, Body and Look, shown as kept of earned. Earned is every XP that track has ever given you. Each track's rust and missed Bases come off its own stat, and sun marks come off CHA; the lost part shows in red, and no stat goes below 0. Together they make your Rank XP.</dd>")
 
 # 10b. version you can see, and an open app that reloads itself when a new version lands
-APPV = 'v46 · 21 Dec'
+CACHE = 49  # raise with every release: sw.js and Settings both show it
+APPV = f'v{CACHE} · 22 Dec'
 rep("<p class=\"fb\">Data repo: ", "<p class=\"fb\">App version " + APPV + "</p>\n  <p class=\"fb\">Data repo: ")
 rep("if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});",
     "if('serviceWorker' in navigator){const had=!!navigator.serviceWorker.controller;let rl=false;navigator.serviceWorker.addEventListener('controllerchange',()=>{if(had&&!rl){rl=true;location.reload()}});navigator.serviceWorker.register('sw.js').then(r=>{r.update().catch(()=>{});document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')r.update().catch(()=>{})})}).catch(()=>{})}")
@@ -180,20 +176,25 @@ rep("if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').c
 rep('<section id="v-today">', '<section id="v-diary" hidden></section>\n    <section id="v-today">')
 rep("(or Add to Home screen).</p>'}</div>`+sndBox()}", "(or Add to Home screen).</p>'}</div>`+sndBox()+pushBox()+diaryBox()}")
 rep("  $('#lock').hidden=new Date().getHours()>=5;\n", "  $('#lock').hidden=new Date().getHours()>=5;\n  if(diaMode()){$('#lock').hidden=true;dRender();return}\n  if(document.body.classList.contains('dmode')){document.body.classList.remove('dmode');$('#v-diary').hidden=true;$('#v-diary').innerHTML='';DI.built=false}\n")
-rep("function route(){const hsh=", "function route(){if(diaMode()){render();return}const hsh=")
 # v43 emergency quest banner at the very top of Main
 rep('<div class="arena" id="arena" hidden></div><div id="tbody"></div>', '<div id="eqtopw"></div><div class="arena" id="arena" hidden></div><div id="tbody"></div>')
 rep("  $('#tbody').innerHTML=h;renderArena(k===t);", "  $('#tbody').innerHTML=h;$('#eqtopw').innerHTML=k===t?eqTopHTML(L):'';renderArena(k===t);")
 # 11. JS module before boot
 rep('mergeAdds();\n\nroute();', js + '\nmergeAdds();\n\nroute();')
-# 12. v38 polish hooks: tab slides, render tail, HUD on Progress
-rep("const go=()=>{if(view!==nv)pPopped.clear();view=nv;qPath=nv==='quests'?hsh.slice(1).filter(Boolean):[];render();scrollTo(0,0)};",
-    "const go=()=>v8Swap(nv,()=>{if(view!==nv)pPopped.clear();view=nv;qPath=nv==='quests'?hsh.slice(1).filter(Boolean):[];render();scrollTo(0,0)});")
-rep("  ambApply();if(view==='today')mainAfter();mindRankCheck()}", "  ambApply();if(view==='today')mainAfter();mindRankCheck();v8After()}")
+# 12. v38 polish hook: render tail
+rep("ambApply();if(view==='today')mainAfter();mindRankCheck()}", "ambApply();if(view==='today')mainAfter();mindRankCheck();v8After()}")
 rep("mindRankCheck();v8After()}", "mindRankCheck();v8After();try{scoDot()}catch(e){}}")
-rep("if(ph){const show=!!hb&&hb.getBoundingClientRect().bottom<70&&!OP;", "if(ph){const show=hb?hb.getBoundingClientRect().bottom<70&&!OP:(view==='progress'&&ph.dataset.v==='progress'&&scrollY>300&&!OP);")
 # 13. v46: hero loops wait until the opening has gone, so two videos never decode at once
 rep("&&!PCALM()&&!vAsleep;", "&&!PCALM()&&!vAsleep&&!OP;", 2)
+# the sync line shows on Main only when it has something to say (Settings always has it)
+rep("n.textContent=m||'';n.hidden=!m}", "n.textContent=m||'';n.hidden=!m||/^Synced [^·]*$/.test(m)}")
+# 14. v49 shell: one dock (tabs per app), the switcher, the bar on every tab, a new Main. route() lives in v13shell.js, renderToday() in v13screens.js
+m = re.search(r'<nav class="tabs p5" aria-label="Sections">.*?</nav>', s, re.S)
+assert m
+s = s[:m.start()] + '<div class="x-sw" id="x13sw" hidden role="dialog" aria-label="Switch app"><div></div></div>\n<nav class="x-dock x-main" id="dock" aria-label="Apps"></nav>' + s[m.end():]
+rep('  <p id="note" hidden></p>', '  <header class="x-bar" id="x13bar" hidden></header>\n  <p id="note" hidden></p>')
+a = s.index('function renderToday(){'); b = s.index('function trackCard(', a); s = s[:a] + s[b:]
+rep("const want=view===w&&", "const want=view===w&&x13Hero()&&")
 open(P, 'w').write(s)
 
 sw = open(REPO+'/sw.js').read()
@@ -215,7 +216,7 @@ self.addEventListener('notificationclick', e => {
   }));
 });
 '''
-open(REPO+'/sw.js', 'w').write(sw.replace("'baseplus-v10'", "'baseplus-v46'") + SWPUSH)
+open(REPO+'/sw.js', 'w').write(sw.replace("'baseplus-v10'", f"'baseplus-v{CACHE}'") + SWPUSH)
 
 js_all = '\n'.join(re.findall(r'<script>(.*?)</script>', s, re.S))
 open('/tmp/app.js', 'w').write(js_all)

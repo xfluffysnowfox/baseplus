@@ -66,13 +66,12 @@ function ambApply(){const a=ambInit();if(!a)return;const C=v3C(),m=C.main||{},M2
   a.className=a.className.replace(/\bav-\w+/g,'').trim()+' av-'+view;
   ambScroll();v3Play()}
 function ambScroll(){if(ambRaf)return;ambRaf=requestAnimationFrame(()=>{ambRaf=0;const a=$('#amb');if(!a)return;const h=innerHeight;
-  if(view==='mind'){const w=$('#mwr');let z=0;if(w){const r=w.getBoundingClientRect();z=Math.max(0,Math.min(1,(h*.9-r.top)/(h*.5)))}
+  if(view==='mind'){const z=x13tab==='room'?1:0;
     const was=parseFloat(a.style.getPropertyValue('--wr'))||0;a.style.setProperty('--wr',z.toFixed(3));const wv=a.querySelector('.a-wr video');
     if((z>.02)!==(was>.02)){wv.dataset.want=z>.02?'1':'0';const M2=v3C().mind||{};if(z>.02&&M2.rain)v3Vid(wv,M2.rain,false);v3Play()}
     document.body.classList.toggle('in-wr',z>.6)}
   if(view==='shadow'){const p=$('#shadow-body .sys.pen');let z=0;if(p){const r=p.getBoundingClientRect(),c=r.top+r.height/2;z=Math.max(0,Math.min(1,1-Math.abs(c-h*.45)/(h*.7)))}a.style.setProperty('--pz',z.toFixed(3))}
-  const hb=view==='mind'||view==='shadow'?$('#hero-'+view):null,ph=$('#phud');
-  if(ph){const show=!!hb&&hb.getBoundingClientRect().bottom<70&&!OP;ph.classList.toggle('on',show)}})}
+  })}
 addEventListener('scroll',ambScroll,{passive:true});addEventListener('resize',()=>{pGlowSize();ambScroll()},{passive:true});
 
 /* hero glow: a tiny pre-blurred copy of the loop behind the hero, mirrored downward so the colour keeps falling out of it */
@@ -81,45 +80,19 @@ function pGlow(which){const C=pc();if(!C)return;const P=C[which],sec=$('#v-'+whi
   const gv=g.querySelector('video');v3Glow(gv,P.glow);v3Sync(box.querySelector('video'),gv);pGlowSize()}
 function pGlowSize(){for(const w of ['mind','shadow']){const b=$('#hero-'+w),g=document.querySelector('#v-'+w+' .hglow');if(b&&g&&b.offsetHeight)g.style.height=(2*b.offsetHeight)+'px'}}
 
-/* pinned mini HUD shared by Mind and Shadow */
-function phudSet(html){let p=$('#phud');if(!p){p=document.createElement('div');p.id='phud';document.body.appendChild(p);
-    p.addEventListener('click',e=>{const b=e.target.closest('[data-jump]');if(!b)return;const t=$(b.dataset.jump);if(t){t.scrollIntoView({behavior:PCALM()?'auto':'smooth',block:'start'});SFX.play('hit')}})}
-  p.innerHTML=html;p.dataset.v=view}
-function phudClear(){const p=$('#phud');if(p){p.classList.remove('on');p.innerHTML=''}}
-function jumpTabs(list){return `<nav class="jt">${list.map(x=>`<button data-jump="#${x[0]}">${esc(x[1])}</button>`).join('')}</nav>`}
-
 /* ---- time helpers ---- */
 function v3Left(){const d=new Date(),m=24*60-(d.getHours()*60+d.getMinutes());return String(Math.floor(m/60)).padStart(2,'0')+':'+String(m%60).padStart(2,'0')}
 function v3Urg(){const d=new Date(),m=d.getHours()*60+d.getMinutes();return m<12*60?0:Math.min(1,.15+.85*(m-12*60)/(8*60))}
 function covered(id,k,i){k=k||todayKey();i=i||info(k);if((i.lv[id]||0)>=1||i.sk[id])return true;const b=(planFor(k).tracks[id]||{}).b||{};return!!b.rest}
 
 /* ===================== MAIN ===================== */
-function mainTiles(P,i,L,c){const C=v3C(),u=v3Urg(),late=new Date().getHours()>=20,t=todayKey();
-  const seg=id=>{const pt=P.tracks[id]||{},v=i.lv[id]||0;return LV.map((lk,ix)=>pt[lk]&&!(L.rough&&ix>0)?`<i class="${v>ix||(ix===0&&covered(id,t,i))?'on':''}"></i>`:'').join('')};
-  const line=id=>{const v=i.lv[id]||0,pt=P.tracks[id]||{};if(i.sk[id])return 'Skipped today';if(v>=3)return 'All three rungs';if(v===2)return '+2 open';if(v===1)return pt.p1&&!L.rough?'Base in · +1 open':'Base in';if((pt.b||{}).rest)return 'Rest day';return 'Base missing'};
-  const miss=ids=>ids.filter(id=>!covered(id,t,i));
-  const alert=(m)=>m.length?`<i class="al" aria-hidden="true"><b>!</b></i>`:`<i class="okm" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></i>`;
-  const tile=(cls,href,name,sub,poster,rows,m,lab)=>`<a class="ptile ${cls}${m.length?' miss':''}${m.length&&late?' late':''}" href="${href}" style="--u:${m.length?u.toFixed(2):0}" aria-label="${esc(lab)}"><div class="tbg">${poster?pImg(poster):''}</div><div class="thd"><b>${name}</b><span>${sub}</span>${alert(m)}</div>${rows}</a>`;
-  const row=(id,n)=>`<div class="trw${covered(id,t,i)?'':' bad'}"><span>${n}</span><div class="tsg">${seg(id)}</div><small>${esc(line(id))}</small></div>`;
-  const mm=miss(['mind']),sm=miss(['body','look']);
-  let h=`<section class="ptiles" aria-label="Today's panels">`;
-  h+=tile('tmind','#mind','Mind','Ayanokoji · INT',C.mind&&C.mind.top+'.webp',row('mind','Study')+socTileRow(),mm,'Mind, '+line('mind'));
-  h+=tile('tshadow','#shadow','Shadow','Cid · STR · CHA',C.shadow&&C.shadow.top+'.webp',row('body','Body')+row('look','Look'),sm,'Shadow, Body '+line('body')+', Look '+line('look'));
-  {const qt=qOn()&&qc(),wt=typeof wrTile==='function'?wrTile(qt):'';if(qt)h+=mainQuestTile(!!wt);h+=wt}
-  h+='</section>';
-  const n=mm.length+sm.length;V3.miss=n;return h}
-function mainQuestTile(half){const C=v3C(),act=qActive(),c=act.length?qChar(act[0]):null,loop=c&&(C.quests||{}).loops?(C.quests.loops[c.id]):null,rows=[];
-  for(const n of qActiveLines()){const L=qLine(n);L.levels.forEach((lv,i)=>{const st=qStatus(n,i);if(st!=='go'&&st!=='due'&&st!=='re')return;const p=qProg(n,i),pc2=Math.min(100,Math.round(100*p/lv.u.n));
-    rows.push(`<div class="tqr"><a href="#quests/${n}/${i}"><b>Line ${n} · ${esc(lv.id==='Boss'?'Boss':lv.id)}</b><span>${esc(lv.name)}</span><div class="qbar"><i style="--w:${st==='go'?pc2:100}%"></i></div><small>${st==='go'?`${p} / ${lv.u.n} ${esc(lv.u.l)}`:st==='due'?'Retention check due':'Re-pass before the Boss'}</small></a>${st==='go'&&!lv.fc?`<button class="qplus" data-qlog="${n}|${i}" aria-label="Log one ${esc(lv.u.l)}">+1</button>`:''}</div>`)})}
-  const body=rows.length?rows.slice(0,half?1:2).join(''):`<div class="tqr"><a href="#quests"><b>${act.length?'No level running':'Choose a character'}</b><span>${act.length?'Start a line in Quests':'Your quest lines open after that'}</span></a></div>`;
-  return `<div class="ptile tquest${half?' half':''}" style="--qc:${c?c.c:'#ffd166'}"><div class="tbg">${loop?pImg(loop+'.webp'):''}</div><a class="thd" href="#quests"><b>Quests</b><span>${c?esc(c.name)+' · '+esc(c.title):'Side quest lines'}</span><i class="go" aria-hidden="true">›</i></a>${body}</div>`}
 const V3={miss:0};
 function mainAfter(){const a=$('#amb');if(!a)return;const lc=$('#arena')&&$('#arena').style.getPropertyValue('--lc');if(lc)a.style.setProperty('--lc',lc.slice(0,7));
   if(view!=='today'||cur!==todayKey()){a.classList.remove('hz-on','hz-late');return}
   const u=v3Urg(),n=V3.miss,hz=n?u*(n===1?.42:n===2?.66:.85):0;a.style.setProperty('--hz',hz.toFixed(3));
   a.classList.toggle('hz-on',hz>.05);a.classList.toggle('hz-late',hz>.05&&new Date().getHours()>=20);
   if(hz>.05){const C=v3C();const hv=a.querySelector('.a-hz video');hv.dataset.want='1';if(C.main&&C.main.haze)v3Vid(hv,C.main.haze,false)}v3Play()}
-setInterval(()=>{if(document.hidden)return;if(view==='today'&&cur===todayKey()){const u=v3Urg();document.querySelectorAll('.ptile.miss').forEach(x=>x.style.setProperty('--u',u.toFixed(2)));mainAfter()}
+setInterval(()=>{if(document.hidden)return;if(view==='today'&&cur===todayKey()){const u=v3Urg();document.querySelectorAll('.x-tile.miss').forEach(x=>x.style.setProperty('--u',u.toFixed(2)));mainAfter()}
   if(view==='shadow')shHud()},30000);
 
 /* ===================== SHADOW: every day is a fight ===================== */
@@ -145,7 +118,7 @@ function shHud(){const box=$('#hero-shadow');if(!box||view!=='shadow')return;con
   h.querySelector('.hxg .hxn').textContent=f.won?(f.perfect?'PERFECT':'K.O.'):f.gate.toUpperCase();h.querySelector('.hxt').textContent=v3Left();
   h.querySelector('.hxp').innerHTML=f.pips.map((p,j)=>`<i class="${p}" title="${DN[(j+1)%7]}"></i>`).join('');
   const cb=h.querySelector('.hxk');cb.querySelector('b').textContent=f.combo;cb.hidden=f.combo<2;
-  const mh=$('#phud .mg i');if(mh)mh.style.width=ghp+'%';const mt=$('#phud .mt');if(mt)mt.textContent=v3Left();
+
   return f}
 function shFX(f){const t=todayKey();if(!shPrev||shPrev.day!==t){shPrev={day:t,done:f.done,won:f.won,perfect:f.perfect};return}
   const gained=f.done-shPrev.done;

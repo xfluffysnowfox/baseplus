@@ -38,19 +38,6 @@ body.pv-quests{background:#060a12}
 .mchip[hidden]{display:none}
 
 /* pinned mini HUD */
-#phud{position:fixed;left:50%;top:0;z-index:6;width:min(560px,100%);transform:translate(-50%,-110%);transition:transform .32s cubic-bezier(.2,.8,.2,1);padding:calc(env(safe-area-inset-top) + 8px) 12px 8px;background:rgba(8,7,11,.84);-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);border-bottom:1px solid rgba(255,255,255,.08);box-shadow:0 10px 30px rgba(0,0,0,.4)}
-#phud.on{transform:translate(-50%,0)}
-#phud .phr{display:flex;align-items:center;gap:10px;margin-bottom:8px;font:700 12px/1 var(--fd);letter-spacing:.08em}
-#phud .mg{flex:1;height:7px;background:rgba(255,255,255,.1);transform:skewX(-18deg);overflow:hidden;display:block}
-#phud .mg i{display:block;height:100%;margin-left:auto;background:linear-gradient(90deg,#ff3b4e,#ff8a5c);transition:width .4s}
-#phud .mgn{text-transform:uppercase;color:#ff8a94;letter-spacing:.14em}
-#phud .mt{color:#fff}
-#phud .mc{color:#c9a2ff;font-style:italic}
-#phud .mx{flex:1;text-transform:uppercase;color:#ffb3b8;letter-spacing:.12em}
-#phud .mr{display:flex;gap:4px}#phud .mr i{width:16px;height:5px;border-radius:3px;background:rgba(255,255,255,.14)}#phud .mr i.on{background:var(--mind);box-shadow:0 0 8px var(--mind)}
-.jt{display:flex;gap:6px}
-.jt button{flex:1;min-height:34px;padding:0 4px;border-radius:8px;border:1px solid rgba(255,255,255,.1);background:rgba(255,255,255,.03);color:var(--pa,#cfd8e6);font:700 11px/1 var(--fd);letter-spacing:.14em;text-transform:uppercase;cursor:pointer}
-.jt button:active{background:rgba(255,255,255,.1)}
 .pv .psec{scroll-margin-top:98px}
 #mwr{scroll-margin-top:98px}
 
@@ -470,7 +457,6 @@ body.pv-progress{background:#060911}
 /* no backdrop blur over moving video: it re-blurs on every video frame */
 .tabs{-webkit-backdrop-filter:none;backdrop-filter:none;background:rgba(10,15,27,.96)}
 .top{-webkit-backdrop-filter:none;backdrop-filter:none;background:rgba(7,11,20,.97)}
-#phud{-webkit-backdrop-filter:none;backdrop-filter:none;background:rgba(8,7,11,.96)}
 .idc,.oaa{-webkit-backdrop-filter:none;backdrop-filter:none;background:color-mix(in srgb,var(--pcard) 95%,transparent)}
 .mchip,.qfl{-webkit-backdrop-filter:none;backdrop-filter:none;background:rgba(0,0,0,.66)}
 /* pulses animate opacity or transform only (box-shadow pulses repaint every frame) */

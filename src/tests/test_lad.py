@@ -17,7 +17,7 @@ with sync_playwright() as p:
     b,ctx,pg,errs=open_app(p,repo,fixed='2026-12-22T19:00:00+05:30')
     pg.goto(f'http://127.0.0.1:{PORT}/#today'); pg.wait_for_timeout(3500)
     x0=J(pg,"baseTotals().tot")
-    pg.click('#t-mind'); pg.wait_for_timeout(4500)
+    go(pg,'mind/room',4500)
     print('ladder rows',pg.locator('.ladr').count(),'(expect 15)','chips',pg.locator('.wtr').count())
     print('head',pg.locator('.ladh span').inner_text())
     pg.locator('[data-wr^="r2|"]').click(); pg.wait_for_timeout(500)
@@ -43,6 +43,6 @@ with sync_playwright() as p:
 # sealed state still shows ladder
 with sync_playwright() as p:
     b,ctx,pg,errs=open_app(p,repo,fixed='2026-12-10T19:00:00+05:30')
-    pg.goto(f'http://127.0.0.1:{PORT}/#today'); pg.wait_for_timeout(3000); pg.click('#t-mind'); pg.wait_for_timeout(4000)
+    pg.goto(f'http://127.0.0.1:{PORT}/#today'); pg.wait_for_timeout(3000); go(pg,'mind/room',4000)
     print('sealed: ladder rows',pg.locator('.ladr').count(),'sealed card',pg.locator('#mwr .wrs').count())
     print('ERRORS',[e for e in errs if 'vibrate' not in e]); b.close()

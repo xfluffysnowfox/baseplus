@@ -329,7 +329,7 @@ function socIntHTML(){const c=socIntPick();if(!c||!editable(todayKey()))return''
   return `<div class="soi"><div class="soih"><small>Student Council interview</small><span>${esc(fmtDM(socLog(c.id).k))}</span></div><p class="sot">You logged: ${esc(socTxt(c,(socLog(c.id)||{}).o))}</p><p class="soiq">${esc(c.q||'What exactly did you say first, and what did they say back?')}</p>
     <textarea id="soi-a" maxlength="400" rows="3" placeholder="Answer in your own words" aria-label="Interview answer"></textarea><div class="sobt"><button class="btn" data-soint="${esc(c.id)}">Answer</button><button class="lnk" data-socant="${esc(c.id)}">I can’t answer</button></div><p class="snote">Can’t answer means the log is set aside and doesn’t count.</p></div>`}
 /* Special Exam notice: once per new set of challenges */
-function socNotice(){try{requestAnimationFrame(socSpy)}catch(e){}const o=socD();if(!o||!o.week||view!=='mind')return;const ps=pst(),key=o.week+'|'+(o.kind||'special');if(ps.socSeen===key)return;const t=todayKey(),L=socChAll().filter(c=>!c.sch&&c.d>=o.week&&c.d>=add(t,-SOC().late));if(!L.length)return;
+function socNotice(){const o=socD();if(!o||!o.week||view!=='mind')return;const ps=pst(),key=o.week+'|'+(o.kind||'special');if(ps.socSeen===key)return;const t=todayKey(),L=socChAll().filter(c=>!c.sch&&c.d>=o.week&&c.d>=add(t,-SOC().late));if(!L.length)return;
   ps.socSeen=key;put('panels/state',ps);const SK=socSk(),ttl=o.kind==='entrance'?'ENTRANCE EXAM':o.kind==='placement'?'PLACEMENT WEEK':'SPECIAL EXAM';try{SFX.play('alarm')}catch(e){}
   const x=document.createElement('div');x.className='sox-ov';x.setAttribute('role','dialog');x.setAttribute('aria-label',ttl);
   x.innerHTML=`<div class="soxw"><div class="soxt"><b style="--n:${ttl.length}">${ttl}</b></div>${o.focus?`<p class="soxf">${esc(o.focus)}</p>`:''}<ol>${L.map(c=>`<li><span>${esc(fmtDM(c.d))} · ${esc((SK[c.sk]||{}).n||'')}</span><b>${esc(c.t)}</b>${c.why?`<small>${esc(c.why)}</small>`:''}</li>`).join('')}</ol><button class="btn" data-soxclose>Understood</button></div>`;
@@ -342,19 +342,12 @@ function socReveal(id,before){SOCC=null;MRC=null;const x=socCalc(),c=socChAll().
   const v=document.createElement('div');v.className='sorv'+(b>=a?' up':' dn');v.setAttribute('aria-live','polite');
   v.innerHTML=`<div class="sorw"><i class="flare"></i><small>${esc(SK.an)}</small><b>${esc(SK.n)}</b><div class="sorn"><span>${a}</span><em>→</em><span class="n">${b}</span></div>${o.st==='done'&&o.pre!=null&&o.act!=null?`<p>You expected ${o.pre}. It was ${o.act}.</p>`:''}${best?'<div class="sorb">Record updated</div>':''}<small class="tap">Tap to close</small></div>`;
   document.body.appendChild(v);const kill=()=>v.remove();v.addEventListener('click',kill);setTimeout(kill,5200)}
-function socTileRow(){const o=socD();if(!o)return'';const N=socNow(),t=todayKey(),lg=logOf(t).soc&&Object.keys(logOf(t).soc).length,W=socWeekN(t),wk=W?` · ${W.dn}/${W.Q} this week`:'',SK=socSk();
-  if(!N.cur&&!lg){const nx=N.next;if(!nx||pDays(t,nx.d)>7)return'';const k=nx.guess?socGuessSk(nx.d):nx.sk,nm=k?((SK[k]||{}).n||''):'';return `<div class="trw"><span>Social</span><div class="tsg"><i></i></div><small>${nm?esc(nm)+' · ':''}${esc(socDayLab(t,nx.d))}${nx.guess?' · likely':''}${wk}</small></div>`}
-  const c=N.cur;return `<div class="trw${c?' bad':''}"><span>Social</span><div class="tsg"><i class="${c?'':'on'}"></i></div><small>${c?esc((SK[c.sk]||{}).n||'')+' · today':'Logged today'}${wk}</small></div>`}
-/* header tabs: light the section on screen */
-var socSpyQ=false;function socSpy(){const p=document.getElementById('phud');if(!p)return;const B=[...p.querySelectorAll('[data-jump]')];if(!B.length)return;let cur=null,top=-1e9;
-  for(const b of B){const el=document.querySelector(b.dataset.jump);if(!el)continue;const y=el.getBoundingClientRect().top;if(y<150&&y>top){top=y;cur=b}}if(!cur)cur=B[0];B.forEach(b=>b.classList.toggle('on',b===cur))}
-window.addEventListener('scroll',()=>{if(socSpyQ)return;socSpyQ=true;requestAnimationFrame(()=>{socSpyQ=false;socSpy()})},{passive:true});
 document.addEventListener('click',e=>{const box=e.target.closest('#v-mind,#sosheet');if(!box)return;
   const pl=e.target.closest('[data-soplan]');if(pl){socSheet('Plan it','About 20 seconds',socPlanSheet(pl.dataset.soplan));SFX.play('hit');return}
   const wy=e.target.closest('[data-sowhy]');if(wy){socSheet('Why this one','',socWhySheet(wy.dataset.sowhy));SFX.play('hit');return}
   const pc=e.target.closest('[data-soplace]');if(pc){socSheet('Where are you today?','',socPlaceSheet());SFX.play('hit');return}
   const dy=e.target.closest('[data-soday]');if(dy){const R=dy.closest('.sowr');if(R){R.querySelectorAll('[data-soday]').forEach(b=>b.setAttribute('aria-pressed',b===dy?'true':'false'));const cp=R.querySelector('.swcap');if(cp)cp.textContent=dy.dataset.soday}SFX.play('hit');return}
-  const sj=e.target.closest('[data-socjump]');if(sj){const d=$('#mdos');if(d){d.scrollIntoView({behavior:PCALM()?'auto':'smooth',block:'start'});SFX.play('hit')}return}
+  const sj=e.target.closest('[data-socjump]');if(sj){x13Go('mind/social');return}
   const f=e.target.closest('[data-sofear]');if(f){const on=f.getAttribute('aria-pressed')!=='true';f.parentNode.querySelectorAll('[data-sofear]').forEach(b=>b.setAttribute('aria-pressed','false'));f.setAttribute('aria-pressed',on?'true':'false');SFX.play('hit');return}
   const pr=e.target.closest('[data-sopre]');if(pr){const id=pr.dataset.sopre,v=+(($('#so-pre')||{}).value||50),fb=document.querySelector('[data-sofear][aria-pressed="true"]'),ps=pst();ps.socPre=ps.socPre||{};
     for(const k in ps.socPre)if(!socChAll().some(c=>c.id===k)||socLog(k))delete ps.socPre[k];

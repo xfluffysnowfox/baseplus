@@ -85,3 +85,7 @@ def open_app(p, repo, w=412, h=900, fixed=None, tz='Asia/Kolkata'):
     pg.on('console', lambda m: errs.append('console: ' + m.text) if m.type == 'error' else None)
     if fixed: pg.clock.install(time=fixed)
     return b, ctx, pg, errs
+
+def go(pg, route, ms=1500):
+    """Open a tab of the shell, e.g. go(pg, 'mind/room')."""
+    pg.evaluate("r=>{location.hash='#'+r}", route); pg.wait_for_timeout(ms)

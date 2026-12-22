@@ -16,7 +16,7 @@ with sync_playwright() as p:
     b,ctx,pg,errs=open_app(p,repo,fixed='2026-12-22T19:00:00+05:30')
     pg.goto(f'http://127.0.0.1:{PORT}/#today'); pg.wait_for_timeout(3500)
     x0=J(pg,"baseTotals().tot")
-    pg.click('#t-mind'); pg.wait_for_timeout(4500)
+    go(pg,'mind/room',4500)
     pg.evaluate("document.querySelector('#mwr').scrollIntoView()"); pg.wait_for_timeout(900)
     w=pg.locator('#mwr'); w.screenshot(path=OUT+'/wr-before.png')
     pg.locator('[data-wr^="r2|"]').click(); pg.wait_for_timeout(600)

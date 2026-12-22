@@ -17,7 +17,7 @@ with sync_playwright() as p:
     ctx.route('https://api.github.com/**', repo.handle)
     pg=ctx.new_page(); errs=[]; pg.on('pageerror',lambda e:errs.append(str(e))); pg.on('console',lambda m: errs.append(m.text) if m.type=='error' else None)
     pg.clock.install(time='2026-12-23T19:00:00+05:30')
-    pg.goto(f'http://127.0.0.1:{H.PORT}/#today'); pg.wait_for_timeout(3500); pg.click('#t-mind'); pg.wait_for_timeout(4500)
+    pg.goto(f'http://127.0.0.1:{H.PORT}/#today'); pg.wait_for_timeout(3500); H.go(pg,'mind/social',4500)
     check('whole tree: branches',pg.locator('#stree g.sxa').count(),len(soc['areas']))
     check('whole tree: sub-skill buds',pg.locator('#stree circle.sxbd').count(),len(SUBS))
     check('whole tree: locked buds',pg.locator('#stree circle.sxbd.lk').count(),sum(1 for x in SUBS if x.get('lock')))

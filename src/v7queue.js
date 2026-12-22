@@ -52,40 +52,10 @@ function qnItems(P,i,L){const t=todayKey(),out=[],strip=[];let ord=0;const qa=o=
   out.sort((a,b)=>(QN_SI[a.slot]-QN_SI[b.slot])||((a.moved?1:0)-(b.moved?1:0))||(a.pr-b.pr)||(a.kind==='rung'&&b.kind==='rung'&&a.track===b.track?a.ix-b.ix:0)||(a.pr===2&&b.pr===2?b.min-a.min:0)||(a.ord-b.ord));
   return{items:out,strip}}
 function qnNext(items){const Q=qnLogQ(),open=items.filter(x=>!x.done&&!x.skip&&!x.rest&&!x.wait);if(Q.pin){const p=open.find(x=>x.id===Q.pin);if(p)return p}return open[0]||null}
-function qnBadge(x){return `<span class="qnch t-${x.track}">${esc(QN_TN[x.track]||'')}${x.kind==='rung'?' · '+(['Base','+1','+2'][x.ix]):''}</span>`}
-function qnCard(x,ed,L){const Q=qnLogQ(),sd=(Q.st||{})[x.id]||0,steps=x.steps||[],stepsLeft=steps.length&&sd<steps.length;
-  let body='',act='',open='';
-  if(x.kind==='rung'){const lv=x.lv;
-    if(x.ix===0&&lv.in&&lv.in!=='doses')body+=lv.in==='pct'?`<div class="inp"><input type="number" inputmode="decimal" min="0" max="100" data-kind="pct" data-t="${x.track}" value="${esc((L.pct||{})[x.track]??'')}" placeholder="%" ${ed?'':'disabled'}><span>% ${esc(lv.inl||'blank sheet')}, any number counts</span></div>`
-      :`<div class="inp"><input type="text" data-kind="txt" data-t="${x.track}" value="${esc((L.txt||{})[x.track]??'')}" placeholder="${esc(lv.inl||'Notes')}" ${ed?'':'disabled'}></div>`;
-    if(steps.length)body+=`<div class="qnst"><div class="qnsh"><span>Step ${Math.min(sd+1,steps.length)} of ${steps.length}</span><i style="--p:${(100*sd/steps.length).toFixed(0)}%"></i></div>${stepsLeft?`<p>${esc(steps[sd])}</p>`:'<p class="ok">All steps done. Tick it.</p>'}${sd>0?`<details class="qnsd"><summary>Done so far (${sd})</summary><ol>${steps.slice(0,sd).map(s=>`<li>${esc(s)}</li>`).join('')}</ol></details>`:''}</div>`;
-    const done=`<button class="rung qnb${stepsLeft?' ghost':''}" data-t="${x.track}" data-l="${x.ix+1}" ${ed?'':'disabled'}><span class="txt">${stepsLeft?'Done, all of it':'Done'}</span></button>`;
-    act=(stepsLeft?`<button class="qnb" data-qnstep="${esc(x.id)}|${sd+1}">Next step</button>`:'')+done;
-    open=`<button class="qno" data-qnjump="${x.track==='mind'?'mind':'shadow'}|.card.${x.track}">Open in ${x.track==='mind'?'Mind':'Shadow'} ›</button>`}
-  else if(x.kind==='dose')act=`<button class="qnb" data-dose="${x.track}|${x.dose}" aria-pressed="false" ${ed?'':'disabled'}>Taken</button>`;
-  else if(x.kind==='soc'){if(x.sub)body+=`<p class="qnsub2">${esc(x.sub)}</p>`;act=`<button class="qnb" data-qnjump="mind|#msoa">Open the challenge ›</button>`}
-  else if(x.kind==='wr'){if(x.ifthen)body+=`<p class="qnif"><small>If… then</small>${esc(x.ifthen)}</p>`;const xp=Math.max(1,Math.min(4,Math.round(+x.x.xp||1)));
-    act=`<button class="qnb" data-qnwr="${esc(x.x.id)}|${xp}" ${ed?'':'disabled'}>Done · ${xp} XP</button>`;open=`<button class="qno" data-qnjump="mind|#mwr">Open the White Room ›</button>`}
-  else if(x.kind==='eq'){body+=eqBody(x,L);act=eqAct(x)}
-  else if(x.kind==='sco'){if(x.sub)body+=`<p class="qnsub2">${esc(x.sub)}</p>`;act=scoQAct(x)}
-  else if(x.kind==='quest'){act=x.plus?`<button class="qnb" data-qlog="${x.n}|${x.ix}">+1 today</button>`:`<a class="qnb" href="#quests/${x.n}/${x.ix}">Open the level ›</a>`;open=x.plus?`<a class="qno" href="#quests/${x.n}/${x.ix}">Open in Quests ›</a>`:''}
-  const more=x.more?`<details class="qnmore"><summary>Full task</summary><p>${esc(x.more)}</p></details>`:'';
-  return `<article class="qnc t-${x.track}" data-qnid="${esc(x.id)}"><div class="qnh"><span class="qnsl">${esc(x.slotLab||(QN_SLOTS.find(s=>s[0]===x.slot)||['', ''])[1])}</span>${qnBadge(x)}${x.min?`<span class="qnm">${qnFmt(x.min)}</span>`:''}</div>
-    <h3>${esc(x.title)}</h3>${x.sub&&x.kind!=='soc'?`<p class="qnsub">${esc(x.sub)}</p>`:''}${more}${body}
-    <div class="qna">${act}<button class="qnl" data-qnlater="${esc(x.id)}" aria-label="Later: move it to the next part of the day">Later</button></div>${open}</article>`}
-function qnHTML(P,i,L,c){try{const t=todayKey(),ed=editable(t),{items,strip}=qnItems(P,i,L),cnt=items.filter(x=>!x.skip&&!x.rest),dn=cnt.filter(x=>x.done).length,left=cnt.filter(x=>!x.done&&!x.wait).reduce((a,x)=>a+(x.min||0),0)+cnt.filter(x=>x.wait).reduce((a,x)=>a+(x.min||0),0),nx=qnNext(items);
-    let h=`<section class="qn" aria-label="Next task"><div class="qnhd"><b>NEXT</b><span>${dn} of ${cnt.length} done${left&&nx?' · about '+qnFmt(left)+' left':''}</span><i class="qnbar"><u style="--p:${cnt.length?(100*dn/cnt.length).toFixed(1):0}%"></u></i></div>`;
-    if(nx){h+=qnCard(nx,ed,L);const rest=items.filter(x=>x!==nx&&!x.done&&!x.skip&&!x.rest).slice(0,2);
-      if(rest.length)h+=`<div class="qnthen"><small>Then</small>${rest.map(x=>`<button data-qnpin="${esc(x.id)}">${qnBadge(x)}<span>${esc(x.title)}</span>${x.wait?'<em>'+esc(x.waitTxt||'after the rung before')+'</em>':''}</button>`).join('')}</div>`}
-    else h+=`<div class="qndone"><b>${cnt.length?'Everything for today is done.':'Nothing loaded for today.'}</b><span>${cnt.length?'Rest, or get ahead on tomorrow’s first step.':'Ask Claude to load the week.'}</span></div>`;
-    if(strip.length)h+=`<div class="qnstrip">${strip.map(s=>`<span class="${s.done?'on':''}"><small>All day · ${esc(QN_TN[s.track])}</small>${esc(s.t)}</span>`).join('')}</div>`;
-    h+=`<button class="qnall" data-qnall aria-expanded="${qnOpen}">${qnOpen?'Hide the list':'All '+cnt.length+' tasks ›'}</button>`;
-    if(qnOpen){h+='<div class="qnlist">';for(const[s,lab]of QN_SLOTS){const xs=items.filter(x=>x.slot===s);if(!xs.length)continue;
-        h+=`<small>${esc(lab)}</small>`+xs.map(x=>`<button class="qnr${x.done?' on':''}${x===nx?' cur':''}${x.skip||x.rest?' off':''}" data-qnpin="${esc(x.id)}" ${x.done||x.skip||x.rest?'disabled':''}><i></i>${qnBadge(x)}<span>${esc(x.title)}${x.wait?' <em>'+esc(x.waitTxt||'after the rung before')+'</em>':''}${x.missed?' <em>missed the drop</em>':x.skip?' <em>skipped</em>':''}${x.rest?' <em>rest</em>':''}</span><b>${x.min?qnFmt(x.min):''}</b></button>`).join('')}
-      h+='</div>'}
-    return h+'</section>'}catch(e){console.error(e);return ''}}
+
 function qnSet(fn){const t=todayKey();setLog(t,L=>{L.qn=L.qn||{};fn(L.qn);for(const k of ['lat','st'])if(L.qn[k]&&!Object.keys(L.qn[k]).length)delete L.qn[k];if(!L.qn.pin)delete L.qn.pin;if(!Object.keys(L.qn).length)delete L.qn})}
-function qnJump(view,sel){location.hash='#'+view;let n=0;const iv=setInterval(()=>{const V=$('#v-'+view),el=V&&V.querySelector(sel);if(el&&!V.hidden&&el.offsetParent){el.scrollIntoView({block:'start',behavior:'smooth'});clearInterval(iv)}if(++n>60)clearInterval(iv)},150)}
+const QN_TAB={'.card.mind':'mind/today','.card.body':'shadow/fight','.card.look':'shadow/look','#msoa':'mind/social','#mdos':'mind/social','#mwr':'mind/room'};
+function qnJump(view,sel){x13Go(QN_TAB[sel]||view);let n=0;const iv=setInterval(()=>{const V=$('#v-'+view),el=V&&V.querySelector(sel);if(el&&!V.hidden&&el.offsetParent){el.scrollIntoView({block:'start',behavior:'smooth'});clearInterval(iv)}if(++n>60)clearInterval(iv)},150)}
 $('#v-today').addEventListener('click',e=>{
   const a=e.target.closest('[data-qnall]');if(a){qnOpen=!qnOpen;render();return}
   const l=e.target.closest('[data-qnlater]');if(l){const id=l.dataset.qnlater;qnSet(q=>{q.lat=q.lat||{};q.lat[id]=(q.lat[id]||0)+1;if(q.pin===id)delete q.pin});try{SFX.play('hit')}catch(x){}return}
@@ -97,7 +67,7 @@ $('#v-today').addEventListener('click',e=>{
 window.qnDebug=()=>{const t=todayKey(),P=planFor(t),i=info(t),L=logOf(t);return qnItems(P,i,L).items.map(x=>[x.slot,x.track,x.kind,x.done?'D':x.wait?'W':x.skip?'S':'-',x.min,String(x.title).slice(0,60),x.id])};
 window.qnLogNow=()=>{const L=logOf(todayKey());return{qn:L.qn,lv:L.lv,dose:L.dose,wr:L.wr}};
 
-/* v37 White Room tile on Main, beside Quests: the week's readings and practice, oldest open first, tickable */
+/* the White Room week: readings, practice and flow runs (Main's tile counts them) */
 function wrWeekItems(){const P=S.mpsy,t=todayKey();if(!P||!(P.days||P.challenges||(Array.isArray(P.flow)&&P.flow.length)))return null;const ws=P.week||monday(t);if(t>add(ws,6))return null;/* v39.4: a new week's file shows as soon as it arrives */
   const D2=P.days||{},out=[];
   for(const d of Object.keys(D2).sort())for(const x of (D2[d]||[]))if(x.id)out.push({x,d,ch:false});
@@ -105,14 +75,3 @@ function wrWeekItems(){const P=S.mpsy,t=todayKey();if(!P||!(P.days||P.challenges
   if(typeof wfRuns==='function'){const F=wfPlace(t);for(const r of wfRuns())out.push({x:{id:r.id,t:r.t,xp:r.xp,min:r.min},d:F.at[r.id]||r.to,ch:false,flow:r})}
   for(const o of out)o.done=!!wrDone(o.x.id);
   return{ws,end:add(ws,6),items:out}}
-function wrTile(half){const W=wrWeekItems(),C=(typeof v3C==='function'&&v3C())||pc()||{},img=(C.mind&&C.mind.psy&&C.mind.psy.img)||'',t=todayKey();
-  const head=`<a class="thd" href="#mind" data-qnjump="mind|#mwr"><b>White Room</b><span>Ayanokoji · this week</span><i class="go" aria-hidden="true">›</i></a>`;
-  if(!W)return `<div class="ptile twr${half?' half':''}"><div class="tbg">${img?pImg(img):''}</div>${head}<div class="tqr"><a href="#mind" data-qnjump="mind|#mwr"><b>Next file</b><span>Arrives Sunday night</span></a></div></div>`;
-  const all=W.items,dn=all.filter(o=>o.done).length,open=all.filter(o=>!o.done),left=pDays(t,W.end);
-  const rank=o=>o.ch?(o.d<=t?1:2):(o.d<=t?0:3);open.sort((p,q)=>rank(p)-rank(q)||(p.d<q.d?-1:p.d>q.d?1:0));
-  const u=open.length?Math.min(1,Math.max(0,(6-left)/6)):0;
-  let body;
-  if(!open.length)body=`<div class="tqr"><a href="#mind" data-qnjump="mind|#mwr"><b>Week cleared</b><span>Every reading and practice is done</span><div class="qbar"><i style="--w:100%"></i></div><small>${dn} / ${all.length} this week</small></a></div>`;
-  else{const o=open[0],x=o.x,xp=Math.max(1,Math.min(4,Math.round(+x.xp||1))),min=qnMin(x,o.ch?10:15),when=o.ch?(o.d<t?'Was due '+fmtDM(o.d):o.d===t?'Due today':'Due '+DN[parse(o.d).getDay()].slice(0,3)):o.d<t?'From '+DN[parse(o.d).getDay()].slice(0,3):o.d===t?'Today':DN[parse(o.d).getDay()].slice(0,3)+' · ahead';
-    body=`<div class="tqr"><a href="#mind" data-qnjump="mind|#mwr"><b>${esc(o.ch?'Practice':o.flow?(o.flow.kind==='retention'?'Retention':'Flow run'):'Reading')} · ${esc(when)}</b><span>${esc(qnTitle(x.t))}${min?' · '+qnFmt(min):''}</span><div class="qbar"><i style="--w:${all.length?Math.round(100*dn/all.length):0}%"></i></div><small>${dn} / ${all.length} this week · ${left>0?left+' day'+(left===1?'':'s')+' left':'last day'}${open.length>1?' · +'+(open.length-1)+' more':''}</small></a><button class="qplus wrok" data-qnwr="${esc(x.id)}|${xp}" aria-label="Done: ${esc(qnTitle(x.t))}">✓</button></div>`}
-  return `<div class="ptile twr${half?' half':''}${open.length?' miss':''}${open.length&&left<=1?' late':''}" style="--u:${u.toFixed(2)}"><div class="tbg">${img?pImg(img):''}</div>${head}${body}</div>`}

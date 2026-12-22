@@ -103,9 +103,6 @@
 .dupb{display:flex;height:6px;width:var(--w);margin-top:3px;border-radius:4px;overflow:hidden;gap:1px}.dupb i{display:block;min-width:0}
 .dupl{display:flex;flex-wrap:wrap;gap:4px 10px;margin-top:8px;font-size:10px;color:var(--mute)}.dupl i{display:inline-block;width:8px;height:8px;border-radius:2px;margin-right:4px;vertical-align:-1px}
 /* ===== v31: Social redesign (one card, sheets, week row, cleaner Dossier) ===== */
-#phud{background:#08070b}
-.jt button{min-height:36px;padding:0 2px;font:700 12px/1 var(--fd);letter-spacing:.04em;text-transform:none;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.jt button.on{border-color:var(--pa,#6fd3ff);background:color-mix(in srgb,var(--pa,#6fd3ff) 14%,transparent);color:#fff}
 .soa,.soa.stretch{display:flex;flex-direction:column;gap:12px;padding:16px;border:1px solid rgba(255,255,255,.08);background:var(--pcard);box-shadow:0 10px 26px rgba(0,0,0,.35);animation:none}
 .soa.stretch{border-color:rgba(255,184,107,.55)}
 .soa>p,.soa>ul,.soa .sof{margin:0}

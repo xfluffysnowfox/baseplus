@@ -15,7 +15,7 @@ def run(name,files,when,steps):
 # 1: fresh, Dec 10
 def s1(pg,repo):
     print('calc',J(pg,"(()=>{const m=mindRank();return [m.cur,m.r,m.passed,m.eb,m.cov.pct]})()"),'linked',J(pg,"linkedRank()"))
-    pg.click('#t-mind'); pg.wait_for_timeout(4500)
+    pg.click('#t-mind'); pg.wait_for_timeout(4500); pg.click('[data-x13me]'); pg.wait_for_timeout(400)
     c=pg.locator('.mrk'); c.scroll_into_view_if_needed(); pg.wait_for_timeout(500); c.screenshot(path=OUT+'/mrk-fresh.png')
     print('card',J(pg,"document.querySelector('.mrk').innerText.replace(/\\n+/g,' | ')"))
 run('fresh',{},'2026-12-10T21:00:00+05:30',s1)
@@ -29,7 +29,7 @@ def s2(pg,repo):
     pg.wait_for_timeout(3500)
     st=json.loads(repo.files.get('panels/state.json',b'{}'))
     print('saved mrank',st.get('mrank'))
-    pg.click('#t-mind'); pg.wait_for_timeout(4500)
+    pg.click('#t-mind'); pg.wait_for_timeout(4500); pg.click('[data-x13me]'); pg.wait_for_timeout(400)
     c=pg.locator('.mrk'); c.scroll_into_view_if_needed(); pg.wait_for_timeout(500); c.screenshot(path=OUT+'/mrk-held.png')
     print('card',J(pg,"document.querySelector('.mrk').innerText.replace(/\\n+/g,' | ')"))
 r=run('D held by Hunter E',{'panels/state.json':ps,'quests/state.json':qs},'2026-12-10T21:00:00+05:30',s2)
@@ -38,13 +38,13 @@ sh=json.load(open(DATA+'/shadow/state.json')); sh['rank']='C'
 ps3=dict(ps); ps3['mrank']={'r':'D','at':'2026-12-10'}
 def s3(pg,repo):
     print('linked',J(pg,"linkedRank()"),'shS rank',J(pg,"shS().rank"))
-    pg.click('#t-shadow'); pg.wait_for_timeout(5500)
+    go(pg,'shadow/status',5500)
     c=pg.locator('.idc'); c.scroll_into_view_if_needed(); pg.wait_for_timeout(400); c.screenshot(path=OUT+'/shadow-held.png')
     print('idc',J(pg,"document.querySelector('.idc').innerText.replace(/\\n+/g,' | ')"))
 run('Hunter C held by Mind D',{'panels/state.json':ps3,'quests/state.json':qs,'shadow/state.json':sh},'2026-12-10T21:00:00+05:30',s3)
 # 4: Dec 16: score boxes for past papers; save one
 def s4(pg,repo):
-    pg.click('#t-mind'); pg.wait_for_timeout(4500)
+    go(pg,'mind/study',4500)
     ex=pg.locator('.exr'); ex.scroll_into_view_if_needed(); pg.wait_for_timeout(500); ex.screenshot(path=OUT+'/scores-before.png')
     ids=J(pg,"[...document.querySelectorAll('[data-exsave]')].map(b=>b.dataset.exsave)"); print('boxes',ids)
     i=ids[0].split('|')[2]

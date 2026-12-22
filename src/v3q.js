@@ -2,10 +2,10 @@ function renderQuests(){const o=$('#v-quests');
   if(!qc()){o.innerHTML=`<div class="qban">The quests load from your data repo. ${G.token?'Syncing…':'Connect it in Sunday → Sync first.'}</div>`;return}
   const s=qs(),[a,b]=qPath,fresh=!s.chars.length&&!s.hall.length&&!Object.keys(s.lines).some(n=>(s.lines[n].st||'new')!=='new');
   let mode='board';
-  if(a==='pick'||(!a&&fresh)){o.innerHTML=qPickHTML();mode='pick'}
+  if(x13tab==='cast'||(!a&&fresh&&x13tab!=='titles')){o.innerHTML=qPickHTML();mode='pick'}
   else if(a&&qLine(a)&&b!=null&&qLine(a).levels[+b]){o.innerHTML=qLevelHTML(+a,+b);mode='level'}
   else if(a&&qLine(a)){o.innerHTML=qLineHTML(+a);mode='line'}
-  else o.innerHTML=scoutHTML()+qBoardHTML()+scoutLowHTML();
+  else o.innerHTML=x13tab==='titles'?x13Titles():x13tab==='lines'?qBoardHTML()+scoutLowHTML():qBoardHTML()+scoutHTML();
   o.dataset.mode=mode;qHydrate(o);pHydrate(o);qMount(o);
   const act=qActive(),lc=a&&qLine(a)?qChar(qLine(a).owner):act.length?qChar(act[0]):null,amb=$('#amb');if(amb&&lc)amb.style.setProperty('--qcol',lc.c);
   if(qDraw){qDraw=false;o.classList.remove('qdraw');void o.offsetWidth;o.classList.add('qdraw');setTimeout(()=>o.classList.remove('qdraw'),1600)}
@@ -28,26 +28,27 @@ function qPickHTML(){const C=qc(),s=qs(),act=qActive(),slots=qSlots('charSlots')
   if(sun&&act.length)h+=`<div class="qsec"><h3>Release (Sundays only)</h3><p class="qmd">Only if a path has become impossible, such as no real event to run a Boss on. Progress and Sync are kept, and lines nobody else opens are parked.</p><div class="row">${act.map(id=>`<button class="btn ghost" data-qrel="${esc(id)}">Release ${esc(qChar(id).name)}</button>`).join('')}</div></div>`;
   return h}
 function qBoardHTML(){const C=qc(),s=qs(),act=qActive(),ls=qSlots('lineSlots'),used=qActiveLines().length,sugL=(C.rules.suggest||{}).line;
-  let h='';
-  if(act.length){h+=qHeroHTML(act[0]);
+  let h='';const all=x13tab==='lines';
+  if(!all){if(act.length){h+=qHeroHTML(act[0]);
     if(act.length>1)h+=`<div class="qchars" style="--n:${act.length-1}">${act.slice(1).map(id=>{const c=qChar(id),sy=qSync(id);return `<a class="qmini" href="#quests/pick" style="--qc:${c.c}">${qPic(c.img,'',c.pos,.8)}<div><b>${esc(c.name)}</b><small>${esc(c.title)}</small><div class="qbar"><i style="--w:${sy.pct}%"></i></div><div class="qbt"><span>Sync</span><b>${sy.pct}%</b></div></div></a>`}).join('')}</div>`}
   if(act.length<qSlots('charSlots'))h+=`<a class="qback qadd" href="#quests/pick">+ Choose ${act.length?'a second':'a'} character</a>`;
   const due=[];for(const n of qActiveLines())qLine(n).levels.forEach((lv,i)=>{const st=qStatus(n,i);if(st==='due')due.push(`<div class="qban due" style="--qc:${qChar(qLine(n).owner).c}"><a href="#quests/${n}/${i}">${qV(n,i).redo?'Redo the Pass':'Retention check due'}: Line ${n} · ${esc(lv.id)} · ${esc(lv.name)} ›</a></div>`)});
-  h+=due.join('');
+  h+=due.join('')}
   const avail=C.lines.filter(L=>qAvail(L.n)),g={active:[],ready:[],parked:[],done:[]};
   for(const L of avail){const st=(qL(L.n)||{}).st;g[st==='active'?'active':st==='parked'?'parked':st==='done'?'done':'ready'].push(L)}
   g.ready.sort((x,y)=>(y.n===sugL)-(x.n===sugL)||x.n-y.n);
   const none=!Object.keys(s.lines).some(n=>(s.lines[n].st||'new')!=='new');
-  h+=`<h2 class="qh2">Quest lines<small>${used} of ${ls} slot${ls>1?'s':''} in use</small></h2>`;
+  h+=`<h2 class="qh2">${all?'Quest lines':'Running'}<small>${used} of ${ls} slot${ls>1?'s':''} in use</small></h2>`;
   if(!avail.length)h+='<div class="qban">Choose a character to open their quest lines.</div>';
   else if(!g.active.length)h+=`<div class="qban">${none&&g.ready.some(L=>L.n===sugL)?'Start with Line '+sugL+', '+esc(qLine(sugL).name)+'. It feeds straight into your exams.':'No line running. Pick one below.'}${ls<3?' Rank '+(ls<2?'D':'C')+' opens another line slot.':''}</div>`;
   let j=0;h+=g.active.map(L=>qLineCard(L,j++)).join('');
+  if(!all)return h+(g.ready.length?`<a class="qback qadd" href="#quests/lines">All quest lines</a>`:'');
   if(g.ready.length)h+=`<h2 class="qh2">Ready to start<small>${used>=ls?'Slots full':'Starting one uses a slot'}</small></h2>`+g.ready.map(L=>qLineCard(L,j++,none&&L.n===sugL)).join('');
   if(g.parked.length)h+='<h2 class="qh2">Parked<small>Progress kept</small></h2>'+g.parked.map(L=>qLineCard(L,j++)).join('');
   if(g.done.length)h+='<h2 class="qh2">Cleared</h2>'+g.done.map(L=>qLineCard(L,j++)).join('');
-  return h+qHallHTML()}
+  return h}
 function qLineHTML(n){const L=qLine(n),c=qChar(L.owner),st=(qL(n)||{}).st||'new',via=qVia(n),boss=L.levels.length-1,done=L.levels.filter((_,i)=>qV(n,i).ok).length;
-  let h=`<div class="qlh" style="--qc:${c.c}"><div class="qlg" aria-hidden="true"></div><div class="qhero">${qPic(L.img,'',null,2)}</div><a class="qback qfl" href="#quests">‹ Quests</a><div class="qht"><span>Line ${n} · ${esc(c.name)}${via!==L.owner&&st!=='done'?' · through '+esc(qChar(via).name):''}</span><h2>${esc(L.name)}</h2><div class="qlp"><b>${done} of ${L.levels.length}</b> cleared${st==='active'?' · active':st==='parked'?' · parked':st==='done'?' · line cleared':''}</div></div></div>`;
+  let h=`<div class="qlh" style="--qc:${c.c}"><div class="qlg" aria-hidden="true"></div><div class="qhero">${qPic(L.img,'',null,2)}</div><a class="qback qfl" href="#quests/lines">‹ Quest lines</a><div class="qht"><span>Line ${n} · ${esc(c.name)}${via!==L.owner&&st!=='done'?' · through '+esc(qChar(via).name):''}</span><h2>${esc(L.name)}</h2><div class="qlp"><b>${done} of ${L.levels.length}</b> cleared${st==='active'?' · active':st==='parked'?' · parked':st==='done'?' · line cleared':''}</div></div></div>`;
   h+=`<p class="qmd"><b>Trains:</b> ${esc(L.trains)}</p><details class="qwhy" id="qd-ab-${n}" ${openDet.has('qd-ab-'+n)?'open':''}><summary>End state and score</summary><p><b>End state:</b> ${esc(L.end)}</p><p><b>Score:</b> ${esc(L.score)}</p></details>`;
   h+=`<div class="qtree qpath" style="--qc:${c.c}"><i class="qrail"></i>${L.levels.map((lv,i)=>qNode(n,i)).join('')}</div>`;
   if(!qAvail(n))h+=`<div class="qban lock">${esc(qOpensWhen(n,0))}.</div>`;

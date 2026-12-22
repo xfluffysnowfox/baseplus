@@ -48,7 +48,7 @@ function scoutHTML(){if(!S.sco||!scoAll().length)return '';const P=scoPending(),
   return h}
 function scoutLowHTML(){if(!S.sco)return '';const sun=parse(todayKey()).getDay()===0,P=sun?[]:scoPending().filter(o=>(scoMine()[o.id]||{}).st!=='maybe'),O=scoOpen().concat(P);
   return O.length?`<section class="scout low"><h2>Open contests</h2>${O.map(o=>scoCard(o,'decide')).join('')}</section>`:''}
-function scoDot(){const tq=$('#t-quests');if(tq)tq.classList.toggle('scdot',scoPending().some(o=>parse(todayKey()).getDay()===0||(scoMine()[o.id]||{}).st==='maybe'))}
+function scoDot(){const d=$('#dock');if(d){d.dataset.dot=scoPending().some(o=>parse(todayKey()).getDay()===0||(scoMine()[o.id]||{}).st==='maybe')?'1':'0';x13Dock()}}
 function scoXP(L){let x=0;for(const v of Object.values((L&&L.sco)||{}))x+=Math.max(0,Math.min(4,+v||0));return x}
 function scoLog(key,xp){setLog(todayKey(),L=>{L.sco=L.sco||{};L.sco[key]=xp},false)}
 /* Main's queue: registration deadline (day before and day of, if not registered) and each round day */

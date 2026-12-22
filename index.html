@@ -839,19 +839,6 @@ body.pv-quests{background:#060a12}
 .mchip[hidden]{display:none}
 
 /* pinned mini HUD */
-#phud{position:fixed;left:50%;top:0;z-index:6;width:min(560px,100%);transform:translate(-50%,-110%);transition:transform .32s cubic-bezier(.2,.8,.2,1);padding:calc(env(safe-area-inset-top) + 8px) 12px 8px;background:rgba(8,7,11,.84);-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);border-bottom:1px solid rgba(255,255,255,.08);box-shadow:0 10px 30px rgba(0,0,0,.4)}
-#phud.on{transform:translate(-50%,0)}
-#phud .phr{display:flex;align-items:center;gap:10px;margin-bottom:8px;font:700 12px/1 var(--fd);letter-spacing:.08em}
-#phud .mg{flex:1;height:7px;background:rgba(255,255,255,.1);transform:skewX(-18deg);overflow:hidden;display:block}
-#phud .mg i{display:block;height:100%;margin-left:auto;background:linear-gradient(90deg,#ff3b4e,#ff8a5c);transition:width .4s}
-#phud .mgn{text-transform:uppercase;color:#ff8a94;letter-spacing:.14em}
-#phud .mt{color:#fff}
-#phud .mc{color:#c9a2ff;font-style:italic}
-#phud .mx{flex:1;text-transform:uppercase;color:#ffb3b8;letter-spacing:.12em}
-#phud .mr{display:flex;gap:4px}#phud .mr i{width:16px;height:5px;border-radius:3px;background:rgba(255,255,255,.14)}#phud .mr i.on{background:var(--mind);box-shadow:0 0 8px var(--mind)}
-.jt{display:flex;gap:6px}
-.jt button{flex:1;min-height:34px;padding:0 4px;border-radius:8px;border:1px solid rgba(255,255,255,.1);background:rgba(255,255,255,.03);color:var(--pa,#cfd8e6);font:700 11px/1 var(--fd);letter-spacing:.14em;text-transform:uppercase;cursor:pointer}
-.jt button:active{background:rgba(255,255,255,.1)}
 .pv .psec{scroll-margin-top:98px}
 #mwr{scroll-margin-top:98px}
 
@@ -1271,7 +1258,6 @@ body.pv-progress{background:#060911}
 /* no backdrop blur over moving video: it re-blurs on every video frame */
 .tabs{-webkit-backdrop-filter:none;backdrop-filter:none;background:rgba(10,15,27,.96)}
 .top{-webkit-backdrop-filter:none;backdrop-filter:none;background:rgba(7,11,20,.97)}
-#phud{-webkit-backdrop-filter:none;backdrop-filter:none;background:rgba(8,7,11,.96)}
 .idc,.oaa{-webkit-backdrop-filter:none;backdrop-filter:none;background:color-mix(in srgb,var(--pcard) 95%,transparent)}
 .mchip,.qfl{-webkit-backdrop-filter:none;backdrop-filter:none;background:rgba(0,0,0,.66)}
 /* pulses animate opacity or transform only (box-shadow pulses repaint every frame) */
@@ -1547,9 +1533,6 @@ p.mrn{text-transform:none;letter-spacing:0;font:400 13px/1.45 inherit;color:var(
 .dupb{display:flex;height:6px;width:var(--w);margin-top:3px;border-radius:4px;overflow:hidden;gap:1px}.dupb i{display:block;min-width:0}
 .dupl{display:flex;flex-wrap:wrap;gap:4px 10px;margin-top:8px;font-size:10px;color:var(--mute)}.dupl i{display:inline-block;width:8px;height:8px;border-radius:2px;margin-right:4px;vertical-align:-1px}
 /* ===== v31: Social redesign (one card, sheets, week row, cleaner Dossier) ===== */
-#phud{background:#08070b}
-.jt button{min-height:36px;padding:0 2px;font:700 12px/1 var(--fd);letter-spacing:.04em;text-transform:none;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.jt button.on{border-color:var(--pa,#6fd3ff);background:color-mix(in srgb,var(--pa,#6fd3ff) 14%,transparent);color:#fff}
 .soa,.soa.stretch{display:flex;flex-direction:column;gap:12px;padding:16px;border:1px solid rgba(255,255,255,.08);background:var(--pcard);box-shadow:0 10px 26px rgba(0,0,0,.35);animation:none}
 .soa.stretch{border-color:rgba(255,184,107,.55)}
 .soa>p,.soa>ul,.soa .sof{margin:0}
@@ -1949,18 +1932,7 @@ p.mrn{text-transform:none;letter-spacing:0;font:400 13px/1.45 inherit;color:var(
 
 /* ---- v38 polish layer: motion, feel and small fixes ---- */
 
-/* tab changes slide in the direction of the tab; the tab bar and the pinned HUD hold still */
-.tabs{view-transition-name:v8tabs}
 ::view-transition-old(root),::view-transition-new(root){animation-duration:.26s;animation-timing-function:cubic-bezier(.2,.8,.2,1);animation-fill-mode:both}
-html[data-vt=fwd]::view-transition-old(root){animation-name:v8outL}
-html[data-vt=fwd]::view-transition-new(root){animation-name:v8inR}
-html[data-vt=back]::view-transition-old(root){animation-name:v8outR}
-html[data-vt=back]::view-transition-new(root){animation-name:v8inL}
-::view-transition-group(v8tabs){animation-duration:.26s}
-@keyframes v8outL{to{opacity:0;transform:translateX(-7%)}}
-@keyframes v8outR{to{opacity:0;transform:translateX(7%)}}
-@keyframes v8inR{from{opacity:0;transform:translateX(7%)}}
-@keyframes v8inL{from{opacity:0;transform:translateX(-7%)}}
 
 /* Main: the date bar tucks away while you scroll down and comes back the moment you scroll up */
 #top{transition:transform .3s cubic-bezier(.2,.8,.2,1),box-shadow .3s}
@@ -1968,15 +1940,8 @@ html[data-vt=back]::view-transition-new(root){animation-name:v8inL}
 #top.v8lift{box-shadow:0 12px 28px rgba(0,0,0,.45)}
 body::before{content:"";position:fixed;left:0;right:0;top:0;height:env(safe-area-inset-top);background:#070b14;z-index:7;pointer-events:none}
 
-/* pinned HUD: how far down the page you are */
-#phud::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:2px;background:linear-gradient(90deg,transparent,var(--pa,var(--sys)) 30%,var(--pa,var(--sys)));transform-origin:0 50%;transform:scaleX(var(--v8p,0));opacity:.85;pointer-events:none}
-#phud[data-v=progress]{--pa:var(--sys)}
-#phud .v8ph{display:flex;align-items:baseline;gap:10px;margin-bottom:8px;font:700 12px/1 var(--fd);letter-spacing:.14em;text-transform:uppercase}
-#phud .v8ph b{color:#fff}
-#phud .v8ph span{flex:1;color:var(--mute);letter-spacing:.08em;text-align:right;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-#phud .v8ph button{all:unset;cursor:pointer;color:var(--sys);letter-spacing:.08em}
 
-/* while an opening plays, the tab bar steps out of the way */
+/* while an opening plays, the dock steps out of the way */
 .tabs{transition:opacity .25s}
 body.v8op .tabs{opacity:0;pointer-events:none}
 #op .m{will-change:transform,opacity}
@@ -2001,7 +1966,7 @@ h1,h2,h3,.sotl{text-wrap:balance}
 /* fix: the Sound switch in settings was squashed to a sliver */
 .sndl input{width:22px}
 
-@media (prefers-reduced-motion:reduce){#top,#top.v8hide{transition:none;transform:none}#phud::after{display:none}}
+@media (prefers-reduced-motion:reduce){#top,#top.v8hide{transition:none;transform:none}}
 
 /* v39: White Room flow runs */
 .wfl .wff{margin-top:8px}
@@ -2113,6 +2078,187 @@ body.dmode .wrap{max-width:none;padding:0}
 @keyframes eqDot{0%,100%{opacity:1}50%{opacity:.25}}
 @media (prefers-reduced-motion:reduce){.eqtop,.eqtop-hd b i{animation:none}}
 
+/* ===================== v49 redesign (Dec 22, 2026, his "Build") =====================
+   Tokens, shell (v13shell.js) and screens (v13screens.js). Every new class starts with x-.
+   Six text sizes, 4 px spacing, one theme per app. The theme class sits on <body> and on the dock. */
+:root{
+  --fb:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  --t1:12px;--t2:14px;--t3:16px;--t4:20px;--t5:28px;--t6:48px;
+  --s1:4px;--s2:8px;--s3:12px;--s4:16px;--s5:24px;--s6:32px;
+  --tap:48px;--dock:64px;--edge:16px;--miss:#ff5c6c;
+  --out:cubic-bezier(.2,.8,.2,1);--d1:120ms;--d2:260ms;--d3:420ms}
+/* ground, raised, line, ink, soft ink, accent, ink on accent, corner */
+.x-main  {--xg:#070b14;--xr:#101a2c;--xl:#22314c;--xi:#e9f2ff;--xj:#a3b4cd;--xa:#5ec8ff;--xoa:#04121d;--xc:16px}
+.x-mind  {--xg:#0c0809;--xr:#191113;--xl:#3a2629;--xi:#fbeeee;--xj:#c9adb0;--xa:#ff6b66;--xoa:#2a0506;--xc:4px}
+.x-room  {--xg:#000;--xr:#0c0c0d;--xl:#2c2c2f;--xi:#f4f4f5;--xj:#a6a6ab;--xa:#f4f4f5;--xoa:#000;--xc:0px}
+.x-shadow{--xg:#08060e;--xr:#120d1f;--xl:#33264f;--xi:#f1ebff;--xj:#b3a6cf;--xa:#b07cff;--xoa:#170a2b;--xc:0px}
+.x-quests{--xg:#060d12;--xr:#0e1a22;--xl:#23384a;--xi:#ecf6fc;--xj:#a4b8c6;--xa:var(--qc,#6fd3ff);--xoa:#04131c;--xc:0px}
+.x-prog  {--xg:#070b14;--xr:#101a2c;--xl:#22314c;--xi:#e9f2ff;--xj:#a3b4cd;--xa:#5ec8ff;--xoa:#04121d;--xc:12px}
+body.x-main,body.x-mind,body.x-room,body.x-shadow,body.x-quests,body.x-prog{background:var(--xg);color:var(--xi);--pbg:var(--xg);--pcard:var(--xr);--pline:var(--xl)}
+.x-i{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+[tabindex="-1"]:focus{outline:none}
+[class^="x-"] button,[class^="x-"] a{-webkit-tap-highlight-color:transparent}
+button.x-badge,button.x-link,button.x-all,.x-then button,.x-row button,button.x-dose,.x-dock button{border:0;background:none;padding:0;color:inherit;font:inherit;text-align:left;cursor:pointer}
+
+/* ---- the bar on every tab ---- */
+.x-bar{position:sticky;top:0;z-index:5;display:flex;align-items:center;gap:var(--s3);height:calc(56px + env(safe-area-inset-top));margin:0 -16px;padding:env(safe-area-inset-top) 16px 0;background:var(--xg);color:var(--xi)}
+.x-bar[hidden]{display:none}
+.x-bar h1{flex:1;min-width:0;margin:0;font:700 var(--t4)/1.1 var(--fd);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.x-bar.over{position:absolute;left:0;right:0;margin:0;background:none;pointer-events:none}.x-bar.over>*{pointer-events:auto}
+.x-bar.over h1{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.x-bar .x-badge{display:inline-flex;align-items:center;gap:var(--s2);height:var(--tap);margin-left:auto;font:700 var(--t2)/1 var(--fd);color:var(--xi)}
+.x-bar .x-badge b{display:grid;place-items:center;min-width:32px;height:32px;padding:0 4px;border:2px solid var(--xa);border-radius:var(--xc);font-size:var(--t3);background:var(--xg)}
+.x-bar.over .x-badge{padding:0 6px 0 var(--s3);background:color-mix(in srgb,var(--xg) 82%,transparent);border-radius:var(--xc)}
+
+/* ---- shared pieces ---- */
+.x-sec{margin-top:var(--s5)}
+.x-h{display:flex;align-items:baseline;justify-content:space-between;gap:var(--s3);margin:0 0 var(--s2);font:700 var(--t4)/1.2 var(--fd)}
+.x-h span{font:400 var(--t2)/1.3 var(--fb);color:var(--xj)}
+.x-soft{margin:0;color:var(--xj);font-size:var(--t2);line-height:1.45}
+.x-clip{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden}
+.x-btn{display:flex;align-items:center;justify-content:center;gap:var(--s2);width:auto;min-width:0;min-height:52px;height:auto;padding:0 var(--s5);border:0;border-radius:var(--xc);background:var(--xa);color:var(--xoa);font:700 var(--t3)/1.1 var(--fd);text-align:center;text-decoration:none;cursor:pointer;transition:transform var(--d1) var(--out)}
+.x-btn:active,.x-tile:active{transform:scale(.975)}
+.x-btn.q{background:none;color:var(--xi);box-shadow:inset 0 0 0 1.5px var(--xl)}
+.x-btn:disabled{opacity:.45;cursor:default}
+.x-btns{display:flex;flex-wrap:wrap;gap:var(--s2);margin-top:var(--s3)}
+.x-btns .x-btn{padding:0 var(--s4)}.x-btns .x-btn:first-child{flex:1 1 104px}
+.x-link{display:inline-flex;align-items:center;min-height:var(--tap);color:var(--xj);font:400 var(--t2)/1.3 var(--fb);text-decoration:underline;text-underline-offset:3px}
+.x-meter{height:6px;background:var(--xl);overflow:hidden;border-radius:var(--xc)}
+.x-meter i{display:block;height:100%;width:var(--p,0%);background:var(--xa);transition:width .5s var(--out)}
+.x-ban{margin-top:var(--s4);padding:var(--s3) 0 var(--s3) var(--s4);border-left:3px solid var(--xa);font-size:var(--t2);line-height:1.45;background:linear-gradient(90deg,color-mix(in srgb,var(--xr) 80%,transparent),transparent)}
+.x-ban.win{border-color:var(--gold)}.x-ban.kind{border-color:var(--body)}.x-ban.note{border-color:var(--xl);color:var(--xj)}.x-ban.pz{border-color:var(--miss)}
+.x-check{display:flex;align-items:center;gap:var(--s3);min-height:var(--tap);margin-top:var(--s5);color:var(--xj);font-size:var(--t2);cursor:pointer}
+.x-check input{width:24px;height:24px;flex:none;margin:0;accent-color:var(--xa)}
+.x-sec>input[type=text],.x-inp input{min-height:var(--tap);width:100%;padding:0 var(--s3);border:1px solid var(--xl);border-radius:min(var(--xc),12px);background:var(--xr);color:var(--xi);font:400 var(--t3)/1.3 var(--fb)}
+.x-inp{display:flex;align-items:center;gap:var(--s3);margin:0 0 var(--s3);font-size:var(--t2);color:var(--xj)}
+.x-inp input[type=number]{width:88px;flex:none}
+.x-foot{display:flex;align-items:center;justify-content:space-between;gap:var(--s3);border-top:1px solid var(--xl);font-size:var(--t2);color:var(--xj);min-height:var(--tap)}
+.x-fold{border-top:1px solid var(--xl)}
+.x-fold summary{display:flex;align-items:center;justify-content:space-between;min-height:56px;font:700 var(--t3)/1.2 var(--fd);cursor:pointer;list-style:none}
+.x-fold summary::-webkit-details-marker{display:none}
+.x-fold summary::after{content:"";flex:none;width:9px;height:9px;margin:0 4px 4px 12px;border:solid var(--xj);border-width:0 2px 2px 0;transform:rotate(45deg);transition:transform var(--d2)}
+.x-fold[open] summary::after{transform:rotate(225deg)}
+.x-fold>div{padding-bottom:var(--s4);color:var(--xj);font-size:var(--t2);line-height:1.5}
+
+/* ---- a task line: the text opens the steps, the square ticks it ---- */
+.x-row{display:grid;grid-template-columns:44px minmax(0,1fr) var(--tap);align-items:center;gap:var(--s3);min-height:64px;padding:var(--s2) 0;border-top:1px solid var(--xl)}
+.x-row .lv{font:700 var(--t3)/1 var(--fd);color:var(--xa)}
+.x-row .lv small{display:block;margin-top:var(--s1);font:400 var(--t1)/1 var(--fb);color:var(--xj)}
+.x-row .tx{min-height:44px;font:400 var(--t3)/1.35 var(--fb);display:flex;flex-direction:column;justify-content:center;align-items:flex-start}
+.x-row .tx small{display:block;margin-top:2px;font-size:var(--t2);color:var(--xj)}
+.x-row.done .tx{color:var(--xj)}
+.rung.x-tick,.x-tick{display:grid;grid-template-columns:none;place-items:center;width:var(--tap);height:var(--tap);min-height:0;padding:0;border:0;background:none}
+.x-tick .tick,.rung.x-tick .tick{display:block;width:26px;height:26px;margin:0;border:2px solid var(--xj);border-radius:max(min(var(--xc),6px),2px);background:center/18px no-repeat;box-shadow:none}
+.x-tick .tick::after,.rung.x-tick .tick::after{content:none!important}
+.x-tick[aria-pressed=true] .tick,.x-dose[aria-pressed=true] .tick{border-color:var(--xa);background-color:var(--xa);background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23070b14' stroke-width='4'%3E%3Cpath d='M5 12.5l4.5 4.5L19 7.5'/%3E%3C/svg%3E")}
+.rung.x-tick:disabled{opacity:.4}
+.x-steps{padding:0 0 var(--s4) 56px;font-size:var(--t2);line-height:1.5;color:var(--xj)}.x-steps[hidden]{display:none}
+.x-steps p{margin:0 0 var(--s2)}.x-steps ol{margin:0;padding-left:20px;list-style:decimal}.x-steps li{margin:var(--s1) 0}
+.x-steps .x-btn{margin-top:var(--s3);width:100%}
+.x-t-mind{--xa:var(--mind)}.x-t-body{--xa:var(--body)}.x-t-look{--xa:var(--look)}
+.x-dose{--xa:var(--look);display:grid!important;grid-template-columns:var(--tap) minmax(0,1fr) auto;align-items:center;gap:var(--s1);width:100%;min-height:60px;padding:0 var(--s4) 0 var(--s2)!important;margin-top:var(--s2);background:var(--xr)!important;font:700 var(--t3)/1.2 var(--fd)!important}
+.x-dose small{font:400 var(--t2)/1.2 var(--fb);color:var(--xj)}
+.x-dose[aria-pressed=true]{background:#0f2a24!important;box-shadow:inset 4px 0 0 var(--look)}
+.x-doses{margin-bottom:var(--s4)}
+
+/* ---- the dock ---- */
+.x-dock{position:fixed;left:50%;bottom:calc(10px + env(safe-area-inset-bottom));z-index:9;width:min(536px,calc(100% - 24px));height:var(--dock);transform:translateX(-50%);display:grid;grid-template-columns:repeat(var(--n,5),minmax(0,1fr));background:color-mix(in srgb,var(--xr) 96%,#000);box-shadow:inset 0 0 0 1px var(--xl),0 12px 32px rgba(0,0,0,.55);border-radius:20px;color:var(--xj);view-transition-name:x-dock;transition:opacity .25s}
+.x-dock a,.x-dock button{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;min-width:0;height:100%;font:600 var(--t1)/1 var(--fb);text-align:center;color:inherit;text-decoration:none;touch-action:manipulation;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
+.x-dock .on{color:var(--xa)}
+.x-dock .on svg{filter:drop-shadow(0 0 7px color-mix(in srgb,var(--xa) 70%,transparent))}
+.x-dock .x-orb{color:var(--xi)}
+.x-orb span{display:grid;place-items:center;width:56px;height:56px;margin-top:-26px;border-radius:50%;background:var(--xg);box-shadow:inset 0 0 0 2px var(--xa),0 0 0 5px color-mix(in srgb,var(--xg) 90%,transparent)}
+.x-orb.hold span{animation:xhold .42s linear forwards}
+@keyframes xhold{to{box-shadow:inset 0 0 0 6px var(--xa),0 0 0 5px var(--xg);transform:scale(1.08)}}
+.x-dock a.dot::after{content:"";position:absolute;top:8px;left:calc(50% + 10px);width:9px;height:9px;border-radius:50%;background:var(--gold);box-shadow:0 0 0 2px var(--xr)}
+body.v8op .x-dock{opacity:0;pointer-events:none}
+body.dmode .x-dock,body.dmode #x13bar,body.dmode #x13sw{display:none!important}
+.x-dock a:focus-visible,.x-dock button:focus-visible,.x-sw a:focus-visible,main :focus-visible{outline:2px solid var(--xa,#5ec8ff);outline-offset:2px}
+/* the app switcher */
+.x-sw{position:fixed;inset:0;z-index:8;display:flex;align-items:flex-end;justify-content:center;background:rgba(3,5,10,.72);padding:0 12px calc(var(--dock) + 44px + env(safe-area-inset-bottom));animation:xfade var(--d1) ease-out}
+.x-sw[hidden]{display:none}
+.x-sw>div{display:grid;grid-template-columns:repeat(var(--n,4),1fr);gap:var(--s2);width:min(536px,100%);animation:xrise var(--d2) var(--out)}
+.x-sw a{position:relative;height:148px;overflow:hidden;border-radius:14px;background:#0a0f1b;box-shadow:0 0 0 1px rgba(255,255,255,.2)}
+.x-sw a[aria-current]{box-shadow:0 0 0 2px #5ec8ff}
+.x-sw img{display:block;width:100%;height:104px;object-fit:cover}
+.x-sw b{position:absolute;left:0;right:0;bottom:0;height:44px;display:grid;place-items:center;background:#0a0f1b;color:#e9f2ff;font:700 var(--t2)/1 var(--fd)}
+@keyframes xfade{from{opacity:0}}
+@keyframes xrise{from{transform:translateY(16px);opacity:0}}
+
+/* ---- Main ---- */
+#top.top{padding:env(safe-area-inset-top) 16px var(--s2);background:var(--xg);border-bottom:0}
+#top .hd.g3{display:flex;align-items:center;gap:var(--s3);min-height:56px}
+#top .mid{flex:1;min-width:0;min-height:var(--tap)}
+#top h1{margin:0;font:700 var(--t4)/1.1 var(--fd);letter-spacing:0}
+#top .sub{margin-top:2px;font:400 var(--t2)/1.2 var(--fb);color:var(--xj)}
+#top .chainc{padding:0;border:0;background:none;font:400 var(--t2)/1.2 var(--fb);color:var(--xj)}
+#top .chainc.risk{color:var(--gold)}
+#top .gear{width:var(--tap);height:var(--tap);margin-right:-12px;border:0;background:none;color:var(--xi)}
+#top .gear svg{width:24px;height:24px}
+#top .wk{grid-template-columns:20px minmax(0,1fr) 20px;gap:0;margin:0 -8px}
+#top .wk>button{height:56px;color:var(--xj)}
+#top .wkd{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:var(--s1)}
+#top .wd{position:relative;display:grid;justify-items:center;align-content:center;gap:2px;height:56px;padding:0 0 6px;border:0;border-radius:12px;background:none;font:700 var(--t3)/1.2 var(--fd);color:var(--xj);box-shadow:none}
+#top .wd small{font:400 var(--t1)/1.2 var(--fb)}
+#top .wd i{position:absolute;left:25%;right:25%;bottom:6px;width:auto;height:3px;margin:0}
+#top .wd.now{color:var(--xa)}
+#top .wd.on{background:var(--xr);color:var(--xi);box-shadow:inset 0 0 0 1.5px var(--xa)}
+#v-today .arena{height:288px;margin-bottom:0}
+#v-today .arena::after{height:44%;background:linear-gradient(0deg,var(--xg) 8%,transparent)}
+.shard .rk,.shard:not(.lead) .sl,.shard.lead .sl span,.shard.lead .sl i{display:none}
+.shard.lead .sl{top:14px;bottom:auto;left:calc(var(--s) + 4px);right:auto}
+.shard.lead .sl b{padding:6px 8px;background:rgba(4,7,14,.82);color:#fff;font:700 var(--t2)/1 var(--fd);letter-spacing:0;text-transform:none;text-shadow:none;overflow:visible}
+.shard.lead .sl b::after{content:" leads"}
+#tbody{position:relative;z-index:2}
+.x-next{position:relative;padding:var(--s4);background:var(--xr);border-radius:18px;box-shadow:inset 0 0 0 1px var(--xl),0 -14px 40px rgba(4,7,14,.6)}
+#arena:not([hidden])~#tbody>.x-next:first-child{margin-top:-104px}
+.x-lvl{position:relative;display:grid;grid-template-columns:auto minmax(24px,1fr) auto;align-items:center;gap:var(--s3);padding-bottom:var(--s3);border-bottom:1px solid var(--xl);font-size:var(--t2);color:var(--xj)}
+.x-lvl b{color:var(--xi);font:700 var(--t3)/1 var(--fd)}
+.x-lvl .x-pop{right:0;top:-6px}
+.x-next h2{margin:var(--s3) 0 var(--s1);font:700 var(--t4)/1.25 var(--fd);text-wrap:balance}
+.x-next h3{margin:var(--s4) 0 var(--s1);font:700 var(--t2)/1.2 var(--fd);color:var(--xi)}
+.x-who{display:flex;align-items:center;gap:var(--s2);margin-top:var(--s3);font-size:var(--t2);color:var(--xj)}
+.x-who i{flex:none;width:10px;height:10px;border-radius:50%;background:var(--tc)}
+.x-stp{margin-top:var(--s3);font-size:var(--t2);line-height:1.45;color:var(--xj)}.x-stp p{margin:0}.x-stp b{display:block;color:var(--xi);font:700 var(--t2)/1.4 var(--fd)}
+.x-next .x-inp{margin:var(--s3) 0 0}
+.x-one .x-fold{margin-top:var(--s2);border-top:0}.x-one .x-fold summary{min-height:var(--tap);justify-content:flex-start;font:400 var(--t2)/1.2 var(--fb);color:var(--xj)}.x-one .x-fold summary::after{width:7px;height:7px}
+.x-then{margin-top:var(--s4)}
+.x-then .x-who{display:grid;grid-template-columns:10px minmax(0,1fr) auto;gap:var(--s3);width:100%;min-height:var(--tap);margin:0;border-top:1px solid var(--xl);font-size:var(--t2);color:var(--xi)}
+.x-then .x-who span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.x-then .x-who em{font-style:normal;color:var(--xj)}
+.x-then .x-who.done{color:var(--xj)}.x-then .x-who.done span{text-decoration:line-through;text-decoration-color:var(--xl)}.x-then .x-who.off{color:var(--xj)}
+.x-then .x-who.cur{box-shadow:inset 3px 0 0 var(--xa);padding-left:var(--s3)}
+.x-then>.x-soft{padding:var(--s2) 0}.x-then>.x-soft.done{text-decoration:line-through}
+.x-then .x-all{display:block;width:100%;min-height:var(--tap);border-top:1px solid var(--xl);color:var(--xa);font:400 var(--t2)/1.2 var(--fb);padding-left:22px}
+.x-tiles{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--s3);margin-top:var(--s5)}
+.x-tile{position:relative;display:flex;flex-direction:column;min-height:216px;overflow:hidden;border-radius:18px;background:var(--xr);color:var(--xi);text-decoration:none;transition:transform var(--d1) var(--out)}
+.x-tile img,.x-tile .x-nop{display:block;width:100%;height:132px;flex:none;object-fit:cover;background:var(--xl)}
+.x-tile div{flex:1;display:flex;flex-direction:column;justify-content:center;gap:2px;padding:var(--s3)}
+.x-tile b{font:700 var(--t4)/1.1 var(--fd)}
+.x-tile div span{font-size:var(--t2);line-height:1.3;color:var(--xj)}
+.x-tile.miss{box-shadow:0 0 0 2px color-mix(in srgb,var(--miss) calc(25% + var(--u,0)*75%),transparent),0 0 calc(var(--u,0)*26px) color-mix(in srgb,var(--miss) 45%,transparent)}
+.x-tile.miss::before{content:"!";position:absolute;right:10px;top:10px;display:grid;place-items:center;width:28px;height:28px;border-radius:50%;background:var(--miss);color:#fff;font:700 var(--t3)/1 var(--fd)}
+.x-tile.miss div span{color:#ffb3ba}
+
+/* ---- old screens inside the new shell ---- */
+#amb.av-today .a-main{opacity:.35}
+body.x-plain #amb{visibility:hidden}
+.wrap .hero[hidden],.pv>.hglow[hidden]{display:none}
+.oaa,.idc{margin-top:16px}
+.x-me{display:grid;gap:var(--s4)}.x-me .oaa{margin-top:0}
+.pv .psec{scroll-margin-top:64px}
+
+/* ---- motion ---- */
+::view-transition-group(x-cover){animation-duration:var(--d3);animation-timing-function:var(--out)}
+::view-transition-old(x-cover),::view-transition-new(x-cover){height:100%;width:100%;object-fit:cover;overflow:clip}
+::view-transition-old(root),::view-transition-new(root){animation-duration:var(--d2)}
+::view-transition-group(x-dock){animation-duration:var(--d2);z-index:3}
+@media (prefers-reduced-motion:reduce){.x-orb.hold span,.x-sw,.x-sw>div{animation:none}.x-btn,.x-tile,.x-meter i,.x-dock{transition:none}}
+.x-ttl{display:grid;grid-template-columns:88px minmax(0,1fr);align-items:center;gap:var(--s3);min-height:96px;border-top:1px solid var(--xl);color:var(--xj);text-decoration:none}
+.x-ttl>:first-child{width:88px;height:72px;overflow:hidden;filter:grayscale(1) brightness(.6)}.x-ttl img{width:100%;height:100%;object-fit:cover}
+.x-ttl .tx b{display:block;font:700 var(--t3)/1.2 var(--fd)}.x-ttl .tx small{font-size:var(--t2)}
+.x-ttl.got>:first-child{filter:none}.x-ttl.got b{color:var(--gold)}
+
 .rung .tag .rx{display:block;font:600 9.5px/1 var(--fd);font-style:normal;letter-spacing:.02em;opacity:.8;margin-top:4px;color:var(--ink)}
 .rung.on .tag .rx{opacity:.5}
 </style>
@@ -2124,6 +2270,7 @@ body.dmode .wrap{max-width:none;padding:0}
     <div class="hd g3"><button class="mid" id="mid" aria-label="Jump to today"><h1 id="dname">Today</h1><div class="sub" id="dlabel"></div></button><span class="chainc" id="chain" hidden></span><a href="#sunday" class="gear" id="gear" aria-label="Sunday check, rules and edits"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3.2"/><path d="M19.4 13.5a7.6 7.6 0 000-3l2-1.6-2-3.4-2.4 1a7.7 7.7 0 00-2.6-1.5L14 2.5h-4l-.4 2.5A7.7 7.7 0 007 6.5l-2.4-1-2 3.4 2 1.6a7.6 7.6 0 000 3l-2 1.6 2 3.4 2.4-1a7.7 7.7 0 002.6 1.5l.4 2.5h4l.4-2.5a7.7 7.7 0 002.6-1.5l2.4 1 2-3.4z"/></svg></a></div>
     <div class="wk" id="wk"><button id="prev" aria-label="Previous day">‹</button><div class="wkd" id="wkd"></div><button id="next" aria-label="Next day">›</button></div>
   </header>
+  <header class="x-bar" id="x13bar" hidden></header>
   <p id="note" hidden></p>
   <main>
     <section id="v-diary" hidden></section>
@@ -2137,13 +2284,8 @@ body.dmode .wrap{max-width:none;padding:0}
 </div>
 <button class="home" id="home" hidden>Back to today</button>
 <div class="toast" id="toast" hidden role="status"></div>
-<nav class="tabs p5" aria-label="Sections"><div>
-  <a href="#mind" id="t-mind"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2.5 12s3.5-6.5 9.5-6.5S21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12z"/><circle cx="12" cy="12" r="3.2"/></svg>Mind</a>
-  <a href="#shadow" id="t-shadow"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19L15.5 8.5M15.5 8.5l2-5 1 4 3 1-5 2M7 14l3 3M4 20l2-2"/></svg>Shadow</a>
-  <a href="#today" id="t-today"><span class="orb"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l7 4v5c0 4.2-3 7.6-7 9-4-1.4-7-4.8-7-9V7z"/><path d="M8.7 12.2l2.3 2.3 4.4-4.6"/></svg></span>Main</a>
-  <a href="#quests" id="t-quests" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14.5 17.5L3 6V3h3l11.5 11.5M13 19l6-6M16 16l4 4M19 21l2-2"/></svg>Quests</a>
-  <a href="#progress" id="t-progress"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 20V14M12 20V9M19 20V4M3 20h18"/></svg>Progress</a>
-</div></nav>
+<div class="x-sw" id="x13sw" hidden role="dialog" aria-label="Switch app"><div></div></div>
+<nav class="x-dock x-main" id="dock" aria-label="Apps"></nav>
 <div id="promo" hidden role="dialog" aria-modal="true" aria-labelledby="pr-t"><div class="pb">
   <p class="pk">Rank up</p><div class="pbadge" id="pr-badge"></div>
   <h1 id="pr-t"></h1><p id="pr-p"></p><p id="pr-n"></p>
@@ -2331,7 +2473,7 @@ function statusText(){
   if(G.exp){const d=Math.round((parse(G.exp)-parse(todayKey()))/864e5);if(d<=14)s+=d<0?' · token expired':' · token expires in '+d+' days'}
   return s}
 function status(){note(statusText())}
-function note(m){const n=$('#note');n.textContent=m||'';n.hidden=!m}
+function note(m){const n=$('#note');n.textContent=m||'';n.hidden=!m||/^Synced [^·]*$/.test(m)}
 function showSetup(on){$('#setup').hidden=!on;if(on){$('#tk-owner').value=G.owner;$('#tk-repo').value=G.repo;$('#tk-exp').value=G.exp||'';$('#tk-msg').textContent=''}}
 async function connect(){
   const tk=$('#tk').value.trim(),msg=$('#tk-msg');
@@ -2345,7 +2487,7 @@ async function connect(){
 function syncBox(){
   const standalone=matchMedia('(display-mode: standalone)').matches;
   return `<div class="box"><h2>Sync</h2><p class="fb" style="margin-top:0">${esc(statusText()||'Not connected')}</p>
-  <p class="fb">App version v46 · 21 Dec</p>
+  <p class="fb">App version v49 · 22 Dec</p>
   <p class="fb">Data repo: ${esc(G.owner+'/'+G.repo)}${G.exp?' · token expires '+esc(fmtLong(G.exp)):''}</p>
   <div class="row"><button class="btn" id="sy-now" ${G.token?'':'disabled'}>Sync now</button><button class="btn ghost" id="sy-token">${G.token?'Change token':'Connect'}</button>${installEvt?'<button class="btn ghost" id="sy-install">Install app</button>':''}</div>
   ${standalone||installEvt?'':'<p class="fb">To install: Chrome menu ⋮ → Install app (or Add to Home screen).</p>'}</div>`+sndBox()+pushBox()+diaryBox()}
@@ -2398,35 +2540,6 @@ function ask(o){return new Promise(res=>{
 
 /* TODAY */
 function editable(k){const t=todayKey();return k<=t&&k>=add(t,-2)&&k>=cfg().start}
-function renderToday(){
-  const k=cur,t=todayKey(),c=cfg(),P=planFor(k),i=info(k),L=i.L,st=stats(),ed=editable(k);
-  $('#dname').textContent=k===t?'Today, '+fmtDM(k):fmtLong(k);
-  $('#dlabel').textContent=P.label||'';
-  const ch=$('#chain');ch.textContent='Chain '+st.run;ch.classList.toggle('risk',st.miss===1);ch.title=st.miss===1?'At risk: clear today to repair it':'Days in a row';
-  $('#home').hidden=k===t;
-  $('#prev').disabled=k<=c.start;$('#next').disabled=k>=add(t,7);
-  const ws=monday(k);let wk='';
-  for(let j=0;j<7;j++){const d=add(ws,j),ii=info(d),n=T.reduce((a,tr)=>a+Math.min(3,ii.lv[tr.id]||0),0),dis=d<c.start||d>add(t,7);
-    wk+=`<button class="wd${d===k?' on':''}${d===t?' now':''}${ii.all?' full':''}" data-k="${d}" ${dis?'disabled':''} aria-label="${fmtLong(d)}${d===t?', today':''}"${d===k?' aria-current="date"':''}><span>${DN[parse(d).getDay()][0]}</span><b>${parse(d).getDate()}</b><i style="--f:${(n/9).toFixed(2)}"></i></button>`}
-  $('#wkd').innerHTML=wk;
-  const b=[],prev=logOf(add(k,-1));
-  if(prev.next)b.push(['res','Resume: '+prev.next]);
-  if(k===t){
-    if(i.cov&&st.status[add(k,-1)]==='rep')b.push(['win','Chain repaired. Reward earned: '+c.treat]);
-    else if(T.every(tr=>(i.lv[tr.id]||0)>=3))b.push(['win','Peak day: all nine rungs. That is as high as a day goes.']);
-    else if(st.miss===1)b.push(['kind',"Yesterday's quest was missed. One slip a week barely dents a habit; a second slip this week breaks the chain. Clear today's three Bases to repair it, and then: "+c.treat]);
-    else if(st.miss>=2)b.push(['kind','New chain starts today. Lifetime XP keeps every rung you earned, and anything that rusted comes back twice as fast. Just the three Bases.']);
-    {const pz=rPZone();if(pz.length){b.unshift(['pz','[ Penalty Zone ] '+rPZText(pz)]);rTone('pz','pzone')}for(const x of rSickBan())b.push(x)}
-  }else if(k>t)b.push(['note','Preview. Logging opens on the day.']);
-  else if(!ed)b.push(['note',"Read-only. Days older than two days can't be changed."]);
-  else b.push(['note','Logging '+fmtLong(k)+' after the fact.']);
-  if(!P.has&&k>=c.start)b.push(['note','Only Base is loaded for this day. Ask Claude to load Base+ for the week.']);
-  let h=(k===t?statusHTML():'')+b.map(x=>`<div class="ban ${x[0]}">${esc(x[1])}</div>`).join('')+(k===t&&st.miss>=1&&S.hwhy&&S.hwhy.letter?'<button class="lnk" id="read-why">Read your why</button>':'');
-  if(k===t)h+=qnHTML(P,i,L,c)+mainTiles(P,i,L,c);
-  if(k<=t)h+=`<label class="rough"><input type="checkbox" id="rough" ${L.rough?'checked':''} ${ed?'':'disabled'}> Slept under 5 h: rough day, Base only</label>`;
-  if(k!==t)for(const tr of T)h+=trackCard(tr,k,P,i,L,c,ed,t);
-  if(k<=t)h+=`<div class="nxt"><label for="nx">${k===t?"Tomorrow's first step":'Next day’s first step'}</label><input id="nx" type="text" value="${esc(L.next||'')}" placeholder="Stop mid-task and name where to restart, e.g. EMT Q7" ${ed?'':'disabled'}></div>`;
-  $('#tbody').innerHTML=h;$('#eqtopw').innerHTML=k===t?eqTopHTML(L):'';renderArena(k===t);if(k===t)animateBase()}
 function trackCard(tr,k,P,i,L,c,ed,t){
     const pt=P.tracks[tr.id],v=i.lv[tr.id]||0,sk=i.sk[tr.id];
     const rows=LV.map((lk,ix)=>{
@@ -2526,23 +2639,18 @@ function render(){
   if(diaMode()){$('#lock').hidden=true;dRender();return}
   if(document.body.classList.contains('dmode')){document.body.classList.remove('dmode');$('#v-diary').hidden=true;$('#v-diary').innerHTML='';DI.built=false}
   const qo=qOn();if(view==='quests'&&!qo)view='today';
-  $('#t-quests').hidden=!qo;const tb=document.querySelector('.tabs');tb.classList.toggle('p5',qo);tb.classList.toggle('p4',!qo);
-  for(const v of ['today','mind','shadow','progress','quests','sunday']){$('#v-'+v).hidden=v!==view;const tl=$('#t-'+v);if(tl)tl.classList.toggle('on',v===view)}
+  for(const v of ['today','mind','shadow','progress','quests','sunday'])$('#v-'+v).hidden=v!==view;
   const panel=view==='mind'||view==='shadow',qhero=view==='quests'&&!!qc()&&!(qPath[0]&&qLine(qPath[0])&&qPath[1]!=null);
   for(const v of ['today','mind','shadow','quests','progress','sunday'])document.body.classList.toggle('pv-'+v,view===v);
   document.body.classList.toggle('qtop',qhero);if(view!=='mind')document.body.classList.remove('in-wr');
-  $('#top').hidden=panel||qhero||view==='progress';if(!panel)phudClear();$('#wk').hidden=$('#chain').hidden=view!=='today';$('#gear').hidden=view!=='today';
+  $('#top').hidden=view!=='today';$('#wk').hidden=$('#chain').hidden=view!=='today';$('#gear').hidden=view!=='today';
   if(view!=='today')$('#tbody').innerHTML='';if(view!=='mind')$('#mind-body').innerHTML='';if(view!=='shadow')$('#shadow-body').innerHTML='';
   pPreload();pHeroes();
   if(view==='today')renderToday();
   else if(panel){if(cur!==t)cur=t;$('#home').hidden=true;view==='mind'?renderMind():renderShadow();pHeroes()}
-  else{const qh=view==='quests'?qHead():null;$('#dname').textContent=qh?qh[0]:view==='progress'?'Progress':'Sunday and settings';$('#dlabel').textContent=qh?qh[1]:view==='progress'?'Rank, stats, Chain and the last 4 weeks':'Weekly check, rules, task changes and edits';$('#home').hidden=true;
+  else{$('#home').hidden=true;
     if(view==='progress')renderProgress();else if(view==='quests')renderQuests();else renderSunday()}
-  ambApply();if(view==='today')mainAfter();mindRankCheck();v8After();try{scoDot()}catch(e){}}
-function route(){if(diaMode()){render();return}const hsh=location.hash.slice(1).split('/'),nv=['today','mind','shadow','progress','sunday','quests'].includes(hsh[0])?hsh[0]:'today';
-  const go=()=>v8Swap(nv,()=>{if(view!==nv)pPopped.clear();view=nv;qPath=nv==='quests'?hsh.slice(1).filter(Boolean):[];render();scrollTo(0,0)});
-  if((nv==='mind'||nv==='shadow')&&lastView!==nv&&opPlay(nv,go)){lastView=nv;return}
-  if(OP)opEnd();lastView=nv;go()}
+  x13After();ambApply();if(view==='today')mainAfter();mindRankCheck();v8After();try{scoDot()}catch(e){}}
 addEventListener('hashchange',route);
 document.addEventListener('focusout',()=>setTimeout(()=>{if(pending)render()},0));
 document.addEventListener('toggle',e=>{const d=e.target;if(d.id){d.open?openDet.add(d.id):openDet.delete(d.id)}},true);
@@ -3065,10 +3173,10 @@ function renderQuests(){const o=$('#v-quests');
   if(!qc()){o.innerHTML=`<div class="qban">The quests load from your data repo. ${G.token?'Syncing…':'Connect it in Sunday → Sync first.'}</div>`;return}
   const s=qs(),[a,b]=qPath,fresh=!s.chars.length&&!s.hall.length&&!Object.keys(s.lines).some(n=>(s.lines[n].st||'new')!=='new');
   let mode='board';
-  if(a==='pick'||(!a&&fresh)){o.innerHTML=qPickHTML();mode='pick'}
+  if(x13tab==='cast'||(!a&&fresh&&x13tab!=='titles')){o.innerHTML=qPickHTML();mode='pick'}
   else if(a&&qLine(a)&&b!=null&&qLine(a).levels[+b]){o.innerHTML=qLevelHTML(+a,+b);mode='level'}
   else if(a&&qLine(a)){o.innerHTML=qLineHTML(+a);mode='line'}
-  else o.innerHTML=scoutHTML()+qBoardHTML()+scoutLowHTML();
+  else o.innerHTML=x13tab==='titles'?x13Titles():x13tab==='lines'?qBoardHTML()+scoutLowHTML():qBoardHTML()+scoutHTML();
   o.dataset.mode=mode;qHydrate(o);pHydrate(o);qMount(o);
   const act=qActive(),lc=a&&qLine(a)?qChar(qLine(a).owner):act.length?qChar(act[0]):null,amb=$('#amb');if(amb&&lc)amb.style.setProperty('--qcol',lc.c);
   if(qDraw){qDraw=false;o.classList.remove('qdraw');void o.offsetWidth;o.classList.add('qdraw');setTimeout(()=>o.classList.remove('qdraw'),1600)}
@@ -3091,26 +3199,27 @@ function qPickHTML(){const C=qc(),s=qs(),act=qActive(),slots=qSlots('charSlots')
   if(sun&&act.length)h+=`<div class="qsec"><h3>Release (Sundays only)</h3><p class="qmd">Only if a path has become impossible, such as no real event to run a Boss on. Progress and Sync are kept, and lines nobody else opens are parked.</p><div class="row">${act.map(id=>`<button class="btn ghost" data-qrel="${esc(id)}">Release ${esc(qChar(id).name)}</button>`).join('')}</div></div>`;
   return h}
 function qBoardHTML(){const C=qc(),s=qs(),act=qActive(),ls=qSlots('lineSlots'),used=qActiveLines().length,sugL=(C.rules.suggest||{}).line;
-  let h='';
-  if(act.length){h+=qHeroHTML(act[0]);
+  let h='';const all=x13tab==='lines';
+  if(!all){if(act.length){h+=qHeroHTML(act[0]);
     if(act.length>1)h+=`<div class="qchars" style="--n:${act.length-1}">${act.slice(1).map(id=>{const c=qChar(id),sy=qSync(id);return `<a class="qmini" href="#quests/pick" style="--qc:${c.c}">${qPic(c.img,'',c.pos,.8)}<div><b>${esc(c.name)}</b><small>${esc(c.title)}</small><div class="qbar"><i style="--w:${sy.pct}%"></i></div><div class="qbt"><span>Sync</span><b>${sy.pct}%</b></div></div></a>`}).join('')}</div>`}
   if(act.length<qSlots('charSlots'))h+=`<a class="qback qadd" href="#quests/pick">+ Choose ${act.length?'a second':'a'} character</a>`;
   const due=[];for(const n of qActiveLines())qLine(n).levels.forEach((lv,i)=>{const st=qStatus(n,i);if(st==='due')due.push(`<div class="qban due" style="--qc:${qChar(qLine(n).owner).c}"><a href="#quests/${n}/${i}">${qV(n,i).redo?'Redo the Pass':'Retention check due'}: Line ${n} · ${esc(lv.id)} · ${esc(lv.name)} ›</a></div>`)});
-  h+=due.join('');
+  h+=due.join('')}
   const avail=C.lines.filter(L=>qAvail(L.n)),g={active:[],ready:[],parked:[],done:[]};
   for(const L of avail){const st=(qL(L.n)||{}).st;g[st==='active'?'active':st==='parked'?'parked':st==='done'?'done':'ready'].push(L)}
   g.ready.sort((x,y)=>(y.n===sugL)-(x.n===sugL)||x.n-y.n);
   const none=!Object.keys(s.lines).some(n=>(s.lines[n].st||'new')!=='new');
-  h+=`<h2 class="qh2">Quest lines<small>${used} of ${ls} slot${ls>1?'s':''} in use</small></h2>`;
+  h+=`<h2 class="qh2">${all?'Quest lines':'Running'}<small>${used} of ${ls} slot${ls>1?'s':''} in use</small></h2>`;
   if(!avail.length)h+='<div class="qban">Choose a character to open their quest lines.</div>';
   else if(!g.active.length)h+=`<div class="qban">${none&&g.ready.some(L=>L.n===sugL)?'Start with Line '+sugL+', '+esc(qLine(sugL).name)+'. It feeds straight into your exams.':'No line running. Pick one below.'}${ls<3?' Rank '+(ls<2?'D':'C')+' opens another line slot.':''}</div>`;
   let j=0;h+=g.active.map(L=>qLineCard(L,j++)).join('');
+  if(!all)return h+(g.ready.length?`<a class="qback qadd" href="#quests/lines">All quest lines</a>`:'');
   if(g.ready.length)h+=`<h2 class="qh2">Ready to start<small>${used>=ls?'Slots full':'Starting one uses a slot'}</small></h2>`+g.ready.map(L=>qLineCard(L,j++,none&&L.n===sugL)).join('');
   if(g.parked.length)h+='<h2 class="qh2">Parked<small>Progress kept</small></h2>'+g.parked.map(L=>qLineCard(L,j++)).join('');
   if(g.done.length)h+='<h2 class="qh2">Cleared</h2>'+g.done.map(L=>qLineCard(L,j++)).join('');
-  return h+qHallHTML()}
+  return h}
 function qLineHTML(n){const L=qLine(n),c=qChar(L.owner),st=(qL(n)||{}).st||'new',via=qVia(n),boss=L.levels.length-1,done=L.levels.filter((_,i)=>qV(n,i).ok).length;
-  let h=`<div class="qlh" style="--qc:${c.c}"><div class="qlg" aria-hidden="true"></div><div class="qhero">${qPic(L.img,'',null,2)}</div><a class="qback qfl" href="#quests">‹ Quests</a><div class="qht"><span>Line ${n} · ${esc(c.name)}${via!==L.owner&&st!=='done'?' · through '+esc(qChar(via).name):''}</span><h2>${esc(L.name)}</h2><div class="qlp"><b>${done} of ${L.levels.length}</b> cleared${st==='active'?' · active':st==='parked'?' · parked':st==='done'?' · line cleared':''}</div></div></div>`;
+  let h=`<div class="qlh" style="--qc:${c.c}"><div class="qlg" aria-hidden="true"></div><div class="qhero">${qPic(L.img,'',null,2)}</div><a class="qback qfl" href="#quests/lines">‹ Quest lines</a><div class="qht"><span>Line ${n} · ${esc(c.name)}${via!==L.owner&&st!=='done'?' · through '+esc(qChar(via).name):''}</span><h2>${esc(L.name)}</h2><div class="qlp"><b>${done} of ${L.levels.length}</b> cleared${st==='active'?' · active':st==='parked'?' · parked':st==='done'?' · line cleared':''}</div></div></div>`;
   h+=`<p class="qmd"><b>Trains:</b> ${esc(L.trains)}</p><details class="qwhy" id="qd-ab-${n}" ${openDet.has('qd-ab-'+n)?'open':''}><summary>End state and score</summary><p><b>End state:</b> ${esc(L.end)}</p><p><b>Score:</b> ${esc(L.score)}</p></details>`;
   h+=`<div class="qtree qpath" style="--qc:${c.c}"><i class="qrail"></i>${L.levels.map((lv,i)=>qNode(n,i)).join('')}</div>`;
   if(!qAvail(n))h+=`<div class="qban lock">${esc(qOpensWhen(n,0))}.</div>`;
@@ -3177,7 +3286,7 @@ function renderProgress(){
     const a=S.sun[ks2[0]],old=ks2.find(k=>k<=add(ks2[0],-28))||ks2[ks2.length-1],o=S.sun[old];
     if(old!==ks2[0]&&a.waist&&o.waist){const d=a.waist-o.waist;h+=`<p class="trend">Waist ${d<=0?'down':'up'} ${Math.abs(d).toFixed(1)} cm since ${fmtDM(old)}. The waist moves before the scale does.</p>`}}
   h+='</section><p class="clock">A gym habit takes about six months to set; one missed day barely changes that.</p>';
-  $('#v-progress').innerHTML=h;const am=$('#amb');if(am)am.style.setProperty('--rkc',r.c)}
+  $('#v-progress').innerHTML=(x13tab==='rank'?statusHTML():'')+h;if(x13tab==='rank')animateBase();const am=$('#amb');if(am)am.style.setProperty('--rkc',r.c)}
 
 function qLevelHTML(n,i){const L=qLine(n),lv=L.levels[i],c=qChar(L.owner),st=qStatus(n,i),v=qV(n,i),boss=lv.id==='Boss',ls=(qL(n)||{}).st||'new';
   let h=`<a class="qback" href="#quests/${n}">‹ Line ${n} · ${esc(L.name)}</a>`;
@@ -3495,7 +3604,7 @@ function pHero(which){const C=pc(),P=C[which],box=$('#hero-'+which);if(!box)retu
     if('IntersectionObserver' in window){pIO=pIO||new IntersectionObserver(es=>{for(const e of es)e.target.dataset.vis=e.isIntersecting?1:0;pHeroes()},{threshold:.05});pIO.observe(box)}}
   pGlow(which)}
 function pHeroes(){for(const w of ['mind','shadow']){const box=$('#hero-'+w),v=box&&box.querySelector('video');if(!v||!v.src)continue;
-  const want=view===w&&!document.hidden&&box.dataset.vis!=='0'&&!PCALM()&&!vAsleep&&!OP;if(want){if(v.paused)v.play().catch(()=>{})}else if(!v.paused)v.pause()}}
+  const want=view===w&&x13Hero()&&!document.hidden&&box.dataset.vis!=='0'&&!PCALM()&&!vAsleep&&!OP;if(want){if(v.paused)v.play().catch(()=>{})}else if(!v.paused)v.pause()}}
 document.addEventListener('visibilitychange',pHeroes);
 function pDays(a,b){return Math.round((parse(b)-parse(a))/864e5)}
 function pWhen(n){return n===0?'today':n===1?'tomorrow':'in '+n+' days'}
@@ -3530,7 +3639,6 @@ function renderMind(){const C=pc();const body=$('#mind-body');if(!C){body.innerH
   {const w=wrHTML(),k='</h3></div>',p=w.indexOf(k)+k.length;h+=w.slice(0,p)+dosHTML()+w.slice(p)}
   body.innerHTML=h;pHydrate(body);
   const v=(logOf(t).lv||{}).mind||0;if(mPrev&&mPrev.d===t&&v>mPrev.v)SFX.play(v===1?'base':'hit');mPrev={d:t,v};
-  phudSet(`<div class="phr"><span class="mx">${ex?esc(ex.n)+' paper · '+pWhen(pDays(t,ex.d)):'No papers scheduled'}</span><span class="mr">${[0,1,2].map(j=>`<i class="${v>j?'on':''}"></i>`).join('')}</span></div>`+jumpTabs([['mf-today','Today'],['mf-exams','Exams'],['mf-syl','Syllabus'],['mdos','Social'],['mwr','Room']]));
   socNotice();
   ambScroll()}
 
@@ -3596,7 +3704,6 @@ function renderShadow(){const C=pc();const body=$('#shadow-body');if(!C){body.in
   h+=`<div class="psec">Sealed Artifacts · Lord of the Mysteries</div><div class="vols">${(Sh.volumes||[]).map(v=>`<div class="vol${vols.has(v.v)?' open':''}"><b>Vol. ${v.v}</b><span>${vols.has(v.v)?'Unsealed':esc(v.by)}</span></div>`).join('')}</div><p class="snote">${+st.chapters||0} chapters banked. Volume numbers only, no spoilers.</p>`;
   body.innerHTML=h;pHydrate(body);pPop(body);
   const ghp=gateHP(f);
-  phudSet(`<div class="phr"><span class="mgn">${esc(f.won?(f.perfect?'PERFECT':'K.O.'):f.gate)}</span><span class="mg"><i style="width:${ghp}%"></i></span><span class="mt">${v3Left()}</span>${f.combo>1?`<span class="mc">×${f.combo}</span>`:''}</div>`+jumpTabs([['sf-fight','Fight'],['sf-status','Status'],['sf-body','Body'],['sf-army','Army']]));
   shFX(f);if(pen&&v3Once('pen-'+t))setTimeout(()=>{if(view==='shadow')SFX.play('alarm')},OP?2700:600);
   setTimeout(shCheck,OP?2600:400);ambScroll()}
 $('#v-shadow').addEventListener('click',e=>{if(e.target.closest('[data-rt-open]')){SFX.play('sys');rtOpen()}});
@@ -3689,13 +3796,12 @@ function ambApply(){const a=ambInit();if(!a)return;const C=v3C(),m=C.main||{},M2
   a.className=a.className.replace(/\bav-\w+/g,'').trim()+' av-'+view;
   ambScroll();v3Play()}
 function ambScroll(){if(ambRaf)return;ambRaf=requestAnimationFrame(()=>{ambRaf=0;const a=$('#amb');if(!a)return;const h=innerHeight;
-  if(view==='mind'){const w=$('#mwr');let z=0;if(w){const r=w.getBoundingClientRect();z=Math.max(0,Math.min(1,(h*.9-r.top)/(h*.5)))}
+  if(view==='mind'){const z=x13tab==='room'?1:0;
     const was=parseFloat(a.style.getPropertyValue('--wr'))||0;a.style.setProperty('--wr',z.toFixed(3));const wv=a.querySelector('.a-wr video');
     if((z>.02)!==(was>.02)){wv.dataset.want=z>.02?'1':'0';const M2=v3C().mind||{};if(z>.02&&M2.rain)v3Vid(wv,M2.rain,false);v3Play()}
     document.body.classList.toggle('in-wr',z>.6)}
   if(view==='shadow'){const p=$('#shadow-body .sys.pen');let z=0;if(p){const r=p.getBoundingClientRect(),c=r.top+r.height/2;z=Math.max(0,Math.min(1,1-Math.abs(c-h*.45)/(h*.7)))}a.style.setProperty('--pz',z.toFixed(3))}
-  const hb=view==='mind'||view==='shadow'?$('#hero-'+view):null,ph=$('#phud');
-  if(ph){const show=hb?hb.getBoundingClientRect().bottom<70&&!OP:(view==='progress'&&ph.dataset.v==='progress'&&scrollY>300&&!OP);ph.classList.toggle('on',show)}})}
+  })}
 addEventListener('scroll',ambScroll,{passive:true});addEventListener('resize',()=>{pGlowSize();ambScroll()},{passive:true});
 
 /* hero glow: a tiny pre-blurred copy of the loop behind the hero, mirrored downward so the colour keeps falling out of it */
@@ -3704,45 +3810,19 @@ function pGlow(which){const C=pc();if(!C)return;const P=C[which],sec=$('#v-'+whi
   const gv=g.querySelector('video');v3Glow(gv,P.glow);v3Sync(box.querySelector('video'),gv);pGlowSize()}
 function pGlowSize(){for(const w of ['mind','shadow']){const b=$('#hero-'+w),g=document.querySelector('#v-'+w+' .hglow');if(b&&g&&b.offsetHeight)g.style.height=(2*b.offsetHeight)+'px'}}
 
-/* pinned mini HUD shared by Mind and Shadow */
-function phudSet(html){let p=$('#phud');if(!p){p=document.createElement('div');p.id='phud';document.body.appendChild(p);
-    p.addEventListener('click',e=>{const b=e.target.closest('[data-jump]');if(!b)return;const t=$(b.dataset.jump);if(t){t.scrollIntoView({behavior:PCALM()?'auto':'smooth',block:'start'});SFX.play('hit')}})}
-  p.innerHTML=html;p.dataset.v=view}
-function phudClear(){const p=$('#phud');if(p){p.classList.remove('on');p.innerHTML=''}}
-function jumpTabs(list){return `<nav class="jt">${list.map(x=>`<button data-jump="#${x[0]}">${esc(x[1])}</button>`).join('')}</nav>`}
-
 /* ---- time helpers ---- */
 function v3Left(){const d=new Date(),m=24*60-(d.getHours()*60+d.getMinutes());return String(Math.floor(m/60)).padStart(2,'0')+':'+String(m%60).padStart(2,'0')}
 function v3Urg(){const d=new Date(),m=d.getHours()*60+d.getMinutes();return m<12*60?0:Math.min(1,.15+.85*(m-12*60)/(8*60))}
 function covered(id,k,i){k=k||todayKey();i=i||info(k);if((i.lv[id]||0)>=1||i.sk[id])return true;const b=(planFor(k).tracks[id]||{}).b||{};return!!b.rest}
 
 /* ===================== MAIN ===================== */
-function mainTiles(P,i,L,c){const C=v3C(),u=v3Urg(),late=new Date().getHours()>=20,t=todayKey();
-  const seg=id=>{const pt=P.tracks[id]||{},v=i.lv[id]||0;return LV.map((lk,ix)=>pt[lk]&&!(L.rough&&ix>0)?`<i class="${v>ix||(ix===0&&covered(id,t,i))?'on':''}"></i>`:'').join('')};
-  const line=id=>{const v=i.lv[id]||0,pt=P.tracks[id]||{};if(i.sk[id])return 'Skipped today';if(v>=3)return 'All three rungs';if(v===2)return '+2 open';if(v===1)return pt.p1&&!L.rough?'Base in · +1 open':'Base in';if((pt.b||{}).rest)return 'Rest day';return 'Base missing'};
-  const miss=ids=>ids.filter(id=>!covered(id,t,i));
-  const alert=(m)=>m.length?`<i class="al" aria-hidden="true"><b>!</b></i>`:`<i class="okm" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></i>`;
-  const tile=(cls,href,name,sub,poster,rows,m,lab)=>`<a class="ptile ${cls}${m.length?' miss':''}${m.length&&late?' late':''}" href="${href}" style="--u:${m.length?u.toFixed(2):0}" aria-label="${esc(lab)}"><div class="tbg">${poster?pImg(poster):''}</div><div class="thd"><b>${name}</b><span>${sub}</span>${alert(m)}</div>${rows}</a>`;
-  const row=(id,n)=>`<div class="trw${covered(id,t,i)?'':' bad'}"><span>${n}</span><div class="tsg">${seg(id)}</div><small>${esc(line(id))}</small></div>`;
-  const mm=miss(['mind']),sm=miss(['body','look']);
-  let h=`<section class="ptiles" aria-label="Today's panels">`;
-  h+=tile('tmind','#mind','Mind','Ayanokoji · INT',C.mind&&C.mind.top+'.webp',row('mind','Study')+socTileRow(),mm,'Mind, '+line('mind'));
-  h+=tile('tshadow','#shadow','Shadow','Cid · STR · CHA',C.shadow&&C.shadow.top+'.webp',row('body','Body')+row('look','Look'),sm,'Shadow, Body '+line('body')+', Look '+line('look'));
-  {const qt=qOn()&&qc(),wt=typeof wrTile==='function'?wrTile(qt):'';if(qt)h+=mainQuestTile(!!wt);h+=wt}
-  h+='</section>';
-  const n=mm.length+sm.length;V3.miss=n;return h}
-function mainQuestTile(half){const C=v3C(),act=qActive(),c=act.length?qChar(act[0]):null,loop=c&&(C.quests||{}).loops?(C.quests.loops[c.id]):null,rows=[];
-  for(const n of qActiveLines()){const L=qLine(n);L.levels.forEach((lv,i)=>{const st=qStatus(n,i);if(st!=='go'&&st!=='due'&&st!=='re')return;const p=qProg(n,i),pc2=Math.min(100,Math.round(100*p/lv.u.n));
-    rows.push(`<div class="tqr"><a href="#quests/${n}/${i}"><b>Line ${n} · ${esc(lv.id==='Boss'?'Boss':lv.id)}</b><span>${esc(lv.name)}</span><div class="qbar"><i style="--w:${st==='go'?pc2:100}%"></i></div><small>${st==='go'?`${p} / ${lv.u.n} ${esc(lv.u.l)}`:st==='due'?'Retention check due':'Re-pass before the Boss'}</small></a>${st==='go'&&!lv.fc?`<button class="qplus" data-qlog="${n}|${i}" aria-label="Log one ${esc(lv.u.l)}">+1</button>`:''}</div>`)})}
-  const body=rows.length?rows.slice(0,half?1:2).join(''):`<div class="tqr"><a href="#quests"><b>${act.length?'No level running':'Choose a character'}</b><span>${act.length?'Start a line in Quests':'Your quest lines open after that'}</span></a></div>`;
-  return `<div class="ptile tquest${half?' half':''}" style="--qc:${c?c.c:'#ffd166'}"><div class="tbg">${loop?pImg(loop+'.webp'):''}</div><a class="thd" href="#quests"><b>Quests</b><span>${c?esc(c.name)+' · '+esc(c.title):'Side quest lines'}</span><i class="go" aria-hidden="true">›</i></a>${body}</div>`}
 const V3={miss:0};
 function mainAfter(){const a=$('#amb');if(!a)return;const lc=$('#arena')&&$('#arena').style.getPropertyValue('--lc');if(lc)a.style.setProperty('--lc',lc.slice(0,7));
   if(view!=='today'||cur!==todayKey()){a.classList.remove('hz-on','hz-late');return}
   const u=v3Urg(),n=V3.miss,hz=n?u*(n===1?.42:n===2?.66:.85):0;a.style.setProperty('--hz',hz.toFixed(3));
   a.classList.toggle('hz-on',hz>.05);a.classList.toggle('hz-late',hz>.05&&new Date().getHours()>=20);
   if(hz>.05){const C=v3C();const hv=a.querySelector('.a-hz video');hv.dataset.want='1';if(C.main&&C.main.haze)v3Vid(hv,C.main.haze,false)}v3Play()}
-setInterval(()=>{if(document.hidden)return;if(view==='today'&&cur===todayKey()){const u=v3Urg();document.querySelectorAll('.ptile.miss').forEach(x=>x.style.setProperty('--u',u.toFixed(2)));mainAfter()}
+setInterval(()=>{if(document.hidden)return;if(view==='today'&&cur===todayKey()){const u=v3Urg();document.querySelectorAll('.x-tile.miss').forEach(x=>x.style.setProperty('--u',u.toFixed(2)));mainAfter()}
   if(view==='shadow')shHud()},30000);
 
 /* ===================== SHADOW: every day is a fight ===================== */
@@ -3768,7 +3848,7 @@ function shHud(){const box=$('#hero-shadow');if(!box||view!=='shadow')return;con
   h.querySelector('.hxg .hxn').textContent=f.won?(f.perfect?'PERFECT':'K.O.'):f.gate.toUpperCase();h.querySelector('.hxt').textContent=v3Left();
   h.querySelector('.hxp').innerHTML=f.pips.map((p,j)=>`<i class="${p}" title="${DN[(j+1)%7]}"></i>`).join('');
   const cb=h.querySelector('.hxk');cb.querySelector('b').textContent=f.combo;cb.hidden=f.combo<2;
-  const mh=$('#phud .mg i');if(mh)mh.style.width=ghp+'%';const mt=$('#phud .mt');if(mt)mt.textContent=v3Left();
+
   return f}
 function shFX(f){const t=todayKey();if(!shPrev||shPrev.day!==t){shPrev={day:t,done:f.done,won:f.won,perfect:f.perfect};return}
   const gained=f.done-shPrev.done;
@@ -4657,7 +4737,7 @@ function socIntHTML(){const c=socIntPick();if(!c||!editable(todayKey()))return''
   return `<div class="soi"><div class="soih"><small>Student Council interview</small><span>${esc(fmtDM(socLog(c.id).k))}</span></div><p class="sot">You logged: ${esc(socTxt(c,(socLog(c.id)||{}).o))}</p><p class="soiq">${esc(c.q||'What exactly did you say first, and what did they say back?')}</p>
     <textarea id="soi-a" maxlength="400" rows="3" placeholder="Answer in your own words" aria-label="Interview answer"></textarea><div class="sobt"><button class="btn" data-soint="${esc(c.id)}">Answer</button><button class="lnk" data-socant="${esc(c.id)}">I can’t answer</button></div><p class="snote">Can’t answer means the log is set aside and doesn’t count.</p></div>`}
 /* Special Exam notice: once per new set of challenges */
-function socNotice(){try{requestAnimationFrame(socSpy)}catch(e){}const o=socD();if(!o||!o.week||view!=='mind')return;const ps=pst(),key=o.week+'|'+(o.kind||'special');if(ps.socSeen===key)return;const t=todayKey(),L=socChAll().filter(c=>!c.sch&&c.d>=o.week&&c.d>=add(t,-SOC().late));if(!L.length)return;
+function socNotice(){const o=socD();if(!o||!o.week||view!=='mind')return;const ps=pst(),key=o.week+'|'+(o.kind||'special');if(ps.socSeen===key)return;const t=todayKey(),L=socChAll().filter(c=>!c.sch&&c.d>=o.week&&c.d>=add(t,-SOC().late));if(!L.length)return;
   ps.socSeen=key;put('panels/state',ps);const SK=socSk(),ttl=o.kind==='entrance'?'ENTRANCE EXAM':o.kind==='placement'?'PLACEMENT WEEK':'SPECIAL EXAM';try{SFX.play('alarm')}catch(e){}
   const x=document.createElement('div');x.className='sox-ov';x.setAttribute('role','dialog');x.setAttribute('aria-label',ttl);
   x.innerHTML=`<div class="soxw"><div class="soxt"><b style="--n:${ttl.length}">${ttl}</b></div>${o.focus?`<p class="soxf">${esc(o.focus)}</p>`:''}<ol>${L.map(c=>`<li><span>${esc(fmtDM(c.d))} · ${esc((SK[c.sk]||{}).n||'')}</span><b>${esc(c.t)}</b>${c.why?`<small>${esc(c.why)}</small>`:''}</li>`).join('')}</ol><button class="btn" data-soxclose>Understood</button></div>`;
@@ -4670,19 +4750,12 @@ function socReveal(id,before){SOCC=null;MRC=null;const x=socCalc(),c=socChAll().
   const v=document.createElement('div');v.className='sorv'+(b>=a?' up':' dn');v.setAttribute('aria-live','polite');
   v.innerHTML=`<div class="sorw"><i class="flare"></i><small>${esc(SK.an)}</small><b>${esc(SK.n)}</b><div class="sorn"><span>${a}</span><em>→</em><span class="n">${b}</span></div>${o.st==='done'&&o.pre!=null&&o.act!=null?`<p>You expected ${o.pre}. It was ${o.act}.</p>`:''}${best?'<div class="sorb">Record updated</div>':''}<small class="tap">Tap to close</small></div>`;
   document.body.appendChild(v);const kill=()=>v.remove();v.addEventListener('click',kill);setTimeout(kill,5200)}
-function socTileRow(){const o=socD();if(!o)return'';const N=socNow(),t=todayKey(),lg=logOf(t).soc&&Object.keys(logOf(t).soc).length,W=socWeekN(t),wk=W?` · ${W.dn}/${W.Q} this week`:'',SK=socSk();
-  if(!N.cur&&!lg){const nx=N.next;if(!nx||pDays(t,nx.d)>7)return'';const k=nx.guess?socGuessSk(nx.d):nx.sk,nm=k?((SK[k]||{}).n||''):'';return `<div class="trw"><span>Social</span><div class="tsg"><i></i></div><small>${nm?esc(nm)+' · ':''}${esc(socDayLab(t,nx.d))}${nx.guess?' · likely':''}${wk}</small></div>`}
-  const c=N.cur;return `<div class="trw${c?' bad':''}"><span>Social</span><div class="tsg"><i class="${c?'':'on'}"></i></div><small>${c?esc((SK[c.sk]||{}).n||'')+' · today':'Logged today'}${wk}</small></div>`}
-/* header tabs: light the section on screen */
-var socSpyQ=false;function socSpy(){const p=document.getElementById('phud');if(!p)return;const B=[...p.querySelectorAll('[data-jump]')];if(!B.length)return;let cur=null,top=-1e9;
-  for(const b of B){const el=document.querySelector(b.dataset.jump);if(!el)continue;const y=el.getBoundingClientRect().top;if(y<150&&y>top){top=y;cur=b}}if(!cur)cur=B[0];B.forEach(b=>b.classList.toggle('on',b===cur))}
-window.addEventListener('scroll',()=>{if(socSpyQ)return;socSpyQ=true;requestAnimationFrame(()=>{socSpyQ=false;socSpy()})},{passive:true});
 document.addEventListener('click',e=>{const box=e.target.closest('#v-mind,#sosheet');if(!box)return;
   const pl=e.target.closest('[data-soplan]');if(pl){socSheet('Plan it','About 20 seconds',socPlanSheet(pl.dataset.soplan));SFX.play('hit');return}
   const wy=e.target.closest('[data-sowhy]');if(wy){socSheet('Why this one','',socWhySheet(wy.dataset.sowhy));SFX.play('hit');return}
   const pc=e.target.closest('[data-soplace]');if(pc){socSheet('Where are you today?','',socPlaceSheet());SFX.play('hit');return}
   const dy=e.target.closest('[data-soday]');if(dy){const R=dy.closest('.sowr');if(R){R.querySelectorAll('[data-soday]').forEach(b=>b.setAttribute('aria-pressed',b===dy?'true':'false'));const cp=R.querySelector('.swcap');if(cp)cp.textContent=dy.dataset.soday}SFX.play('hit');return}
-  const sj=e.target.closest('[data-socjump]');if(sj){const d=$('#mdos');if(d){d.scrollIntoView({behavior:PCALM()?'auto':'smooth',block:'start'});SFX.play('hit')}return}
+  const sj=e.target.closest('[data-socjump]');if(sj){x13Go('mind/social');return}
   const f=e.target.closest('[data-sofear]');if(f){const on=f.getAttribute('aria-pressed')!=='true';f.parentNode.querySelectorAll('[data-sofear]').forEach(b=>b.setAttribute('aria-pressed','false'));f.setAttribute('aria-pressed',on?'true':'false');SFX.play('hit');return}
   const pr=e.target.closest('[data-sopre]');if(pr){const id=pr.dataset.sopre,v=+(($('#so-pre')||{}).value||50),fb=document.querySelector('[data-sofear][aria-pressed="true"]'),ps=pst();ps.socPre=ps.socPre||{};
     for(const k in ps.socPre)if(!socChAll().some(c=>c.id===k)||socLog(k))delete ps.socPre[k];
@@ -4832,40 +4905,10 @@ function qnItems(P,i,L){const t=todayKey(),out=[],strip=[];let ord=0;const qa=o=
   out.sort((a,b)=>(QN_SI[a.slot]-QN_SI[b.slot])||((a.moved?1:0)-(b.moved?1:0))||(a.pr-b.pr)||(a.kind==='rung'&&b.kind==='rung'&&a.track===b.track?a.ix-b.ix:0)||(a.pr===2&&b.pr===2?b.min-a.min:0)||(a.ord-b.ord));
   return{items:out,strip}}
 function qnNext(items){const Q=qnLogQ(),open=items.filter(x=>!x.done&&!x.skip&&!x.rest&&!x.wait);if(Q.pin){const p=open.find(x=>x.id===Q.pin);if(p)return p}return open[0]||null}
-function qnBadge(x){return `<span class="qnch t-${x.track}">${esc(QN_TN[x.track]||'')}${x.kind==='rung'?' · '+(['Base','+1','+2'][x.ix]):''}</span>`}
-function qnCard(x,ed,L){const Q=qnLogQ(),sd=(Q.st||{})[x.id]||0,steps=x.steps||[],stepsLeft=steps.length&&sd<steps.length;
-  let body='',act='',open='';
-  if(x.kind==='rung'){const lv=x.lv;
-    if(x.ix===0&&lv.in&&lv.in!=='doses')body+=lv.in==='pct'?`<div class="inp"><input type="number" inputmode="decimal" min="0" max="100" data-kind="pct" data-t="${x.track}" value="${esc((L.pct||{})[x.track]??'')}" placeholder="%" ${ed?'':'disabled'}><span>% ${esc(lv.inl||'blank sheet')}, any number counts</span></div>`
-      :`<div class="inp"><input type="text" data-kind="txt" data-t="${x.track}" value="${esc((L.txt||{})[x.track]??'')}" placeholder="${esc(lv.inl||'Notes')}" ${ed?'':'disabled'}></div>`;
-    if(steps.length)body+=`<div class="qnst"><div class="qnsh"><span>Step ${Math.min(sd+1,steps.length)} of ${steps.length}</span><i style="--p:${(100*sd/steps.length).toFixed(0)}%"></i></div>${stepsLeft?`<p>${esc(steps[sd])}</p>`:'<p class="ok">All steps done. Tick it.</p>'}${sd>0?`<details class="qnsd"><summary>Done so far (${sd})</summary><ol>${steps.slice(0,sd).map(s=>`<li>${esc(s)}</li>`).join('')}</ol></details>`:''}</div>`;
-    const done=`<button class="rung qnb${stepsLeft?' ghost':''}" data-t="${x.track}" data-l="${x.ix+1}" ${ed?'':'disabled'}><span class="txt">${stepsLeft?'Done, all of it':'Done'}</span></button>`;
-    act=(stepsLeft?`<button class="qnb" data-qnstep="${esc(x.id)}|${sd+1}">Next step</button>`:'')+done;
-    open=`<button class="qno" data-qnjump="${x.track==='mind'?'mind':'shadow'}|.card.${x.track}">Open in ${x.track==='mind'?'Mind':'Shadow'} ›</button>`}
-  else if(x.kind==='dose')act=`<button class="qnb" data-dose="${x.track}|${x.dose}" aria-pressed="false" ${ed?'':'disabled'}>Taken</button>`;
-  else if(x.kind==='soc'){if(x.sub)body+=`<p class="qnsub2">${esc(x.sub)}</p>`;act=`<button class="qnb" data-qnjump="mind|#msoa">Open the challenge ›</button>`}
-  else if(x.kind==='wr'){if(x.ifthen)body+=`<p class="qnif"><small>If… then</small>${esc(x.ifthen)}</p>`;const xp=Math.max(1,Math.min(4,Math.round(+x.x.xp||1)));
-    act=`<button class="qnb" data-qnwr="${esc(x.x.id)}|${xp}" ${ed?'':'disabled'}>Done · ${xp} XP</button>`;open=`<button class="qno" data-qnjump="mind|#mwr">Open the White Room ›</button>`}
-  else if(x.kind==='eq'){body+=eqBody(x,L);act=eqAct(x)}
-  else if(x.kind==='sco'){if(x.sub)body+=`<p class="qnsub2">${esc(x.sub)}</p>`;act=scoQAct(x)}
-  else if(x.kind==='quest'){act=x.plus?`<button class="qnb" data-qlog="${x.n}|${x.ix}">+1 today</button>`:`<a class="qnb" href="#quests/${x.n}/${x.ix}">Open the level ›</a>`;open=x.plus?`<a class="qno" href="#quests/${x.n}/${x.ix}">Open in Quests ›</a>`:''}
-  const more=x.more?`<details class="qnmore"><summary>Full task</summary><p>${esc(x.more)}</p></details>`:'';
-  return `<article class="qnc t-${x.track}" data-qnid="${esc(x.id)}"><div class="qnh"><span class="qnsl">${esc(x.slotLab||(QN_SLOTS.find(s=>s[0]===x.slot)||['', ''])[1])}</span>${qnBadge(x)}${x.min?`<span class="qnm">${qnFmt(x.min)}</span>`:''}</div>
-    <h3>${esc(x.title)}</h3>${x.sub&&x.kind!=='soc'?`<p class="qnsub">${esc(x.sub)}</p>`:''}${more}${body}
-    <div class="qna">${act}<button class="qnl" data-qnlater="${esc(x.id)}" aria-label="Later: move it to the next part of the day">Later</button></div>${open}</article>`}
-function qnHTML(P,i,L,c){try{const t=todayKey(),ed=editable(t),{items,strip}=qnItems(P,i,L),cnt=items.filter(x=>!x.skip&&!x.rest),dn=cnt.filter(x=>x.done).length,left=cnt.filter(x=>!x.done&&!x.wait).reduce((a,x)=>a+(x.min||0),0)+cnt.filter(x=>x.wait).reduce((a,x)=>a+(x.min||0),0),nx=qnNext(items);
-    let h=`<section class="qn" aria-label="Next task"><div class="qnhd"><b>NEXT</b><span>${dn} of ${cnt.length} done${left&&nx?' · about '+qnFmt(left)+' left':''}</span><i class="qnbar"><u style="--p:${cnt.length?(100*dn/cnt.length).toFixed(1):0}%"></u></i></div>`;
-    if(nx){h+=qnCard(nx,ed,L);const rest=items.filter(x=>x!==nx&&!x.done&&!x.skip&&!x.rest).slice(0,2);
-      if(rest.length)h+=`<div class="qnthen"><small>Then</small>${rest.map(x=>`<button data-qnpin="${esc(x.id)}">${qnBadge(x)}<span>${esc(x.title)}</span>${x.wait?'<em>'+esc(x.waitTxt||'after the rung before')+'</em>':''}</button>`).join('')}</div>`}
-    else h+=`<div class="qndone"><b>${cnt.length?'Everything for today is done.':'Nothing loaded for today.'}</b><span>${cnt.length?'Rest, or get ahead on tomorrow’s first step.':'Ask Claude to load the week.'}</span></div>`;
-    if(strip.length)h+=`<div class="qnstrip">${strip.map(s=>`<span class="${s.done?'on':''}"><small>All day · ${esc(QN_TN[s.track])}</small>${esc(s.t)}</span>`).join('')}</div>`;
-    h+=`<button class="qnall" data-qnall aria-expanded="${qnOpen}">${qnOpen?'Hide the list':'All '+cnt.length+' tasks ›'}</button>`;
-    if(qnOpen){h+='<div class="qnlist">';for(const[s,lab]of QN_SLOTS){const xs=items.filter(x=>x.slot===s);if(!xs.length)continue;
-        h+=`<small>${esc(lab)}</small>`+xs.map(x=>`<button class="qnr${x.done?' on':''}${x===nx?' cur':''}${x.skip||x.rest?' off':''}" data-qnpin="${esc(x.id)}" ${x.done||x.skip||x.rest?'disabled':''}><i></i>${qnBadge(x)}<span>${esc(x.title)}${x.wait?' <em>'+esc(x.waitTxt||'after the rung before')+'</em>':''}${x.missed?' <em>missed the drop</em>':x.skip?' <em>skipped</em>':''}${x.rest?' <em>rest</em>':''}</span><b>${x.min?qnFmt(x.min):''}</b></button>`).join('')}
-      h+='</div>'}
-    return h+'</section>'}catch(e){console.error(e);return ''}}
+
 function qnSet(fn){const t=todayKey();setLog(t,L=>{L.qn=L.qn||{};fn(L.qn);for(const k of ['lat','st'])if(L.qn[k]&&!Object.keys(L.qn[k]).length)delete L.qn[k];if(!L.qn.pin)delete L.qn.pin;if(!Object.keys(L.qn).length)delete L.qn})}
-function qnJump(view,sel){location.hash='#'+view;let n=0;const iv=setInterval(()=>{const V=$('#v-'+view),el=V&&V.querySelector(sel);if(el&&!V.hidden&&el.offsetParent){el.scrollIntoView({block:'start',behavior:'smooth'});clearInterval(iv)}if(++n>60)clearInterval(iv)},150)}
+const QN_TAB={'.card.mind':'mind/today','.card.body':'shadow/fight','.card.look':'shadow/look','#msoa':'mind/social','#mdos':'mind/social','#mwr':'mind/room'};
+function qnJump(view,sel){x13Go(QN_TAB[sel]||view);let n=0;const iv=setInterval(()=>{const V=$('#v-'+view),el=V&&V.querySelector(sel);if(el&&!V.hidden&&el.offsetParent){el.scrollIntoView({block:'start',behavior:'smooth'});clearInterval(iv)}if(++n>60)clearInterval(iv)},150)}
 $('#v-today').addEventListener('click',e=>{
   const a=e.target.closest('[data-qnall]');if(a){qnOpen=!qnOpen;render();return}
   const l=e.target.closest('[data-qnlater]');if(l){const id=l.dataset.qnlater;qnSet(q=>{q.lat=q.lat||{};q.lat[id]=(q.lat[id]||0)+1;if(q.pin===id)delete q.pin});try{SFX.play('hit')}catch(x){}return}
@@ -4877,7 +4920,7 @@ $('#v-today').addEventListener('click',e=>{
 window.qnDebug=()=>{const t=todayKey(),P=planFor(t),i=info(t),L=logOf(t);return qnItems(P,i,L).items.map(x=>[x.slot,x.track,x.kind,x.done?'D':x.wait?'W':x.skip?'S':'-',x.min,String(x.title).slice(0,60),x.id])};
 window.qnLogNow=()=>{const L=logOf(todayKey());return{qn:L.qn,lv:L.lv,dose:L.dose,wr:L.wr}};
 
-/* v37 White Room tile on Main, beside Quests: the week's readings and practice, oldest open first, tickable */
+/* the White Room week: readings, practice and flow runs (Main's tile counts them) */
 function wrWeekItems(){const P=S.mpsy,t=todayKey();if(!P||!(P.days||P.challenges||(Array.isArray(P.flow)&&P.flow.length)))return null;const ws=P.week||monday(t);if(t>add(ws,6))return null;/* v39.4: a new week's file shows as soon as it arrives */
   const D2=P.days||{},out=[];
   for(const d of Object.keys(D2).sort())for(const x of (D2[d]||[]))if(x.id)out.push({x,d,ch:false});
@@ -4885,47 +4928,27 @@ function wrWeekItems(){const P=S.mpsy,t=todayKey();if(!P||!(P.days||P.challenges
   if(typeof wfRuns==='function'){const F=wfPlace(t);for(const r of wfRuns())out.push({x:{id:r.id,t:r.t,xp:r.xp,min:r.min},d:F.at[r.id]||r.to,ch:false,flow:r})}
   for(const o of out)o.done=!!wrDone(o.x.id);
   return{ws,end:add(ws,6),items:out}}
-function wrTile(half){const W=wrWeekItems(),C=(typeof v3C==='function'&&v3C())||pc()||{},img=(C.mind&&C.mind.psy&&C.mind.psy.img)||'',t=todayKey();
-  const head=`<a class="thd" href="#mind" data-qnjump="mind|#mwr"><b>White Room</b><span>Ayanokoji · this week</span><i class="go" aria-hidden="true">›</i></a>`;
-  if(!W)return `<div class="ptile twr${half?' half':''}"><div class="tbg">${img?pImg(img):''}</div>${head}<div class="tqr"><a href="#mind" data-qnjump="mind|#mwr"><b>Next file</b><span>Arrives Sunday night</span></a></div></div>`;
-  const all=W.items,dn=all.filter(o=>o.done).length,open=all.filter(o=>!o.done),left=pDays(t,W.end);
-  const rank=o=>o.ch?(o.d<=t?1:2):(o.d<=t?0:3);open.sort((p,q)=>rank(p)-rank(q)||(p.d<q.d?-1:p.d>q.d?1:0));
-  const u=open.length?Math.min(1,Math.max(0,(6-left)/6)):0;
-  let body;
-  if(!open.length)body=`<div class="tqr"><a href="#mind" data-qnjump="mind|#mwr"><b>Week cleared</b><span>Every reading and practice is done</span><div class="qbar"><i style="--w:100%"></i></div><small>${dn} / ${all.length} this week</small></a></div>`;
-  else{const o=open[0],x=o.x,xp=Math.max(1,Math.min(4,Math.round(+x.xp||1))),min=qnMin(x,o.ch?10:15),when=o.ch?(o.d<t?'Was due '+fmtDM(o.d):o.d===t?'Due today':'Due '+DN[parse(o.d).getDay()].slice(0,3)):o.d<t?'From '+DN[parse(o.d).getDay()].slice(0,3):o.d===t?'Today':DN[parse(o.d).getDay()].slice(0,3)+' · ahead';
-    body=`<div class="tqr"><a href="#mind" data-qnjump="mind|#mwr"><b>${esc(o.ch?'Practice':o.flow?(o.flow.kind==='retention'?'Retention':'Flow run'):'Reading')} · ${esc(when)}</b><span>${esc(qnTitle(x.t))}${min?' · '+qnFmt(min):''}</span><div class="qbar"><i style="--w:${all.length?Math.round(100*dn/all.length):0}%"></i></div><small>${dn} / ${all.length} this week · ${left>0?left+' day'+(left===1?'':'s')+' left':'last day'}${open.length>1?' · +'+(open.length-1)+' more':''}</small></a><button class="qplus wrok" data-qnwr="${esc(x.id)}|${xp}" aria-label="Done: ${esc(qnTitle(x.t))}">✓</button></div>`}
-  return `<div class="ptile twr${half?' half':''}${open.length?' miss':''}${open.length&&left<=1?' late':''}" style="--u:${u.toFixed(2)}"><div class="tbg">${img?pImg(img):''}</div>${head}${body}</div>`}
 
 /* ---- v38 polish layer: tab slides, day slides, the date bar that tucks away, Progress HUD, tick bursts ---- */
-const V8ORD=['mind','shadow','today','quests','progress','sunday'];
 var v8Prev={view:null,cur:null};
-/* route() calls this to swap views: a short slide in the direction of the tab */
+/* route() calls this to change app: a cross-fade; a tapped tile's picture grows into the app's cover (v13shell) */
 function v8Swap(nv,fn){
-  const from=view,can=document.startViewTransition&&!PCALM()&&from&&from!==nv&&!document.hidden&&!OP&&!document.querySelector('.zoomer,#op:not([hidden])');
+  const from=view,can=document.startViewTransition&&!PCALM()&&from&&from!==nv&&!document.hidden&&!OP&&!document.querySelector('.zoomer,#op:not([hidden])'),
+    tp=x13tap&&Date.now()-x13tap.at<1500&&x13tap.el&&x13tap.el.isConnected?x13tap.el:null;x13tap=null;
   if(!can){fn();return}
-  document.documentElement.dataset.vt=V8ORD.indexOf(nv)>V8ORD.indexOf(from)?'fwd':'back';
-  try{const t=document.startViewTransition(fn),end=()=>{delete document.documentElement.dataset.vt};t.ready.catch(()=>{});t.updateCallbackDone.catch(()=>{});t.finished.then(end,end)}
+  let cv=null;if(tp)tp.style.viewTransitionName='x-cover';
+  const swap=()=>{if(tp)tp.style.viewTransitionName='';fn();if(tp&&!OP&&(cv=x13Cover()))cv.style.viewTransitionName='x-cover'};
+  try{const t=document.startViewTransition(swap),end=()=>{if(cv)cv.style.viewTransitionName=''};t.ready.catch(()=>{});t.updateCallbackDone.catch(()=>{});t.finished.then(end,end)}
   catch(x){fn()}}
 /* render() calls this at the end */
 function v8After(){
   const p=v8Prev;
   if(view==='today'&&p.view==='today'&&p.cur&&cur!==p.cur)v8Slide(cur>p.cur?1:-1);
   if(view!=='today')$('#top').classList.remove('v8hide','v8lift');
-  if(view==='progress')v8ProgHud();
   v8Prev={view,cur};v8Scroll()}
 /* changing day on Main: the page slides in from the side you went to */
 function v8Slide(dir){const b=$('#tbody');if(!b||PCALM()||!b.animate)return;
   b.animate([{transform:`translateX(${dir*34}px)`,opacity:.25},{transform:'none',opacity:1}],{duration:260,easing:'cubic-bezier(.2,.8,.2,1)'})}
-/* Progress gets the same pinned HUD as Mind and Shadow */
-const V8PG={'lifetime and rank xp':'XP','rust by week':'Rust','rank road':'Road','stats':'Stats','since day 1':'Total','chain':'Chain','consistency':'Weeks','body check':'Body'};
-function v8ProgHud(){const box=$('#v-progress');if(!box)return;const L=[];let n=0;
-  for(const s of box.querySelectorAll('section.pgs')){const t=s.querySelector('.pgt small,.pgc small,small');if(!t)continue;
-    const lab=V8PG[t.textContent.trim().toLowerCase()];if(!lab||L.some(x=>x[1]===lab))continue;s.id=s.id||'v8pg-'+(n++);L.push([s.id,lab])}
-  if(L.length<2)return;
-  const lv=(box.querySelector('.pgl b')||{}).textContent||'',rk=[...box.querySelectorAll('.pgh *')].find(e=>!e.children.length&&/^[EDCBAS]$/.test(e.textContent.trim()));
-  phudSet(`<div class="v8ph"><b>Progress</b><span>${esc(lv)}${rk?' · Rank '+rk.textContent.trim():''}</span><button data-v8top type="button">Top ↑</button></div>`+jumpTabs(L.slice(0,7)));
-  const ph=$('#phud');if(ph&&!ph.dataset.v8){ph.dataset.v8=1;ph.addEventListener('click',e=>{if(e.target.closest('[data-v8top]'))v8Top()})}}
 function v8Top(){scrollTo({top:0,behavior:PCALM()?'auto':'smooth'})}
 /* scroll: hide the date bar going down, show it going up; HUD depth line; HUD on Progress; keep the lit chip in view */
 var v8Y=0,v8Q=false;
@@ -4934,16 +4957,8 @@ function v8Scroll(){const y=scrollY,d=y-v8Y,top=$('#top');
     if(y<140||d<-8||busy)top.classList.remove('v8hide');else if(d>8&&y>220)top.classList.add('v8hide');
     top.classList.toggle('v8lift',y>8)}
   v8Y=y;
-  const ph=$('#phud');if(!ph)return;
-  const H=document.documentElement.scrollHeight-innerHeight;ph.style.setProperty('--v8p',H>0?Math.min(1,y/H).toFixed(3):0);
-  if(view==='progress'&&ph.dataset.v==='progress')ph.classList.toggle('on',y>300&&!OP);
-  const on=ph.querySelector('.jt button.on'),jt=ph.querySelector('.jt');
-  if(on&&jt&&jt.scrollWidth>jt.clientWidth+2)jt.scrollLeft=on.offsetLeft-(jt.clientWidth-on.offsetWidth)/2}
+  }
 addEventListener('scroll',()=>{if(v8Q)return;v8Q=true;requestAnimationFrame(()=>{v8Q=false;v8Scroll()})},{passive:true});
-/* tap the tab you're on: back to the top */
-document.addEventListener('click',e=>{const a=e.target.closest('.tabs a');if(!a)return;
-  const h=a.getAttribute('href'),here=location.hash||'#today';
-  if(a.id==='t-'+view&&h===here.split('/')[0]&&here.indexOf('/')<0){e.preventDefault();if(scrollY>4){v8Top();$('#top').classList.remove('v8hide')}}},true);
 /* tick burst: a ring and sparks in the track's colour when a rung or a dose goes from empty to done */
 const V8C={mind:'var(--mind)',body:'var(--body)',look:'var(--look)'};
 function v8Burst(x,y,c){if(PCALM())return;const b=document.createElement('div');b.className='v8b';b.style.cssText=`transform:translate(${x}px,${y}px);--c:${c}`;
@@ -5325,7 +5340,7 @@ function scoutHTML(){if(!S.sco||!scoAll().length)return '';const P=scoPending(),
   return h}
 function scoutLowHTML(){if(!S.sco)return '';const sun=parse(todayKey()).getDay()===0,P=sun?[]:scoPending().filter(o=>(scoMine()[o.id]||{}).st!=='maybe'),O=scoOpen().concat(P);
   return O.length?`<section class="scout low"><h2>Open contests</h2>${O.map(o=>scoCard(o,'decide')).join('')}</section>`:''}
-function scoDot(){const tq=$('#t-quests');if(tq)tq.classList.toggle('scdot',scoPending().some(o=>parse(todayKey()).getDay()===0||(scoMine()[o.id]||{}).st==='maybe'))}
+function scoDot(){const d=$('#dock');if(d){d.dataset.dot=scoPending().some(o=>parse(todayKey()).getDay()===0||(scoMine()[o.id]||{}).st==='maybe')?'1':'0';x13Dock()}}
 function scoXP(L){let x=0;for(const v of Object.values((L&&L.sco)||{}))x+=Math.max(0,Math.min(4,+v||0));return x}
 function scoLog(key,xp){setLog(todayKey(),L=>{L.sco=L.sco||{};L.sco[key]=xp},false)}
 /* Main's queue: registration deadline (day before and day of, if not registered) and each round day */
@@ -5390,6 +5405,259 @@ function eqTopTick(){if(document.hidden||typeof view==='undefined'||view!=='toda
   document.querySelectorAll('[data-eqleft]').forEach(s=>{const u=s.dataset.eqleft;s.textContent=eqLeft(u)+' · until '+eqTime(u)})}
 setInterval(eqTopTick,30000);
 document.addEventListener('visibilitychange',()=>{if(!document.hidden)setTimeout(eqTopTick,300)});
+
+/* ===================== SHELL (v49, Dec 22, 2026, his "Build") =====================
+   Base+ is a home screen (Main) with four apps: Mind, Shadow, Quests, Progress. One dock, two states: on Main it holds the
+   apps, inside an app it holds that app's four tabs, with the round Main button in the middle. Tap it for Main, hold it
+   (420 ms), or press Arrow Up or Shift+Enter on it, for the app switcher. Each app has its own theme class (v13.css).
+   Routes: #mind = first tab, #mind/study, #quests/8 and #quests/8/0 = line and level pages (Lines lit), #quests/pick = Cast.
+   history.state on every entry: d = how deep we are, r = where the app was entered, f = steps back to this app's first tab
+   (0 = not in the trail), l = steps back to the list of quest lines. Entries with `sosh` belong to v6social's sheet. */
+const X13IC={ // 24 x 24, stroke only
+ mind:'<path d="M2.5 12s3.5-6.5 9.5-6.5S21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12z"/><circle cx="12" cy="12" r="3.2"/>',
+ shadow:'<path d="M5 19L15.5 8.5M15.5 8.5l2-5 1 4 3 1-5 2M7 14l3 3M4 20l2-2"/>',
+ main:'<path d="M12 3l7 4v5c0 4.2-3 7.6-7 9-4-1.4-7-4.8-7-9V7z"/><path d="M8.7 12.2l2.3 2.3 4.4-4.6"/>',
+ quests:'<path d="M14.5 17.5L3 6V3h3l11.5 11.5M13 19l6-6M16 16l4 4M19 21l2-2"/>',
+ progress:'<path d="M5 20V14M12 20V9M19 20V4M3 20h18"/>',
+ today:'<path d="M4 6.5l1.8 1.8L9 5M4 16l1.8 1.8L9 14.5M13 7h7M13 16.5h7"/>',
+ study:'<path d="M12 6.5C10 4.8 7 4.3 3.5 4.5v13.2c3.5-.2 6.5.3 8.5 2 2-1.7 5-2.2 8.5-2V4.5C17 4.3 14 4.8 12 6.5zM12 6.5v13"/>',
+ social:'<circle cx="8.5" cy="8" r="3.2"/><path d="M2.8 19.5c.4-3.6 2.5-5.5 5.7-5.5s5.3 1.9 5.7 5.5M15.5 5.2a3.2 3.2 0 010 5.7M17 14.3c2.5.5 3.9 2.3 4.2 5.2"/>',
+ room:'<path d="M6 21V3.5h12V21M3 21h18M14.5 12v1.5"/>',
+ fight:'<path d="M5 19L15.5 8.5M15.5 8.5l2-5 1 4 3 1-5 2M7 14l3 3M4 20l2-2"/>',
+ look:'<path d="M12 3.5s6 6.6 6 11a6 6 0 01-12 0c0-4.4 6-11 6-11zM9.5 15a2.6 2.6 0 002.5 2.5"/>',
+ status:'<path d="M12 2.8l8 4.6v9.2l-8 4.6-8-4.6V7.4zM12 7.5l3.9 2.2v4.6L12 16.5l-3.9-2.2V9.7z"/>',
+ army:'<path d="M5 20.5V11a7 7 0 0114 0v9.5l-2.3-1.8-2.4 1.8-2.3-1.8-2.3 1.8-2.4-1.8zM9.3 11h.01M14.7 11h.01"/>',
+ active:'<circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="4"/><path d="M12 12h.01"/>',
+ lines:'<circle cx="6" cy="19" r="2"/><circle cx="18" cy="5" r="2"/><path d="M8 19h7a3.5 3.5 0 000-7H9a3.5 3.5 0 010-7h7"/>',
+ cast:'<path d="M4 5c5 2 11 2 16 0v6.5c0 5-3.5 8-8 9.5-4.5-1.5-8-4.5-8-9.5zM8 11.5c1-.8 2-.8 3 0M13 11.5c1-.8 2-.8 3 0M9.5 16c1.6 1 3.4 1 5 0"/>',
+ titles:'<path d="M7.5 4h9v5.5a4.5 4.5 0 01-9 0zM7.5 5.5H4c0 3.5 1.3 5 3.8 5.3M16.5 5.5H20c0 3.5-1.3 5-3.8 5.3M12 14v3.5M8 20.5h8M9.5 17.5h5"/>',
+ rank:'<path d="M12 2.8l8 4.6v9.2l-8 4.6-8-4.6V7.4zM8.5 13.5L12 10l3.5 3.5"/>',
+ rust:'<path d="M3 6l6 6 4-3.5L21 17M21 11.5V17h-5.5"/>',
+ stats:'<path d="M12 3.5l8.3 6-3.2 9.8H6.9L3.7 9.5zM12 8.5l3.6 2.6-1.4 4.2H9.8l-1.4-4.2z"/>',
+ flow:'<path d="M3 9c3-3.5 6-3.5 9 0s6 3.5 9 0M3 16c3-3.5 6-3.5 9 0s6 3.5 9 0"/>',
+ gear:'<circle cx="12" cy="12" r="3.2"/><path d="M12 2.5v3M12 18.5v3M2.5 12h3M18.5 12h3M5.3 5.3l2.1 2.1M16.6 16.6l2.1 2.1M18.7 5.3l-2.1 2.1M7.4 16.6l-2.1 2.1"/>',
+ lock:'<rect x="5" y="11" width="14" height="9.5" rx="1.5"/><path d="M8 11V7.8a4 4 0 018 0V11"/>'};
+const x13ic=n=>`<svg class="x-i" viewBox="0 0 24 24" aria-hidden="true">${X13IC[n]}</svg>`;
+/* tabs in dock order, two on each side of the Main button; the first is where the app opens; a third value is the tab's own theme */
+const X13A={
+ mind:{n:'Mind',th:'x-mind',tabs:[['today','Today'],['study','Study'],['social','Social','x-room'],['room','Room','x-room']]},
+ shadow:{n:'Shadow',th:'x-shadow',tabs:[['fight','Fight'],['look','Look'],['status','Status'],['army','Army']]},
+ quests:{n:'Quests',th:'x-quests',tabs:[['active','Active'],['lines','Lines'],['cast','Cast'],['titles','Titles']]},
+ progress:{n:'Progress',th:'x-prog',tabs:[['rank','Rank'],['rust','Rust'],['stats','Stats'],['flow','Flow']]}};
+const X13TH=['x-main','x-mind','x-room','x-shadow','x-quests','x-prog'];
+let x13tab=null,x13st={d:0,f:0,l:0,r:'today'},x13boot=true,x13tap=null,x13dk='';
+const x13apps=()=>Object.keys(X13A).filter(k=>k!=='quests'||qOn());
+const x13First=(v,t)=>!!X13A[v]&&X13A[v].tabs[0][0]===t;
+function x13Theme(){const A=X13A[view];if(!A)return 'x-main';const t=A.tabs.find(x=>x[0]===x13tab);return(t&&t[2])||A.th}
+function x13Parse(){const p=location.hash.slice(1).split('/').filter(Boolean);let v=p[0];
+  if(v==='sunday')return{v,t:null,q:[]};if(!X13A[v]||(v==='quests'&&!qOn()))return{v:'today',t:null,q:[]};
+  if(v==='quests'){if(p[1]==='pick')return{v,t:'cast',q:['pick']};if(p[1]&&/^\d+$/.test(p[1]))return{v,t:'lines',q:p.slice(1)}}
+  const A=X13A[v];return{v,t:A.tabs.some(x=>x[0]===p[1])?p[1]:A.tabs[0][0],q:[]}}
+
+/* ---- where we are ---- */
+function route(){if(diaMode()){render();return}
+  const p=x13Parse(),st=history.state,o=x13st;
+  if(st&&st.d!=null)x13st={d:st.d,f:st.f||0,l:st.l||0,r:st.r||'today'}; /* Back, Forward or reload */
+  else{const same=!x13boot&&p.v===view&&!!X13A[p.v],page=qPath.length>0&&qPath[0]!=='pick';
+    x13st=x13boot?{d:0,f:0,l:0,r:p.v}:{d:o.d+1,r:o.r,f:!same||x13First(p.v,p.t)&&!p.q.length?0:x13First(view,x13tab)?1:o.f?o.f+1:0,
+      l:same&&p.v==='quests'&&p.q.length&&p.t==='lines'?(x13tab==='lines'&&!page?1:o.l?o.l+1:0):0};
+    history.replaceState(x13st,'')}
+  x13Show(p)}
+/* change what is on screen; Mind and Shadow play his opening first, as before (not when a tile goes straight to the White Room) */
+function x13Show(p){const nv=p.v,boot=x13boot,moved=nv!==view||p.t!==x13tab||p.q.join('/')!==qPath.join('/');x13boot=false;x13Sw(false);
+  const set=()=>{if(view!==nv)pPopped.clear();view=nv;x13tab=p.t;qPath=p.q;render();scrollTo(0,0);if(!boot&&moved)x13Focus()};
+  const app=nv!==view,go=()=>app?v8Swap(nv,set):x13Fade(set);
+  if((nv==='mind'||nv==='shadow')&&p.t!=='room'&&lastView!==nv&&opPlay(nv,go)){lastView=nv;x13Hint();return}
+  if(OP)opEnd();lastView=nv;go();if(!boot)x13Hint()}
+function x13Focus(){const h=view==='today'?$('#dname'):$('#x13bar h1');if(h){h.tabIndex=-1;h.focus({preventScroll:true})}}
+/* tabs inside an app swap at once */
+function x13Fade(fn){fn();const m=$('main');if(m&&!PCALM()&&m.animate&&!OP)m.animate([{opacity:0},{opacity:1}],{duration:120,easing:'ease-out'})}
+/* leave a sheet first (it owns the top history entry), then go */
+function x13Go(h){if(history.state&&history.state.sosh){addEventListener('popstate',()=>setTimeout(()=>{location.hash=h},0),{once:true});socShClose()}else location.hash=h}
+function x13Swap(p,hash){history.replaceState(x13st,'',hash);x13Show(p)}
+function x13Main(){if(view==='today'){v8Top();$('#top').classList.remove('v8hide');return}
+  if(x13st.r==='today'&&x13st.d>0){history.go(-x13st.d);return}
+  x13st={d:0,f:0,l:0,r:'today'};x13Swap({v:'today',t:null,q:[]},'#today')}
+function x13Hint(){if(!X13A[view]&&!OP)return;let n=0;const iv=setInterval(()=>{if(OP&&++n<20)return;clearInterval(iv);if(X13A[view]&&!R&&v3Once('x13hold'))toast('Hold the centre button to switch apps')},700)}
+
+/* ---- the dock ---- */
+function x13Dock(){const d=$('#dock');if(!d)return;const A=X13A[view],dot=!A&&d.dataset.dot==='1',ks=x13apps(),key=[A?view:'-',x13tab,ks.length,dot].join();
+  if(key===x13dk)return;x13dk=key;
+  const L=A?A.tabs.map(t=>`<a href="#${view}/${t[0]}"${t[0]===x13tab?' class="on" aria-current="page"':''}>${x13ic(t[0])}${t[1]}</a>`)
+    :ks.map(k=>`<a href="#${k}" id="t-${k}"${k==='quests'&&dot?' class="dot"':''}>${x13ic(k)}${X13A[k].n}</a>`);
+  d.className='x-dock '+(A?x13Theme():'x-main');d.style.setProperty('--n',L.length+1);d.setAttribute('aria-label',A?A.n:'Apps');
+  d.innerHTML=L.slice(0,2).join('')+`<button type="button" class="x-orb" id="t-today" aria-label="${A?'Main. Hold to switch app':'Main'}"${A?' aria-haspopup="dialog"':''}><span>${x13ic('main')}</span></button>`+L.slice(2).join('')}
+{const D=$('#dock');let hT=0,held=false,px=0,py=0;const drop=()=>{clearTimeout(hT);const o=D.querySelector('.x-orb');if(o)o.classList.remove('hold')};
+  D.addEventListener('pointerdown',e=>{held=false;const o=e.target.closest('.x-orb');if(!o||!X13A[view]||e.button>0)return;px=e.clientX;py=e.clientY;o.classList.add('hold');
+    hT=setTimeout(()=>{held=true;try{navigator.vibrate&&navigator.vibrate(12)}catch(x){}x13Sw(true)},420)});
+  D.addEventListener('pointermove',e=>{if(!held&&Math.hypot(e.clientX-px,e.clientY-py)>30)drop()});
+  for(const ev of ['pointerup','pointercancel','pointerleave'])D.addEventListener(ev,drop);
+  D.addEventListener('contextmenu',e=>e.preventDefault());
+  D.addEventListener('keydown',e=>{if(X13A[view]&&e.target.closest('.x-orb')&&(e.key==='ArrowUp'||(e.key==='Enter'&&e.shiftKey))){e.preventDefault();x13Sw(true)}});
+  D.addEventListener('click',e=>{if(e.target.closest('.x-orb')){if(held){held=false;return}x13Sw(false);x13Main();return}
+    const a=e.target.closest('a');if(!a||!X13A[view]||e.ctrlKey||e.metaKey)return;const t=a.hash.split('/')[1],page=qPath.length>0&&qPath[0]!=='pick';
+    if(t===x13tab&&!page){e.preventDefault();x13Sw(false);v8Top();return}
+    if(x13First(view,x13tab))return; /* first tab to another: a plain link, so Back returns here */
+    e.preventDefault();if(x13First(view,t)&&x13st.f){history.go(-x13st.f);return}
+    if(page&&t==='lines'&&x13st.l){history.go(-x13st.l);return}
+    x13st=Object.assign({},x13st,{l:0,f:x13First(view,t)?0:x13st.f});x13Swap({v:view,t,q:[]},a.hash)})}
+/* the app switcher */
+function x13Pic(k){const C=v3C();if(k==='quests'){const a=qActive()[0];return a&&qLoop(a)?qLoop(a)+'.webp':(C.quests||{}).bg?C.quests.bg+'.webp':''}
+  if(k==='progress')return(C.main||{}).bg?C.main.bg+'.webp':'';return C[k]&&C[k].top?C[k].top+'.webp':''}
+function x13Sw(on){const w=$('#x13sw');if(!w||w.hidden===!on)return;w.hidden=!on;if(!on){w.firstElementChild.innerHTML='';return}
+  const ks=x13apps();w.style.setProperty('--n',ks.length);w.firstElementChild.innerHTML=ks.map(k=>{const p=x13Pic(k);return `<a href="#${k}"${k===view?' aria-current="page"':''}>${p?pImg(p):''}<b>${X13A[k].n}</b></a>`}).join('');
+  pHydrate(w);w.querySelector('a').focus({preventScroll:true})}
+$('#x13sw').addEventListener('click',e=>{const a=e.target.closest('a');if(a&&a.hash==='#'+view)e.preventDefault();x13Sw(false)});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('#x13sw').hidden){x13Sw(false);const o=$('#dock .x-orb');if(o)o.focus()}});
+/* the tapped tile's picture grows into the app's cover: v8Swap reads this */
+document.addEventListener('click',e=>{const t=e.target.closest('a.x-tile');x13tap=t?{el:t.querySelector('img'),at:Date.now()}:null},true);
+function x13Cover(){return view==='mind'?(x13tab==='room'?$('#mwr .wrh,#mwr .x-hero'):$('#hero-mind')):view==='shadow'?$('#hero-shadow'):view==='quests'?$('#v-quests .qhx,#v-quests .x-hero'):null}
+
+/* ---- the bar at the top of every tab ---- */
+const X13T={quests:{active:'Quests',lines:'Quest lines',cast:'Choose your character',titles:'Titles'}};
+function x13Badge(){const b=(l,r,at)=>`<button type="button" class="x-badge" ${at} aria-label="${esc(l+' '+r)}. Open"><span>${esc(l)}</span><b>${esc(r)}</b></button>`;
+  try{if(!pc())return '';
+    if(view==='mind')return x13tab==='social'?b('Contribution',grade(Math.round(socCalc().v)),'data-x13me'):x13tab==='room'?'':b('Mind rank',mindRank().r,'data-x13me');
+    if(view==='shadow')return x13tab!=='look'?'':b('Hunter',shS().rank||'E','data-x13to="shadow/status"')}catch(e){}return ''}
+function x13Bar(){const h=$('#x13bar'),A=X13A[view];h.hidden=view==='today';if(h.hidden)return;
+  const T2=X13T[view]||{},t=A?T2[x13tab]||A.tabs.find(x=>x[0]===x13tab)[1]:'Sunday and settings',x=`<h1>${esc(t)}</h1>${x13Badge()}`;
+  if(h.dataset.x!==x){h.dataset.x=x;h.innerHTML=x}}
+/* his profile: ability card, what the next Mind rank needs, the five skills */
+function x13Me(){const C=pc();if(!C)return;const O=oaa();
+  socSheet('Your file','Mind rank '+mindRank().r,`<div class="x-me"><div class="oaa"><div class="ph">${pImg(C.mind.photo)}<b>${grade(O.ov)}</b></div><div class="ot"><div class="on"><span>Overall ability</span><b>${grade(O.ov)}</b><em>${O.ov}</em></div>${O.rows.map((r,j)=>`<div class="or${j===3?' soc':''}"${j===3?' data-x13to="mind/social" role="button" tabindex="0" aria-label="Social Contribution: open Social"':''}><span>${r[0]}</span><i><u style="--p:${Math.max(3,r[1])}%"></u></i><b>${grade(r[1])}</b><em>${r[1]}</em></div>`).join('')}</div></div>${mrkHTML()}${rSkillHTML()}</div>`);
+  pHydrate($('#sosheet'))}
+document.addEventListener('click',e=>{if(e.target.closest('[data-x13me]')){x13Me();return}
+  const t=e.target.closest('[data-x13to]');if(t){x13Go(t.dataset.x13to);return}
+  const s=e.target.closest('[data-x13det]');if(s){const id=s.dataset.x13det,on=!openDet.has(id),b=document.getElementById(id);on?openDet.add(id):openDet.delete(id);if(b)b.hidden=!on;
+    document.querySelectorAll(`[data-x13det="${id}"]`).forEach(x=>x.setAttribute('aria-expanded',on))}});
+document.addEventListener('keydown',e=>{if((e.key==='Enter'||e.key===' ')&&e.target.matches&&e.target.matches('[data-x13to][role=button]')){e.preventDefault();x13Go(e.target.dataset.x13to)}});
+window.x13Debug=()=>({view,tab:x13tab,st:Object.assign({},x13st),q:qPath.slice(),op:!!OP});
+
+/* ===================== SCREENS (v49 on, his "Build") =====================
+   New markup for the screens inside the shell (v13shell.js). Same data and the same data-attributes as before, so every
+   existing handler (ticks, doses, runs, queue, logs, sounds) keeps working. New markup uses x- classes only (v13.css). */
+
+/* ---- shared: one rung as a line. The text opens the steps, the square ticks it ---- */
+function x13Row(tr,lk,ix,o){const{k,t,P,i,L,ed}=o,pt=P.tracks[tr.id]||{},lv=pt[lk];if(!lv||(L.rough&&ix>0))return '';
+  const on=(i.lv[tr.id]||0)>ix,sk=i.sk[tr.id],id='det-'+tr.id+lk,open=openDet.has(id),dose=ix===0&&lv.in==='doses',[ti,more]=dose?['Every dose below, taken','']:qnSplit(lv.t),d=lv.d||[],
+    canRun=k===t&&ed&&!lv.rest&&!sk&&(tr.id==='mind'||(tr.id==='body'&&ix>0)),has=d.length||more||canRun||dose;
+  let ex='';
+  if(dose){const dz=((L.dose||{})[tr.id])||[];ex=`<div class="x-doses" role="group" aria-label="Doses">${(lv.doses||[]).map((n,j)=>x13Dose(tr.id,j,n,!!dz[j],ed)).join('')}</div>`}
+  else if(ix===0&&lv.in)ex=x13In(tr.id,lv,L,ed,'in-'+tr.id);
+  const sub=lv.rest?'Rest day':[d.length?d.length+' step'+(d.length===1?'':'s'):'',lv.min?'about '+qnFmt(lv.min):''].filter(Boolean).join(', '),tx=esc(ti)+(sub?`<small>${esc(sub)}</small>`:'');
+  return `<div class="x-row${on?' done':''}"><span class="lv">${LN[ix]}<small class="rx">${xpOfLv(lv,ix)} XP</small></span>${has?`<button type="button" class="tx" data-x13det="${id}" aria-expanded="${open}" aria-controls="${id}">${tx}</button>`:`<span class="tx">${tx}</span>`}<button class="rung x-tick" data-t="${tr.id}" data-l="${ix+1}" aria-pressed="${on}" aria-label="${esc(tr.n+' '+LN[ix])}: ${on?'done, untick it':'tick it'}" ${(!ed||lv.rest||sk)?'disabled':''}><span class="tick"></span></button></div>
+   ${has?`<div class="x-steps" id="${id}"${open?'':' hidden'}>${dose?`<p>${esc(lv.t)}</p>`:more?`<p>${esc(more)}</p>`:''}${d.length?`<ol>${d.map(x=>`<li>${esc(x)}</li>`).join('')}</ol>`:''}${canRun?`<button class="runb x-btn q" data-run="${tr.id}|${lk}|${ix}">Start focus</button>`:''}</div>`:''}${ex}`}
+function x13Dose(id,j,n,on,ed){const m=String(n).split(/,\s*/),a=m.shift();return `<button class="x-dose" data-dose="${id}|${j}" aria-pressed="${on}" ${ed?'':'disabled'}><span class="x-tick" aria-hidden="true"><span class="tick"></span></span><span>${esc(a)}</span><small>${esc(m.join(', '))}</small></button>`}
+function x13In(id,lv,L,ed,eid){return lv.in==='pct'
+  ?`<div class="x-inp"><input type="number" inputmode="decimal" min="0" max="100" ${eid?`id="${eid}" `:''}data-kind="pct" data-t="${id}" value="${esc((L.pct||{})[id]??'')}" placeholder="%" ${ed?'':'disabled'}><span>% ${esc(lv.inl||'blank sheet')}, any number counts</span></div>`
+  :`<div class="x-inp"><input type="text" ${eid?`id="${eid}" `:''}data-kind="txt" data-t="${id}" value="${esc((L.txt||{})[id]??'')}" placeholder="${esc(lv.inl||'Notes')}" ${ed?'':'disabled'}></div>`}
+/* skip or undo, under a track */
+function x13Skip(id,o){const{k,i,ed}=o,sk=i.sk[id];if(sk)return `<div class="x-foot"><span>Skipped: “${esc(sk)}”</span>${ed?`<button class="x-link" data-unskip="${id}">Undo skip</button>`:''}</div>`;
+  return ed&&(i.lv[id]||0)<1?`<div class="x-foot"><button class="x-link" data-skip="${id}">Use a skip, ${skipsLeft(k)} left</button></div>`:''}
+/* a whole track on another day: past days to log late, future days to read */
+function x13Track(tr,o){const{k,t,P,i,c}=o,pt=P.tracks[tr.id]||{},v=i.lv[tr.id]||0,n=LV.filter((lk,ix)=>pt[lk]&&!(o.L.rough&&ix>0)).length;
+  return `<section class="x-sec x-t-${tr.id}"><h2 class="x-h">${tr.n}<span>${Math.min(v,n)} of ${n} done</span></h2>${c.cue[tr.id]?`<p class="x-soft">${esc(c.cue[tr.id])}</p>`:''}<div class="x-rows">${LV.map((lk,ix)=>x13Row(tr,lk,ix,o)).join('')}</div>${pt.fb?'<p class="x-soft">+1 and +2 are not loaded for this day.</p>':''}${x13Skip(tr.id,o)}</section>`}
+
+/* ---- MAIN ---- */
+function renderToday(){
+  const k=cur,t=todayKey(),c=cfg(),P=planFor(k),i=info(k),L=i.L,st=stats(),ed=editable(k),now=k===t;
+  $('#dname').textContent=fmtLong(k);$('#dlabel').textContent=P.label||'';
+  const ch=$('#chain');ch.textContent=st.run+' day chain'+(st.miss===1?', at risk':'');ch.classList.toggle('risk',st.miss===1);ch.title=st.miss===1?'Clear today to repair it':'Days in a row';
+  $('#home').hidden=now;$('#prev').disabled=k<=c.start;$('#next').disabled=k>=add(t,7);
+  const ws=monday(k);let wk='';
+  for(let j=0;j<7;j++){const d=add(ws,j),ii=info(d),n=T.reduce((a,tr)=>a+Math.min(3,ii.lv[tr.id]||0),0),dis=d<c.start||d>add(t,7);
+    wk+=`<button class="wd${d===k?' on':''}${d===t?' now':''}${ii.all?' full':''}" data-k="${d}" ${dis?'disabled':''} aria-label="${fmtLong(d)}${d===t?', today':''}, ${n} of 9 rungs"${d===k?' aria-current="date"':''}><small>${DN[parse(d).getDay()][0]}</small>${parse(d).getDate()}<i style="--f:${(n/9).toFixed(2)}"></i></button>`}
+  $('#wkd').innerHTML=wk;
+  const b=[],prev=logOf(add(k,-1));
+  if(prev.next)b.push(['res','Pick up at: '+prev.next]);
+  if(now){
+    if(i.cov&&st.status[add(k,-1)]==='rep')b.push(['win','Chain repaired. Reward earned: '+c.treat]);
+    else if(T.every(tr=>(i.lv[tr.id]||0)>=3))b.push(['win','Peak day: all nine rungs. That is as high as a day goes.']);
+    else if(st.miss===1)b.push(['kind',"Yesterday's quest was missed. One slip a week barely dents a habit; a second slip this week breaks the chain. Clear today's three Bases to repair it, and then: "+c.treat]);
+    else if(st.miss>=2)b.push(['kind','New chain starts today. Lifetime XP keeps every rung you earned, and anything that rusted comes back twice as fast. Just the three Bases.']);
+    {const pz=rPZone();if(pz.length){b.unshift(['pz','[ Penalty Zone ] '+rPZText(pz)]);rTone('pz','pzone')}for(const x of rSickBan())b.push(x)}
+  }else if(k>t)b.push(['note','Preview. Logging opens on the day.']);
+  else if(!ed)b.push(['note',"Read-only. Days older than two days can't be changed."]);
+  else b.push(['note','Logging '+fmtLong(k)+' after the fact.']);
+  if(!P.has&&k>=c.start)b.push(['note','Only Base is loaded for this day. Ask Claude to load Base+ for the week.']);
+  const ban=b.map(x=>`<div class="x-ban ${x[0]}">${esc(x[1])}</div>`).join('')+(now&&st.miss>=1&&S.hwhy&&S.hwhy.letter?'<button class="x-link" id="read-why">Read your why</button>':'');
+  const o={k,t,P,i,L,c,ed};
+  let h=now?qnHTML(P,i,L,c)+ban+mainTiles(P,i,L,c):ban+T.map(tr=>x13Track(tr,o)).join('');
+  if(k<=t)h+=`<label class="x-check"><input type="checkbox" id="rough" ${L.rough?'checked':''} ${ed?'':'disabled'}><span>Slept under 5 h: rough day, Base only</span></label>
+   <section class="x-sec"><h2 class="x-h"><label for="nx">${now?"Tomorrow's first step":"Next day's first step"}</label></h2><input id="nx" type="text" value="${esc(L.next||'')}" placeholder="Name where to restart, e.g. EMT Q7" ${ed?'':'disabled'}></section>`;
+  $('#tbody').innerHTML=h;$('#eqtopw').innerHTML=now?eqTopHTML(L):'';renderArena(now);pHydrate($('#tbody'));if(now)x13Level()}
+/* the level card lives in Progress now: Main still notices level-ups, and shows the XP you just earned */
+let x13xp=null;
+function x13Level(){const tot=Math.round(rust().rx),was=x13xp,grew=was!=null&&tot>was&&!PCALM();x13xp=tot;
+  if(grew){const b=$('.x-lvl');if(b){const p=document.createElement('span');p.className='st-pop x-pop';p.textContent='+'+(tot-was)+' XP';b.appendChild(p);setTimeout(()=>p.remove(),1200)}}
+  checkLevel(tot,grew?1400:250)}
+
+/* the Next card: one job, three buttons */
+const X13C={mind:'var(--mind)',body:'var(--body)',look:'var(--look)',soc:'#e9f2ff',wr:'#e9f2ff',quest:'var(--gold)',eq:'var(--miss)'};
+function x13Who(x){return (QN_TN[x.track]||'')+(x.kind==='rung'?' '+LN[x.ix]:'')}
+function qnCard(x,ed,L){const Q=qnLogQ(),sd=(Q.st||{})[x.id]||0,steps=x.steps||[],left=steps.length&&sd<steps.length,dis=ed?'':'disabled';
+  let body='',act='',low='',sub=x.sub||'';
+  if(x.kind==='rung'){const lv=x.lv,run=ed&&!lv.rest&&(x.track==='mind'||(x.track==='body'&&x.ix>0));
+    if(x.ix===0&&lv.in&&lv.in!=='doses')body=x13In(x.track,lv,L,ed);
+    act=(run?`<button class="x-btn runb" data-run="${x.track}|${x.lk}|${x.ix}">Start</button>`:'')+`<button class="x-btn rung${run?' q':''}" data-t="${x.track}" data-l="${x.ix+1}" ${dis}>Done</button>`;
+    if(steps.length)low=`<div class="x-stp"><p><b>${left?'Step '+(sd+1)+' of '+steps.length:'All '+steps.length+' steps done'}</b>${left?esc(steps[sd]):'Tick it when you are happy with it.'}</p>${left?`<button class="x-link" data-qnstep="${esc(x.id)}|${sd+1}">Next step</button>`:''}</div>`}
+  else if(x.kind==='dose'){sub='';act=`<button class="x-btn" data-dose="${x.track}|${x.dose}" aria-pressed="false" ${dis}>Taken</button>`}
+  else if(x.kind==='soc')act=`<button class="x-btn" data-qnjump="mind|#msoa">Open the challenge</button>`;
+  else if(x.kind==='eq'){body=eqBody(x,L);act=eqAct(x)}
+  else if(x.kind==='sco')act=scoQAct(x);
+  else if(x.kind==='quest')act=x.plus?`<button class="x-btn" data-qlog="${x.n}|${x.ix}">Log today</button><a class="x-btn q" href="#quests/${x.n}/${x.ix}">Open</a>`:`<a class="x-btn" href="#quests/${x.n}/${x.ix}">Open the level</a>`;
+  if(x.more)low=`<details class="x-fold" id="qnm-${esc(x.id)}" ${openDet.has('qnm-'+x.id)?'open':''}><summary>Full task</summary><div>${esc(x.more)}</div></details>`+low;
+  return `<div class="x-one" data-qnid="${esc(x.id)}"><div class="x-who" style="--tc:${X13C[x.track]||'var(--xa)'}"><i></i>${esc(x13Who(x))}${x.min?', about '+qnFmt(x.min):''}</div>
+   <h2>${esc(x.title)}</h2>${sub?`<p class="x-soft x-clip">${esc(sub)}</p>`:''}${body}
+   <div class="qna x-btns">${act}<button class="x-btn q" data-qnlater="${esc(x.id)}" aria-label="Later: move it to the next part of the day">Later</button></div>${low}</div>`}
+function x13Then(x,cls){const w=x.missed?'missed':x.skip?'skipped':x.rest?'rest day':x.done?'done':x.wait?(x.waitTxt||'after the rung before'):x.min?qnFmt(x.min):'';
+  return `<button class="x-who${cls||''}" data-qnpin="${esc(x.id)}" style="--tc:${X13C[x.track]||'var(--xa)'}" aria-label="${esc(x13Who(x)+': '+x.title+(w?', '+w:''))}" ${x.done||x.skip||x.rest?'disabled':''}><i></i><span>${esc(x.title)}</span><em>${esc(w)}</em></button>`}
+function qnHTML(P,i,L,c){try{const t=todayKey(),ed=editable(t),{items,strip}=qnItems(P,i,L),cnt=items.filter(x=>!x.skip&&!x.rest),dn=cnt.filter(x=>x.done).length,nx=qnNext(items),X=rust(),lv=levelOf(Math.round(X.rx));
+    let h=`<section class="qn x-next" aria-label="Next task"><div class="x-lvl"><b>Level ${lv.l}, rank ${esc(RANKS[X.rank][0])}</b><div class="x-meter" style="--p:${cnt.length?(100*dn/cnt.length).toFixed(1):0}%"><i></i></div><span>${dn} of ${cnt.length} done</span></div>`;
+    if(nx){h+=qnCard(nx,ed,L)+'<div class="x-then">';if(!qnOpen)h+=items.filter(x=>x!==nx&&!x.done&&!x.skip&&!x.rest).slice(0,2).map(x=>x13Then(x)).join('')}
+    else{const tm=planFor(add(t,1)).tracks.mind||{},f=(L.next||'').trim()||(tm.b&&!tm.b.rest?qnTitle(tm.b.t):'');
+      h+=`<div class="x-one"><h2>${cnt.length?'Everything for today is done':'Nothing is loaded for today'}</h2><p class="x-soft">${cnt.length?(f?'Rest. Tomorrow starts with: '+esc(f):'Rest.'):'Ask Claude to load the week.'}</p></div><div class="x-then">`}
+    if(qnOpen){for(const[s,lab]of QN_SLOTS){const xs=items.filter(x=>x.slot===s);if(xs.length)h+=`<h3>${esc(lab)}</h3>`+xs.map(x=>x13Then(x,(x.done?' done':'')+(x===nx?' cur':'')+(x.skip||x.rest?' off':''))).join('')}
+      if(strip.length)h+='<h3>All day</h3>'+strip.map(s=>`<p class="x-soft${s.done?' done':''}">${esc(s.t)}</p>`).join('')}
+    if(cnt.length)h+=`<button class="x-all" data-qnall aria-expanded="${qnOpen}">${qnOpen?'Hide the list':'All '+cnt.length+' tasks'}</button>`;
+    return h+'</div></section>'}catch(e){console.error(e);return ''}}
+
+/* the four app tiles: a picture, a name and one line of status */
+function mainTiles(P,i,L,c){const C=v3C(),u=v3Urg(),t=todayKey(),pt=id=>P.tracks[id]||{},v=id=>i.lv[id]||0,open=id=>!covered(id,t,i),two=id=>!L.rough&&pt(id).p1;
+  const line=id=>i.sk[id]?'Skipped today':(pt(id).b||{}).rest?'Rest day':v(id)>=3?'All three rungs in':v(id)===2?'+1 in, +2 open':two(id)?'Base in, +1 open':'Base in';
+  const mm=open('mind'),bo=open('body'),lo=open('look');
+  const tile=(href,name,sub,pic,pos,miss,uu)=>`<a class="x-tile${miss?' miss':''}" href="#${href}" style="--u:${miss?uu.toFixed(2):0}">${pic?(/<img/.test(pic)?pic:pImg(pic,'',pos)):'<span class="x-nop"></span>'}<div><b>${name}</b><span>${esc(sub)}</span></div></a>`;
+  let h='<section class="x-tiles" aria-label="Your apps">';
+  h+=tile('mind','Mind',mm?'Base still open':line('mind'),x13Pic('mind'),'50% 40%',mm,u);
+  h+=tile('shadow','Shadow',bo&&lo?'Both Bases still open':bo?'Body Base still open':lo?'Look Base still open':v('body')>=3&&v('look')>=3?'Every rung in':'Both Bases in',x13Pic('shadow'),'50% 40%',bo||lo,u);
+  if(qOn()&&qc())h+=tile('quests','Quests',x13QLine(),x13Pic('quests'),'50% 30%',false,0);
+  {const W=wrWeekItems(),psy=((C.mind||{}).psy||{}).img||'';let s='Next file Sunday night',m=false;if(W){const dn=W.items.filter(o=>o.done).length,n=W.items.length,left=pDays(t,W.end);s=n?dn===n?'Done for this week':`${dn} of ${n} this week`:'Nothing this week';m=n>dn&&left<=1;if(m)s+=left?', 1 day left':', last day'}
+    h+=tile('mind/room','White Room',s,psy,'50% 40%',m,.8)}
+  V3.miss=(mm?1:0)+(bo?1:0)+(lo?1:0);return h+'</section>'}
+/* what the running quest needs, in a few words */
+function x13QLine(){for(const st of ['due','re','go'])for(const n of qActiveLines()){const Ln=qLine(n),j=Ln.levels.findIndex((_,j)=>qStatus(n,j)===st);if(j<0)continue;const lv=Ln.levels[j],p=qProg(n,j);
+    return st==='due'?'Retention check due':st==='re'?'Pass it again':p>=lv.u.n?'Ready for the test':/^days?\b/i.test(lv.u.l)?`Day ${p} of ${lv.u.n}`:`${p} of ${lv.u.n} ${lv.u.l}`}
+  return qActive().length?'No level running':'Choose a character'}
+
+/* ---- the four apps, one tab at a time ----
+   A page is still built whole by its render function; only the parts of the open tab stay in the DOM. `of` names the tab of a
+   part: 'x' for this part alone, 'x>' for this part and what follows it, '' to follow the part before. */
+function x13Keep(box,first,of){let run=first;for(const el of [...box.children]){let t=of(el);if(t.slice(-1)==='>')t=run=t.slice(0,-1);if((t||run)!==x13tab)el.remove()}}
+function x13Hero(){return !X13A[view]||x13First(view,x13tab)}
+function x13Tabs(){const is=(e,s)=>e.matches(s);
+  for(const w of ['mind','shadow']){const on=view===w&&x13Hero();$('#hero-'+w).hidden=!on;const g=$('#v-'+w+' .hglow');if(g)g.hidden=!on}
+  if(view==='mind'){const b=$('#mind-body'),d=$('#mdos');if(d&&x13tab==='social')b.appendChild(d);else if(d)d.remove();
+    x13Keep(b,'me',e=>is(e,'.sys.pen')?'today':is(e,'#mf-today')?'today>':is(e,'#msoa,.soa,#mdos')?'social':is(e,'#mf-exams')?'study>':is(e,'#mwr')?'room':'')}
+  else if(view==='shadow'){const b=$('#shadow-body'),off=b.querySelector(x13tab==='look'?'.card.body':'.card.look');if(off)off.remove();
+    x13Keep(b,'status',e=>is(e,'.sys.pen,.ban')?'fight':is(e,'.sys')&&e.querySelector('.card')?(x13tab==='look'?'look':'fight'):is(e,'.sys')&&e.querySelector('.rlook')?'look':is(e,'#sf-fight')?'fight>':is(e,'#sf-status')?'status>':is(e,'#sf-army')?'army>':'')}
+  else if(view==='progress')x13Keep($('#v-progress'),'stats',e=>is(e,'.st,.pgh,.pgroad')||is(e,'.pgrec:not(.rx2)')?'rank':is(e,'.prust,.prw,.rx2')?'rust':is(e,'.pgflow')?'flow':'stats');
+  pHeroes()}
+/* render() calls this just before the background and the end-of-render hooks */
+function x13After(){const th=x13Theme(),b=document.body.classList;for(const c of X13TH)b.toggle(c,c===th);b.toggle('x-plain',view==='today'&&cur!==todayKey());
+  const h=$('#x13bar');h.classList.toggle('over',(view==='mind'||view==='shadow')&&x13Hero());x13Bar();x13Tabs();x13Dock()}
+/* Quests, Titles: each line's last title, then the Hall */
+function x13Titles(){const L=qc().lines||[],got=L.filter(l=>qV(l.n,l.levels.length-1).ok);
+  return `<h2 class="qh2">Titles<small>${got.length} of ${L.length} earned</small></h2><div class="x-rows">${L.map(l=>{const b=l.levels[l.levels.length-1],on=qV(l.n,l.levels.length-1).ok;return `<a class="x-ttl${on?' got':''}" href="#quests/${l.n}">${qPic(l.img,'',null,1.4)}<span class="tx"><b>${esc(b.title||l.name)}</b><small>${esc(l.name)}${on?'':', clear the Boss'}</small></span></a>`}).join('')}</div>`+qHallHTML()}
 
 mergeAdds();
 

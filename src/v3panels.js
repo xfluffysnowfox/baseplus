@@ -25,7 +25,6 @@ function renderMind(){const C=pc();const body=$('#mind-body');if(!C){body.innerH
   {const w=wrHTML(),k='</h3></div>',p=w.indexOf(k)+k.length;h+=w.slice(0,p)+dosHTML()+w.slice(p)}
   body.innerHTML=h;pHydrate(body);
   const v=(logOf(t).lv||{}).mind||0;if(mPrev&&mPrev.d===t&&v>mPrev.v)SFX.play(v===1?'base':'hit');mPrev={d:t,v};
-  phudSet(`<div class="phr"><span class="mx">${ex?esc(ex.n)+' paper · '+pWhen(pDays(t,ex.d)):'No papers scheduled'}</span><span class="mr">${[0,1,2].map(j=>`<i class="${v>j?'on':''}"></i>`).join('')}</span></div>`+jumpTabs([['mf-today','Today'],['mf-exams','Exams'],['mf-syl','Syllabus'],['mdos','Social'],['mwr','Room']]));
   socNotice();
   ambScroll()}
 
@@ -91,7 +90,6 @@ function renderShadow(){const C=pc();const body=$('#shadow-body');if(!C){body.in
   h+=`<div class="psec">Sealed Artifacts · Lord of the Mysteries</div><div class="vols">${(Sh.volumes||[]).map(v=>`<div class="vol${vols.has(v.v)?' open':''}"><b>Vol. ${v.v}</b><span>${vols.has(v.v)?'Unsealed':esc(v.by)}</span></div>`).join('')}</div><p class="snote">${+st.chapters||0} chapters banked. Volume numbers only, no spoilers.</p>`;
   body.innerHTML=h;pHydrate(body);pPop(body);
   const ghp=gateHP(f);
-  phudSet(`<div class="phr"><span class="mgn">${esc(f.won?(f.perfect?'PERFECT':'K.O.'):f.gate)}</span><span class="mg"><i style="width:${ghp}%"></i></span><span class="mt">${v3Left()}</span>${f.combo>1?`<span class="mc">×${f.combo}</span>`:''}</div>`+jumpTabs([['sf-fight','Fight'],['sf-status','Status'],['sf-body','Body'],['sf-army','Army']]));
   shFX(f);if(pen&&v3Once('pen-'+t))setTimeout(()=>{if(view==='shadow')SFX.play('alarm')},OP?2700:600);
   setTimeout(shCheck,OP?2600:400);ambScroll()}
 $('#v-shadow').addEventListener('click',e=>{if(e.target.closest('[data-rt-open]')){SFX.play('sys');rtOpen()}});
