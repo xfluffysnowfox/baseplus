@@ -21,14 +21,14 @@ body.v8op .tabs{opacity:0;pointer-events:none}
 
 /* feel: a little give under the thumb */
 @media (hover:none){
-  button:not(:disabled):not(.rung):not(.wd):active,.btn:active,a.ptile:active,.qcard:active{scale:.965}
+  button:not(:disabled):not(.rung):not(.wd):active,.btn:active,.qcard:active{scale:.965}
   .rung:not(:disabled):active{scale:.985}
   .wd:active{scale:.92}
 }
 
 /* type: no lonely last words, balanced headings */
 p,li,dd,.rung .txt,.box .fb,.sys p{text-wrap:pretty}
-h1,h2,h3,.sotl{text-wrap:balance}
+h1,h2,h3{text-wrap:balance}
 ::selection{background:color-mix(in srgb,var(--sys) 40%,transparent);color:#fff}
 
 /* fix: the Sound switch in settings was squashed to a sliver */

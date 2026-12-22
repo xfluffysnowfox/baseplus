@@ -62,12 +62,6 @@ function wfEvalBoost(x){const E=wfEval(x),c=WF().ev,b={};for(const id in E){cons
     for(const k of e.main)b[k]=Math.max(b[k]||0,c.boost*g);for(const k of e.sup)b[k]=Math.max(b[k]||0,c.boost*g*c.sup/c.main)}return b}
 /* the White Room panel's flow cards */
 function wfDayLab(d,t){const k=pDays(t,d);return k===0?'Today':k===1?'Tomorrow':DN[parse(d).getDay()].slice(0,3)+' '+fmtDM(d)}
-function wfFlowHTML(ed){const runs=wfRuns();if(!runs.length)return'';const t=todayKey(),P=wfPlace(t);
-  const rows=runs.slice().sort((a,b)=>(P.at[a.id]||'9')<(P.at[b.id]||'9')?-1:1).map(r=>{const d=P.at[r.id],w=P.why[r.id],dn=wrDone(r.id),kn=r.kind==='retention'?'Retention':'Flow run';
-    const when=dn?'Done':w==='nofit'?'No room this week · moves to next week':!d?'':d<t?'Catch up · from '+DN[parse(d).getDay()].slice(0,3):wfDayLab(d,t);
-    const open=r.pdf?`<button class="btn wfo" data-wfopen="${esc(r.pdf)}|${esc(r.t||kn)}">Open PDF</button>`:'<small class="wfb">PDF being built</small>';
-    return `<div class="wrc wff${dn?' on':''}${d&&d<=t&&!dn?' due':''}"><b>${esc(kn==='Retention'?'R':'F')}</b><div><span class="wtr">${esc(kn)} · ${esc(when)} · ${esc(qnFmt(r.min))}</span><p>${esc(r.t||'')}</p>${open}${wrTask({id:r.id,xp:r.xp,t:dn?'Done':'Mark done'},ed,'mini')}</div></div>`}).join('');
-  return `<div class="wrd wfl"><small>Flow runs this week</small>${rows}</div>`}
 async function wfOpen(path,name){try{const sha=(M.img||{})[path];let c=null;try{c=await caches.open('bp-flow')}catch(e){}
     const k='https://baseplus.cache/flow/'+(sha||path);let r=c?await c.match(k):null;
     if(!r&&sha&&G.token&&navigator.onLine){const res=await fetch('https://api.github.com/repos/'+encodeURIComponent(G.owner)+'/'+encodeURIComponent(G.repo)+'/git/blobs/'+sha,{headers:{'Accept':'application/vnd.github.raw+json','Authorization':'Bearer '+G.token,'X-GitHub-Api-Version':'2022-11-28'}});

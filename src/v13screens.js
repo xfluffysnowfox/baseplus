@@ -111,15 +111,13 @@ function x13Keep(box,first,of){let run=first;for(const el of [...box.children]){
 function x13Hero(){return !X13A[view]||x13First(view,x13tab)}
 function x13Tabs(){const is=(e,s)=>e.matches(s);
   for(const w of ['mind','shadow']){const on=view===w&&x13Hero();$('#hero-'+w).hidden=!on;const g=$('#v-'+w+' .hglow');if(g)g.hidden=!on}
-  if(view==='mind'){const b=$('#mind-body'),d=$('#mdos');if(d&&x13tab==='social')b.appendChild(d);else if(d)d.remove();
-    x13Keep(b,'me',e=>is(e,'.sys.pen')?'today':is(e,'#mf-today')?'today>':is(e,'#msoa,.soa,#mdos')?'social':is(e,'#mf-exams')?'study>':is(e,'#mwr')?'room':'')}
-  else if(view==='shadow'){const b=$('#shadow-body'),off=b.querySelector(x13tab==='look'?'.card.body':'.card.look');if(off)off.remove();
+  if(view==='shadow'){const b=$('#shadow-body'),off=b.querySelector(x13tab==='look'?'.card.body':'.card.look');if(off)off.remove();
     x13Keep(b,'status',e=>is(e,'.sys.pen,.ban')?'fight':is(e,'.sys')&&e.querySelector('.card')?(x13tab==='look'?'look':'fight'):is(e,'.sys')&&e.querySelector('.rlook')?'look':is(e,'#sf-fight')?'fight>':is(e,'#sf-status')?'status>':is(e,'#sf-army')?'army>':'')}
   else if(view==='progress')x13Keep($('#v-progress'),'stats',e=>is(e,'.st,.pgh,.pgroad')||is(e,'.pgrec:not(.rx2)')?'rank':is(e,'.prust,.prw,.rx2')?'rust':is(e,'.pgflow')?'flow':'stats');
   pHeroes()}
 /* render() calls this just before the background and the end-of-render hooks */
 function x13After(){const th=x13Theme(),b=document.body.classList;for(const c of X13TH)b.toggle(c,c===th);b.toggle('x-plain',view==='today'&&cur!==todayKey());
-  const h=$('#x13bar');h.classList.toggle('over',(view==='mind'||view==='shadow')&&x13Hero());x13Bar();x13Tabs();x13Dock()}
+  const h=$('#x13bar');h.classList.toggle('over',(view==='mind'&&(x13tab==='room'||x13Hero()))||(view==='shadow'&&x13Hero()));x13Bar();x13Tabs();x13Dock()}
 /* Quests, Titles: each line's last title, then the Hall */
 function x13Titles(){const L=qc().lines||[],got=L.filter(l=>qV(l.n,l.levels.length-1).ok);
   return `<h2 class="qh2">Titles<small>${got.length} of ${L.length} earned</small></h2><div class="x-rows">${L.map(l=>{const b=l.levels[l.levels.length-1],on=qV(l.n,l.levels.length-1).ok;return `<a class="x-ttl${on?' got':''}" href="#quests/${l.n}">${qPic(l.img,'',null,1.4)}<span class="tx"><b>${esc(b.title||l.name)}</b><small>${esc(l.name)}${on?'':', clear the Boss'}</small></span></a>`}).join('')}</div>`+qHallHTML()}

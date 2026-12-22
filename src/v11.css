@@ -15,4 +15,3 @@
 .scform input,.scform select{background:var(--p);border:1px solid var(--ln);color:var(--ink);border-radius:9px;padding:8px 9px;font-size:14px}
 .scsteps{list-style:none;margin:10px 0 4px;padding:0}.scsteps li{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:7px 0;border-bottom:1px solid var(--ln);font-size:14px}
 .scsteps li.done span{color:var(--mute);text-decoration:line-through}.scsteps em{font-style:normal;color:#3fe0a8;font-size:12px}
-#t-quests.scdot{position:relative}#t-quests.scdot::after{content:'';position:absolute;top:6px;right:22%;width:8px;height:8px;border-radius:50%;background:#ffd166;box-shadow:0 0 8px #ffd166}

@@ -40,7 +40,7 @@ with sync_playwright() as p:
     r2.files['panels/state.json']=json.dumps(ps).encode()
     b,ctx,pg,errs=open_app(p,r2,fixed='2026-12-14T20:00:00+05:30')
     pg.goto(f'http://127.0.0.1:{PORT}/#mind/study'); pg.wait_for_timeout(4500)
-    states=J(pg,"[...document.querySelectorAll('#msyl .sn.done')].map(x=>x.className.replace('sn done','').trim()+':'+x.dataset.sylu)")
+    states=J(pg,"[...document.querySelectorAll('#msyl .x-syl.done')].map(x=>x.className.replace('x-syl done','').trim()+':'+x.dataset.sylu)")
     print('units',states)
     check('a unit covered 6 days ago without review is fading',any(x.startswith('fading') and x.endswith('em|1') for x in states),states)
     check('the label asks for a review',J(pg,"document.querySelector('[data-sylu=\"em|1\"] small').textContent").startswith('Fading'),J(pg,"document.querySelector('[data-sylu=\"em|1\"] small').textContent"))

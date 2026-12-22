@@ -217,47 +217,10 @@ function sylDone(){const C=pc(),out={};if(!C||!C.mind.syllabus)return out;const 
   const man=(pst().syl)||{};for(const sid in man)for(const u in man[sid]){out[sid]=out[sid]||{};if(man[sid][u])out[sid][u]=true;else delete out[sid][u]}
   return out}
 let sylPick=null;
-function sylHTML(){const C=pc(),t=todayKey(),L=(C.mind.syllabus||[]).filter(s=>s.exam>=t);if(!L.length)return '<p class="snote">No syllabus loaded for the next papers.</p>';
-  const s=L.find(x=>x.id===sylPick)||L[0],dn=sylDone()[s.id]||{},nd=s.u.filter(u=>dn[u[0]]).length,nx=s.u.findIndex(u=>!dn[u[0]]),MM=rMem(),rem=s.u.filter(u=>dn[u[0]]&&MM[s.id+'|'+u[0]]&&MM[s.id+'|'+u[0]].st==='fresh').length;
-  return `<div class="sylc">${L.map(x=>`<button class="sch${x.id===s.id?' on':''}" data-syl="${esc(x.id)}">${esc(x.n)} · ${esc(fmtDM(x.exam))}</button>`).join('')}</div>
-   <div class="syl"><div class="sylh"><b>${nd} of ${s.u.length}</b><span>covered · ${rem} remembered · paper ${pWhen(pDays(t,s.exam))}</span></div>
-   ${s.u.map((u,j)=>{const mm=MM[s.id+'|'+u[0]],ms=dn[u[0]]&&mm?mm.st:'',lab=!dn[u[0]]?(j===nx?'Next up':'Tap when covered'):ms==='fading'?'Fading · tap after you review it':ms==='faded'?'Faded · review it, then tap':'Covered · remembered';
-     return `<button class="sn${dn[u[0]]?' done':''}${ms?' '+ms:''}${j===nx?' next':''}" data-sylu="${esc(s.id)}|${esc(u[0])}" style="--o:${[0,26,40,26,0,-26,-40,-26][j%8]}px" aria-pressed="${!!dn[u[0]]}"><i>${esc(s.kind==='L'?'L'+u[0].replace('L',''):u[0])}</i><span><b>${esc(u[1])}</b><small>${lab}</small></span></button>`}).join('')}
-   <div class="sn exam"><i>✦</i><span><b>${esc(s.n)} paper</b><small>${esc(fmtLong(s.exam))}</small></span></div></div>`}
-function heatHTML(){const t=todayKey(),end=add(monday(t),6),W=12,start=add(monday(t),-(W-1)*7);let cells='';
-  for(let w=0;w<W;w++)for(let d=0;d<7;d++){const k=add(start,w*7+d);if(k>t||k<cfg().start){cells+=`<i class="e" style="grid-column:${w+1};grid-row:${d+1}"></i>`;continue}
-    const v=Math.min(3,((logOf(k).lv||{}).mind)||0);let fm=0;for(const r of((S.runs||{})[k]||{}).runs||[])if(r.t==='mind')fm+=+r.min||0;const x=Math.min(1,v/3*.8+Math.min(.2,fm/600));
-    cells+=`<i style="grid-column:${w+1};grid-row:${d+1};--x:${x.toFixed(2)}" class="${k===t?'now':''}" title="${fmtDM(k)}: ${v} rung${v===1?'':'s'}${fm?' · '+fm+' min':''}"></i>`}
-  return `<div class="heat"><div class="hg">${cells}</div><div class="hl"><span>Less</span><i style="--x:.1"></i><i style="--x:.4"></i><i style="--x:.7"></i><i style="--x:1"></i><span>More</span></div></div>`}
 function wrDone(id){const P=S.mpsy||{},t=todayKey(),ws=P.week&&P.week<=t?P.week:monday(t);for(let d=ws;d<=t;d=add(d,1)){const w=logOf(d).wr;if(w&&w[id]!=null)return d}return null}
-function wrTask(x,ed,cls){const d=wrDone(x.id),xp=Math.max(1,Math.min(4,Math.round(+x.xp||1)));
-  return `<button class="wrt${d?' on':''}${cls?' '+cls:''}" data-wr="${esc(x.id)}|${xp}" aria-pressed="${!!d}" ${ed?'':'disabled'}><span class="tick"></span><span class="tx">${esc(x.t)}${x.from?`<small>${esc(x.from)}</small>`:''}</span><em>${xp} XP</em></button>`}
 const WR_LV=['Not started','Understand','Rehearse','Use','Pressure','Keep'];let wrEdit=null;const ladOpen=new Set();
 function wrLad(){const o=S.mwr&&S.mwr.ladder;return o&&Array.isArray(o.traits)&&o.traits.length?o:null}
 function wrTrait(id){const L=wrLad();return L&&id?L.traits.find(x=>x.id===id):null}
-function ladHTML(){const L=wrLad();if(!L)return'';const t=todayKey(),lv=L.levels||[],tr=L.traits,groups=[...new Set(tr.map(x=>x.from||''))],tot=tr.reduce((a,x)=>a+Math.max(0,Math.min(5,+x.lv||0)),0);
-  let h=`<div class="lad" id="mlad"><div class="ladh"><small>Trait ladder</small><span>${tot} of ${tr.length*5} levels</span></div><p class="ladn">A level counts only with a feedback source. Levels move in the Saturday research, from your ticks and notes.</p>`;
-  for(const g of groups)h+=`<div class="ladg"><small>${esc(g)}</small>${tr.filter(x=>(x.from||'')===g).map(x=>{const n=Math.max(0,Math.min(5,+x.lv||0)),nx=lv[n]||null,cd=x.check?pDays(t,x.check):null,due=cd!=null&&cd<=7;
-    return `<details class="ladr${n?' on':''}${due?' due':''}" data-lad="${esc(x.id)}"${ladOpen.has(x.id)?' open':''}><summary><span class="lt">${esc(x.t)}</span><span class="lp">${[1,2,3,4,5].map(i=>`<i class="${i<=n?'f':''}"></i>`).join('')}</span><em>${n?'L'+n:'L0'}</em></summary><div class="ld"><p><b>Measured by</b>${esc(x.measure||'')}</p><p><b>Now</b>${esc(WR_LV[n])}${n&&x.at?' · since '+esc(fmtDM(x.at)):''}</p>${nx?`<p><b>Next · ${esc(nx.n||WR_LV[n+1])}</b>${esc(nx.do||'')}. Pass: ${esc(nx.pass||'')}</p>`:'<p><b>Top level</b>Upkeep checks keep it.</p>'}${x.check?`<p class="${due?'lc':''}"><b>Upkeep check</b>${esc(fmtDM(x.check))} · ${cd<0?'overdue':pWhen(cd)}</p>`:''}</div></details>`}).join('')}</div>`;
-  return h+'</div>'}
-function wrNote(c,d){if(!d||!c.id)return'';const nt=((logOf(d).wrn)||{})[c.id]||'';
-  if(nt&&wrEdit!==c.id)return `<button class="wrnt" data-wrne="${esc(c.id)}"><small>Outcome and feedback</small>${esc(nt)}</button>`;
-  return `<div class="wrn"><input data-wrn-in="${esc(c.id)}" maxlength="240" value="${esc(nt)}" placeholder="What happened? Who or what gave feedback?" aria-label="Outcome and feedback"><button data-wrn="${esc(c.id)}|${d}">Save</button></div>`}
-function wrHTML(){const C=pc(),M2=C.mind,t=todayKey(),op=M2.psy.opens,dl=pDays(t,op),P=S.mpsy&&(S.mpsy.book||S.mpsy.days||S.mpsy.books||S.mpsy.flow)?S.mpsy:null,ed=editable(t);
-  let h=`<section class="wrz" id="mwr" aria-label="White Room"><div class="wrh"><small>Curriculum 2 · Psychology and reading people</small><h3>WHITE ROOM</h3></div>`;
-  if(dl>0){h+=`<div class="wrs">${pImg(M2.psy.img)}<div class="wrs-t"><span class="sl">SEALED</span><b>Opens ${esc(fmtDM(op))}</b><small>${pWhen(dl)}</small></div></div>
-    <div class="wrg"><div><b>Weekly</b><span>research picks the best book and material for your traits</span></div><div><b>Daily</b><span>reading, only the parts that matter</span></div><div><b>2–3</b><span>real challenges, each with an if-then line</span></div></div>`}
-  else if(!P)h+=`<div class="wrs open">${pImg(M2.psy.img)}<div class="wrs-t"><span class="sl">OPEN</span><b>This week's file</b><small>Arrives Sunday night</small></div></div>`;
-  else{const D2=P.days||{},today=(D2[t]||[]).filter(x=>x.id),ch=(P.challenges||[]).filter(x=>x.id||x.t),books=(P.books&&P.books.length)?P.books:(P.book?[P.book]:[]);
-    const past=Object.keys(D2).filter(d=>d<t).sort().flatMap(d=>(D2[d]||[]).filter(x=>x.id&&!wrDone(x.id)).map(x=>Object.assign({},x,{from:'From '+fmtDM(d)})));
-    const all=[...Object.values(D2).flat().filter(x=>x.id),...ch.filter(x=>x.id),...(typeof wfRuns==='function'?wfRuns():[])],dn=all.filter(x=>wrDone(x.id)).length;
-    h+=`<div class="wrf"><div><small>This week${P.week?' · '+esc(fmtDM(P.week)):''}</small><b>${esc(P.focus||'Social psychology')}</b></div><span>${dn} of ${all.length} done</span></div>`;
-    if(today.length||past.length)h+=`<div class="wrd"><small>Today's reading</small>${today.map(x=>wrTask(x,ed)).join('')}${past.length?`<small class="wrl">Catch up</small>${past.map(x=>wrTask(x,ed,'late')).join('')}`:''}</div>`;
-    if(typeof wfFlowHTML==='function')h+=wfFlowHTML(ed);
-    for(const b of books)h+=`<div class="wrb"><small>${books.length>1?'Reading':'Book of the week'}</small><h4>${esc(b.t||'')}</h4>${b.a?`<span class="wa">${esc(b.a)}</span>`:''}${b.finish?`<div class="wf">Finish by <b>${esc(fmtLong(b.finish))}</b> · ${pWhen(pDays(t,b.finish))}</div>`:''}${b.why?`<p class="wy">${esc(b.why)}</p>`:''}${(b.cards||[]).length?`<ol>${b.cards.map(c=>`<li>${esc(c)}</li>`).join('')}</ol>`:''}</div>`;
-    h+=ch.map((c,j)=>{const d=c.id?wrDone(c.id):null;const tr=wrTrait(c.trait),tl=tr?Math.max(0,Math.min(5,+tr.lv||0)):0;return `<div class="wrc${d?' on':''}"><b>${String(j+1).padStart(2,'0')}</b><div>${tr?`<span class="wtr">${esc(tr.t)} · L${tl}${tl<5?' → L'+(tl+1):''}</span>`:''}<p>${esc(c.t)}</p>${c.due?`<small>Due ${esc(fmtDM(c.due))} · ${pWhen(pDays(t,c.due))}</small>`:''}${c.ifthen?`<em>${esc(c.ifthen)}</em>`:''}${c.id?wrTask({id:c.id,xp:c.xp,t:d?'Done':'Mark done'},ed,'mini'):''}${wrNote(c,d)}</div></div>`}).join('');
-    if((P.extras||[]).length)h+=`<div class="wrx"><small>Beyond the book</small>${P.extras.map(x=>`<a href="${esc(x.url||'#')}" target="_blank" rel="noopener"><b>${esc(x.t)}</b>${x.why?`<span>${esc(x.why)}</span>`:''}</a>`).join('')}</div>`}
-  return h+ladHTML()+'</section>'}
 $('#v-mind').addEventListener('click',e=>{const w=e.target.closest('[data-wr]');if(w&&!w.disabled){const[id,xp]=w.dataset.wr.split('|'),d0=wrDone(id);if(d0)setLog(d0,L=>{if(L.wr){delete L.wr[id];if(!Object.keys(L.wr).length)delete L.wr}if(L.wrn){delete L.wrn[id];if(!Object.keys(L.wrn).length)delete L.wrn}});else{if(w.classList.contains('mini'))wrEdit=id;setLog(todayKey(),L=>{L.wr=L.wr||{};L.wr[id]=Math.max(1,Math.min(4,+xp||1))})}SFX.play(d0?'hit':'base');if(!d0&&wrEdit===id)setTimeout(()=>{const i=document.querySelector(`[data-wrn-in="${CSS.escape(id)}"]`);if(i)i.focus({preventScroll:true})},60);return}
   const ns=e.target.closest('[data-wrn]');if(ns){wrSaveNote(ns);return}
   const ne=e.target.closest('[data-wrne]');if(ne){wrEdit=ne.dataset.wrne;render();setTimeout(()=>{const i=document.querySelector(`[data-wrn-in="${CSS.escape(wrEdit)}"]`);if(i)i.focus({preventScroll:true})},60);return}

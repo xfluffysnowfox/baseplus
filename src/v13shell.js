@@ -103,7 +103,7 @@ $('#x13sw').addEventListener('click',e=>{const a=e.target.closest('a');if(a&&a.h
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('#x13sw').hidden){x13Sw(false);const o=$('#dock .x-orb');if(o)o.focus()}});
 /* the tapped tile's picture grows into the app's cover: v8Swap reads this */
 document.addEventListener('click',e=>{const t=e.target.closest('a.x-tile');x13tap=t?{el:t.querySelector('img'),at:Date.now()}:null},true);
-function x13Cover(){return view==='mind'?(x13tab==='room'?$('#mwr .wrh,#mwr .x-hero'):$('#hero-mind')):view==='shadow'?$('#hero-shadow'):view==='quests'?$('#v-quests .qhx,#v-quests .x-hero'):null}
+function x13Cover(){return view==='mind'?(x13tab==='room'?$('#mwr .x-hero'):$('#hero-mind')):view==='shadow'?$('#hero-shadow'):view==='quests'?$('#v-quests .qhx,#v-quests .x-hero'):null}
 
 /* ---- the bar at the top of every tab ---- */
 const X13T={quests:{active:'Quests',lines:'Quest lines',cast:'Choose your character',titles:'Titles'}};

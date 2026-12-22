@@ -1,32 +1,4 @@
 /* ---- Mind: study screen (red), then the White Room (black) ---- */
-function focusHTML(){const t=todayKey(),ws=monday(t);let fm=0,wk=0;for(let d=ws;d<=t;d=add(d,1))for(const r of((S.runs||{})[d]||{}).runs||[])if(r.t==='mind'){wk+=+r.min||0;if(d===t)fm+=+r.min||0}
-  const C2=2*Math.PI*34,fr=Math.min(1,fm/120);
-  return `<div class="focus"><svg viewBox="0 0 80 80" aria-hidden="true"><circle cx="40" cy="40" r="34" class="tr"/><circle cx="40" cy="40" r="34" class="pr" style="stroke-dasharray:${(C2*fr).toFixed(1)} ${C2.toFixed(1)}"/></svg><div class="fct"><b>${fm}</b><span>focus min today · goal 120</span></div><div class="fcw"><b>${wk>=60?(wk/60).toFixed(1)+' h':wk+' min'}</b><span>this week</span></div><p>Tap ▶ on a rung to start a flow run; its minutes land here.</p></div>`}
-function examHTML(){const C=pc(),t=todayKey(),A=C.mind.exams||[],E=A.filter(e=>e.d>=t),P=A.filter(e=>e.d<t&&e.d>=add(t,-30)).sort((a,b)=>a.d<b.d?1:-1),R=mResults(),D=sylDone();
-  let h=E.length?`<div class="exb">${E.map((e,j)=>{const s=(C.mind.syllabus||[]).find(x=>x.n===e.n),dn=s?s.u.filter(u=>(D[s.id]||{})[u[0]]).length:0,tot=s?s.u.length:0,dl=pDays(t,e.d);
-    return `<div class="ext${j===0?' nx':''}"><small>${esc(fmtLong(e.d))}${e.k?' · '+esc(e.k):''}</small><b>${esc(e.n)}</b><div class="exd"><em>${dl}</em><span>${dl===1?'day':'days'}</span></div>${tot?`<div class="exc"><i style="--p:${Math.round(100*dn/tot)}%"></i></div><span class="exs">${dn} of ${tot} covered</span>`:''}</div>`}).join('')}</div>`:'<p class="snote">No papers scheduled.</p>';
-  if(P.length)h+=`<div class="exr">${P.map(e=>{const r=R.find(x=>x.n===e.n&&x.d===e.d),tg=mTarget(e);
-    if(r){const pc2=Math.round(100*r.score/r.max),ok=mBeat(r);return `<div class="exq${ok?' won':' lost'}"><b>${esc(e.n)}<small>${esc(fmtDM(e.d))}</small></b><span>${r.score} / ${r.max} · ${pc2}%</span><em>${ok?'Exam boss beaten':'Below the '+tg+'% target'}</em></div>`}
-    const id=(e.n+e.d).replace(/[^A-Za-z0-9]/g,'');return `<div class="exq in"><b>${esc(e.n)}<small>${esc(fmtDM(e.d))}</small></b><span>How did it go?</span><div class="exi"><input type="number" inputmode="decimal" min="0" step="any" id="exs-${id}" placeholder="Marks" aria-label="Marks in ${esc(e.n)}"><i>/</i><input type="number" inputmode="decimal" min="1" step="any" id="exm-${id}" placeholder="Out of" aria-label="Out of"><button class="btn" data-exsave="${esc(e.n)}|${esc(e.d)}|${id}">Save</button></div><small class="ext2">At or above ${tg}% beats this exam boss</small></div>`}).join('')}</div>`;
-  return h}
-let mPrev=null;
-function renderMind(){const C=pc();const body=$('#mind-body');if(!C){body.innerHTML='<p class="fb">Mind panel content is loading. Pull to sync.</p>';return}
-  pHero('mind');const M2=C.mind,t=todayKey(),O=oaa(),ex=(M2.exams||[]).find(e=>e.d>=t),hb=$('#hero-mind');
-  let chip=hb.querySelector('.mchip');if(!chip){chip=document.createElement('div');chip.className='mchip';hb.appendChild(chip)}
-  chip.hidden=!ex;chip.innerHTML=ex?`<small>Next paper</small><b>${esc(ex.n)}</b><span>${pWhen(pDays(t,ex.d))}</span>`:'';
-  let h=`<div class="oaa"><div class="ph">${pImg(M2.photo)}<b>${grade(O.ov)}</b></div><div class="ot"><div class="k">OAA · Advanced Nurturing High School</div>
-    <div class="on"><span>Overall ability</span><b>${grade(O.ov)}</b><em>${O.ov}</em></div>${O.rows.map((r,j)=>`<div class="or${j===3?' soc':''}"${j===3?' data-socjump role="button" tabindex="0" aria-label="Social Contribution: open the Dossier"':''}><span>${r[0]}</span><i><u style="--p:${Math.max(3,r[1])}%"></u></i><b>${grade(r[1])}</b><em>${r[1]}</em></div>`).join('')}</div></div>`+mrkHTML();
-  {const pz=rPZone().filter(x=>x==='mind');if(pz.length){h+=`<div class="sys pen" role="alert"><div class="syh">[ Warning ] Penalty Zone</div><p>${esc(rPZText(pz))}</p></div>`;rTone('pzm','pzone')}}
-  h+=rSkillHTML();
-  h+=`<div class="psec" id="mf-today">Today</div>`+pTracks(['mind'])+socAssignHTML()+focusHTML();
-  h+=`<div class="psec" id="mf-exams">Exam board</div>`+examHTML();
-  h+=`<div class="psec" id="mf-syl">Syllabus</div><div id="msyl">${sylHTML()}</div>`;
-  h+=`<div class="psec">Study record · 12 weeks</div>`+heatHTML();
-  {const w=wrHTML(),k='</h3></div>',p=w.indexOf(k)+k.length;h+=w.slice(0,p)+dosHTML()+w.slice(p)}
-  body.innerHTML=h;pHydrate(body);
-  const v=(logOf(t).lv||{}).mind||0;if(mPrev&&mPrev.d===t&&v>mPrev.v)SFX.play(v===1?'base':'hit');mPrev={d:t,v};
-  socNotice();
-  ambScroll()}
 
 /* ---- Shadow: fight, status, body, army ---- */
 const HRANK='EDCBAS';

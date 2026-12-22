@@ -45,11 +45,11 @@ run('Hunter C held by Mind D',{'panels/state.json':ps3,'quests/state.json':qs,'s
 # 4: Dec 16: score boxes for past papers; save one
 def s4(pg,repo):
     go(pg,'mind/study',4500)
-    ex=pg.locator('.exr'); ex.scroll_into_view_if_needed(); pg.wait_for_timeout(500); ex.screenshot(path=OUT+'/scores-before.png')
+    ex=pg.locator('#x-papers'); ex.scroll_into_view_if_needed(); pg.wait_for_timeout(500); ex.screenshot(path=OUT+'/scores-before.png')
     ids=J(pg,"[...document.querySelectorAll('[data-exsave]')].map(b=>b.dataset.exsave)"); print('boxes',ids)
     i=ids[0].split('|')[2]
     pg.fill('#exs-'+i,'70'); pg.fill('#exm-'+i,'80'); pg.locator(f'[data-exsave$="|{i}"]').click(); pg.wait_for_timeout(3500)
     print('results',J(pg,"mResults()"),'eb',J(pg,"mindRank().eb"))
-    ex=pg.locator('.exr'); ex.scroll_into_view_if_needed(); pg.wait_for_timeout(500); ex.screenshot(path=OUT+'/scores-after.png')
+    ex=pg.locator('#x-papers'); ex.scroll_into_view_if_needed(); pg.wait_for_timeout(500); ex.screenshot(path=OUT+'/scores-after.png')
     print('pending',list(json.loads(repo.files.get('mind/results.json',b'{}')).keys()))
-run('scores',{},'2026-12-16T20:00:00+05:30',s4)
+run('scores',{'mind/results.json':{'items':[]}},'2026-12-16T20:00:00+05:30',s4)
