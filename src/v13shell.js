@@ -41,7 +41,7 @@ const X13TH=['x-main','x-mind','x-room','x-shadow','x-quests','x-prog'];
 let x13tab=null,x13st={d:0,f:0,l:0,r:'today'},x13boot=true,x13tap=null,x13dk='';
 const x13apps=()=>Object.keys(X13A).filter(k=>k!=='quests'||qOn());
 const x13First=(v,t)=>!!X13A[v]&&X13A[v].tabs[0][0]===t;
-function x13Theme(){const A=X13A[view];if(!A)return 'x-main';const t=A.tabs.find(x=>x[0]===x13tab);return(t&&t[2])||A.th}
+function x13Theme(){const A=X13A[view];if(!A)return view==='sunday'?'x-prog':'x-main';const t=A.tabs.find(x=>x[0]===x13tab);return(t&&t[2])||A.th}
 function x13Parse(){const p=location.hash.slice(1).split('/').filter(Boolean);let v=p[0];
   if(v==='sunday')return{v,t:null,q:[]};if(!X13A[v]||(v==='quests'&&!qOn()))return{v:'today',t:null,q:[]};
   if(v==='quests'){if(p[1]==='pick')return{v,t:'cast',q:['pick']};if(p[1]&&/^\d+$/.test(p[1]))return{v,t:'lines',q:p.slice(1)}}

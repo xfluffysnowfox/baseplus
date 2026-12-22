@@ -6,17 +6,17 @@
 #pblade{container-type:inline-size;position:absolute;left:0;right:0;top:0;height:900px;overflow:hidden;pointer-events:none;z-index:0}
 #pblade[hidden]{display:none}
 #pblade .b14bl{position:absolute;left:0;top:0;width:150px;height:780px;transform-origin:75px 390px;transform:translate(calc(100cqw - 146px),88px);transition:transform .8s cubic-bezier(.6,0,.15,1);will-change:transform}
-#pblade .b14bl>*{position:absolute;inset:0;width:150px;height:780px}
-#pblade .b14st{background:url(fx/steel.webp) 0 0/150px 780px}
-#pblade .b14gl{-webkit-mask:url(fx/steel.webp) 0 0/150px 780px;mask:url(fx/steel.webp) 0 0/150px 780px;overflow:hidden}
-#pblade .b14gl::before{content:"";position:absolute;left:-40px;right:-40px;top:0;height:150px;background:linear-gradient(180deg,transparent,rgba(255,255,255,.85) 48%,rgba(255,255,255,.85) 52%,transparent);transform:translateY(-240px) rotate(-14deg);animation:gleam 7s 1.1s cubic-bezier(.5,0,.3,1) infinite}
+:is(#pblade,.s-bl) .b14bl>*{position:absolute;inset:0;width:150px;height:780px}
+:is(#pblade,.s-bl) .b14st{background:url(fx/steel.webp) 0 0/150px 780px}
+:is(#pblade,.s-bl) .b14gl{-webkit-mask:url(fx/steel.webp) 0 0/150px 780px;mask:url(fx/steel.webp) 0 0/150px 780px;overflow:hidden}
+:is(#pblade,.s-bl) .b14gl::before{content:"";position:absolute;left:-40px;right:-40px;top:0;height:150px;background:linear-gradient(180deg,transparent,rgba(255,255,255,.85) 48%,rgba(255,255,255,.85) 52%,transparent);transform:translateY(-240px) rotate(-14deg);animation:gleam 7s 1.1s cubic-bezier(.5,0,.3,1) infinite}
 @keyframes gleam{0%{transform:translateY(620px) rotate(-14deg)}22%,100%{transform:translateY(-240px) rotate(-14deg)}}
-#pblade .b14ru{background:url(fx/rust.webp) 0 0/150px 780px;transition:--b 1.4s cubic-bezier(.3,.7,.2,1);
+:is(#pblade,.s-bl) .b14ru{background:url(fx/rust.webp) 0 0/150px 780px;transition:--b 1.4s cubic-bezier(.3,.7,.2,1);
  -webkit-mask:linear-gradient(#000,#000) 0 0/100% calc(var(--b) - 98px) no-repeat,url(fx/ragged.webp) 0 calc(var(--b) - 100px)/100% 200px no-repeat;mask:linear-gradient(#000,#000) 0 0/100% calc(var(--b) - 98px) no-repeat,url(fx/ragged.webp) 0 calc(var(--b) - 100px)/100% 200px no-repeat}
-#pblade .b14hi{background:url(fx/hilt.webp) 0 0/150px 780px}
-#pblade .b14du i{position:absolute;left:var(--l);top:var(--t);width:3px;height:3px;background:#d9682f;opacity:0;animation:dust var(--d) var(--w) linear infinite}
+:is(#pblade,.s-bl) .b14hi{background:url(fx/hilt.webp) 0 0/150px 780px}
+:is(#pblade,.s-bl) .b14du i{position:absolute;left:var(--l);top:var(--t);width:3px;height:3px;background:#d9682f;opacity:0;animation:dust var(--d) var(--w) linear infinite}
 @keyframes dust{0%{opacity:0;transform:none}8%{opacity:.9}100%{opacity:0;transform:translate(var(--m),190px) rotate(200deg)}}
-#pblade.clean .b14du{display:none}
+:is(#pblade,.s-bl).clean .b14du{display:none}
 body[data-pt=rust] #pblade .b14bl{transform:translate(calc(50cqw - 370px),-222px) rotate(97deg) scale(1.25)}
 body[data-pt=stats] #pblade .b14bl{transform:translate(calc(50cqw + 120px),-236px) rotate(97deg) scale(1.25)}
 body[data-pt=flow] #pblade .b14bl{transform:translate(calc(50cqw - 20px),-262px) rotate(97deg) scale(2.1)}
@@ -75,7 +75,7 @@ body.x14:not([data-pt=rank]) #v-progress{padding-top:132px!important}
 .x14 .x-fm{font:500 19px/1 var(--f-iron)!important;gap:4px}.x14 .x-fm b{height:52px;border-radius:0;background:color-mix(in srgb,#eceae6 var(--o),#161514);color:#0a0a0a;font:700 26px/1 var(--f-iron)!important}.x14 .x-fm .zone{box-shadow:inset 0 0 0 2px #eceae6}
 .x14 .x-fw{font:500 20px/1 var(--f-iron);min-height:52px}.x14 .x-fw b{font:700 24px/1 var(--f-iron)}.x14 .x-fw small{font:500 18px/1 var(--f-iron)}
 .x14.x-prog .x-meter{height:8px;border-radius:0}.x14.x-prog .x-meter i{border-radius:0;background:var(--xa)}
-@media (prefers-reduced-motion:reduce){#pblade .b14bl,#pblade .b14ru{transition:none}#pblade .b14gl::before,#pblade .b14du i,#pblade.in .b14bl,.x14 .x-deal *,.x14 .x-pips i,.x14 .v-shadow,.x14 .arena.intro *{animation:none!important}#pblade .b14du{display:none}}
+@media (prefers-reduced-motion:reduce){#pblade .b14bl,:is(#pblade,.s-bl) .b14ru{transition:none}:is(#pblade,.s-bl) .b14gl::before,:is(#pblade,.s-bl) .b14du i,#pblade.in .b14bl,.x14 .x-deal *,.x14 .x-pips i,.x14 .v-shadow,.x14 .arena.intro *{animation:none!important}:is(#pblade,.s-bl) .b14du{display:none}}
 .x14.x-prog #amb{display:none}
 .x14 .p-stage .bar{height:10px}
 .x14 .x-wk div{grid-template-columns:minmax(0,1fr) 52px}

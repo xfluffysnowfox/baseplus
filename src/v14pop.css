@@ -1,0 +1,127 @@
+/* ===================== v14: pop-ups speak in the voice of the page they open on ===================== */
+.x14 #sheet{background:rgba(0,0,0,.72)}
+.x14:not(.x-mind):not(.x-room) #sheet .sh{max-width:560px;padding:30px 20px calc(24px + env(safe-area-inset-bottom))!important;border:0!important;border-radius:0!important;background:var(--xg)!important;box-shadow:none!important;animation:shUp .32s cubic-bezier(.15,.9,.2,1)}
+@keyframes shUp{from{transform:translateY(60px);opacity:0}}
+.x14:not(.x-mind):not(.x-room) #sheet p{margin:0 0 18px;font:400 16px/1.5 'Geist',sans-serif;color:var(--xj)}
+.x14:not(.x-mind):not(.x-room) #sheet .row{display:flex;gap:10px;margin:0}
+.x14:not(.x-mind):not(.x-room) #sheet .btn{flex:1 1 0;min-height:60px;padding:0 12px;border:0!important;border-radius:0!important;box-shadow:none!important;background:var(--xi)!important;color:var(--xg)!important;text-wrap:balance}
+.x14:not(.x-mind):not(.x-room) #sheet .btn.ghost{background:none!important;color:var(--xi)!important;box-shadow:inset 0 0 0 1px var(--xj)!important}
+.x14:not(.x-mind):not(.x-room) #sheet .btn:focus-visible{outline:2px solid var(--xi);outline-offset:3px}
+.x14:not(.x-mind):not(.x-room) #sheet input{width:100%;min-height:56px;margin:0 0 20px;padding:0;border:0!important;border-bottom:2px solid var(--xj)!important;border-radius:0!important;background:none!important;color:var(--xi)!important;font:400 17px/1.4 'Geist',sans-serif!important;outline:0;box-shadow:none!important}
+.x14:not(.x-mind):not(.x-room) #sheet input:focus{border-bottom-color:var(--xi)!important}
+/* Main: the slash is the top edge */
+.x14.x14.x-main #sheet .sh{padding-top:74px!important;background:linear-gradient(#000,#000)!important;clip-path:polygon(0 44px,100% 0,100% 100%,0 100%)}
+.x14.x14.x-main #sheet .sh::before{content:"";position:absolute;left:0;right:0;top:0;height:50px;background:#fff;clip-path:polygon(0 44px,100% 0,100% 4px,0 50px)}
+.x14 #sheet .sh{position:relative}
+.x14.x14.x-main #sheet #sh-t{margin:0 0 8px;font:800 36px/1.04 'Barlow Condensed',sans-serif!important;color:#fff}
+.x14.x14.x-main #sheet .btn{font:800 23px/1.05 'Barlow Condensed',sans-serif!important}
+/* Shadow: a system window */
+.x14.x14.x-shadow #sheet{align-items:center;padding:0 16px}
+.x14.x14.x-shadow #sheet .sh{padding:62px 20px 22px!important;background:#0a0418!important;outline:1px solid rgba(178,125,255,.55);outline-offset:-7px;box-shadow:0 0 0 1px #8a4dff,0 0 60px rgba(124,58,237,.55)!important;animation:sysIn .3s cubic-bezier(.2,.9,.2,1)}
+@keyframes sysIn{0%{clip-path:inset(49% 0 49% 0)}100%{clip-path:inset(-80px)}}
+.x14.x14.x-shadow #sheet .sh::before{content:"[ SYSTEM ]";position:absolute;left:50%;top:22px;transform:translateX(-50%);padding:6px 14px;border:1px solid #8a4dff;font:600 16px/1 'Chakra Petch';color:#fff}
+.x14.x14.x-shadow #sheet #sh-t{margin:12px 0 8px;font:600 25px/1.2 'Chakra Petch'!important;color:#fff}
+.x14.x14.x-shadow #sheet .btn{background:linear-gradient(180deg,#9b5cff,#7a2ff2)!important;color:#fff!important;font:600 17px/1.15 'Chakra Petch'!important}
+.x14.x14.x-shadow #sheet .btn.ghost{background:none!important;box-shadow:inset 0 0 0 1px rgba(178,125,255,.7)!important}
+/* Quests: a card is dealt */
+.x14.x14.x-quests #sheet{align-items:center;padding:0 16px}
+.x14.x14.x-quests #sheet .sh{padding:24px 12px 10px!important;border:20px solid!important;border-image:var(--frame) 30 stretch!important;background:#061317!important;background-clip:border-box!important;text-align:center;animation:cardIn .5s cubic-bezier(.2,.8,.2,1)}
+@keyframes cardIn{from{transform:translateY(80px) rotate(4deg);opacity:0}}
+.x14.x14.x-quests #sheet #sh-t{margin:0 0 10px;font:400 32px/1.08 var(--f-deck)!important;color:var(--xi);text-wrap:balance}
+.x14.x14.x-quests #sheet input{text-align:center}
+.x14.x14.x-quests #sheet .btn{background:var(--xa)!important;color:var(--xoa)!important;font:400 21px/1.1 var(--f-deck)!important}
+.x14.x14.x-quests #sheet .btn.ghost{background:none!important;color:var(--xi)!important}
+/* Progress and Sunday: iron */
+.x14.x14.x-prog #sheet .sh{border-top:2px solid #fff!important;background:#141312!important}
+.x14.x14.x-prog #sheet #sh-t{margin:0 0 8px;font:700 36px/1.04 var(--f-iron)!important;color:#fff}
+.x14.x14.x-prog #sheet .btn{font:700 24px/1.05 var(--f-iron)!important}
+/* rank up: the cut */
+.x14 #promo{display:block;padding:0;overflow:hidden;background:#0a0a0a;color:#eceae6;text-align:left}
+.x14 #promo[hidden]{display:none}
+.x14 #promo .pb{position:relative;display:flex;flex-direction:column;justify-content:flex-end;max-width:560px;min-height:100%;margin:0 auto;padding:24px 20px calc(28px + env(safe-area-inset-bottom))}
+.x14 #promo::before{content:"";position:absolute;z-index:3;left:50%;top:0;width:150px;height:780px;margin:-105px 0 0 -75px;transform-origin:75px 390px;background:url(fx/hilt.webp) 0 0/150px 780px,url(fx/steel.webp) 0 0/150px 780px;transform:rotate(-121deg) translateY(1300px);animation:prSw .62s .12s cubic-bezier(.5,0,.4,1) backwards;visibility:hidden}
+@keyframes prSw{0%{visibility:visible;transform:rotate(-121deg) translateY(1100px) scale(1.15)}100%{visibility:visible;transform:rotate(-121deg) translateY(-1100px) scale(1.15)}}
+.x14 #promo .pk{margin:0;font:500 24px/1 var(--f-iron);color:#b9b4ad}
+.x14 #promo .pbadge{position:absolute!important;left:14px;top:64px;display:block;width:calc(100% - 28px);height:min(46dvh,400px);margin:0;background:none!important;clip-path:none!important;box-shadow:none!important;color:#fff;text-shadow:none!important;animation:none!important}
+.x14 #promo .pbadge::before{display:none!important}
+.x14 #promo .pbadge>:is(b,i){position:absolute;left:0;top:0;font:700 min(58dvh,500px)/.76 var(--f-iron);font-style:normal;letter-spacing:-.03em;padding-top:14px}
+.x14 #promo .pbadge>b{animation:prNew .7s .62s cubic-bezier(.15,.9,.2,1) backwards}
+.x14 #promo .pbadge>i{color:#77726b;opacity:0;animation:prA 1.1s cubic-bezier(.3,0,.2,1)}
+.x14 #promo .pbadge>i.a{clip-path:polygon(-20% -10%,140% -10%,140% 22%,-20% 78%)}
+.x14 #promo .pbadge>i.b{clip-path:polygon(-20% 77.6%,140% 21.6%,140% 120%,-20% 120%);animation-name:prB}
+.x14 #promo .pbadge>s{position:absolute;left:-60px;top:50%;width:150%;height:5px;background:#fff;transform-origin:50% 50%;transform:rotate(-31deg) scaleX(0);animation:prCut .5s .34s cubic-bezier(.1,.9,.2,1)}
+@keyframes prCut{0%{transform:rotate(-31deg) translateX(60%) scaleX(0)}35%{transform:rotate(-31deg) scaleX(1);height:7px;box-shadow:0 0 40px #fff}100%{transform:rotate(-31deg) translateX(-60%) scaleX(0)}}
+@keyframes prA{0%,36%{opacity:1;transform:none}100%{opacity:0;transform:translate(46px,-50px) rotate(5deg)}}
+@keyframes prB{0%,36%{opacity:1;transform:none}100%{opacity:0;transform:translate(-40px,70px) rotate(-6deg)}}
+@keyframes prNew{0%{opacity:0;transform:scale(1.18);filter:brightness(3)}30%{opacity:1}100%{transform:none}}
+.x14 #promo h1{margin:6px 0 0;font:700 58px/1 var(--f-iron)!important;color:#fff}
+.x14 #promo p{margin:12px 0 0;font:400 16px/1.5 'Geist',sans-serif;color:#b9b4ad}
+.x14 #promo #pr-n{color:#eceae6}
+.x14 #promo .btn{width:100%;min-height:64px;margin-top:24px;padding:0 20px;border:0!important;border-radius:0!important;background:#eceae6!important;color:#0a0a0a!important;font:700 28px/1 var(--f-iron)!important;text-align:left;outline:0;box-shadow:none!important;clip-path:polygon(0 0,100% 0,calc(100% - 16px) 100%,0 100%)}
+/* before a skip, and the letter */
+.x14 #why{background:var(--xg);color:var(--xi)}
+.x14 #why .rk{font:500 18px/1.2 var(--fc);color:var(--xj)}
+.x14 #why h2{margin:4px 0 22px;font:300 56px/1 'Noto Serif Display',serif!important;letter-spacing:-.02em;color:#fff}
+.x14 #why .wl{padding:0;border:0;border-radius:0;background:none;font:italic 400 22px/1.5 var(--f-deck);color:#fff}
+.x14 #why .h3{margin:34px 0 0;font:700 26px/1.1 var(--fc)!important}
+.x14 #why .fl{margin-top:22px;font:400 16px/1.4 'Geist',sans-serif;color:var(--xi)}
+.x14 #why input{min-height:48px;margin-top:2px;padding:0;border:0!important;border-bottom:1px solid var(--xj)!important;border-radius:0!important;background:none!important;color:#fff!important;font:400 17px/1.4 'Geist',sans-serif!important;outline:0;box-shadow:none!important}.x14 #why input:focus{border-bottom-color:#fff!important}
+.x14 #why .fb{margin-top:18px;font:400 15px/1.5 'Geist',sans-serif;color:var(--xj)}
+.x14 #why .row{display:flex;gap:10px;margin-top:22px}
+.x14 #why .btn{flex:2 1 0;min-height:64px;padding:0 14px;border:0!important;border-radius:0!important;background:#fff!important;color:#000!important;box-shadow:none!important;font:700 23px/1.05 var(--fc)!important}.x14 #why .btn.ghost{flex:1 1 0;background:none!important;color:#fff!important;box-shadow:inset 0 0 0 1px var(--xj)!important}
+/* a quest: the attempt, the choice, the pass, the title */
+.x14 :is(#qa,#qx){--frame-w:20px;--xa:var(--qc,#6fd3ff);--fd:var(--f-deck);background:#030a0c;color:#e9efe9;font-family:'Geist',sans-serif}
+.x14 #qa{padding:calc(24px + env(safe-area-inset-top)) 12px calc(24px + env(safe-area-inset-bottom))}
+.x14 #qa .qab{padding:22px 10px 12px;border:20px solid;border-image:var(--frame) 30 stretch;text-align:center}
+.x14 #qa .qab>.rk{font:italic 400 19px/1.2 var(--f-deck)!important;letter-spacing:0!important;text-transform:none!important}
+.x14 #qa h2{margin:10px 0 10px;font:400 36px/1.06 var(--f-deck)!important;color:#e9efe9;text-wrap:balance}
+.x14 #qa .qmute{font:400 16px/1.5 'Geist',sans-serif!important;color:#aebdba}
+.x14 #qa .qc{margin:0;padding:18px 0;border:0;border-top:1px solid #25363a;border-radius:0;background:none;text-align:left}.x14 #qa #qa-c{margin-top:18px}
+.x14 #qa .qcl{font:400 21px/1.2 var(--f-deck);color:#e9efe9}.x14 #qa .qyl{font:400 17px/1.4 'Geist',sans-serif;color:#e9efe9;min-height:44px}
+.x14 #qa .qin label{font:400 14px/1.3 'Geist',sans-serif;color:#aebdba}
+.x14 #qa :is(input[type=number],input[type=text]){min-height:56px;margin-top:2px;padding:0;border:0!important;border-bottom:1px solid #aebdba!important;border-radius:0!important;background:none!important;color:#fff!important;font:400 32px/1.2 var(--f-deck)!important;outline:0;box-shadow:none!important}.x14 #qa input[type=text]{font:400 17px/1.4 'Geist',sans-serif!important}
+.x14 #qa :is(input[type=number],input[type=text]):focus{border-bottom-color:var(--xa)!important}
+.x14 #qa input[type=checkbox]{appearance:none;-webkit-appearance:none;flex:none;width:26px;height:38px;margin:0 6px 0 0;border:1px solid #cfdcd6;border-radius:0;background:none}
+.x14 #qa input[type=checkbox]:checked{background:var(--xa);border-color:var(--xa);box-shadow:inset 0 0 0 3px #030a0c,inset 0 0 0 20px var(--xa)}
+.x14 #qa :is(.qres,.qres *){font:400 14px/1.4 'Geist',sans-serif;color:#aebdba}.x14 #qa .fl{font:400 21px/1.2 var(--f-deck)!important;color:#e9efe9;text-align:left}.x14 #qa input[type=number]{appearance:textfield;-moz-appearance:textfield}.x14 #qa input::-webkit-inner-spin-button{appearance:none;-webkit-appearance:none;margin:0}
+.x14 #qa .qban{border:0;border-radius:0;background:none;padding:16px 0 0;font:400 16px/1.5 'Geist',sans-serif;text-align:left}.x14 #qa .qban b{font:400 28px/1.1 var(--f-deck);display:block}
+.x14 :is(#qa,#qx) .row{display:flex;gap:10px;margin-top:20px}
+.x14 :is(#qa,#qx) .btn{flex:1 1 0;min-width:0;min-height:58px;padding:0 10px;border:0!important;border-radius:0!important;background:var(--xa)!important;color:#02131a!important;box-shadow:none!important;font:400 22px/1.08 var(--f-deck)!important}
+.x14 :is(#qa,#qx) .btn.ghost{background:none!important;color:#e9efe9!important;box-shadow:inset 0 0 0 1px #cfdcd6!important}
+.x14 #qa .btn:disabled{opacity:.4}
+.x14 #qx::after{content:"";position:absolute;inset:10px;border:26px solid;border-image:var(--frame) 30 stretch;pointer-events:none}
+.x14 #qx .qshade{background:linear-gradient(180deg,rgba(3,10,12,.1) 30%,rgba(3,10,12,.75) 56%,rgba(3,10,12,.97) 76%)}
+.x14 #qx .qxb{z-index:2;padding:20px 36px calc(40px + env(safe-area-inset-bottom))}
+.x14 #qx :is(.qxk,.qxt){font:italic 400 21px/1.2 var(--f-deck)!important;letter-spacing:0!important;text-transform:none!important;color:var(--xa)}
+.x14 #qx h1{margin:4px 0 0;font:400 60px/1 var(--f-deck)!important;letter-spacing:-.02em;color:#fff;text-shadow:none!important}
+.x14 #qx .qstamp:has(.qrb)+.qxk+h1{font-size:44px!important}
+.x14 #qx p:not(.qxk):not(.qxt){font:400 15px/1.5 'Geist',sans-serif;color:#aebdba}
+.x14 #qx .qxl{font:400 19px/1.3 var(--f-deck);color:#e9efe9}.x14 #qx .qxl .qmute{color:#aebdba}
+.x14 #qx .qsync{max-width:none}.x14 #qx .qbar{height:3px!important;border:0;border-radius:0;background:#25363a}.x14 #qx .qbar i{background:var(--xa);box-shadow:none}.x14 #qx .qbt{font:400 15px/1.3 'Geist',sans-serif;color:#aebdba}.x14 #qx .qbt b{font:400 20px/1.2 'Geist',sans-serif}
+/* a passed level turns its card over */
+.x14 #qx .qchain{display:none}
+.x14 #qx .qstamp:has(.qrb){perspective:900px;animation:none!important}
+.x14 #qx .qrb.qbig{position:relative;display:grid;place-items:center;width:150px;height:246px;margin-bottom:16px;border:18px solid;border-image:var(--frame) 30 stretch;border-radius:0;clip-path:none;background:color-mix(in srgb,var(--xa) 16%,#061317)!important;color:#fff;box-shadow:none;text-shadow:none;font:400 100px/1 var(--f-deck)!important;transform:none;animation:passF 1.1s .15s cubic-bezier(.25,.8,.25,1) backwards}
+.x14 #qx .qrb.qbig::before{display:none}
+.x14 #qx .qrb.qbig::after{content:"";position:absolute;inset:-6px;display:block;background:repeating-linear-gradient(45deg,transparent 0 7px,rgba(207,220,214,.35) 7px 8px),repeating-linear-gradient(-45deg,transparent 0 7px,rgba(207,220,214,.35) 7px 8px),#061317;opacity:0;animation:passB 1.1s .15s linear backwards}
+@keyframes passF{0%{transform:translateY(60px) rotateY(180deg)}55%{filter:none}72%{filter:brightness(2.4)}100%{transform:none}}
+@keyframes passB{0%,34%{opacity:1}35%,100%{opacity:0}}
+/* past midnight: low light, nothing to do */
+.x14 #lock{background:#050505;align-items:flex-start;justify-content:flex-end;padding:24px 24px 22dvh;text-align:left}
+.x14 #lock::before{content:"";position:absolute;right:21vw;top:15dvh;width:190px;height:190px;border-radius:50%;box-shadow:22px 12px 0 0 #a39c90;transform:rotate(-18deg);animation:moon 9s ease-in-out infinite}
+@keyframes moon{50%{opacity:.62}}
+.x14 #lock h1{font:300 64px/1.02 'Noto Serif Display',serif!important;letter-spacing:-.03em;color:#b5aea2}
+.x14 #lock p{margin-top:18px;font:400 16px/1.4 'Geist',sans-serif;color:#8a8479}
+/* the first screen, and the token */
+.x14 #setup{background:#0a0a0a;color:#eceae6;font-family:'Geist',sans-serif}
+.x14 #setup h1{font:700 72px/1 var(--f-iron)!important}.x14 #setup p{font:400 16px/1.5 'Geist',sans-serif;color:#b9b4ad}
+.x14 #setup label{margin-top:24px;font:400 15px/1.4 'Geist',sans-serif;color:#b9b4ad}
+.x14 #setup input{min-height:52px;padding:0;border:0!important;border-bottom:2px solid #55514c!important;border-radius:0!important;background:none!important;color:#fff!important;font:400 17px/1.4 'Geist',sans-serif!important;color-scheme:dark}
+.x14 #setup .btn{min-height:60px;padding:0 26px;border:0!important;border-radius:0!important;background:#eceae6!important;color:#0a0a0a!important;box-shadow:none!important;font:700 24px/1 var(--f-iron)!important}.x14 #setup .btn.ghost{background:#24221f!important;color:#eceae6!important}
+.x14 #setup .lnk{color:#eceae6}.x14 #setup summary{color:#eceae6;min-height:44px;font:700 22px/2 var(--f-iron)!important}
+/* the edit player: only its words and buttons */
+.x14 #hype :is(.hk,.hn,.hdone span,.lnk){color:#b9b4ad}.x14 #hype .btn{border:0!important;border-radius:0!important;background:#eceae6!important;color:#0a0a0a!important;box-shadow:none!important}.x14 #hype .hk b{color:#fff}
+.x14 #hype .hq{font:700 26px/1.1 var(--fc)}.x14 #hype .hdone b{color:#fff;text-shadow:none}
+.x14 #hype .hrb{border:0;border-radius:0;background:#191919}.x14 #hype .hrb small{font:700 17px/1 var(--fc)}
+@media (max-width:380px){.x14 #qx h1{font-size:50px!important}.x14 #qx .qxb{padding-left:30px;padding-right:30px}.x14 #lock h1{font-size:56px!important}}
+@media (max-width:392px){body.x14.x14:is(.x-mind,.x-room) #sheet .row{flex-wrap:nowrap}body.x14.x14:is(.x-mind,.x-room) #sheet button{padding:0 12px!important}}

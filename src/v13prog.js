@@ -14,8 +14,9 @@ function pgUnlock(letter){const C=qc();if(!C||!C.rules)return '';const R=C.rules
   return o.length?'Opens '+o.join(' and ')+'.':''}
 
 /* the sword stays on the page between renders, so changing tab turns it. --b is where the rust ends */
+const x14BladeH=()=>'<div class="b14bl"><div class="b14st"></div><div class="b14gl"></div><div class="b14ru"></div><div class="b14hi"></div><div class="b14du">'+Array.from({length:14},(_,i)=>`<i style="--l:${40+(i*37)%62}px;--t:${60+(i*83)%460}px;--d:${(3.4+(i%5)*.7).toFixed(1)}s;--w:${(i*.61).toFixed(1)}s;--m:${(i%2?1:-1)*(8+i*2)}px"></i>`).join('')+'</div></div>';
 function x14Blade(){const e=$('#pblade'),on=view==='progress',b=document.body;if(!on){e.hidden=true;b.removeAttribute('data-pt');return}
-  if(!e.childElementCount)e.innerHTML='<div class="b14bl"><div class="b14st"></div><div class="b14gl"></div><div class="b14ru"></div><div class="b14hi"></div><div class="b14du">'+Array.from({length:14},(_,i)=>`<i style="--l:${40+(i*37)%62}px;--t:${60+(i*83)%460}px;--d:${(3.4+(i%5)*.7).toFixed(1)}s;--w:${(i*.61).toFixed(1)}s;--m:${(i%2?1:-1)*(8+i*2)}px"></i>`).join('')+'</div></div>';
+  if(!e.childElementCount)e.innerHTML=x14BladeH();
   const X=rust(),r=X.life>0?Math.min(1,X.gap/X.life):0;b.dataset.pt=x13tab;const fresh=e.hidden;e.hidden=false;
   e.querySelector('.b14ru').style.setProperty('--b',(r<.005?-120:r>.995?700:40+r*510).toFixed(0)+'px');e.classList.toggle('clean',r<.005);
   if(fresh&&x13tab==='rank'&&!PCALM()){e.classList.add('in');setTimeout(()=>e.classList.remove('in'),700)}}
