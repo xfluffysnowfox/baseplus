@@ -874,96 +874,20 @@ body.rt-open{overflow:hidden}
 /* ===== QUESTS ===== */
 body.pv-quests #note{display:none}
 #v-quests{position:relative}
-.qhx{--qc:#6fd3ff;position:relative;margin:0 -16px}
 .qhg{position:absolute;left:0;right:0;top:0;aspect-ratio:16/18;max-height:112vh;pointer-events:none;overflow:hidden}
 .qhg video{position:absolute;top:0;left:-14%;width:128%;height:50%;object-fit:fill;opacity:.9;-webkit-box-reflect:below 0 linear-gradient(transparent 8%,rgba(0,0,0,.9))}
-.qhv{position:relative;aspect-ratio:16/9;max-height:56vh;overflow:hidden;contain:paint}
-.qhv img,.qhv video,.qhv .qp{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;-webkit-mask-image:linear-gradient(#000 55%,rgba(0,0,0,.55) 78%,transparent);mask-image:linear-gradient(#000 55%,rgba(0,0,0,.55) 78%,transparent)}
-.qhv img{opacity:0;transition:opacity .4s}.qhv img.ld{opacity:1}
-.qhv video{opacity:0;transition:opacity .6s}.qhv video.on{opacity:1}
-.qhv::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(0,0,0,.45),transparent 55%),linear-gradient(180deg,rgba(0,0,0,.45),transparent 25%)}
-.qhx .qht,.qlh .qht{position:relative;z-index:2;margin-top:-92px;padding:0 16px}
-.qhx .qht small{display:block;font:700 10.5px/1 var(--fd);letter-spacing:.3em;text-transform:uppercase;color:var(--qc);text-shadow:0 1px 4px #000}
-.qhx .qht h2,.qlh .qht h2{margin:6px 0 0;font:700 36px/1 var(--fd);letter-spacing:.1em;text-transform:uppercase;color:#fff;text-shadow:0 2px 22px rgba(0,0,0,.7),0 0 30px color-mix(in srgb,var(--qc) 40%,transparent)}
-.qtrk{margin-top:14px}
-.qtb{position:relative;height:8px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.14);transform:skewX(-18deg)}
-.qtb i{position:absolute;left:0;top:0;bottom:0;width:var(--w);background:linear-gradient(90deg,color-mix(in srgb,var(--qc) 50%,#0a1222),var(--qc));box-shadow:0 0 12px var(--qc)}
-.qtb u{position:absolute;top:-4px;bottom:-4px;width:2px;margin-left:-1px;background:rgba(255,255,255,.35)}
-.qtb u.on{background:var(--gold);box-shadow:0 0 8px var(--gold)}
-.qtl{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:4px;margin-top:6px}
-.qtl span{font:600 10px/1.2 var(--fd);color:#8fa0b8;text-align:right;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.qtl span.on{color:var(--gold)}
-.qhs{display:flex;justify-content:space-between;align-items:center;margin-top:12px}
-.qhs b{font:700 13px/1 var(--fd);letter-spacing:.12em;color:#dfe7f3}
-.qhs a{display:inline-flex;align-items:center;min-height:36px;padding:0 12px;border-radius:10px;border:1px solid color-mix(in srgb,var(--qc) 55%,transparent);background:color-mix(in srgb,var(--qc) 12%,rgba(0,0,0,.3));color:#fff;text-decoration:none;font:700 12px/1 var(--fd);letter-spacing:.1em}
-.qadd{margin-top:14px}
 /* roster */
-.qrh{padding-top:calc(env(safe-area-inset-top) + 6px)}
-.qrh small{display:block;margin-top:10px;font:700 10.5px/1 var(--fd);letter-spacing:.3em;text-transform:uppercase;color:var(--mute)}
-.qrh h2{margin:6px 0 0;font:700 30px/1.05 var(--fd);letter-spacing:.06em;text-transform:uppercase}
-.qrh p{margin:6px 0 0;font-size:13px;color:var(--mute)}
-.qros{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:16px}
-.qrc{--qc:#5ec8ff;position:relative;display:block;width:100%;padding:0;border:0;overflow:hidden;aspect-ratio:3/4.8;cursor:pointer;text-align:left;color:var(--ink);background:#0b111d;clip-path:polygon(10px 0,100% 0,100% calc(100% - 10px),calc(100% - 10px) 100%,0 100%,0 10px);box-shadow:inset 0 0 0 1px rgba(255,255,255,.1)}
-.qrc.feat{grid-column:1/-1;aspect-ratio:16/10}
-.qrc .qp,.qrc .qpo{position:absolute;inset:0}
-.qrc .qpo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .4s}.qrc .qpo img.ld{opacity:1}
-.qrc video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .6s}.qrc video.on{opacity:1}
-.qrc::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 40%,rgba(4,7,14,.6) 62%,rgba(4,7,14,.97));pointer-events:none}
-.qrc .qsh{position:absolute;inset:0;z-index:1;background:linear-gradient(115deg,transparent 30%,rgba(255,255,255,.14) 45%,transparent 60%);transform:translateX(-120%);animation:qsheen 5s ease-in-out infinite;pointer-events:none}
-.qrc:not(.feat) .qsh{animation-delay:1.2s}
+
 @keyframes qsheen{0%,70%{transform:translateX(-120%)}100%{transform:translateX(120%)}}
-.qrc .qci{position:absolute;left:0;right:0;bottom:0;z-index:2;padding:10px}
-.qrc .qcn{display:block;font:700 18px/1.05 var(--fd);text-shadow:0 2px 12px rgba(0,0,0,.6)}
-.qrc.feat .qcn{font-size:30px;letter-spacing:.06em;text-transform:uppercase}
-.qrc .qct{display:block;margin-top:3px;font:600 9.5px/1.2 var(--fd);letter-spacing:.12em;text-transform:uppercase;color:var(--qc)}
-.qrc.feat .qct{font-size:11.5px}
-.qrc .qbar{margin-top:8px;height:5px}.qrc .qbt{font-size:11px;margin-top:4px}
-.qrc:not(.feat) .qbt,.qrc:not(.feat) .qbar{display:none}
-.qrc .qtag{position:absolute;top:10px;left:12px;z-index:2;padding:4px 8px;border-radius:4px;font:700 10px/1 var(--fd);letter-spacing:.1em;background:rgba(4,7,14,.72);color:var(--qc);border:1px solid color-mix(in srgb,var(--qc) 60%,transparent)}
-.qrc .qtag.sug{color:var(--gold);border-color:rgba(255,209,102,.6)}
-.qrc.on{box-shadow:inset 0 0 0 2px var(--qc),0 0 26px color-mix(in srgb,var(--qc) 45%,transparent)}
-.qrc.lock .qp,.qrc.lock .qpo{filter:grayscale(1) brightness(.38)}
-.qrc.lock .qct{color:#8f97a8}
-.qrc .qlk{position:absolute;top:34%;left:50%;z-index:2;transform:translate(-50%,-50%);width:36px;height:36px;opacity:.9}
-.qrc .qlk path,.qrc .qlk rect{fill:none;stroke:#cfd8e6;stroke-width:2;stroke-linecap:round}
-.qrc .qlr{display:block;margin-top:5px;font-size:10.5px;line-height:1.25;color:#b8c3d4}
-.qrc.mast{box-shadow:inset 0 0 0 2px var(--gold),0 0 22px rgba(255,209,102,.35)}
 /* line page */
-.qlh{--qc:#5ec8ff;position:relative;margin:0 -16px}
-.qlh .qlg{position:absolute;left:0;right:0;top:0;height:420px;pointer-events:none;background:radial-gradient(80% 60% at 50% 30%,color-mix(in srgb,var(--qc) 30%,transparent),transparent 72%)}
-.qlh .qhero{margin:0;height:auto;aspect-ratio:16/9;max-height:52vh}
-.qlh .qhero .qp{-webkit-mask-image:linear-gradient(#000 52%,rgba(0,0,0,.5) 76%,transparent);mask-image:linear-gradient(#000 52%,rgba(0,0,0,.5) 76%,transparent)}
-.qlh .qhero .qp img.qf{filter:brightness(.6) contrast(1.08) saturate(1.15)}
-.qlh .qhero .qp::before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(180deg,color-mix(in srgb,var(--qc) 22%,transparent),transparent 70%);mix-blend-mode:multiply}
-.qlh .qhero::after{background:linear-gradient(0deg,rgba(0,0,0,.35),transparent 50%),linear-gradient(180deg,rgba(0,0,0,.5),transparent 26%)}
-.qlh .qht{margin-top:-74px}
-.qlh .qht span{display:block;font:600 11px/1 var(--fd);letter-spacing:.14em;text-transform:uppercase;color:var(--qc);text-shadow:0 1px 4px #000}
-.qlh .qhx .qht h2,.qlh .qht h2{font-size:28px;letter-spacing:.04em;text-transform:none}
-.qlp{margin-top:8px;font-size:12.5px;color:#b8c3d4}.qlp b{color:#fff;font-family:var(--fd)}
-.qfl{position:absolute;top:calc(env(safe-area-inset-top) + 4px);left:12px;z-index:3;margin:0;padding:0 12px;border-radius:10px;background:rgba(0,0,0,.45);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);color:#fff;border:1px solid rgba(255,255,255,.14)}
-.qpath .qnode{margin:6px 0;padding:10px 12px 10px 0;border-radius:12px;transition:background .2s}
-.qpath .qnode.cur{background:linear-gradient(90deg,color-mix(in srgb,var(--qc) 16%,transparent),transparent);box-shadow:inset 2px 0 0 var(--qc)}
-.qpath .qnode.cur .qrb{animation:qcur 1.8s ease-in-out infinite}
+
 @keyframes qcur{50%{box-shadow:0 0 0 5px color-mix(in srgb,var(--qc) 18%,transparent),0 0 18px var(--qc)}}
-.qnode.qboss{grid-template-columns:minmax(0,1fr) auto;margin-top:14px;padding:0;min-height:132px;overflow:hidden;border-radius:14px;border:1px solid color-mix(in srgb,var(--qc) 35%,rgba(255,255,255,.1));background:#080b13;isolation:isolate}
-.qnode.qboss .qbi,.qnode.qboss .qveil{position:absolute;inset:0;z-index:-1}
-.qnode.qboss .qveil{display:grid;place-items:center;background:radial-gradient(60% 70% at 70% 50%,color-mix(in srgb,var(--qc) 26%,#080b13),#05070c 80%)}
-.qnode.qboss .qveil b{font:700 64px/1 var(--fd);color:color-mix(in srgb,var(--qc) 40%,transparent);text-shadow:0 0 30px var(--qc);margin-left:40%}
-.qnode.qboss::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,rgba(5,7,12,.92) 30%,rgba(5,7,12,.2))}
-.qnode.qboss .qbt2{padding:14px}
-.qnode.qboss .qbt2 small{display:block;font:700 10px/1 var(--fd);letter-spacing:.26em;text-transform:uppercase;color:var(--qc)}
-.qnode.qboss .qbt2 b{display:block;font:700 22px/1.15 var(--fd);margin-top:6px}
-.qnode.qboss .qbt2 em{display:block;font-style:normal;font-size:12.5px;color:var(--mute);margin-top:4px}
-.qnode.qboss .qs{padding-right:14px}
-.qnode.qboss.done{border-color:var(--gold);box-shadow:0 0 22px rgba(255,209,102,.25)}
-.qnode.qboss.cur{box-shadow:0 0 0 1px var(--qc),0 0 26px color-mix(in srgb,var(--qc) 35%,transparent)}
-.qline{background:rgba(12,18,32,.82)}
 
 /* settings */
 .sndl{display:flex;gap:10px;align-items:flex-start;font-size:14px;line-height:1.35}
 .sndl input{width:auto;margin-top:3px}
 
-@media (prefers-reduced-motion:reduce){#amb.hz-late .a-hz video,.sn.next i,.qpath .qnode.cur .qrb,.qrc .qsh,.sys.pen::after{animation:none!important}}
+@media (prefers-reduced-motion:reduce){#amb.hz-late .a-hz video,.sn.next i,.sys.pen::after{animation:none!important}}
 
 #rt .btn{background:var(--rc);border-color:var(--rc);color:#0b0712;box-shadow:0 0 18px color-mix(in srgb,var(--rc) 35%,transparent)}
 #rt .btn.ghost{background:transparent;color:#fff;border:1px solid rgba(255,255,255,.2);box-shadow:none}
@@ -972,79 +896,18 @@ body.pv-quests #note{display:none}
 body.pv-progress #note{display:none}
 body.pv-progress{background:#060911}
 #amb.av-progress .a-tint{opacity:1;background:radial-gradient(120% 50% at 50% -4%,color-mix(in srgb,var(--rkc,#8fa3bf) 22%,transparent),transparent 68%),repeating-linear-gradient(0deg,rgba(255,255,255,.018) 0 1px,transparent 1px 28px),repeating-linear-gradient(90deg,rgba(255,255,255,.018) 0 1px,transparent 1px 28px)}
-.pgh{--rk:#8fa3bf;position:relative;text-align:center;padding:calc(env(safe-area-inset-top) + 18px) 0 6px}
-.pgk{display:flex;justify-content:space-between;font:700 10.5px/1 var(--fd);letter-spacing:.3em;text-transform:uppercase;color:var(--mute)}
-.pgk span:first-child{color:#dfe7f3}
-.pgem{position:relative;width:min(58vw,236px);aspect-ratio:1;margin:14px auto 0}
-.pgem::before{content:"";position:absolute;inset:-18%;border-radius:50%;background:radial-gradient(closest-side,color-mix(in srgb,var(--rk) 34%,transparent),transparent);pointer-events:none}
-.pgem svg{position:relative;width:100%;height:100%;transform:rotate(-90deg)}
-.pgem .tr{fill:none;stroke:rgba(255,255,255,.07);stroke-width:9}
-.pgem .pr{fill:none;stroke:var(--rk);stroke-width:9;stroke-linecap:round;filter:drop-shadow(0 0 8px var(--rk));animation:pgfill 1.1s cubic-bezier(.2,.8,.2,1) both}
 @keyframes pgfill{from{stroke-dashoffset:528}}
-.pgem .tk{stroke:rgba(255,255,255,.18);stroke-width:2;stroke-linecap:round}.pgem .tk.on{stroke:var(--rk)}
-.pgb{position:absolute;inset:22%;display:grid;place-content:center;text-align:center;clip-path:polygon(25% 3%,75% 3%,100% 50%,75% 97%,25% 97%,0 50%);background:radial-gradient(circle at 50% 35%,color-mix(in srgb,var(--rk) 40%,#0b1220),#070b14 75%)}
-.pgb b{font:700 clamp(52px,16vw,76px)/1 var(--fd);color:#fff;text-shadow:0 0 24px var(--rk)}
-.pgb span{font:700 10px/1 var(--fd);letter-spacing:.34em;text-transform:uppercase;color:var(--rk);margin-top:4px}
-.pgl{margin-top:10px}
-.pgl b{display:block;font:700 26px/1.1 var(--fd);letter-spacing:.08em;text-transform:uppercase}
-.pgl span{display:block;font-size:13.5px;color:#cdd8ea;margin-top:4px}
-.pgl em{display:block;font-style:normal;font:600 12px/1 var(--fd);color:var(--mute);margin-top:4px;letter-spacing:.08em}
-.pgs{margin-top:14px;padding:14px;border-radius:16px;background:rgba(10,16,28,.88);border:1px solid rgba(255,255,255,.07)}
-.pgt{margin-bottom:12px}
-.pgt small{display:block;font:700 9.5px/1 var(--fd);letter-spacing:.28em;text-transform:uppercase;color:var(--sys)}
-.pgt b{display:block;font:700 18px/1.2 var(--fd);margin-top:5px}
-.pgt span{display:block;font-size:12.5px;color:var(--mute);margin-top:3px}
-.rroad{position:relative;height:64px;margin:4px 14px 0}
-.rrl{position:absolute;left:0;right:0;top:15px;height:6px;border-radius:3px;background:rgba(255,255,255,.08);overflow:hidden}
-.rrl i{display:block;height:100%;background:linear-gradient(90deg,#8fa3bf,#3fe0a8,#5ec8ff,#a58bff,#ffb020,#ff4f6d);background-size:min(100vw,520px) 100%;box-shadow:0 0 10px rgba(94,200,255,.5)}
-.rrn{position:absolute;top:0;transform:translateX(-50%);display:grid;justify-items:center;gap:6px}
-.rrn b{display:grid;place-items:center;width:36px;height:36px;font:700 16px/1 var(--fd);color:#6f8199;background:#0b1220;clip-path:polygon(25% 3%,75% 3%,100% 50%,75% 97%,25% 97%,0 50%);box-shadow:inset 0 0 0 2px rgba(255,255,255,.1)}
-.rrn span{font:600 10px/1 var(--fd);color:var(--mute);white-space:nowrap}
-.rrn.done b{color:#0b1220;background:var(--c)}
-.rrn.now b{color:#fff;background:color-mix(in srgb,var(--c) 45%,#0b1220);width:42px;height:42px;margin-top:-3px;font-size:19px}
-.rrn.now span{color:#fff}
-.pgsw{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:8px;align-items:center}
-.pgrad .radar{max-width:200px}
-.pgrad .radar .rring{stroke:rgba(94,200,255,.2)}.pgrad .radar .rring.o{stroke:rgba(94,200,255,.45)}.pgrad .radar .ax{stroke:rgba(94,200,255,.16)}
-.pgrad .radar .val{fill:rgba(94,200,255,.26);stroke:#9fd8ff;filter:none}
-.pgrad .radar text{font-size:13px}.pgrad .radar .k{fill:#9fb7d4}
-.pgsb{display:grid;gap:10px}
-.pgsr{display:grid;grid-template-columns:auto 1fr auto;gap:2px 8px;align-items:baseline}
-.pgsr span{font:700 12px/1 var(--fd);letter-spacing:.14em;color:var(--c)}
-.pgsr span small{display:block;font:500 11px/1.2 system-ui,sans-serif;letter-spacing:0;color:var(--mute);margin-top:2px}
-.pgsr b{grid-column:3;grid-row:1;font:700 20px/1 var(--fd)}
-.pgsr i{grid-column:1/-1;height:5px;border-radius:3px;background:rgba(255,255,255,.07);overflow:hidden}
-.pgsr u{display:block;height:100%;background:var(--c);box-shadow:0 0 8px var(--c)}
-.pgsr em{display:none}
-.pgsr.mind{--c:var(--mind)}.pgsr.body{--c:var(--body)}.pgsr.look{--c:var(--look)}
 .pgbars{width:100%;height:110px;display:block}
 .pgbars .mind{fill:var(--mind)}.pgbars .body{fill:var(--body)}.pgbars .look{fill:var(--look)}
 .pgbars .zero{fill:rgba(255,92,108,.45)}.pgbars .pre{fill:rgba(255,255,255,.06)}
 .pgbars .wk{stroke:rgba(255,255,255,.06);stroke-width:1}
 .pgbars .now{fill:#fff}
-.pgax{display:flex;justify-content:space-between;font:600 10.5px/1 var(--fd);color:var(--mute);margin-top:6px}
-.pgrec{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;padding:10px}
-.pgrec>div{padding:10px;border-radius:12px;background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.06)}
-.pgrec b{display:block;font:700 26px/1 var(--fd)}
-.pgrec span{display:block;font:700 10.5px/1.2 var(--fd);letter-spacing:.1em;text-transform:uppercase;margin-top:6px;color:#dfe7f3}
-.pgrec small{display:block;font-size:11px;color:var(--mute);margin-top:3px;line-height:1.25}
-.pgc{grid-row:span 2;display:flex;flex-direction:column;justify-content:center;background:radial-gradient(90% 70% at 50% 30%,rgba(94,200,255,.16),transparent 70%),rgba(255,255,255,.03)!important;border-color:rgba(94,200,255,.3)!important;text-align:center}
-.pgc small{font:700 10px/1 var(--fd)!important;letter-spacing:.3em;text-transform:uppercase;color:var(--sys)!important;margin:0!important}
-.pgc b{font-size:52px!important;margin-top:6px;text-shadow:0 0 22px rgba(94,200,255,.6)}
-.pgc span{text-transform:none!important;letter-spacing:0!important;font:500 12px/1.3 system-ui,sans-serif!important;color:#cdd8ea!important}
-.pgc em{font-style:normal;font-size:11px;color:var(--mute);margin-top:6px}
-.pgc.risk{border-color:rgba(255,92,108,.55)!important;background:radial-gradient(90% 70% at 50% 30%,rgba(255,92,108,.2),transparent 70%),rgba(255,255,255,.03)!important}
-.pgc.risk b{text-shadow:0 0 22px rgba(255,92,108,.7)}
-.pggrid .gh,.pggrid .gr{margin-top:0}
-.pgflow>h2{margin-top:0}
-.pgs h2{font-size:18px}
 
 /* ===== PERFORMANCE ===== */
 /* no backdrop blur over moving video: it re-blurs on every video frame */
 .tabs{-webkit-backdrop-filter:none;backdrop-filter:none;background:rgba(10,15,27,.96)}
 .top{-webkit-backdrop-filter:none;backdrop-filter:none;background:rgba(7,11,20,.97)}
 .oaa{-webkit-backdrop-filter:none;backdrop-filter:none;background:color-mix(in srgb,var(--pcard) 95%,transparent)}
-.qfl{-webkit-backdrop-filter:none;backdrop-filter:none;background:rgba(0,0,0,.66)}
 /* pulses animate opacity or transform only (box-shadow pulses repaint every frame) */
 .sys.pen{animation:none}
 
@@ -1052,11 +915,8 @@ body.pv-progress{background:#060911}
 .sn.next i{animation:none;position:relative}
 .sn.next i::after{content:"";position:absolute;inset:-5px;border-radius:50%;border:2px solid rgba(255,255,255,.4);animation:ringp 1.8s ease-out infinite}
 @keyframes ringp{0%{transform:scale(.9);opacity:.9}100%{transform:scale(1.25);opacity:0}}
-.qpath .qnode.cur .qrb{animation:none}
-.qpath .qnode.cur::after{content:"";position:absolute;inset:0;border-radius:12px;pointer-events:none;box-shadow:inset 2px 0 0 var(--qc),0 0 18px color-mix(in srgb,var(--qc) 30%,transparent);opacity:.4;animation:fadep 1.8s ease-in-out infinite}
-.qrc:not(.feat) .qsh{display:none}
 /* skip work for panel blocks that are off screen */
-#shadow-body>.sys:not(.pen),#mind-body>#msyl,#v-progress>.pgs,#v-quests>.qline{content-visibility:auto;contain-intrinsic-size:auto 360px}
+#shadow-body>.sys:not(.pen),#mind-body>#msyl{content-visibility:auto;contain-intrinsic-size:auto 360px}
 /* idle: after a while without a touch, animations and videos rest until the next touch */
 body.zz *,body.zz *::before,body.zz *::after{animation-play-state:paused!important}
 .arena.still *,.arena.still *::before,.arena.still *::after{animation-play-state:paused!important}
@@ -1115,34 +975,17 @@ p.mrn{text-transform:none;font:400 14px/1.45 inherit;color:var(--ink)}
 .rsk span{display:block;margin-top:3px;font-size:12px;line-height:1.25;color:var(--mute)}
 .rsk.rusty{border-color:rgba(255,79,109,.45)}
 .rsk.rusty i{background:conic-gradient(#ff7a90 calc(var(--p)*1%),rgba(255,255,255,.1) 0)}
-.pgline{display:block;width:100%;height:96px;margin-top:10px}
-.pgline path{fill:none;stroke-width:2;vector-effect:non-scaling-stroke}
-.pgline .lf{stroke:rgba(255,255,255,.45);stroke-dasharray:4 4}
-.pgline .rk{stroke:#5ec8ff}
 .kl{display:inline-block;width:14px;height:2px;margin:0 4px 3px 8px;vertical-align:middle;background:#5ec8ff}
 .kl.lf{background:rgba(255,255,255,.5)}
-.rwk{display:grid;gap:8px;margin-top:10px}
-.rwk div{display:grid;grid-template-columns:56px minmax(0,1fr) 44px minmax(0,1fr) 44px;align-items:center;gap:6px;font-size:12.5px}
-.rwk span{color:var(--mute)}
-.rwk i{display:block;height:8px;border-radius:2px;background:rgba(255,255,255,.06);position:relative;overflow:hidden}
-.rwk i::after{content:"";position:absolute;left:0;top:0;bottom:0;width:var(--w)}
-.rwk i.l::after{background:#ff6b82}
-.rwk i.g::after{background:#3fe0a8}
-.rwk b{font:600 12px/1 var(--fd);font-variant-numeric:tabular-nums}
 .sn.done.fading{--sc:#ffb020}
 .sn.done.faded{--sc:#7c8597;opacity:.78}
 .sn.done.fading i{box-shadow:0 0 0 2px #ffb020 inset}
 .sn.done.faded i{box-shadow:0 0 0 2px #7c8597 inset;filter:grayscale(.6)}
-.pgrec.rx2{grid-template-columns:repeat(2,minmax(0,1fr))}
 /* v24: INT, STR, CHA as kept of earned, the lost part in red (scoped: .sv small and .sv em are styled elsewhere) */
 .kpt{font-variant-numeric:tabular-nums}
-.sv .kpt small,.pgsr .kpt small{display:inline;grid-column:auto;margin:0 0 0 2px;font:600 .55em/1 var(--fd);letter-spacing:.02em;color:var(--mute)}
-.sv .kpt em.lost,.pgsr .kpt em.lost{display:inline-block;margin:0 0 0 4px;font:700 .55em/1 var(--fd);font-style:normal;color:#ff6f86;vertical-align:.2em}
+.sv .kpt small{display:inline;grid-column:auto;margin:0 0 0 2px;font:600 .55em/1 var(--fd);letter-spacing:.02em;color:var(--mute)}
+.sv .kpt em.lost{display:inline-block;margin:0 0 0 4px;font:700 .55em/1 var(--fd);font-style:normal;color:#ff6f86;vertical-align:.2em}
 .st-stats .sv b.kpt{grid-column:2/-1;text-align:left;line-height:1.15}
-.sv.lossy{border-color:rgba(255,79,109,.35)}
-.pgsr i{display:flex}
-.pgsr i u{flex:none}
-.pgsr i s{display:block;flex:none;height:100%;background:repeating-linear-gradient(135deg,rgba(255,79,109,.85) 0 3px,rgba(255,79,109,.45) 3px 6px);text-decoration:none}
 .pgbars.wl{height:134px}
 .pgbars .lost{fill:#ff4f6d;opacity:.85}
 .pgbars .base{stroke:rgba(255,255,255,.18);stroke-width:1;vector-effect:non-scaling-stroke}
@@ -1413,7 +1256,7 @@ body.v8op .tabs{opacity:0;pointer-events:none}
 
 /* feel: a little give under the thumb */
 @media (hover:none){
-  button:not(:disabled):not(.rung):not(.wd):active,.btn:active,.qcard:active{scale:.965}
+  button:not(:disabled):not(.rung):not(.wd):active,.btn:active{scale:.965}
   .rung:not(:disabled):active{scale:.985}
   .wd:active{scale:.92}
 }
@@ -1494,23 +1337,7 @@ body.dmode .wrap{max-width:none;padding:0}
 .dab textarea{width:100%;box-sizing:border-box;background:var(--p);border:1px solid var(--ln);color:var(--ink);border-radius:10px;padding:9px 10px;font:15px/1.45 system-ui,sans-serif}
 .dab .row{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
 
-/* v41 recommended side quests: scouted contests */
-.scout{margin:0 0 18px}.scout h2{font:700 13px/1 var(--fd);letter-spacing:.08em;text-transform:uppercase;color:#ffd166;margin:4px 0 8px}
-.scout.low h2{color:var(--mute)}.scmu{color:var(--mute);font-size:13px;line-height:1.4;margin:0 0 10px}
-.scc{background:var(--p2);border:1px solid var(--ln);border-radius:14px;padding:12px 14px;margin-bottom:10px}
-.scout.top .scc{border-color:#ffd16655;box-shadow:0 0 22px #ffd16614}
-.sch b{display:block;font:700 16px/1.25 var(--fd)}.sch small{color:var(--mute);font-size:12px}
-.scwhy{font-size:14px;line-height:1.4;margin:8px 0}
-.scf{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:13px}.scf small{display:block;color:var(--mute);font-size:11px;text-transform:uppercase;letter-spacing:.04em}
-.scrounds{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}.scr{display:inline-flex;align-items:center;gap:5px;font-size:12px;padding:4px 8px;border-radius:8px;background:#ffffff0d}
-.scr i{width:8px;height:8px;border-radius:50%;background:#6fd3ff}.scr.k-off i{background:#ffd166}.scr.clash{color:var(--bad);background:#ff5c6c1a}.scr.clash i{background:var(--bad)}.scr.past{opacity:.5}
-.scdue{display:block;font-size:12px;color:var(--mute);margin:4px 0 2px}.scdue.hot{color:var(--bad);font-weight:600}
-.scact{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}.scact .btn{text-decoration:none}
-.scno{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-top:8px}.scno small{color:var(--mute);font-size:12px;width:100%}
-.scform{display:grid;gap:8px;margin-top:10px}.scform label{display:grid;gap:3px;font-size:13px}.scform span{color:var(--mute);font-size:12px}
-.scform input,.scform select{background:var(--p);border:1px solid var(--ln);color:var(--ink);border-radius:9px;padding:8px 9px;font-size:14px}
-.scsteps{list-style:none;margin:10px 0 4px;padding:0}.scsteps li{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:7px 0;border-bottom:1px solid var(--ln);font-size:14px}
-.scsteps li.done span{color:var(--mute);text-decoration:line-through}.scsteps em{font-style:normal;color:#3fe0a8;font-size:12px}
+/* v41 scouted contests: their look moved to v13.css (.x-con) in v52 */
 
 /* v43 emergency quest banner: all red, top of Main */
 .eqtop{position:relative;margin:10px 12px 14px;padding:14px 14px 12px;border-radius:16px;color:#fff;background:linear-gradient(160deg,#d0142c 0%,#8a0716 55%,#4d030b 100%);border:1px solid #ff5c6c;box-shadow:0 0 0 1px #ff5c6c55,0 0 28px #ff1f3a55;animation:eqPulse 2.4s ease-in-out infinite}
@@ -1921,6 +1748,119 @@ button.x-row{width:100%;border:0;border-top:1px solid var(--xl);background:none;
 #run .x-foot{margin-top:var(--s3)}
 #run .rover{background:var(--xr);border-color:var(--xl)}#run .rover .x-btns{max-width:536px;margin:var(--s3) auto 0}
 
+/* ---------- 12. Quests (v52): a game menu. One cut corner, full-width art ---------- */
+#v-quests{padding:var(--s3) 0 var(--s4)}#v-quests:has(>.x-qh:first-child,>.x-lh:first-child){padding-top:0}
+.x-quests .x-btn:not(.q){clip-path:polygon(0 0,calc(100% - 16px) 0,100% 16px,100% 100%,0 100%)}
+:where(#v-quests) p{margin:0}
+.x-qh{position:relative}.x-qh .x-hero{--hh:340px}.x-qh .qhg{opacity:.35;left:-16px;right:-16px}
+.x-hero>video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 30%;opacity:0;transition:opacity .6s}.x-hero>video.on{opacity:1}
+.x-lh{--hh:248px;margin-bottom:var(--s3)}.x-lh.won h2{color:var(--gold)}
+.x-mis{position:relative;padding:var(--s4);background:var(--xr);border-top:3px solid var(--xa);clip-path:polygon(0 0,calc(100% - 16px) 0,100% 16px,100% 100%,0 100%)}
+.x-qh+.x-mis{margin-top:0}.x-mis+.x-mis{margin-top:var(--s3)}
+.x-mis h3{display:flex;align-items:center;gap:var(--s3);margin:var(--s1) 0 var(--s2);font:700 var(--t5)/1.1 var(--fd)}
+.x-mis h4{margin:var(--s4) 0 var(--s1);font:700 var(--t3)/1.2 var(--fd)}
+.x-mis p{font-size:var(--t3);line-height:1.45}.x-mis .x-soft{font-size:var(--t2)}.x-mis .x-clip+.x-soft{margin-top:var(--s2)}.x-mis>.x-btns+.x-soft{margin-top:var(--s2)}
+.x-mis .x-say{margin-bottom:var(--s2);color:var(--gold)}.x-mis.st-lk .x-say,.x-mis.st-ok .x-say{color:var(--xj)}
+.x-mis .x-meter+.x-soft,.x-mis>p+.x-soft{margin-top:var(--s2)}
+.x-meter.x-big{height:12px;margin-top:var(--s3)}
+.x-pips{display:grid;grid-template-columns:repeat(14,1fr);gap:3px;margin:var(--s3) 0 var(--s2)}
+.x-pips i{height:22px;background:var(--xl)}.x-pips .d{background:var(--xa)}
+.x-lks{display:flex;flex-wrap:wrap;gap:0 var(--s5);margin-bottom:calc(var(--s3)*-1)}.x-lks+.x-soft{margin-top:var(--s4)!important}
+.x-let{flex:none;display:grid;place-items:center;width:44px;height:44px;box-shadow:inset 0 0 0 2px var(--rc);color:var(--rc);font:700 var(--t4)/1 var(--fd);object-fit:cover}.x-let.d{background:var(--rc);color:#04131c}img.x-let{box-shadow:none}
+.x-fold+.x-ttl,.x-sec+.x-ttl{margin-top:0}
+.x-line{position:relative;display:block;height:212px;margin-top:var(--s3);overflow:hidden;color:var(--xi);text-decoration:none;background:var(--xr);clip-path:polygon(0 0,calc(100% - 18px) 0,100% 18px,100% 100%,0 100%)}
+.x-line:first-child{margin-top:0}
+.x-line img{width:100%;height:100%;object-fit:cover}
+.x-line::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 40%,color-mix(in srgb,var(--xg) 95%,transparent) 72%)}
+.x-line.on{border-bottom:3px solid var(--xa)}
+.x-line>div{position:absolute;left:var(--s4);right:var(--s4);bottom:var(--s3);z-index:1}
+.x-line b{display:block;font:700 var(--t4)/1.2 var(--fd)}.x-line.got b{color:var(--gold)}
+.x-path{display:flex;gap:6px;align-items:center;margin-top:var(--s2)}
+.x-path i{flex:none;display:grid;place-items:center;width:28px;height:28px;background:color-mix(in srgb,var(--xg) 85%,transparent);box-shadow:inset 0 0 0 1.5px var(--rc);color:var(--rc);font:700 var(--t2)/1 var(--fd)}
+.x-path i.d{background:var(--rc);color:#04131c}
+.x-path span{margin-left:auto;font-size:var(--t2);line-height:1.2;text-align:right}@media(max-width:380px){.x-path{gap:4px}.x-path i{width:24px;height:24px}}.x-path>span:first-child{margin-left:0}.x-path .hot,.x-lvr em.hot{color:var(--gold)}
+#v-quests .x-lvr{grid-template-columns:44px minmax(0,1fr) auto;color:var(--xi);text-decoration:none}
+.x-lvr em{font:700 var(--t2)/1.2 var(--fd);font-style:normal;color:var(--xj)}.x-lvr.cur em{color:var(--xa)}
+.x-lvr.lk .tx,.x-lvr.lk em{color:var(--xj)}.x-lvr.lk .x-let{opacity:.55}
+.x-cast{display:flex;gap:var(--s3);margin:var(--s4) -16px 0;padding:0 var(--edge) var(--s2);overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding:0 var(--edge);scrollbar-width:none}.x-cast::-webkit-scrollbar{display:none}
+.x-cast button{position:relative;flex:0 0 78%;max-width:360px;height:min(560px,64dvh);padding:0;border:0;background:var(--xr);color:var(--xi);text-align:left;cursor:pointer;scroll-snap-align:start;overflow:hidden;clip-path:polygon(0 0,calc(100% - 22px) 0,100% 22px,100% 100%,22px 100%,0 calc(100% - 22px))}
+.x-cast img{width:100%;height:100%;object-fit:cover}
+.x-cast button::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 50%,color-mix(in srgb,var(--xg) 95%,transparent) 82%)}
+.x-cast button>div{position:absolute;left:var(--s5);right:var(--s4);bottom:var(--s5);z-index:1}
+.x-cast b{display:block;font:700 var(--t5)/1.1 var(--fd)}.x-cast .x-soft{display:block;margin-top:var(--s1)}.x-cast .got b{color:var(--gold)}
+.x-cast .lk img{filter:grayscale(1) brightness(.45)}
+.x-cast .lk>svg{position:absolute;left:50%;top:38%;z-index:1;width:48px;height:48px;margin-left:-24px;color:#fff}
+.x-ttl>img{object-fit:cover;clip-path:polygon(0 0,calc(100% - 12px) 0,100% 12px,100% 100%,0 100%)}.x-ttl .tx{color:var(--xi)}.x-ttl .tx small{display:block;margin-top:2px;color:var(--xj)}
+.x-sync{padding-bottom:var(--s4)}.x-line+.x-sync{margin-top:var(--s5)}.x-sync .m{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:var(--s2);font-size:var(--t2);color:var(--xj)}.x-sync b{font:700 var(--t4)/1.2 var(--fd);color:var(--xi)}
+#v-quests .x-rows{margin-top:var(--s3)}
+.x-fc{display:grid;grid-template-columns:minmax(0,1fr) 72px auto;gap:var(--s2);margin-top:var(--s3)}.x-fc input{min-width:0;min-height:var(--tap);padding:0 var(--s3);border:1px solid var(--xl);border-radius:0;background:var(--xg);color:var(--xi);font:400 var(--t3)/1.3 var(--fb)}.x-fc .x-btn{min-height:var(--tap)}
+.x-fr{align-items:center;gap:var(--s2)}.x-fr p{flex:1;min-width:0;font-size:var(--t2)}.x-fr small{display:block;font-size:var(--t2);color:var(--xj)}.x-fr:first-of-type{margin-top:var(--s2)}
+.x-bar h1 a{display:inline-flex;align-items:center;gap:var(--s2);max-width:100%;min-height:var(--tap);color:inherit;text-decoration:none}.x-bar h1 a::before{content:"";flex:none;width:9px;height:9px;margin-left:3px;border:solid var(--xa);border-width:0 0 2px 2px;transform:rotate(45deg)}
+.x-bar>.x-soft{flex:none}
+.x-draw>*{animation:x-in var(--d3) var(--out) backwards}.x-draw>:nth-child(2){animation-delay:80ms}.x-draw>:nth-child(n+3){animation-delay:160ms}
+@keyframes x-in{from{opacity:0;transform:translateY(16px)}}
+/* scouted contests: Active and Lines */
+.x-sec>.x-soft+.x-con{margin-top:var(--s4)}.x-con{padding:var(--s4) 0;border-top:1px solid var(--xl)}
+.x-con h3{margin:0;font:700 var(--t4)/1.25 var(--fd)}.x-con h3+.x-soft{margin-bottom:var(--s2)}.x-con p{font-size:var(--t3);line-height:1.45}
+.x-con dl{display:grid;gap:var(--s2);margin:var(--s3) 0 0}.x-con dl div{display:grid;grid-template-columns:56px minmax(0,1fr);gap:var(--s3);font-size:var(--t2);line-height:1.4}.x-con dt{color:var(--xj)}.x-con dd{margin:0}
+.x-con .rd{display:flex;flex-wrap:wrap;gap:var(--s1) var(--s4);margin-top:var(--s3);font-size:var(--t2)}.x-con .rd span::before{content:"";display:inline-block;width:8px;height:8px;margin-right:var(--s2);background:var(--mind)}.x-con .rd .off::before{background:var(--gold)}.x-con .rd .clash{color:var(--miss)}.x-con .rd .clash::before{background:var(--miss)}.x-con .rd .past{color:var(--xj)}
+.x-con .due{margin-top:var(--s2);font-size:var(--t2);color:var(--xj)}.x-con .due.hot{color:var(--miss)}
+.x-con .no{margin-top:var(--s3)}.x-con .no .x-chips{margin-top:var(--s2)}
+.x-ff{display:grid;gap:var(--s3);margin-top:var(--s3)}.x-con label{display:grid;gap:var(--s1);font-size:var(--t2);color:var(--xj)}
+.x-con input,.x-con select{width:100%;min-height:var(--tap);padding:0 var(--s3);border:1px solid var(--xl);border-radius:0;background:var(--xr);color:var(--xi);font:400 var(--t3)/1.3 var(--fb)}
+.x-con ol{list-style:none;margin:var(--s3) 0 0;padding:0}.x-con li{display:flex;align-items:center;justify-content:space-between;gap:var(--s3);min-height:var(--tap);border-top:1px solid var(--xl);font-size:var(--t2)}.x-con li.done span{color:var(--xj)}.x-con li em{font-style:normal;color:var(--look)}
+.x-btn.q.yes{color:var(--xa);box-shadow:inset 0 0 0 1.5px var(--xa)}
+
+/* ---------- 13. Progress (v52): numbers first, 12 px corners, no character ---------- */
+#v-progress{padding-top:var(--s2)}#v-progress p{margin:0}#v-progress>.x-sec:first-child{margin-top:0}#v-progress .x-sec>.x-soft{margin-top:var(--s2)}
+#v-progress .x-stats{border-radius:var(--xc);overflow:hidden;margin:0}#v-progress .x-stats div{background:var(--xr);align-content:start}
+.x-stats.two{grid-template-columns:repeat(2,minmax(0,1fr))}
+.x-lvc{position:relative;display:grid;gap:var(--s3);padding:var(--s4);background:var(--xr);border-radius:var(--xc);font-size:var(--t2);color:var(--xj)}
+.x-lvc .hd{display:flex;justify-content:space-between;align-items:flex-start;line-height:1.2}.x-lvc .hd div{display:grid;gap:var(--s2)}
+.x-lvc .hd b{font:700 var(--t6)/1 var(--fd);color:var(--xi);transform-origin:left bottom}
+.x-lvc .rk{justify-items:end}.x-lvc .rk b{display:grid;place-items:center;width:52px;height:52px;border:2px solid var(--rk);border-radius:var(--xc);color:var(--rk);font-size:var(--t5)}.x-lvc .rk.hold span{color:var(--gold)}
+.x-lvc b.bump{animation:stbump .55s ease-out}
+.x-lvc .bar{position:relative;height:12px;background:var(--xl);border-radius:6px;overflow:hidden}
+.x-lvc .bar i{position:absolute;left:0;top:0;bottom:0;background:var(--xa);transition:width .8s var(--out)}.x-lvc .bar i.full{background:var(--gold)}
+.x-lvc .bar u,.x-from s{background:repeating-linear-gradient(135deg,rgba(255,92,108,.85) 0 4px,rgba(255,92,108,.45) 4px 8px)}.x-lvc .bar u{position:absolute;top:0;bottom:0}
+.x-lvc .bar b{position:absolute;top:0;bottom:0;width:2px;background:#fff}
+.x-lvc .tx{display:flex;flex-wrap:wrap;justify-content:space-between;gap:var(--s1) var(--s3);line-height:1.3}.x-lvc .tx+.tx{margin-top:calc(var(--s2)*-1)}
+.x-lvc .tx b{font:700 var(--t2)/1 var(--fd);color:var(--xi)}.x-lvc .tx em{font-style:normal;color:var(--miss)}.x-lvc .risk{color:var(--gold)}
+.x-lvb{position:relative;display:grid;grid-template-columns:96px minmax(0,1fr);gap:var(--s4);align-items:center;padding-top:var(--s4);border-top:1px solid var(--xl)}
+.x-lvb>div:last-of-type{display:grid;justify-items:start;gap:var(--s1)}.x-lvb #sbnum{font:700 var(--t6)/1 var(--fd);color:var(--xi)}.x-lvc.clear #sbnum{color:var(--gold)}
+.x-lvb .ring{position:relative;width:96px;height:96px}.x-lvb svg,.x-emb svg{width:100%;height:100%;transform:rotate(-90deg);overflow:visible}
+.x-lvb circle{fill:none;stroke-width:8}.x-lvb .t,.x-emb .t{stroke:var(--xl)}.x-lvb .p{stroke:var(--xa);transition:stroke-dasharray .9s var(--out)}
+.x-lvb .ring div{position:absolute;inset:0;display:grid;grid-template-columns:repeat(3,10px);grid-auto-rows:10px;gap:5px;place-content:center}.x-lvb .ring i{background:var(--xl);border-radius:2px}
+#v-progress i.mind,#v-progress .fr.mind{--c:var(--mind)}#v-progress i.body,#v-progress .fr.body{--c:var(--body)}#v-progress i.look,#v-progress .fr.look{--c:var(--look)}
+.x-lvb .ring i.on{background:var(--c)}
+.x-lvc .spark{display:block;width:100%;height:40px}.x-lvc .spark .fl{fill:color-mix(in srgb,var(--xa) 14%,transparent)}.x-lvc .spark .ln{fill:none;stroke:var(--xa);stroke-width:2;vector-effect:non-scaling-stroke}
+.x-lvc .dq{padding-top:var(--s3);border-top:1px solid var(--xl)}.x-lvc .dq span{display:flex;gap:var(--s3)}.x-lvc .dq i{font-style:normal}.x-lvc .dq i.on{color:var(--c)}
+.x-lvb .st-pop{right:0;top:var(--s4);font-size:var(--t4)}
+.x-emb{display:grid;grid-template-columns:112px minmax(0,1fr);gap:var(--s4);align-items:center}.x-emb h2{margin:0 0 var(--s1);font:700 var(--t4)/1.2 var(--fd)}
+.x-emb .em{position:relative;height:112px}.x-emb .em b{position:absolute;inset:0;display:grid;place-items:center;font:700 var(--t6)/1 var(--fd);color:var(--rk)}.x-emb circle{fill:none;stroke-width:12}.x-emb .p{stroke:var(--rk)}
+.x-road{margin-top:var(--s2)}.x-road div{border-radius:var(--xc)}
+.x-duo{display:flex;gap:var(--s6)}.x-duo div{display:grid;gap:var(--s1)}.x-duo b{font:700 var(--t5)/1 var(--fd)}.x-duo span{display:flex;align-items:center;gap:var(--s2);font-size:var(--t2);color:var(--xj)}.x-duo i{width:16px;height:3px;background:var(--xa)}.x-duo i.lf{background:var(--xj)}
+.x-chart{display:block;width:100%;height:132px;margin-top:var(--s4)}.x-chart path{fill:none;stroke:var(--xa);stroke-width:2.5;vector-effect:non-scaling-stroke}.x-chart .lf{stroke:var(--xj);stroke-dasharray:5 5;stroke-width:2}
+.x-ax{display:flex;justify-content:space-between;margin-top:var(--s2);font-size:var(--t1);color:var(--xj)}
+.x-wk{display:grid;grid-template-columns:52px minmax(0,1fr) minmax(0,1fr);gap:var(--s3);align-items:center;min-height:44px;border-top:1px solid var(--xl);font-size:var(--t2);color:var(--xj)}.x-wk.hd{min-height:32px;border:0}
+.x-wk div{display:grid;grid-template-columns:minmax(0,1fr) 44px;gap:var(--s2);align-items:center}.x-wk i{height:10px;border-radius:5px;background:linear-gradient(var(--c),var(--c)) 0/var(--p) 100% no-repeat var(--xl)}.x-wk .lo{--c:var(--miss)}.x-wk .wo{--c:var(--look)}.x-wk b{font:700 var(--t2)/1 var(--fd);color:var(--xi)}
+.x-from{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:var(--s4);align-items:center}
+.x-prog .radar .rring,.x-prog .radar .ax{stroke:var(--xl)}.x-prog .radar .val{fill:rgba(94,200,255,.26);stroke:var(--xa);filter:none}.x-prog .radar text{font-size:18px}.x-prog .radar .k{fill:var(--xj);letter-spacing:0}
+.x-from .fr{display:grid;grid-template-columns:1fr auto;gap:var(--s1);align-items:baseline;font-size:var(--t2)}.x-from .fr+.fr{margin-top:var(--s3)}.x-from .fr span{color:var(--c);font-weight:700}.x-from b{font:700 var(--t4)/1 var(--fd)}.x-from small{font:400 var(--t1)/1 var(--fb);color:var(--xj)}
+.x-from .fr i{grid-column:1/-1;display:flex;height:8px;border-radius:4px;overflow:hidden;background:var(--xl)}.x-from u{background:var(--c)}
+.pgbars{display:block;width:100%;height:112px}.pgbars.wl{height:142px}.pgbars .mind{fill:var(--mind)}.pgbars .body{fill:var(--body)}.pgbars .look{fill:var(--look)}.pgbars .zero,.pgbars .lost{fill:var(--miss)}.pgbars .zero{opacity:.6}.pgbars .pre{fill:var(--xl)}.pgbars .wk,.pgbars .base{stroke:var(--xl);stroke-width:1}
+.x-gr{display:grid;grid-template-columns:repeat(7,minmax(0,1fr)) 44px;gap:var(--s1);align-items:center;margin-top:var(--s1);font-size:var(--t1);color:var(--xj);text-align:center}
+.x-gr .cell{display:grid;align-content:end;justify-items:center;gap:var(--s1);height:52px;aspect-ratio:auto;outline:0;box-shadow:none;min-width:0;min-height:0;margin:0;padding:0 0 6px;border:1px solid transparent;border-radius:8px;background:var(--xr);color:var(--xj);cursor:pointer;opacity:1}
+.x-gr .cell em{position:static;font:400 var(--t1)/1 var(--fb);font-style:normal}.x-gr .cell>span{display:flex;align-items:flex-end;gap:2px;height:24px}.x-gr .cell i{width:7px;height:calc(3px + var(--h)*7px);background:var(--c);border-radius:1px}.x-gr .cell i[style*=":0"]{background:var(--xl)}
+.x-gr .cell.miss{border:1px solid var(--miss)}.x-gr .cell.rep{border:1px dashed var(--gold)}.x-gr .cell.now{border-color:var(--xa);color:var(--xi)}.x-gr .cell.pre,.x-gr .cell.fut{background:none}
+.x-gr .cell i.sk,.x-key .sk{background:repeating-linear-gradient(45deg,var(--xj) 0 2px,transparent 2px 4px)}
+.x-gr .wn{color:var(--xi)}
+.x-key{display:flex;flex-wrap:wrap;gap:var(--s2) var(--s4);margin-top:var(--s3);font-size:var(--t1);color:var(--xj)}.x-key span{display:flex;align-items:center;gap:6px}.x-key i{width:12px;height:12px;border-radius:3px;background:var(--c)}.x-key .miss{border:1px solid var(--miss)}.x-key .rep{border:1px dashed var(--gold)}
+.x-tab{width:100%;border-collapse:collapse;font-size:var(--t2)}.x-tab th,.x-tab td{padding:var(--s3) 0;text-align:right;border-top:1px solid var(--xl)}.x-tab th{border:0;padding-top:0;font-weight:400;color:var(--xj)}.x-tab :first-child{text-align:left}
+#v-progress .x-end{margin-top:var(--s5)}
+.x-fm{display:grid;grid-template-columns:20px repeat(3,minmax(0,1fr));gap:var(--s1);align-items:center;font-size:var(--t2);color:var(--xj);text-align:center}.x-fm b{display:grid;place-items:center;height:44px;border-radius:8px;background:color-mix(in srgb,var(--xa) var(--o),var(--xr));font:700 var(--t3)/1 var(--fd);color:#fff}.x-fm .zone{box-shadow:inset 0 0 0 2px var(--look)}
+.x-fw{display:grid;grid-template-columns:104px minmax(0,1fr) auto 48px;gap:var(--s3);align-items:center;min-height:44px;border-top:1px solid var(--xl);font-size:var(--t2)}.x-fw small{font-size:var(--t2);color:var(--xj)}.x-fw b{font:700 var(--t3)/1 var(--fd)}.x-fw.best{--xa:var(--gold)}.x-soft+.x-fw{margin-top:var(--s2)}
+
 .rung .tag .rx{display:block;font:600 9.5px/1 var(--fd);font-style:normal;letter-spacing:.02em;opacity:.8;margin-top:4px;color:var(--ink)}
 .rung.on .tag .rx{opacity:.5}
 </style>
@@ -2149,7 +2089,7 @@ async function connect(){
 function syncBox(){
   const standalone=matchMedia('(display-mode: standalone)').matches;
   return `<div class="box"><h2>Sync</h2><p class="fb" style="margin-top:0">${esc(statusText()||'Not connected')}</p>
-  <p class="fb">App version v51 · 22 Dec</p>
+  <p class="fb">App version v52 · 22 Dec</p>
   <p class="fb">Data repo: ${esc(G.owner+'/'+G.repo)}${G.exp?' · token expires '+esc(fmtLong(G.exp)):''}</p>
   <div class="row"><button class="btn" id="sy-now" ${G.token?'':'disabled'}>Sync now</button><button class="btn ghost" id="sy-token">${G.token?'Change token':'Connect'}</button>${installEvt?'<button class="btn ghost" id="sy-install">Install app</button>':''}</div>
   ${standalone||installEvt?'':'<p class="fb">To install: Chrome menu ⋮ → Install app (or Add to Home screen).</p>'}</div>`+sndBox()+pushBox()+diaryBox()}
@@ -2442,7 +2382,7 @@ function animateBase(){
   const today=daily.length?daily[daily.length-1][1]:0,todayR=daily.length?daily[daily.length-1][3]:0,setR=()=>{if(ring){ring.setAttribute('stroke-dasharray',ringDash(todayR));ring.style.strokeOpacity=todayR?1:0}};
   const calm=matchMedia('(prefers-reduced-motion: reduce)').matches,L=levelOf(tot),grew=shownXP!=null&&tot>shownXP&&!calm;
   if(grew){
-    const pop=document.createElement('span');pop.className='st-pop';pop.textContent='+'+(tot-shownXP);(num.closest('.st-base')||lv.closest('.st')).appendChild(pop);
+    const pop=document.createElement('span');pop.className='st-pop';pop.textContent='+'+(tot-shownXP);(num.closest('.x-lvb')).appendChild(pop);
     num.classList.add('bump');const f0=shownXP,d=tot-f0,t0=performance.now();
     const cu=now=>{const q=Math.min(1,(now-t0)/650);num.textContent=Math.round(f0+d*(1-Math.pow(1-q,3)));if(q<1)requestAnimationFrame(cu)};requestAnimationFrame(cu);
     requestAnimationFrame(()=>requestAnimationFrame(setR));
@@ -2494,23 +2434,6 @@ function saveRun(){
   const rec={id:'r'+Date.now().toString(36),t:R.t,lk:R.lk,ix:R.ix,task:R.task,start:st.toISOString(),hour:st.getHours(),min:m,planned:R.min+(R.ext||0),right:R.right||0,wrong:R.wrong||0,sets:R.sets||0,lapses:R.lapses||0,abs:R.abs,ch:R.ch,fin:R.fin==='y'};
   const day={runs:runsOf(t).concat([rec])};S.runs[t]=day;put('runs/'+t,day);R.rid=rec.id;
   if(R.fin==='y'&&((logOf(t).lv||{})[R.t]||0)<R.ix+1)setLog(t,L=>{L.lv=L.lv||{};L.lv[R.t]=R.ix+1},false)}
-function flowSection(){
-  const t=todayKey(),m=monday(t),all=allRuns(),wk=all.filter(r=>r.day>=m&&r.day<=t);
-  let h='<h2>Flow</h2>';
-  if(!all.length)return h+'<p class="mute">No runs yet. Tap the ▶ beside a Mind task to start one.</p>';
-  const mins=wk.reduce((s,r)=>s+(r.min||0),0),ab=wk.filter(r=>r.abs),avg=ab.length?(ab.reduce((s,r)=>s+r.abs,0)/ab.length).toFixed(1):'–',lp=wk.length?(wk.reduce((s,r)=>s+(r.lapses||0),0)/wk.length).toFixed(1):'–';
-  h+=`<div class="tiles"><div class="tile"><div class="num">${wk.length}</div><div class="lab">Runs this week</div></div><div class="tile"><div class="num">${(mins/60).toFixed(1)}</div><div class="lab">Hours in runs</div></div><div class="tile"><div class="num">${avg}</div><div class="lab">Absorption, of 5</div></div><div class="tile"><div class="num">${lp}</div><div class="lab">Lapses per run</div></div></div>`;
-  const cols=[['easy','Too easy'],['right','Just right'],['hard','Too hard']],cnt={};let mx=1;
-  for(const r of all){if(!r.abs||!r.ch)continue;const k=r.ch+r.abs;cnt[k]=(cnt[k]||0)+1;if(cnt[k]>mx)mx=cnt[k]}
-  h+=`<h3 class="h3">Flow map, every run</h3><div class="fm"><span></span>${cols.map(c=>`<span class="fh">${c[1]}</span>`).join('')}`;
-  for(let a=5;a>=1;a--){h+=`<span class="fy">${a}</span>`;for(const c of cols){const n=cnt[c[0]+a]||0;h+=`<span class="fc${c[0]==='right'&&a>=4?' zone':''}" style="--o:${n?Math.round(25+75*n/mx):0}%">${n||''}</span>`}}
-  h+='</div><p class="fb">Rows are how absorbed you were (5 at the top). Flow lives in the dashed boxes: just right, 4 or 5.</p>';
-  const W=[['Early morning',4,8],['Morning',8,12],['Afternoon',12,16],['Evening',16,20],['Night',20,24],['Late night',0,4]];
-  const rows=W.map(w=>{const rs=all.filter(r=>r.abs&&r.hour>=w[1]&&r.hour<w[2]);return{n:w[0],c:rs.length,a:rs.length?rs.reduce((s,r)=>s+r.abs,0)/rs.length:0}}).filter(x=>x.c);
-  const best=rows.slice().sort((a,b)=>b.a-a.a)[0];
-  h+='<h3 class="h3">Best flow window</h3>'+(all.length<10?`<p class="fb">Fair after 10 runs (${all.length} so far). Early read:</p>`:'');
-  h+=rows.map(x=>`<div class="wr"><span>${x.n}</span><div class="wb"><i class="${all.length>=10&&x===best?'best':''}" style="width:${Math.round(x.a/5*100)}%"></i></div><b>${x.a.toFixed(1)}</b><small>${x.c} run${x.c>1?'s':''}</small></div>`).join('');
-  return h}
 function flowLine(ws,sk){const fr=allRuns().filter(r=>r.day>=ws&&r.day<=sk);if(!fr.length)return '';
   const mins=fr.reduce((s,r)=>s+(r.min||0),0),ab=fr.filter(r=>r.abs);
   return `Flow: ${fr.length} run${fr.length>1?'s':''}, ${(mins/60).toFixed(1)} h${ab.length?', absorption '+(ab.reduce((s,r)=>s+r.abs,0)/ab.length).toFixed(1)+'/5':''}`}
@@ -2759,160 +2682,6 @@ function qTodayCard(){if(!qOn()||!qc())return '';const rows=[];
 function qHead(){if(!qc())return['Quests','Side quest lines'];const a=qPath[0];
   if(a&&qLine(a))return['Quests','Line '+a+' · '+qLine(a).name];
   const act=qActive();return['Quests',a==='pick'?'Characters':act.length?act.map(id=>qChar(id).name).join(' · '):'Choose your character']}
-function qHallHTML(){const s=qs();if(!s.hall.length)return '';
-  return `<h2 class="qh2">Hall<small>Mastered</small></h2><div class="qgrid">${s.hall.map(x=>{const c=qChar(x.id);if(!c)return '';
-    return `<div class="qcard mast" style="--qc:${c.c}">${qPic(c.mastery||c.img,'',c.pos,.65)}<span class="qtag">MASTERED</span><span class="qci"><span class="qcn">${esc(c.name)}</span><span class="qct">${esc(c.title)}</span><span class="qbt"><span>${esc(fmtLong(x.at))}</span><b>100%</b></span></span></div>`}).join('')}</div>`}
-function qLineCard(L,j,sug){const st=(qL(L.n)||{}).st||'new',c=qChar(L.owner),cur=qCur(L.n),lv=L.levels[cur],sti=qStatus(L.n,cur),p=qProg(L.n,cur),fl=st==='active'?qFlags(L.n):'';
-  const pill=st==='active'?'<span class="qst go">Active</span>':st==='parked'?'<span class="qst">Parked</span>':st==='done'?'<span class="qst done">Cleared</span>':sug?'<span class="qst go">Start here</span>':'<span class="qst">Ready</span>';
-  const ladder=`<div class="qladder" aria-label="Ranks">${L.levels.map((x,i)=>qBadge(x.r,qV(L.n,i).ok?'lit':'dim')).join('')}</div>`;
-  const line=st==='done'?'Title earned: <b>'+esc(L.levels[L.levels.length-1].title)+'</b>':(st==='active'&&sti==='go'?`${esc(lv.id)} · ${esc(lv.name)}: ${p} / ${lv.u.n} ${esc(lv.u.l)}`:`${esc(lv.id)} · ${esc(lv.name)}${lv.time?' · '+esc(lv.time):''}`);
-  return `<a class="qline ${st==='active'?'act':st}" href="#quests/${L.n}" style="--qc:${c.c};animation-delay:${j*70}ms">${qPic(L.img,'',null,3)}<div class="qlt"><span>Line ${L.n} · ${esc(c.name)}</span><b>${esc(L.name)}</b></div><div class="qlb"><div class="qlr">${ladder}${pill}</div><div class="qln">${line}${fl?' · <b style="color:var(--gold)">'+esc(fl)+'</b>':''}</div>${st==='active'&&sti==='go'?`<div class="qbar"><i style="--w:${Math.min(100,Math.round(100*p/lv.u.n))}%"></i></div>`:''}</div></a>`}
-function renderQuests(){const o=$('#v-quests');
-  if(!qc()){o.innerHTML=`<div class="qban">The quests load from your data repo. ${G.token?'Syncing…':'Connect it in Sunday → Sync first.'}</div>`;return}
-  const s=qs(),[a,b]=qPath,fresh=!s.chars.length&&!s.hall.length&&!Object.keys(s.lines).some(n=>(s.lines[n].st||'new')!=='new');
-  let mode='board';
-  if(x13tab==='cast'||(!a&&fresh&&x13tab!=='titles')){o.innerHTML=qPickHTML();mode='pick'}
-  else if(a&&qLine(a)&&b!=null&&qLine(a).levels[+b]){o.innerHTML=qLevelHTML(+a,+b);mode='level'}
-  else if(a&&qLine(a)){o.innerHTML=qLineHTML(+a);mode='line'}
-  else o.innerHTML=x13tab==='titles'?x13Titles():x13tab==='lines'?qBoardHTML()+scoutLowHTML():qBoardHTML()+scoutHTML();
-  o.dataset.mode=mode;qHydrate(o);pHydrate(o);qMount(o);
-  const act=qActive(),lc=a&&qLine(a)?qChar(qLine(a).owner):act.length?qChar(act[0]):null,amb=$('#amb');if(amb&&lc)amb.style.setProperty('--qcol',lc.c);
-  if(qDraw){qDraw=false;o.classList.remove('qdraw');void o.offsetWidth;o.classList.add('qdraw');setTimeout(()=>o.classList.remove('qdraw'),1600)}
-  const tr=o.querySelector('.qtree');if(tr){const lit=[...tr.querySelectorAll('.qnode.done')].pop(),rail=tr.querySelector('.qrail');
-    const h=lit?lit.offsetTop+lit.offsetHeight/2-22:0;requestAnimationFrame(()=>requestAnimationFrame(()=>rail.style.setProperty('--h',Math.max(0,h)+'px')))}
-  if(qCanEdit())loadYT().catch(()=>{});
-  if(a&&b!=null&&qLine(a)&&qIsBoss(+a,+b)&&qV(+a,+b).entry==='pending'&&qCanEdit()&&!QP)setTimeout(()=>qEntry(+a,+b,null),60)}
-function qPickHTML(){const C=qc(),s=qs(),act=qActive(),slots=qSlots('charSlots'),full=act.length>=slots,sug=(C.rules.suggest||{}).char,sun=parse(todayKey()).getDay()===0;
-  const feat=act[0]||sug||(C.chars[0]||{}).id;
-  let h=`<div class="qrh">${act.length||s.hall.length?'<a class="qback" href="#quests">‹ Quests</a>':''}<small>Quests</small><h2>${act.length?'Characters':'Choose your character'}</h2><p>${act.length?act.length+' of '+slots+' slot'+(slots>1?'s':'')+' in use · ':'Each character opens their own quest lines · '}${slots<2?'Rank D opens a second slot':'Master a character to free their slot'}</p></div><div class="qros">`;
-  const order=[...C.chars].sort((x,y)=>(y.id===feat)-(x.id===feat));
-  for(const c of order){const on=act.includes(c.id),mast=qInHall(c.id),sy=qSync(c.id),loop=qLoop(c.id),isF=c.id===feat;let cls='',tag='',sub='';
-    if(mast){cls='mast';tag='<span class="qtag">MASTERED</span>'}
-    else if(on){cls='on';tag='<span class="qtag">ACTIVE</span>'}
-    else if(full){cls='lock';sub=`<span class="qlr">${esc(qLockWhy(act,slots))}</span>`}
-    else if(c.id===sug&&!act.length)tag='<span class="qtag sug">START HERE</span>';
-    const pic=c.mastery&&mast?qPic(c.mastery,'',c.pos,.65):loop?`<div class="qpo">${pImg(loop+'.webp')}</div>`:qPic(c.img,'',c.pos,.65);
-    h+=`<button class="qrc ${cls}${isF?' feat':''}" data-qchar="${esc(c.id)}" style="--qc:${c.c}" aria-label="${esc(c.name+', '+c.title+(cls==='lock'?', locked':''))}">${pic}${isF&&loop&&cls!=='lock'?`<video data-qv="${esc(c.id)}" aria-hidden="true"></video>`:''}<span class="qsh" aria-hidden="true"></span>${tag}${cls==='lock'?QLOCK:''}<span class="qci"><span class="qcn">${esc(c.name)}</span><span class="qct">${esc(c.title)}</span><span class="qbar"><i style="--w:${sy.pct}%"></i></span><span class="qbt"><span>Sync</span><b>${sy.pct}%</b></span>${sub}</span></button>`}
-  h+='</div>';
-  if(sun&&act.length)h+=`<div class="qsec"><h3>Release (Sundays only)</h3><p class="qmd">Only if a path has become impossible, such as no real event to run a Boss on. Progress and Sync are kept, and lines nobody else opens are parked.</p><div class="row">${act.map(id=>`<button class="btn ghost" data-qrel="${esc(id)}">Release ${esc(qChar(id).name)}</button>`).join('')}</div></div>`;
-  return h}
-function qBoardHTML(){const C=qc(),s=qs(),act=qActive(),ls=qSlots('lineSlots'),used=qActiveLines().length,sugL=(C.rules.suggest||{}).line;
-  let h='';const all=x13tab==='lines';
-  if(!all){if(act.length){h+=qHeroHTML(act[0]);
-    if(act.length>1)h+=`<div class="qchars" style="--n:${act.length-1}">${act.slice(1).map(id=>{const c=qChar(id),sy=qSync(id);return `<a class="qmini" href="#quests/pick" style="--qc:${c.c}">${qPic(c.img,'',c.pos,.8)}<div><b>${esc(c.name)}</b><small>${esc(c.title)}</small><div class="qbar"><i style="--w:${sy.pct}%"></i></div><div class="qbt"><span>Sync</span><b>${sy.pct}%</b></div></div></a>`}).join('')}</div>`}
-  if(act.length<qSlots('charSlots'))h+=`<a class="qback qadd" href="#quests/pick">+ Choose ${act.length?'a second':'a'} character</a>`;
-  const due=[];for(const n of qActiveLines())qLine(n).levels.forEach((lv,i)=>{const st=qStatus(n,i);if(st==='due')due.push(`<div class="qban due" style="--qc:${qChar(qLine(n).owner).c}"><a href="#quests/${n}/${i}">${qV(n,i).redo?'Redo the Pass':'Retention check due'}: Line ${n} · ${esc(lv.id)} · ${esc(lv.name)} ›</a></div>`)});
-  h+=due.join('')}
-  const avail=C.lines.filter(L=>qAvail(L.n)),g={active:[],ready:[],parked:[],done:[]};
-  for(const L of avail){const st=(qL(L.n)||{}).st;g[st==='active'?'active':st==='parked'?'parked':st==='done'?'done':'ready'].push(L)}
-  g.ready.sort((x,y)=>(y.n===sugL)-(x.n===sugL)||x.n-y.n);
-  const none=!Object.keys(s.lines).some(n=>(s.lines[n].st||'new')!=='new');
-  h+=`<h2 class="qh2">${all?'Quest lines':'Running'}<small>${used} of ${ls} slot${ls>1?'s':''} in use</small></h2>`;
-  if(!avail.length)h+='<div class="qban">Choose a character to open their quest lines.</div>';
-  else if(!g.active.length)h+=`<div class="qban">${none&&g.ready.some(L=>L.n===sugL)?'Start with Line '+sugL+', '+esc(qLine(sugL).name)+'. It feeds straight into your exams.':'No line running. Pick one below.'}${ls<3?' Rank '+(ls<2?'D':'C')+' opens another line slot.':''}</div>`;
-  let j=0;h+=g.active.map(L=>qLineCard(L,j++)).join('');
-  if(!all)return h+(g.ready.length?`<a class="qback qadd" href="#quests/lines">All quest lines</a>`:'');
-  if(g.ready.length)h+=`<h2 class="qh2">Ready to start<small>${used>=ls?'Slots full':'Starting one uses a slot'}</small></h2>`+g.ready.map(L=>qLineCard(L,j++,none&&L.n===sugL)).join('');
-  if(g.parked.length)h+='<h2 class="qh2">Parked<small>Progress kept</small></h2>'+g.parked.map(L=>qLineCard(L,j++)).join('');
-  if(g.done.length)h+='<h2 class="qh2">Cleared</h2>'+g.done.map(L=>qLineCard(L,j++)).join('');
-  return h}
-function qLineHTML(n){const L=qLine(n),c=qChar(L.owner),st=(qL(n)||{}).st||'new',via=qVia(n),boss=L.levels.length-1,done=L.levels.filter((_,i)=>qV(n,i).ok).length;
-  let h=`<div class="qlh" style="--qc:${c.c}"><div class="qlg" aria-hidden="true"></div><div class="qhero">${qPic(L.img,'',null,2)}</div><a class="qback qfl" href="#quests/lines">‹ Quest lines</a><div class="qht"><span>Line ${n} · ${esc(c.name)}${via!==L.owner&&st!=='done'?' · through '+esc(qChar(via).name):''}</span><h2>${esc(L.name)}</h2><div class="qlp"><b>${done} of ${L.levels.length}</b> cleared${st==='active'?' · active':st==='parked'?' · parked':st==='done'?' · line cleared':''}</div></div></div>`;
-  h+=`<p class="qmd"><b>Trains:</b> ${esc(L.trains)}</p><details class="qwhy" id="qd-ab-${n}" ${openDet.has('qd-ab-'+n)?'open':''}><summary>End state and score</summary><p><b>End state:</b> ${esc(L.end)}</p><p><b>Score:</b> ${esc(L.score)}</p></details>`;
-  h+=`<div class="qtree qpath" style="--qc:${c.c}"><i class="qrail"></i>${L.levels.map((lv,i)=>qNode(n,i)).join('')}</div>`;
-  if(!qAvail(n))h+=`<div class="qban lock">${esc(qOpensWhen(n,0))}.</div>`;
-  if(st==='active'&&L.levels.some((_,i)=>qV(n,i).ok)&&!qV(n,boss).ok)h+=`<div class="row"><button class="btn ghost" data-qpark="${n}">Park this line</button></div><p class="qmute">Parking frees its slot. When you come back, you redo the last Pass first.</p>`;
-  if(st==='parked')h+=`<div class="row"><button class="btn" data-qresume="${n}">Resume this line</button></div><p class="qmute">Uses a slot (${qActiveLines().length} of ${qSlots('lineSlots')} in use). You redo the last Pass first.</p>`;
-  return h}
-function qNode(n,i){const L=qLine(n),lv=L.levels[i],st=qStatus(n,i),v=qV(n,i),boss=lv.id==='Boss',isCur=!v.ok&&st!=='lk'&&qCur(n)===i;
-  const S2={ok:['ok','Passed'],due:['due',v.redo?'Redo':'Check due'],re:['re','Reopened'],go:['go',qProg(n,i)+' / '+lv.u.n],ready:['go','Ready'],lk:['','Locked']}[st];
-  if(boss)return `<a class="qnode qboss${st==='lk'?' lk':''}${v.ok?' done':''}${isCur?' cur':''}" href="#quests/${n}/${i}">${v.ok?qPic(lv.img,'qbi',null,2.4):'<div class="qveil" aria-hidden="true"><b>?</b></div>'}<span class="qbt2"><small>Boss · rank ${esc(lv.r)}</small><b>${esc(lv.name)}</b><em>${esc(v.ok?'Title earned: '+lv.title:'A real event · picture revealed when cleared')}</em></span><span class="qs ${S2[0]}">${esc(S2[1])}</span></a>`;
-  return `<a class="qnode${st==='lk'?' lk':''}${v.ok?' done':''}${isCur?' cur':''}" href="#quests/${n}/${i}">${qBadge(lv.r,st==='lk'?'dim':v.ok?'lit':'')}<span><b>${esc(lv.id+' · '+lv.name)}</b><small>${esc(lv.time||'')}${lv.stars?' · '+'★'.repeat(lv.stars):''}</small></span><span class="qs ${S2[0]}">${esc(S2[1])}</span></a>`}
-
-function pgUnlock(letter){const C=qc();if(!C||!C.rules)return '';const R=C.rules,cur=rust().peakL,o=[];
-  const at=(tab,rk)=>{let v=1;for(const k in tab||{})if(QR.indexOf(k)<=QR.indexOf(rk))v=Math.max(v,tab[k]);return v};
-  const ord=n=>n+(n===2?'nd':n===3?'rd':'th');
-  const cs=at(R.charSlots,letter),ls=at(R.lineSlots,letter);if(cs>at(R.charSlots,cur))o.push('a '+ord(cs)+' character slot');if(ls>at(R.lineSlots,cur))o.push('a '+ord(ls)+' quest line slot');
-  return o.length?'opens '+o.join(' and '):''}
-function renderProgress(){
-  const st=stats(),c=cfg(),t=todayKey(),{daily,by}=baseTotals(),X=rust(),tot=Math.round(X.rx),L=levelOf(tot),rq=RANKS[X.rank],r={i:X.rank,n:rq[0],c:rq[2],next:RANKS[X.rank+1]||null},into=tot-L.at,need=L.next-L.at,fr=need?Math.min(1,into/need):0,nx=r.next;
-  const C2=2*Math.PI*84,un=nx?pgUnlock(nx[0]):'';
-  let h=`<section class="pgh" style="--rk:${r.c}"><div class="pgk"><span>Progress</span><span>Day ${st.day} of the build</span></div>
-    <div class="pgem"><svg viewBox="0 0 200 200" aria-hidden="true"><circle cx="100" cy="100" r="84" class="tr"/>${Array.from({length:need>0&&need<=24?need:0},(_,j)=>{const a=-Math.PI/2+j*2*Math.PI/need;return `<line x1="${(100+76*Math.cos(a)).toFixed(1)}" y1="${(100+76*Math.sin(a)).toFixed(1)}" x2="${(100+70*Math.cos(a)).toFixed(1)}" y2="${(100+70*Math.sin(a)).toFixed(1)}" class="tk${j<into?' on':''}"/>`}).join('')}<circle cx="100" cy="100" r="84" class="pr" style="stroke-dasharray:${C2.toFixed(1)};stroke-dashoffset:${(C2*(1-fr)).toFixed(1)}"/></svg>
-      <div class="pgb"><b>${r.n}</b><span>Rank</span></div></div>
-    <div class="pgl"><b>Level ${L.l}</b><span>${into} of ${need} Rank XP to level ${L.l+1}</span><em>${tot} Rank XP · ${Math.round(X.life)} lifetime${X.holdLeft?` · rank ${esc(r.n)} on hold, ${X.holdLeft} day${X.holdLeft===1?'':'s'} left`:''}</em></div></section>`+rProgHTML();
-  // rank road
-  const R=RANKS;let p=1;for(let j=0;j<R.length-1;j++)if(L.l<R[j+1][1]){p=(j+(L.l-R[j][1])/(R[j+1][1]-R[j][1]))/(R.length-1);break}
-  h+=`<section class="pgs pgroad"><div class="pgt"><small>Rank road</small><b>${nx?`Rank ${nx[0]} at level ${nx[1]}`:'Top rank reached'}</b>${nx?`<span>${nx[1]-L.l} level${nx[1]-L.l===1?'':'s'} to go${un?' · '+un:''}</span>`:''}</div>
-    <div class="rroad"><div class="rrl"><i style="width:${(p*100).toFixed(1)}%"></i></div>${R.map((x,j)=>`<div class="rrn${j<r.i?' done':j===r.i?' now':''}" style="left:${(j/(R.length-1)*100).toFixed(1)}%;--c:${x[2]}"><b>${x[0]}</b><span>Lv ${x[1]}</span></div>`).join('')}</div></section>`;
-  // stats
-  const ks=T.map(x=>x.id),KE=ks.map(k=>rKept(k)),vals=KE.map(o=>o.k),sum=Math.max(1,KE.reduce((a,o)=>a+o.e,0));
-  h+=`<section class="pgs pgstat"><div class="pgt"><small>Stats</small><b>Where your XP came from</b><span>Kept of earned · red is lost to rust, missed Bases and sun marks</span></div><div class="pgsw"><div class="pgrad">${radar(ks.map(k=>STAT[k]),vals,Math.max(3,...vals))}</div>
-    <div class="pgsb">${T.map((tr,j)=>`<div class="pgsr ${tr.id}"><span>${STAT[tr.id]}<small>${tr.n}</small></span>${rKeptHTML(tr.id)}<i><u style="width:${(100*KE[j].k/sum).toFixed(1)}%"></u><s style="width:${(100*KE[j].l/sum).toFixed(1)}%"></s></i><em>${Math.round(100*KE[j].e/sum)}%</em></div>`).join('')}</div></div></section>`;
-  // XP per day, 28 days, stacked by track
-  const s0=add(t,-27)>c.start?add(t,-27):c.start,nd=Math.max(7,Math.round((parse(t)-parse(s0))/864e5)+1),ds=Array.from({length:nd},(_,j)=>add(s0,j)),W=336,H=96,RW={};for(const z of X.rows)RW[z.k]=z;const mxL=Math.max(0,...ds.map(k=>(RW[k]||{}).rust||0)),LH=mxL>=.05?26:0,bw=Math.min(28,Math.max(6,(W*.72)/nd)),gap=nd>1?(W-nd*bw)/(nd-1):0;let bars='';
-  const DX={};for(const d of daily)DX[d[0]]=d[4]||{};const mxD=Math.max(9,...daily.slice(-nd).map(d=>d[1]));
-  ds.forEach((k,j)=>{const x=j*(bw+gap),dx=DX[k]||{};let y=H;if(parse(k).getDay()===1&&j)bars+=`<line x1="${(x-gap/2).toFixed(1)}" y1="0" x2="${(x-gap/2).toFixed(1)}" y2="${H}" class="wk"/>`;
-    if(k<c.start||k>t){bars+=`<rect x="${x.toFixed(1)}" y="${H-2}" width="${bw}" height="2" class="pre"/>`;return}
-    let any=false;for(const tr of T){const v=dx[tr.id]||0;if(!v)continue;any=true;const hh=v/mxD*(H-4);y-=hh;bars+=`<rect x="${x.toFixed(1)}" y="${y.toFixed(1)}" width="${bw}" height="${(hh-1).toFixed(1)}" rx="1.5" class="${tr.id}"/>`}
-    if(!any)bars+=`<rect x="${x.toFixed(1)}" y="${H-2}" width="${bw}" height="2" class="zero"/>`;
-    const lo=(RW[k]||{}).rust||0;if(LH&&lo>=.05)bars+=`<rect x="${x.toFixed(1)}" y="${H+1}" width="${bw}" height="${Math.max(1.5,lo/mxL*(LH-2)).toFixed(1)}" rx="1.5" class="lost"><title>${esc(fmtDM(k))}: −${Math.round(lo*10)/10} XP</title></rect>`;
-    if(k===t)bars+=`<circle cx="${(x+bw/2).toFixed(1)}" cy="${Math.max(4,y-7).toFixed(1)}" r="2.6" class="now"/>`});
-  const w7=X.rows.filter(z=>z.k>add(t,-7)&&z.k<=t),l7=w7.reduce((a,z)=>a+z.rust,0),b7=w7.reduce((a,z)=>a+z.rep,0);
-  const d7=daily.slice(-7).reduce((a,x)=>a+x[1],0),d14=daily.slice(-14,-7).reduce((a,x)=>a+x[1],0);
-  h+=`<section class="pgs pgxp"><div class="pgt"><small>${nd>=28?'Last 28 days':'Since day 1'}</small><b>+${d7} earned · −${Math.round(l7)} lost · +${Math.round(b7)} won back</b><span>${daily.length>7?(d7>=d14?'Up '+(d7-d14)+' on the week before':'Down '+(d14-d7)+' on the week before'):'Each bar is one day: Mind, Body and Look stacked'}</span></div>
-    <svg class="pgbars${LH?' wl':''}" viewBox="0 0 ${W} ${H+LH}" preserveAspectRatio="none" role="img" aria-label="XP per day for the last 28 days, with what each day lost below the line">${LH?`<line x1="0" y1="${H+.5}" x2="${W}" y2="${H+.5}" class="base"/>`:''}${bars}</svg><div class="pgax"><span>${esc(fmtDM(ds[0]))}</span><span>${ds[ds.length-1]===t?'Today':esc(fmtDM(ds[ds.length-1]))}</span></div></section>`;
-  // records
-  h+=`<section class="pgs pgrec"><div class="pgc${st.miss===1?' risk':''}"><small>Chain</small><b>${st.run}</b><span>${st.miss===1?'At risk: clear today to repair it':'days in a row'}</span><em>Best ${st.best} · repaired ${st.rep}</em></div>
-    <div><b>${st.life}</b><span>Quests cleared</span><small>All three Bases</small></div><div><b>${st.peak}</b><span>Peak days</span><small>All nine rungs</small></div>
-    <div><b>${st.floor==null?'–':st.floor}</b><span>Floor</span><small>${st.floor==null?'After your first full week':'Worst week, last 4'}</small></div><div><b>${st.left}</b><span>Skips left</span><small>This week, of ${c.skips}</small></div></section>`;
-  // consistency grid (tap a day to open it)
-  const m0=add(monday(t),-21)<monday(c.start)?monday(c.start):add(monday(t),-21),nw=Math.round((parse(monday(t))-parse(m0))/6048e5)+1;
-  h+=`<section class="pgs pggrid"><div class="pgt"><small>Consistency</small><b>${nw<4?'Weeks so far':'Last 4 weeks'}</b><span>Tap a day to open it</span></div><div class="gh">${['M','T','W','T','F','S','S'].map(x=>`<span>${x}</span>`).join('')}<span>Base</span></div>`;
-  for(let w=0;w<nw;w++){const ws=add(m0,7*w);let n=0;h+='<div class="gr">';
-    for(let j=0;j<7;j++){const k=add(ws,j),pre=k<c.start,fut=k>t,i=info(k),s=st.status[k]||'';if(!pre&&i.all)n++;
-      const bars2=pre||fut?'':T.map(tr=>`<i class="b ${tr.id} ${i.sk[tr.id]?'sk':''}" style="--h:${i.sk[tr.id]?1:(i.lv[tr.id]||0)}"></i>`).join('');
-      h+=`<button class="cell ${pre?'pre':''} ${fut?'fut':''} ${s} ${k===t?'now':''}" data-k="${k}" ${pre||fut?'disabled':''} aria-label="${fmtLong(k)}">${bars2}<em>${parse(k).getDate()}</em></button>`}
-    h+=`<span class="wn">${ws>t||add(ws,6)<c.start?'':n+'/7'}</span></div>`}
-  h+=`<div class="key"><span><b style="background:var(--mind)"></b>Mind</span><span><b style="background:var(--body)"></b>Body</span><span><b style="background:var(--look)"></b>Look</span><span><b style="border:2px solid var(--bad)"></b>Missed</span><span><b style="border:2px dashed var(--mute)"></b>Repaired</span><span><b style="background:repeating-linear-gradient(45deg,var(--mute) 0 2px,transparent 2px 4px)"></b>Skip</span></div></section>`;
-  h+=`<section class="pgs pgflow">${flowSection()}</section>`;
-  const ks2=Object.keys(S.sun||{}).filter(k=>S.sun[k]&&(S.sun[k].w||S.sun[k].waist)).sort().reverse();
-  h+=`<section class="pgs pgbody"><div class="pgt"><small>Body check</small><b>Sunday measurements</b></div>`;
-  if(!ks2.length)h+=`<p class="mute">No Sunday check yet. First one: ${fmtLong(sunKey())}.</p>`;
-  else{const rr=x=>x==null||x===''?'–':Number(x).toFixed(1);
-    h+=`<div class="scroll"><table class="ms"><thead><tr><th>Sunday</th><th>kg</th><th>Waist</th><th>Chest</th><th>V</th></tr></thead><tbody>${ks2.slice(0,6).map(k=>{const s=S.sun[k];const v=s.waist&&s.chest?(s.waist/s.chest).toFixed(2):'–';return `<tr><td>${fmtDM(k)}</td><td>${rr(s.w)}</td><td>${rr(s.waist)}</td><td>${rr(s.chest)}</td><td>${v}</td></tr>`}).join('')}</tbody></table></div>`;
-    const a=S.sun[ks2[0]],old=ks2.find(k=>k<=add(ks2[0],-28))||ks2[ks2.length-1],o=S.sun[old];
-    if(old!==ks2[0]&&a.waist&&o.waist){const d=a.waist-o.waist;h+=`<p class="trend">Waist ${d<=0?'down':'up'} ${Math.abs(d).toFixed(1)} cm since ${fmtDM(old)}. The waist moves before the scale does.</p>`}}
-  h+='</section><p class="clock">A gym habit takes about six months to set; one missed day barely changes that.</p>';
-  $('#v-progress').innerHTML=(x13tab==='rank'?statusHTML():'')+h;if(x13tab==='rank')animateBase();const am=$('#amb');if(am)am.style.setProperty('--rkc',r.c)}
-
-function qLevelHTML(n,i){const L=qLine(n),lv=L.levels[i],c=qChar(L.owner),st=qStatus(n,i),v=qV(n,i),boss=lv.id==='Boss',ls=(qL(n)||{}).st||'new';
-  let h=`<a class="qback" href="#quests/${n}">‹ Line ${n} · ${esc(L.name)}</a>`;
-  if(boss&&v.ok)h+=`<div class="qhero" style="--qc:${c.c};height:320px">${qPic(lv.img,'',null,1.3)}<div class="qht"><span>Boss cleared · ${esc(fmtLong(v.ok))}</span><h2>${esc(lv.title)}</h2></div></div>`;
-  h+=`<div class="qlvh">${qBadge(lv.r,(v.ok?'lit ':st==='lk'?'dim ':'')+'qbig')}<div><h2>${esc(boss?'Boss · '+lv.name:lv.id+' · '+lv.name)}</h2><span>${esc(lv.time||'A real event')}${lv.stars?' · '+'★'.repeat(lv.stars)+(lv.guide?' (guide only)':''):''} · ${qPts(lv.r)} Sync</span></div></div>`;
-  if(st==='lk')h+=`<div class="qban lock">Locked. ${esc(qOpensWhen(n,i))}.</div>`;
-  else if(st==='due')h+=`<div class="qban due">${v.redo?'Back from parking: redo this Pass once before going on.':'Retention check due: redo this Pass once, cold, with no warm-up.'}</div>`;
-  else if(st==='re')h+=`<div class="qban re">Reopened after a retention check. Pass it again before this line's Boss. Your Sync stays.</div>`;
-  else if(st==='ok')h+=`<div class="qban" style="--qc:var(--look)">Passed ${esc(fmtLong(v.ok))}${v.ret?'. Retention check on '+esc(fmtLong(v.ret)):v.rk?'. Retention check passed '+esc(fmtLong(v.rk)):''}.</div>`;
-  h+=`<div class="qsec"><h3>Mission</h3><p class="qmd">${esc(lv.mission)}</p></div><div class="qsec pass" style="--qc:${c.c}"><h3>Pass</h3><p class="qmd">${esc(lv.pass)}</p>`;
-  if(v.s&&!v.ok){const p=qProg(n,i),pc=Math.min(100,Math.round(100*p/lv.u.n));
-    if(lv.fc){const all=v.fc||[],res=all.filter(f=>f.o!=null),open=all.filter(f=>f.o==null),br=res.length?qBrier(res):null;
-      h+=`<div class="qbar"><i style="--w:${pc}%"></i></div><div class="qbt"><span>${p} / ${lv.u.n} ${esc(lv.u.l)}</span><b>${br==null?'':'Brier '+br.toFixed(2)}</b></div>
-      <div class="row" style="flex-wrap:nowrap"><input id="qf-t" type="text" placeholder="A forecast, e.g. roommate gyms 3+ times this week" aria-label="Forecast"><input id="qf-p" type="number" inputmode="numeric" min="0" max="100" placeholder="%" aria-label="Probability" style="width:74px;flex:none"><button class="btn" data-qfadd="${n}|${i}" style="flex:none;padding:0 14px">Add</button></div>
-      <ul class="qfc">${open.map(f=>`<li><span>${esc(f.t)}<small>${f.p}% · ${esc(fmtDM(f.k))}</small></span><span class="qyn"><button data-qfr="${n}|${i}|${esc(f.id)}|1" aria-label="It happened">✓</button><button data-qfr="${n}|${i}|${esc(f.id)}|0" aria-label="It didn't happen">✗</button></span></li>`).join('')}
-      ${res.slice(-5).reverse().map(f=>`<li><span>${esc(f.t)}<small>${f.p}% · ${f.o?'happened':"didn't happen"}</small></span><button class="lnk" data-qfu="${n}|${i}|${esc(f.id)}">Undo</button></li>`).join('')}</ul>`}
-    else h+=`<div class="qbar"><i style="--w:${pc}%"></i></div><div class="qbt"><span>${p} / ${lv.u.n} ${esc(lv.u.l)}</span><b>${pc}%</b></div>
-      <div class="row"><button class="btn ghost" data-qlog="${n}|${i}">+1</button><button class="btn ghost" data-qlogn="${n}|${i}">Log several</button></div>${v.pl&&v.pl.length?`<button class="lnk" data-qundo="${n}|${i}">Undo the last log</button>`:''}`}
-  const acts=[];
-  if(st==='ready')acts.push(`<button class="btn qcol" style="background:${c.c}" data-qstart="${n}|${i}">${boss?'Start the Boss':'Start'}</button>`);
-  if(st==='go'||st==='re')acts.push(`<button class="btn" data-qtry="${n}|${i}">Attempt Pass</button>`);
-  if(st==='due')acts.push(`<button class="btn" data-qtry="${n}|${i}|r">${v.redo?'Redo the Pass':'Take the retention check'}</button>`);
-  if(acts.length)h+=`<div class="row">${acts.join('')}</div>`;
-  if(st==='ready'&&ls!=='active')h+=`<p class="fb">${ls==='parked'?'Resuming':'Starting'} this line uses a slot: ${qActiveLines().length} of ${qSlots('lineSlots')} in use.</p>`;
-  if(st==='go')h+=`<p class="fb">It sits on your Today screen until you pass. No XP and no change to Base, +1 or +2.</p>`;
-  h+=`</div><details class="qwhy" id="qd-why-${n}-${i}" ${openDet.has('qd-why-'+n+'-'+i)?'open':''}><summary>Why${lv.stars?' '+'★'.repeat(lv.stars):''}</summary><p>${esc(lv.why)}</p></details>`;
-  if(v.tries&&v.tries.length)h+=`<h2 class="qh2">Attempts</h2><ul class="qtries">${v.tries.slice().reverse().slice(0,6).map(t=>`<li><b>${t.ok?'Passed':'Not yet'}</b>${t.ret?' (check)':''} · ${esc(fmtLong(t.k))}${t.sum?' · '+esc(t.sum):''}${t.ch?'<br>Change: '+esc(t.ch):''}</li>`).join('')}</ul>`;
-  return h}
 
 /* actions */
 function qSlotsFull(){const used=qActiveLines().length,sl=qSlots('lineSlots');if(used<sl)return false;
@@ -3465,22 +3234,6 @@ function wrSaveNote(b){const[id,d]=b.dataset.wrn.split('|'),i=document.querySele
 $('#v-mind').addEventListener('keydown',e=>{const i=e.target.closest&&e.target.closest('[data-wrn-in]');if(i&&e.key==='Enter'){e.preventDefault();const b=i.parentNode.querySelector('[data-wrn]');if(b)wrSaveNote(b)}});
 $('#v-mind').addEventListener('toggle',e=>{const d=e.target;if(d&&d.dataset&&d.dataset.lad){if(d.open)ladOpen.add(d.dataset.lad);else ladOpen.delete(d.dataset.lad)}},true);
 
-/* ===================== QUESTS: hero, roster, path ===================== */
-const qHX={};
-function qLoop(id){const Q=v3C().quests||{};return(Q.loops||{})[id]||null}
-function qHeroHTML(cid){const c=qChar(cid);if(!c)return '';return `<div class="qhx-slot" data-c="${esc(cid)}"></div>`}
-function qHeroEl(cid){const c=qChar(cid),loop=qLoop(cid);let el=qHX[cid];
-  if(!el){el=document.createElement('div');el.className='qhx';el.style.setProperty('--qc',c.c);
-    el.innerHTML=`<div class="qhg" aria-hidden="true"><video></video></div><div class="qhv">${loop?pImg(loop+'.webp'):qPic(c.img,'',c.pos,1.6)}<video aria-hidden="true"></video></div><div class="qht"></div>`;qHX[cid]=el;
-    if(loop){const v=el.querySelector('.qhv video');v3Vid(v,loop,false);v3Glow(el.querySelector('.qhg video'),loop.replace(/([^/]+)$/,'glow-$1')+'.mp4');v3Sync(v,el.querySelector('.qhg video'));v.addEventListener('playing',()=>v.classList.add('on'))}}
-  const sy=qSync(cid),own=c.own.map(n=>qLine(n)).filter(Boolean);
-  el.querySelector('.qht').innerHTML=`<small>Quests · ${esc(c.title)}</small><h2>${esc(c.name)}</h2>
-    <div class="qtrk" aria-label="Sync ${sy.pct}%"><div class="qtb"><i style="--w:${sy.pct}%"></i>${own.map((L,j)=>`<u style="left:${((j+1)/own.length*100).toFixed(1)}%" class="${qV(L.n,L.levels.length-1).ok?'on':''}"></u>`).join('')}</div>
-    <div class="qtl">${own.map(L=>`<span class="${qV(L.n,L.levels.length-1).ok?'on':''}">${esc(L.levels[L.levels.length-1].title||L.name)}</span>`).join('')}</div></div>
-    <div class="qhs"><b>Sync ${sy.pct}%</b><a href="#quests/pick">Characters ›</a></div>`;
-  return el}
-function qMount(o){o.querySelectorAll('.qhx-slot').forEach(s=>{const el=qHeroEl(s.dataset.c);s.replaceWith(el);pHydrate(el);qHydrate(el)});
-  o.querySelectorAll('video[data-qv]').forEach(v=>{const base=qLoop(v.dataset.qv);if(base){v3Vid(v,base,false);v.addEventListener('playing',()=>v.classList.add('on'),{once:true})}});v3Play()}
 
 /* settings: sound switch */
 function sndBox(){return `<div class="box"><h2>Sound</h2><label class="sndl"><input type="checkbox" id="snd-on" ${SFX.on()?'checked':''}><span>Soft System tones for hits, K.O., rank-ups, ARISE and the round timer. They follow your phone's media volume.</span></label></div>`}
@@ -3764,28 +3517,6 @@ function stats(){
   const day=Math.round((parse(t)-parse(st))/864e5)+1;
   return{run,best,miss,life,rep,peak,status,floor:l4.length?Math.min(...l4):null,day,left:skipsLeft(t),slips:slips[monday(t)]||0}}
 
-/* ===== Main status: Rank XP, rust, hold, slips and pace ===== */
-function statusHTML(){
-  const{daily,by}=baseTotals(),X=rust(),tot=Math.round(X.rx),life=Math.round(X.life),t=todayKey(),today=daily.length?daily[daily.length-1][1]:0,todayR=daily.length?daily[daily.length-1][3]:0,i=info(t),st=stats();
-  const from=shownXP!=null&&shownXP<tot?shownXP:tot,Lf=levelOf(from),L=levelOf(tot),rk=RANKS[X.rank],r={n:rk[0],c:rk[2]};
-  const done=T.filter(tr=>(i.lv[tr.id]||0)>=1||i.sk[tr.id]).length,clear=done===3;
-  const grid=T.map(tr=>[1,2,3].map(n=>`<i class="g ${tr.id}${(i.lv[tr.id]||0)>=n?' on':''}"></i>`).join('')).join('');
-  const pts=X.rows.slice(-21),W=300,H=42;let spark='';
-  if(pts.length>1){const lo=Math.min(...pts.map(p=>p.rx)),hi=Math.max(lo+1,...pts.map(p=>p.rx));
-    const Xc=j=>(j/(pts.length-1)*W).toFixed(1),Yc=v=>(H-3-(v-lo)/(hi-lo)*(H-8)).toFixed(1);
-    const line=pts.map((p,j)=>(j?'L':'M')+Xc(j)+' '+Yc(p.rx)).join(' ');
-    spark=`<svg class="sb-spark" viewBox="0 0 ${W} ${H}" preserveAspectRatio="none" aria-hidden="true"><defs><linearGradient id="sbs" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5ec8ff" stop-opacity=".35"/><stop offset="1" stop-color="#5ec8ff" stop-opacity="0"/></linearGradient></defs><path d="${line} L${W} ${H} L0 ${H} Z" fill="url(#sbs)"/><path d="${line}" fill="none" stroke="#9fd8ff" stroke-width="2" vector-effect="non-scaling-stroke"/></svg>`}
-  const gap=X.gap,span=L.next-L.at,pc2=v=>Math.max(0,Math.min(100,100*(v-L.at)/span)),ru=gap>=.5?Math.min(100,pc2(tot+gap))-pc2(tot):0,pace=rPace(),gh=pace.want>L.at&&pace.want<L.next?pc2(pace.want):null;
-  return `<section class="st${clear?' clear':''}" aria-label="Level ${L.l}, rank ${r.n}, ${tot} Rank XP">
-  <div class="st-top"><div class="st-lv"><span class="st-k">Level</span><b id="stlv">${Lf.l}</b></div><div class="st-rk${X.holdLeft?' hold':''}" style="--rk:${r.c}"><span class="st-k">Rank</span><b>${r.n}</b>${X.holdLeft?`<em class="st-hold">hold · ${X.holdLeft} day${X.holdLeft===1?'':'s'}</em>`:''}</div></div>
-  <div class="st-xp"><div class="st-bar"><i id="stbar" style="width:${Lf.l===L.l?pctIn(from,L):0}%"></i>${ru>0?`<u class="st-rust" style="left:${pc2(tot).toFixed(1)}%;width:${ru.toFixed(1)}%"></u>`:''}${gh!=null?`<b class="st-ghost" style="left:${gh.toFixed(1)}%" title="85% pace since Monday"></b>`:''}</div>
-   <div class="st-xpt"><span><b id="stxp">${tot-L.at}</b> / ${span} XP to level ${L.l+1}</span><span>${gap>=.5?`<em class="st-rt">−${Math.round(gap)} rust · earn it back at 2×</em>`:`${L.next-tot} to go`}</span></div>
-   <div class="st-rl"><span class="${st.slips?'risk':''}">${st.slips>1?`Slips this week: ${st.slips} · chain broken`:st.slips===1?'Slips this week: 1 of 1 · the next one breaks the chain':'Slips this week: 0 of 1'}</span><span>${pace.behind?`Pace: ${pace.behind} XP behind this week`:'Pace: on track this week'}</span></div></div>
-  <div class="st-base"><div class="sb-ring" title="Today: rows Mind, Body, Look; columns Base, +1, +2"><svg viewBox="0 0 110 110" aria-hidden="true"><defs><linearGradient id="sbg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#5ec8ff"/><stop offset="1" stop-color="#ffd166"/></linearGradient></defs><circle cx="55" cy="55" r="46" class="sb-t"/><circle cx="55" cy="55" r="46" class="sb-p" id="sbp" stroke="url(#sbg)" stroke-dasharray="${ringDash(from<tot?Math.max(0,todayR-1):todayR)}" style="stroke-opacity:${(from<tot?todayR-1:todayR)>0?1:0}"/></svg><div class="sb-grid">${grid}</div></div>
-   <div><span class="st-k">Rank XP</span><b class="sb-num" id="sbnum">${from}</b><span class="sb-sub${today?'':' zero'}">${today?'+'+today+' XP today, '+todayR+' of 9 rungs':'Lifetime '+life+' XP'}</span></div>${spark}</div>
-  <div class="st-stats">${T.map(tr=>`<div class="sv ${tr.id}${rKept(tr.id).l>0?' lossy':''}"><span>${STAT[tr.id]}</span>${rKeptHTML(tr.id)}</div>`).join('')}</div>
-  <div class="st-q"><span class="st-qt">Daily quest</span>${T.map(tr=>{const on=(i.lv[tr.id]||0)>=1,sk=!on&&i.sk[tr.id];return `<span class="qd ${tr.id}${on||sk?' on':''}${sk?' sk':''}">${tr.n}</span>`}).join('')}<b class="st-qn"${clear?' title="Daily quest cleared"':''}>${done}/3</b></div>
-  </section>`}
 /* level up, rank up, rank adjusted (the rank badge follows the hold, levels follow Rank XP) */
 /* the best rank reached, saved once when it rises: the nightly planner's rank watch reads panels/state.json xrank */
 function rPeakSave(X){try{if(!(M.last||G.skip))return;const ps=pst(),o=ps.xrank||{},have=o.r?RANKS.findIndex(r=>r[0]===o.r):-1;if(X.peak<=have)return;ps.xrank={r:RANKS[X.peak][0],at:todayKey()};put('panels/state',ps)}catch(e){}}
@@ -3843,18 +3574,6 @@ function rSkillHTML(){const X=rust(),ks=['code','build','talk','focus','wr'];
   return `<div class="rskills">${ks.map(k=>{const p=X.pools[k],r=Math.round(rRet(k)*100),dbt=p?p.debt:0,n=Math.ceil(dbt/2);
     return `<div class="rsk${r<100?' rusty':''}" style="--p:${r}"><i></i><b>${RNAME[k]}</b><span>${p&&p.Br>0?(r<100?`${r}% · ${n} session${n===1?'':'s'} to repair`:'Kept'):'Not started'}</span></div>`}).join('')}</div>`}
 
-/* ===== Progress: lifetime vs Rank XP, weekly rust, XP left on the table ===== */
-function rProgHTML(){const X=rust(),t=todayKey(),rows=X.rows.slice(-28),W=336,H=96;if(rows.length<2)return '';
-  const lo=Math.min(...rows.map(r=>r.rx)),hi=Math.max(lo+1,...rows.map(r=>r.life)),xs=j=>(j/(rows.length-1)*W).toFixed(1),ys=v=>(H-4-(v-lo)/(hi-lo)*(H-10)).toFixed(1);
-  const ln=f=>rows.map((r,j)=>(j?'L':'M')+xs(j)+' '+ys(f(r))).join(' ');
-  let h=`<section class="pgs prust"><div class="pgt"><small>Lifetime and Rank XP</small><b>${Math.round(X.life)} lifetime · ${Math.round(X.rx)} Rank XP</b><span>${X.gap>=.5?`−${Math.round(X.gap)} rust right now; training wins it back at double speed`:'Nothing rusting right now'}</span></div>
-   <svg class="pgline" viewBox="0 0 ${W} ${H}" preserveAspectRatio="none" role="img" aria-label="Lifetime XP and Rank XP, last ${rows.length} days"><path d="${ln(r=>r.life)}" class="lf"/><path d="${ln(r=>r.rx)}" class="rk"/></svg>
-   <div class="pgax"><span>${esc(fmtDM(rows[0].k))}</span><span><i class="kl lf"></i>Lifetime <i class="kl rk"></i>Rank XP</span><span>Today</span></div></section>`;
-  const wks=[];for(let j=3;j>=0;j--){const ws=add(monday(t),-7*j);if(add(ws,6)<cfg().start)continue;wks.push([ws,rWeek(ws)])}
-  const mx=Math.max(1,...wks.map(w=>Math.max(w[1].rust,w[1].rep)));
-  h+=`<section class="pgs prw"><div class="pgt"><small>Rust by week</small><b>Lost and won back</b><span>Missed Bases and sun marks count as lost</span></div><div class="rwk">${wks.map(([ws,w])=>`<div><span>${esc(fmtDM(ws))}</span><i class="l" style="--w:${(100*w.rust/mx).toFixed(0)}%"></i><b>${w.rust>=.05?'−'+Math.round(w.rust*10)/10:'0'}</b><i class="g" style="--w:${(100*w.rep/mx).toFixed(0)}%"></i><b>${w.rep>=.05?'+'+Math.round(w.rep*10)/10:'0'}</b></div>`).join('')}</div></section>`;
-  h+=`<section class="pgs pgrec rx2"><div><b>${rLeft()}</b><span>XP left on the table</span><small>Last 7 days</small></div><div><b>${rSickDays()}</b><span>Sick days</span><small>Last 8 weeks, of ${RC().sick.per56}</small></div><div><b>${X.sun}</b><span>Sun marks</span><small>Since ${esc(fmtDM(RC().start))}</small></div><div><b>${X.peakL}</b><span>Best rank</span><small>Unlocks stay</small></div></section>`;
-  return h}
 
 /* v35 (Dec 20): 20 skills in 14 sub-skills; bank items carry who ('stranger' or 'new' = met recently, never anyone from his past); like-locked skills don't count until o.like; difficulty = levels only.
    v33 (Dec 19): skill tree in three levels: areas > subs[{id,n,ar,src,d,lock}] > skills (abilities, each with sub). Area mix weights are 1/(abilities in the sub),
@@ -4693,35 +4412,35 @@ function scoPending(){const t=todayKey(),M=scoMine();return scoAll().filter(o=>{
   if(!m)return !o.added||scoDays(o.added,t)<=6;if(m.st==='maybe')return o.deadline&&scoDays(t,o.deadline)<=7&&!m.asked7;return false})}
 function scoOpen(){const t=todayKey(),M=scoMine(),P=new Set(scoPending().map(o=>o.id));return scoAll().filter(o=>!P.has(o.id)&&(!o.deadline||o.deadline>=t)&&(!M[o.id]||M[o.id].st==='maybe'))}
 function scoIn(){const M=scoMine();return scoAll().filter(o=>M[o.id]&&M[o.id].st==='in'&&!M[o.id].fin)}
-function scoLine(o){const t=todayKey(),R=(o.rounds||[]).map((r,i)=>{const bl=r.date&&scoBlack(r.date);return `<span class="scr k-${r.kind==='offline'?'off':'on'}${bl?' clash':''}${r.date&&r.date<t?' past':''}" title="${bl?esc('Clashes with '+(bl.why||'your blocked dates')):''}"><i></i>${esc(r.kind==='offline'?'Offline':'Online')}${r.date?' · '+esc(fmtDM(r.date)):''}${bl?' · clash':''}</span>`}).join('');
-  return R?`<div class="scrounds">${R}</div>`:''}
-function scoDue(o){if(!o.deadline)return '';const t=todayKey(),n=scoDays(t,o.deadline);return `<span class="scdue${n<=3?' hot':''}">${n<0?'Registration closed':n===0?'Registration closes today':n===1?'Registration closes tomorrow':'Registration closes in '+n+' days'} · ${esc(fmtDM(o.deadline))}</span>`}
-function scoCard(o,mode){const M=scoMine(),m=M[o.id]||{},u=scoUrl(o.url);
-  let h=`<article class="scc" data-scid="${esc(o.id)}"><div class="sch"><b>${esc(o.name)}</b><small>${esc(o.organiser||'')}</small></div>`;
-  if(o.why)h+=`<p class="scwhy">${esc(o.why)}</p>`;
-  h+=`<div class="scf">${o.incentive?`<span><small>Prize</small>${esc(o.incentive)}</span>`:''}${o.travel?`<span><small>Travel</small>${esc(o.travel)}</span>`:''}</div>`+scoLine(o)+scoDue(o);
-  if(mode==='decide'){if(SCO_UI.form.has(o.id))h+=scoForm(o);
-    else h+=`<div class="scact">${u?`<a class="btn ghost" href="${esc(u)}" target="_blank" rel="noopener noreferrer">Open the page</a>`:''}<button class="btn" data-sco="in|${esc(o.id)}">I'm in</button><button class="btn ghost" data-sco="maybe|${esc(o.id)}">Maybe</button><button class="btn ghost" data-sco="no|${esc(o.id)}">Not for me</button></div>`+(SCO_UI.no.has(o.id)?scoNoHTML(o):'')}
+function scoLine(o){const t=todayKey(),R=(o.rounds||[]).map(r=>{const bl=r.date&&scoBlack(r.date);return `<span class="${r.kind==='offline'?'off':'on'}${bl?' clash':''}${r.date&&r.date<t?' past':''}" title="${bl?esc('Clashes with '+(bl.why||'your blocked dates')):''}">${esc(r.kind==='offline'?'Offline':'Online')}${r.date?', '+esc(fmtDM(r.date)):''}${bl?', clash':''}</span>`}).join('');
+  return R?`<div class="rd">${R}</div>`:''}
+function scoDue(o){if(!o.deadline)return '';const t=todayKey(),n=scoDays(t,o.deadline);return `<p class="due${n<=3?' hot':''}">${n<0?'Registration closed':n===0?'Registration closes today':n===1?'Registration closes tomorrow':'Registration closes in '+n+' days'}, ${esc(fmtDM(o.deadline))}</p>`}
+const scoPage=o=>{const u=scoUrl(o.url);return u?`<a class="x-btn q" href="${esc(u)}" target="_blank" rel="noopener noreferrer">Open the page</a>`:''};
+function scoCard(o){const id=esc(o.id);
+  let h=`<article class="scc x-con" data-scid="${id}"><h3>${esc(o.name)}</h3><p class="x-soft">${esc(o.organiser||'')}</p>${o.why?`<p>${esc(o.why)}</p>`:''}`;
+  if(o.incentive||o.travel)h+=`<dl>${o.incentive?`<div><dt>Prize</dt><dd>${esc(o.incentive)}</dd></div>`:''}${o.travel?`<div><dt>Travel</dt><dd>${esc(o.travel)}</dd></div>`:''}</dl>`;
+  h+=scoLine(o)+scoDue(o);
+  if(SCO_UI.form.has(o.id))h+=scoForm(o);
+  else h+=`<div class="x-btns"><button class="x-btn q yes" data-sco="in|${id}">I'm in</button><button class="x-btn q" data-sco="maybe|${id}">Maybe</button><button class="x-btn q" data-sco="no|${id}">Not for me</button>${scoPage(o)}</div>`+(SCO_UI.no.has(o.id)?scoNoHTML(o):'');
   return h+'</article>'}
-function scoNoHTML(o){return `<div class="scno"><small>Why not? It helps the next picks.</small>${[['dates','Dates don’t work'],['field','Not my field'],['far','Too far'],['other','Other']].map(([k,l])=>`<button class="chip" data-sco="why|${esc(o.id)}|${k}">${l}</button>`).join('')}</div>`}
-function scoForm(o){const m=scoMine()[o.id]||{};return `<div class="scform"><label><span>Registered?</span><select data-scf="reg"><option value="later" ${m.reg!==true?'selected':''}>Not yet, I’ll register by the deadline</option><option value="yes" ${m.reg===true?'selected':''}>Yes, registered</option></select></label>
-  <label><span>Team</span><select data-scf="team"><option value="solo" ${m.team!=='team'?'selected':''}>Solo</option><option value="team" ${m.team==='team'?'selected':''}>With others</option></select></label>
-  <label><span>Teammates (optional)</span><input type="text" data-scf="with" value="${esc(m.with||'')}" placeholder="New people only; names are optional"></label>
-  <label><span>Track or problem</span><input type="text" data-scf="track" value="${esc(m.track||'')}" placeholder="What you’ll build or solve"></label>
-  <label><span>Prep hours a week</span><input type="number" inputmode="numeric" min="1" max="20" data-scf="hours" value="${esc(m.hours||4)}"></label>
-  <div class="scact"><button class="btn" data-sco="save|${esc(o.id)}">Add to my quests</button><button class="btn ghost" data-sco="cancel|${esc(o.id)}">Cancel</button></div></div>`}
+function scoNoHTML(o){return `<div class="no"><p class="x-soft">Why not? It helps the next picks.</p><div class="x-chips">${[['dates','Dates don’t work'],['field','Not my field'],['far','Too far'],['other','Other']].map(([k,l])=>`<button class="x-chip" data-sco="why|${esc(o.id)}|${k}">${l}</button>`).join('')}</div></div>`}
+function scoForm(o){const m=scoMine()[o.id]||{};return `<div class="x-ff"><label>Registered?<select data-scf="reg"><option value="later" ${m.reg!==true?'selected':''}>Not yet, I’ll register by the deadline</option><option value="yes" ${m.reg===true?'selected':''}>Yes, registered</option></select></label>
+  <label>Team<select data-scf="team"><option value="solo" ${m.team!=='team'?'selected':''}>Solo</option><option value="team" ${m.team==='team'?'selected':''}>With others</option></select></label>
+  <label>Teammates (optional)<input type="text" data-scf="with" value="${esc(m.with||'')}" placeholder="New people only; names are optional"></label>
+  <label>Track or problem<input type="text" data-scf="track" value="${esc(m.track||'')}" placeholder="What you’ll build or solve"></label>
+  <label>Prep hours a week<input type="number" inputmode="numeric" min="1" max="20" data-scf="hours" value="${esc(m.hours||4)}"></label>
+  <div class="x-btns"><button class="x-btn q yes" data-sco="save|${esc(o.id)}">Add to my quests</button><button class="x-btn q" data-sco="cancel|${esc(o.id)}">Cancel</button></div></div>`}
 /* an accepted contest as a side quest: register, each round, result */
-function scoQuest(o){const m=scoMine()[o.id]||{},t=todayKey(),u=scoUrl(o.url),took=m.took||{};
-  let h=`<article class="scc scq" data-scid="${esc(o.id)}"><div class="sch"><b>${esc(o.name)}</b><small>${esc(o.organiser||'')}${m.track?' · '+esc(m.track):''}</small></div><ol class="scsteps">`;
-  h+=`<li class="${m.reg===true?'done':''}"><span>Register${o.deadline?' by '+esc(fmtDM(o.deadline)):''}</span>${m.reg===true?'<em>Done</em>':`<button class="chip" data-sco="reg|${esc(o.id)}">I registered</button>`}</li>`;
-  (o.rounds||[]).forEach((r,i)=>{const dn=!!took[i],can=r.date&&r.date<=t;h+=`<li class="${dn?'done':''}"><span>${esc(r.kind==='offline'?'Offline':'Online')} round${r.date?' · '+esc(fmtDM(r.date)):''}${scoFinal(o,i)?' · final':''}</span>${dn?'<em>Done</em>':can&&m.reg===true?`<button class="chip" data-sco="took|${esc(o.id)}|${i}">I took part</button>`:''}</li>`});
-  h+=`</ol>${m.hours?`<p class="scmu">Prep: about ${esc(m.hours)} h a week.</p>`:''}<div class="scact">${u?`<a class="btn ghost" href="${esc(u)}" target="_blank" rel="noopener noreferrer">Open the page</a>`:''}<button class="btn ghost" data-sco="fin|${esc(o.id)}">Finished or dropped</button></div></article>`;return h}
-function scoutHTML(){if(!S.sco||!scoAll().length)return '';const P=scoPending(),I=scoIn(),O=scoOpen(),sun=parse(todayKey()).getDay()===0;let h='';
-  if(P.length&&(sun||P.some(o=>(scoMine()[o.id]||{}).st==='maybe')))h+=`<section class="scout top"><h2>Scouted this week</h2><p class="scmu">Recommended side quests from Sunday’s search. Decide on each; nothing is added until you say I’m in.</p>${P.map(o=>scoCard(o,'decide')).join('')}</section>`;
-  if(I.length)h+=`<section class="scout"><h2>Your contests</h2>${I.map(scoQuest).join('')}</section>`;
+function scoQuest(o){const m=scoMine()[o.id]||{},t=todayKey(),took=m.took||{},id=esc(o.id);
+  let h=`<article class="scc x-con" data-scid="${id}"><h3>${esc(o.name)}</h3><p class="x-soft">${esc([o.organiser,m.track].filter(Boolean).join(', '))}</p><ol><li class="${m.reg===true?'done':''}"><span>Register${o.deadline?' by '+esc(fmtDM(o.deadline)):''}</span>${m.reg===true?'<em>Done</em>':`<button class="x-chip" data-sco="reg|${id}">I registered</button>`}</li>`;
+  (o.rounds||[]).forEach((r,i)=>{const dn=!!took[i],can=r.date&&r.date<=t;h+=`<li class="${dn?'done':''}"><span>${esc(r.kind==='offline'?'Offline':'Online')} round${r.date?', '+esc(fmtDM(r.date)):''}${scoFinal(o,i)?', final':''}</span>${dn?'<em>Done</em>':can&&m.reg===true?`<button class="x-chip" data-sco="took|${id}|${i}">I took part</button>`:''}</li>`});
+  return h+`</ol>${m.hours?`<p class="x-soft">Prep: about ${esc(m.hours)} h a week.</p>`:''}<div class="x-btns">${scoPage(o)}<button class="x-btn q" data-sco="fin|${id}">Finished or dropped</button></div></article>`}
+function scoutHTML(){if(!S.sco||!scoAll().length)return '';const P=scoPending(),I=scoIn(),sun=parse(todayKey()).getDay()===0;let h='';
+  if(P.length&&(sun||P.some(o=>(scoMine()[o.id]||{}).st==='maybe')))h+=`<section class="x-sec"><h2 class="x-h">Scouted this week</h2><p class="x-soft">Recommended side quests from Sunday’s search. Nothing is added until you say I’m in.</p>${P.map(scoCard).join('')}</section>`;
+  if(I.length)h+=`<section class="x-sec"><h2 class="x-h">Your contests</h2>${I.map(scoQuest).join('')}</section>`;
   return h}
 function scoutLowHTML(){if(!S.sco)return '';const sun=parse(todayKey()).getDay()===0,P=sun?[]:scoPending().filter(o=>(scoMine()[o.id]||{}).st!=='maybe'),O=scoOpen().concat(P);
-  return O.length?`<section class="scout low"><h2>Open contests</h2>${O.map(o=>scoCard(o,'decide')).join('')}</section>`:''}
+  return O.length?`<section class="x-sec"><h2 class="x-h">Open contests</h2>${O.map(scoCard).join('')}</section>`:''}
 function scoDot(){const d=$('#dock');if(d){d.dataset.dot=scoPending().some(o=>parse(todayKey()).getDay()===0||(scoMine()[o.id]||{}).st==='maybe')?'1':'0';x13Dock()}}
 function scoXP(L){let x=0;for(const v of Object.values((L&&L.sco)||{}))x+=Math.max(0,Math.min(4,+v||0));return x}
 function scoLog(key,xp){setLog(todayKey(),L=>{L.sco=L.sco||{};L.sco[key]=xp},false)}
@@ -4730,7 +4449,7 @@ function scoItems(t){const out=[];for(const o of scoIn()){const m=scoMine()[o.id
     if(m.reg!==true&&o.deadline&&(o.deadline===t||o.deadline===add(t,1)))out.push({id:'c-'+o.id+'-reg',kind:'sco',track:'quest',o,act:'reg',slot:'day',pr:1,min:10,title:'Register for '+o.name,sub:o.deadline===t?'Registration closes today':'Registration closes tomorrow',done:false});
     (o.rounds||[]).forEach((r,i)=>{if(r.date===t&&m.reg===true)out.push({id:'c-'+o.id+'-r'+i,kind:'sco',track:'quest',o,act:'took',ri:i,slot:'day',pr:1,min:60,title:o.name+': '+(r.kind==='offline'?'offline':'online')+' round today',sub:scoFinal(o,i)?'The final':'',done:!!(m.took||{})[i]})})}
   return out}
-function scoQAct(x){const u=scoUrl(x.o.url);return (x.act==='reg'?`<button class="qnb" data-sco="reg|${esc(x.o.id)}">I registered · 2 XP</button>`:`<button class="qnb" data-sco="took|${esc(x.o.id)}|${x.ri}">I took part · ${scoFinal(x.o,x.ri)?4:3} XP</button>`)+(u?`<a class="qnb ghost" href="${esc(u)}" target="_blank" rel="noopener noreferrer">Open the page</a>`:'')}
+function scoQAct(x){return (x.act==='reg'?`<button class="x-btn" data-sco="reg|${esc(x.o.id)}">I registered, 2 XP</button>`:`<button class="x-btn" data-sco="took|${esc(x.o.id)}|${x.ri}">I took part, ${scoFinal(x.o,x.ri)?4:3} XP</button>`)+scoPage(x.o)}
 document.addEventListener('click',e=>{const b=e.target.closest('[data-sco]');if(!b||b.disabled)return;const[act,id,arg]=b.dataset.sco.split('|'),M=scoMine(),o=scoAll().find(z=>z.id===id);if(!o)return;const m=M[id]||(M[id]={});
   if(act==='in'){SCO_UI.form.add(id);SCO_UI.no.delete(id);if(!m.st)delete M[id];render();return}
   if(act==='cancel'){SCO_UI.form.delete(id);if(!m.st)delete M[id];render();return}
@@ -4894,16 +4613,19 @@ $('#x13sw').addEventListener('click',e=>{const a=e.target.closest('a');if(a&&a.h
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('#x13sw').hidden){x13Sw(false);const o=$('#dock .x-orb');if(o)o.focus()}});
 /* the tapped tile's picture grows into the app's cover: v8Swap reads this */
 document.addEventListener('click',e=>{const t=e.target.closest('a.x-tile');x13tap=t?{el:t.querySelector('img'),at:Date.now()}:null},true);
-function x13Cover(){return view==='mind'?(x13tab==='room'?$('#mwr .x-hero'):$('#hero-mind')):view==='shadow'?(x13tab==='army'?$('#shadow-body .x-hero'):$('#hero-shadow')):view==='quests'?$('#v-quests .qhx,#v-quests .x-hero'):null}
+function x13Cover(){return view==='mind'?(x13tab==='room'?$('#mwr .x-hero'):$('#hero-mind')):view==='shadow'?(x13tab==='army'?$('#shadow-body .x-hero'):$('#hero-shadow')):view==='quests'?$('#v-quests .x-hero'):null}
 
 /* ---- the bar at the top of every tab ---- */
 const X13T={quests:{active:'Quests',lines:'Quest lines',cast:'Choose your character',titles:'Titles'}};
 function x13Badge(){const b=(l,r,at)=>`<button type="button" class="x-badge" ${at} aria-label="${esc(l+' '+r)}. Open"><span>${esc(l)}</span><b>${esc(r)}</b></button>`;
+  if(view==='quests'){if(!qc()||qPath[1]!=null||(qPath[0]&&qPath[0]!=='pick'))return '';const c=qActive()[0];
+    return x13tab==='active'&&c?b('Sync',String(qSync(c).pct),'data-x13to="quests/titles"'):x13tab==='lines'?`<span class="x-soft">${qActiveLines().length} of ${qSlots('lineSlots')} slot${qSlots('lineSlots')>1?'s':''} used</span>`:''}
   try{if(!pc())return '';
     if(view==='mind')return x13tab==='social'?b('Contribution',grade(Math.round(socCalc().v)),'data-x13me'):x13tab==='room'?'':b('Mind rank',mindRank().r,'data-x13me');
     if(view==='shadow')return x13tab==='look'?b('Kept',String(rKept('look').k),'data-x13to="progress/rust"'):x13tab==='army'?'':b('Hunter',shS().rank||'E','data-x13to="shadow/status"')}catch(e){}return ''}
 function x13Bar(){const h=$('#x13bar'),A=X13A[view];h.hidden=view==='today';if(h.hidden)return;
-  const T2=X13T[view]||{},t=A?T2[x13tab]||A.tabs.find(x=>x[0]===x13tab)[1]:'Sunday and settings',x=`<h1>${esc(t)}</h1>${x13Badge()}`;
+  const T2=X13T[view]||{},t=A?T2[x13tab]||A.tabs.find(x=>x[0]===x13tab)[1]:'Sunday and settings',L=view==='quests'&&qc()&&qPath[0]?qLine(qPath[0]):null, /* a line or level page: the title leads one step up */
+    x=(L?`<h1><a href="#quests/${qPath[1]!=null?L.n:'lines'}">${esc(qPath[1]!=null?L.name:t)}</a></h1>`:`<h1>${esc(t)}</h1>`)+x13Badge();
   if(h.dataset.x!==x){h.dataset.x=x;h.innerHTML=x}}
 /* his profile: ability card, what the next Mind rank needs, the five skills */
 function x13Me(){const C=pc();if(!C)return;const O=oaa();
@@ -5022,21 +4744,14 @@ function x13QLine(){for(const st of ['due','re','go'])for(const n of qActiveLine
     return st==='due'?'Retention check due':st==='re'?'Pass it again':p>=lv.u.n?'Ready for the test':/^days?\b/i.test(lv.u.l)?`Day ${p} of ${lv.u.n}`:`${p} of ${lv.u.n} ${lv.u.l}`}
   return qActive().length?'No level running':'Choose a character'}
 
-/* ---- the four apps, one tab at a time ----
-   A page is still built whole by its render function; only the parts of the open tab stay in the DOM. `of` names the tab of a
-   part: 'x' for this part alone, 'x>' for this part and what follows it, '' to follow the part before. */
-function x13Keep(box,first,of){let run=first;for(const el of [...box.children]){let t=of(el);if(t.slice(-1)==='>')t=run=t.slice(0,-1);if((t||run)!==x13tab)el.remove()}}
+/* ---- the four apps, one tab at a time: a tab builds only its own parts ---- */
 function x13Hero(){return !X13A[view]||x13First(view,x13tab)}
 function x13Tabs(){const is=(e,s)=>e.matches(s);
   for(const w of ['mind','shadow']){const on=view===w&&x13Hero();$('#hero-'+w).hidden=!on;const g=$('#v-'+w+' .hglow');if(g)g.hidden=!on}
-  if(view==='progress')x13Keep($('#v-progress'),'stats',e=>is(e,'.st,.pgh,.pgroad')||is(e,'.pgrec:not(.rx2)')?'rank':is(e,'.prust,.prw,.rx2')?'rust':is(e,'.pgflow')?'flow':'stats');
   pHeroes()}
 /* render() calls this just before the background and the end-of-render hooks */
 function x13After(){const th=x13Theme(),b=document.body.classList;for(const c of X13TH)b.toggle(c,c===th);b.toggle('x-plain',view==='today'&&cur!==todayKey());
-  const h=$('#x13bar');h.classList.toggle('over',(view==='mind'&&(x13tab==='room'||x13Hero()))||(view==='shadow'&&(x13tab==='army'||x13Hero())));x13Bar();x13Tabs();x13Dock()}
-/* Quests, Titles: each line's last title, then the Hall */
-function x13Titles(){const L=qc().lines||[],got=L.filter(l=>qV(l.n,l.levels.length-1).ok);
-  return `<h2 class="qh2">Titles<small>${got.length} of ${L.length} earned</small></h2><div class="x-rows">${L.map(l=>{const b=l.levels[l.levels.length-1],on=qV(l.n,l.levels.length-1).ok;return `<a class="x-ttl${on?' got':''}" href="#quests/${l.n}">${qPic(l.img,'',null,1.4)}<span class="tx"><b>${esc(b.title||l.name)}</b><small>${esc(l.name)}${on?'':', clear the Boss'}</small></span></a>`}).join('')}</div>`+qHallHTML()}
+  const h=$('#x13bar');h.classList.toggle('over',(view==='mind'&&(x13tab==='room'||x13Hero()))||(view==='shadow'&&(x13tab==='army'||x13Hero()))||(view==='quests'&&x13tab==='active'&&!!$('#v-quests .x-qh')));x13Bar();x13Tabs();x13Dock()}
 
 /* ===================== MIND (v50, his "Build") =====================
    Four tabs: Today, Study, Social, Room. Only the open tab is built. Same data, same data-attributes and handlers as
@@ -5354,6 +5069,203 @@ $('#run').addEventListener('click',e=>{const b=e.target.closest('button');if(!R|
   if(b.id==='x-stop'){x13stop=!x13stop;drawRun();return}
   if(b.id==='x-back'){delete R.end;R.phase='live';saveR();drawRun();return}
   if(b.id==='x-rt'){const c=b.dataset.c.split('|').map(Number);rtSave({r:c[0],w:c[1],b:c[2]});rtOpen()}});
+
+/* ===================== QUESTS (v52, Dec 22, 2026, his "Build") =====================
+   A game menu: one character on the cover and the missions that run now (Active), full-width cards for every line (Lines),
+   the cast to swipe through (Cast) and the titles (Titles). Rules, saves, passes, checks and scenes are unchanged: they live
+   in the index base (qStatus, qStart, qTry, qPark...). Only the open tab is built. */
+/* where the subject sits in each line's picture, by line number (212 px cards, cover) */
+const X13QP={1:'50% 34%',2:'50% 66%',3:'50% 25%',4:'50% 20%',5:'50% 22%',6:'50% 30%',7:'50% 12%',8:'50% 18%',9:'50% 16%',10:'50% 20%',11:'50% 30%',12:'50% 8%',13:'50% 52%',14:'50% 25%'};
+const x13QI=(name,pos,cls)=>pImg('quests/img/'+name+'.webp',cls,pos);
+const x13Dots=s=>String(s).replace(/ · /g,', ');
+function renderQuests(){const o=$('#v-quests');
+  if(!qc()){o.innerHTML=`<div class="x-ban note">The quests load from your data repo. ${G.token?'Syncing…':'Connect it in settings first, under Sync.'}</div>`;return}
+  const s=qs(),[a,b]=qPath,L=a&&qLine(a),lvl=L&&b!=null&&L.levels[+b],act=qActive(),fresh=!act.length&&!s.hall.length&&!Object.keys(s.lines).some(n=>(s.lines[n].st||'new')!=='new');
+  const own=qChar(L?L.owner:act[0]);document.body.style.setProperty('--qc',own?own.c:'#6fd3ff');
+  const amb=$('#amb');if(amb&&own)amb.style.setProperty('--qcol',own.c);
+  const cast=x13tab==='cast'||(x13tab==='active'&&!L&&fresh),row=o.querySelector('.x-cast'),at=row?row.scrollLeft:0;
+  o.innerHTML=lvl?x13Level1(+a,+b):L?x13Line(+a):cast?x13Cast():x13tab==='titles'?x13Titles():x13tab==='lines'?x13Lines()+scoutLowHTML():x13Active()+scoutHTML();
+  o.querySelectorAll('.x-qslot').forEach(z=>z.replaceWith(qHeroEl(z.dataset.c)));pHydrate(o);v3Play();
+  if(at){const r=o.querySelector('.x-cast');if(r)r.scrollLeft=at}
+  if(qDraw){qDraw=false;o.classList.remove('x-draw');void o.offsetWidth;o.classList.add('x-draw');setTimeout(()=>o.classList.remove('x-draw'),1200)}
+  if(qCanEdit())loadYT().catch(()=>{});
+  if(lvl&&qIsBoss(+a,+b)&&qV(+a,+b).entry==='pending'&&qCanEdit()&&!QP)setTimeout(()=>qEntry(+a,+b,null),60)}
+
+/* the cover keeps its element between renders, so his video never restarts */
+const qHX={};
+function qLoop(id){const Q=v3C().quests||{};return(Q.loops||{})[id]||null}
+function qHeroEl(cid){const c=qChar(cid),loop=qLoop(cid);let el=qHX[cid];if(el)return el;
+  el=qHX[cid]=document.createElement('div');el.className='x-qh';
+  el.innerHTML=`<div class="qhg" aria-hidden="true"><video></video></div><div class="x-hero">${loop?pImg(loop+'.webp','','50% 30%'):x13QI(c.img,c.pos)}<video aria-hidden="true"></video><h2>${esc(c.name)}</h2></div>`;
+  if(loop){const v=el.querySelector('.x-hero video');v3Vid(v,loop,false);v3Glow(el.querySelector('.qhg video'),loop.replace(/([^/]+)$/,'glow-$1')+'.mp4');v3Sync(v,el.querySelector('.qhg video'));v.addEventListener('playing',()=>v.classList.add('on'))}
+  return el}
+
+/* ---- Active: the cover, then one mission per level that needs him, checks first ---- */
+function x13Jobs(){const o=[];for(const n of qActiveLines()){const c=qCur(n);qLine(n).levels.forEach((lv,i)=>{const st=qStatus(n,i),r={due:0,re:1,go:2,ready:3}[st];if(r<2||(r!=null&&i===c))o.push([r,+n,i])})}return o.sort((a,b)=>a[0]-b[0]||a[1]-b[1])}
+function x13Active(){const act=qActive(),jobs=x13Jobs(),two=act.length<qSlots('charSlots');let h=act.length?`<div class="x-qslot" data-c="${esc(act[0])}"></div>`:'';
+  h+=jobs.map(([,n,i],j)=>x13Mission(n,i,j===0,false)).join('');
+  if(!jobs.length)h+=`<section class="x-mis"><h3>No line is running</h3><p class="x-soft">${act.length?'Pick one and its first level starts here.':'Choose a character to open their quest lines.'}</p><div class="x-btns"><a class="x-btn" href="#quests/${act.length?'lines':'cast'}">${act.length?'See the lines':'Choose a character'}</a></div></section>`;
+  h+=jobs.map(([,n,i])=>x13Why(n,i,jobs.length>1)).join('');
+  h+=act.slice(1).map(id=>{const c=qChar(id);return `<a class="x-ttl got" href="#quests/cast">${x13QI(c.img,c.pos)}<span class="tx"><b>${esc(c.name)}</b><small>${esc(c.title)}, Sync ${qSync(id).pct}%</small></span></a>`}).join('');
+  if(act.length&&two)h+='<a class="x-link" href="#quests/cast">Choose a second character</a>';
+  return h}
+function x13Why(n,i,named){const lv=qLine(n).levels[i],a='qd-mis-'+n+'-'+i,b='qd-why-'+n+'-'+i,t=named?': '+esc(lv.name):'';
+  return `<div class="x-sec"><details class="x-fold" id="${a}" ${openDet.has(a)?'open':''}><summary>Full mission${t}</summary><div><p>${esc(lv.mission)}</p></div></details><details class="x-fold" id="${b}" ${openDet.has(b)?'open':''}><summary>Why this works${t}</summary><div><p>${esc(lv.why)}</p></div></details></div>`}
+/* one level as a mission card; `main` = this card holds the screen's one filled button; `full` = the level's own page */
+function x13Mission(n,i,main,full){const L=qLine(n),lv=L.levels[i],c=qChar(L.owner),st=qStatus(n,i),v=qV(n,i),boss=lv.id==='Boss',ls=(qL(n)||{}).st||'new',p=qProg(n,i),N=lv.u.n,run=!!v.s&&!v.ok;
+  const say={due:v.redo?'Back from parking: redo this pass once before going on.':'Retention check due: redo this pass once, cold, with no warm-up.',re:'Reopened after a retention check. Pass it again before this line’s Boss. Your Sync stays.',lk:st==='lk'?'Locked. '+x13Dots(qOpensWhen(n,i))+'.':'',
+    ok:`Passed ${v.ok?fmtLong(v.ok):''}${v.ret?'. Retention check on '+fmtLong(v.ret):v.rk?'. Retention check passed '+fmtLong(v.rk):''}.`}[st];
+  let h=`<section class="x-mis st-${st}" style="--xa:${c.c}"><p class="x-soft">${full?esc([boss?'The Boss':'Level '+(i+1)+' of '+L.levels.length,lv.time||(boss?'a real event':''),lv.stars?'★'.repeat(lv.stars)+(lv.guide?' (guide only)':''):'',qPts(lv.r)+' Sync'].filter(Boolean).join(', ')):esc(L.name)+', '+(boss?'the Boss':`level ${i+1} of ${L.levels.length}`)}</p>
+   <h3>${full?`<i class="x-let" style="--rc:${QRC[lv.r]||'#8fa3bf'}">${lv.r}</i>`:''}${esc(lv.name)}</h3>${say?`<p class="x-say">${esc(say)}</p>`:''}<p class="${full?'':'x-clip'}">${esc(lv.mission)}</p>`;
+  if(full)h+='<h4>To pass</h4>';
+  if(full||!run)h+=`<p class="${full?'':'x-soft'}">${full?'':'To pass: '}${esc(lv.pass)}</p>`;
+  if(run){h+=N<=28?`<div class="x-pips" role="img" aria-label="${p} of ${N}">${Array.from({length:N},(_,j)=>`<i${j<p?' class="d"':''}></i>`).join('')}</div>`:`<div class="x-meter x-big" style="--p:${Math.min(100,100*p/N).toFixed(1)}%"><i></i></div>`;
+    const res=lv.fc?(v.fc||[]).filter(f=>f.o!=null):[];
+    h+=`<p class="x-soft">${p} of ${N} ${esc(lv.u.l)}${res.length?', Brier '+qBrier(res).toFixed(2):''}.${full?'':' To pass: '+esc(lv.pass)}</p>`;
+    if(lv.fc&&full)h+=x13Fc(n,i,v)}
+  const B=(t,at,on)=>`<button class="x-btn${on&&main?'':' q'}" ${at}>${t}</button>`,id=n+'|'+i,ready=p>=N,add=run&&!lv.fc,day=/^days?\b/i.test(lv.u.l);let act='';
+  if(st==='ready')act=B(boss?'Start the Boss':'Start',`data-qstart="${id}"`,true);
+  else if(st==='due')act=B(v.redo?'Redo the pass':'Take the retention check',`data-qtry="${id}|r"`,true);
+  else if(st==='go'||st==='re'){const log=add?B(day?'Log today':'Log one',`data-qlog="${id}"`,!ready):lv.fc&&!full?`<a class="x-btn${ready||!main?' q':''}" href="#quests/${n}/${i}">Forecasts</a>`:'',tr=B('Attempt pass',`data-qtry="${id}"`,ready||!log);act=ready?tr+log:log+tr}
+  if(act)h+=`<div class="x-btns">${act}</div>`;
+  if(add&&st!=='due')h+=`<div class="x-lks"><button class="x-link" data-qlogn="${id}">Log several</button>${v.pl&&v.pl.length?`<button class="x-link" data-qundo="${id}">Undo the last log</button>`:''}</div>`;
+  if(st==='ready'&&ls!=='active')h+=`<p class="x-soft">${ls==='parked'?'Resuming':'Starting'} this line uses a slot: ${qActiveLines().length} of ${qSlots('lineSlots')} in use.</p>`;
+  if(st==='go'&&full)h+='<p class="x-soft">It sits on Main until you pass. It gives no XP and changes nothing in Base, +1 or +2.</p>';
+  return h+'</section>'}
+/* forecasts: add one, say later whether it happened */
+function x13Fc(n,i,v){const all=v.fc||[],open=all.filter(f=>f.o==null),res=all.filter(f=>f.o!=null);
+  return `<div class="x-fc"><input id="qf-t" type="text" placeholder="A forecast, e.g. it rains this week" aria-label="Forecast"><input id="qf-p" type="number" inputmode="numeric" min="0" max="100" placeholder="%" aria-label="Probability"><button class="x-btn q" data-qfadd="${n}|${i}">Add</button></div>
+   ${open.map(f=>`<div class="x-day x-fr"><p>${esc(f.t)}<small>${f.p}%, ${esc(fmtDM(f.k))}</small></p><button class="x-chip" data-qfr="${n}|${i}|${esc(f.id)}|1" aria-label="It happened">Yes</button><button class="x-chip" data-qfr="${n}|${i}|${esc(f.id)}|0" aria-label="It didn't happen">No</button></div>`).join('')}
+   ${res.slice(-5).reverse().map(f=>`<div class="x-day x-fr"><p>${esc(f.t)}<small>${f.p}%, ${f.o?'happened':'didn’t happen'}</small></p><button class="x-link" data-qfu="${n}|${i}|${esc(f.id)}">Undo</button></div>`).join('')}`}
+
+/* ---- Lines: running, ready, parked, cleared ---- */
+function x13Path(L){return L.levels.map((x,i)=>`<i class="${qV(L.n,i).ok?'d':''}" style="--rc:${QRC[x.r]||'#8fa3bf'}">${x.r}</i>`).join('')}
+function x13Lines(){const s=qs(),sug=(qc().rules.suggest||{}).line,none=!Object.keys(s.lines).some(n=>(s.lines[n].st||'new')!=='new'),ord={active:0,new:1,parked:2,done:3},L=qc().lines.filter(l=>qAvail(l.n)).map(l=>[ord[(qL(l.n)||{}).st||'new']??1,l]);
+  if(!L.length)return '<section class="x-mis"><h3>No lines open yet</h3><p class="x-soft">Choose a character to open their quest lines.</p><div class="x-btns"><a class="x-btn" href="#quests/cast">Choose a character</a></div></section>';
+  L.sort((a,b)=>a[0]-b[0]||(b[1].n===sug)-(a[1].n===sug)||a[1].n-b[1].n);
+  return L.map(([g,l])=>{const c=qCur(l.n),lv=l.levels[c],p=qProg(l.n,c),fl=g?'':qFlags(l.n),st=g===0?(fl?x13Dots(fl):qStatus(l.n,c)==='go'?`Running, ${p} of ${lv.u.n}`:'Running'):g===2?'Parked':g===3?l.levels[l.levels.length-1].title:none&&l.n===sug?'Start here':'Ready';
+    return `<a class="x-line${g===0?' on':g===3?' got':''}" href="#quests/${l.n}" style="--xa:${qChar(l.owner).c}">${x13QI(l.img,X13QP[l.n])}<div><b>${esc(l.name)}</b><span class="x-path">${x13Path(l)}<span${fl?' class="hot"':''}>${esc(st)}</span></span></div></a>`}).join('')}
+
+/* one line: its picture, what it trains, its levels */
+function x13Line(n){const L=qLine(n),st=(qL(n)||{}).st||'new',via=qVia(n),boss=L.levels.length-1,done=L.levels.filter((_,i)=>qV(n,i).ok).length,id='qd-ab-'+n;
+  let h=`<div class="x-hero x-lh">${x13QI(L.img,X13QP[n])}<h2>${esc(L.name)}</h2></div><p class="x-soft">${done} of ${L.levels.length} cleared${{active:', running',parked:', parked',done:', line cleared'}[st]||''}${via!==L.owner&&st!=='done'?', through '+esc(qChar(via).name):''}. Trains ${esc(L.trains)}</p>`;
+  if(!qAvail(n))h+=`<div class="x-ban note">${esc(x13Dots(qOpensWhen(n,0)))}.</div>`;
+  h+=`<div class="x-rows x-sec">${L.levels.map((lv,i)=>{const s=qStatus(n,i),v=qV(n,i),cur=!v.ok&&s!=='lk'&&qCur(n)===i,b=i===boss,
+     say={ok:'Passed',due:v.redo?'Redo':'Check due',re:'Pass again',go:qProg(n,i)+' of '+lv.u.n,ready:'Ready',lk:'Locked'}[s];
+     return `<a class="x-row x-lvr${v.ok?' done':''}${cur?' cur':''}${s==='lk'?' lk':''}" href="#quests/${n}/${i}">${b&&v.ok?x13QI(lv.img,'50% 25%','x-let'):`<i class="x-let${v.ok?' d':''}" style="--rc:${QRC[lv.r]||'#8fa3bf'}">${lv.r}</i>`}<span class="tx">${b?'Boss: ':''}${esc(lv.name)}<small>${esc(b?(v.ok?'Title earned: '+lv.title:'A real event. Its picture shows when you clear it'):[lv.time,lv.stars?'★'.repeat(lv.stars):''].filter(Boolean).join(', '))}</small></span><em${s==='due'||s==='re'?' class="hot"':''}>${esc(say)}</em></a>`}).join('')}</div>`;
+  if(st==='active'&&done&&!qV(n,boss).ok)h+=`<div class="x-btns"><button class="x-btn q" data-qpark="${n}">Park this line</button></div><p class="x-soft">Parking frees its slot. When you come back, you redo the last pass first.</p>`;
+  if(st==='parked')h+=`<div class="x-btns"><button class="x-btn" data-qresume="${n}">Resume this line</button></div><p class="x-soft">Uses a slot (${qActiveLines().length} of ${qSlots('lineSlots')} in use). You redo the last pass first.</p>`;
+  return h+`<details class="x-fold x-sec" id="${id}" ${openDet.has(id)?'open':''}><summary>End state and score</summary><div><p>${esc(L.end)}</p><p>Score: ${esc(L.score)}</p></div></details>`}
+/* one level's page */
+function x13Level1(n,i){const L=qLine(n),lv=L.levels[i],v=qV(n,i),boss=qIsBoss(n,i),id='qd-why-'+n+'-'+i;
+  let h=boss&&v.ok?`<div class="x-hero x-lh won">${x13QI(lv.img,'50% 25%')}<h2>${esc(lv.title)}</h2></div>`:'';
+  h+=x13Mission(n,i,true,true)+`<details class="x-fold x-sec" id="${id}" ${openDet.has(id)?'open':''}><summary>Why this works</summary><div><p>${esc(lv.why)}</p></div></details>`;
+  if(v.tries&&v.tries.length)h+=`<section class="x-sec"><h2 class="x-h">Attempts</h2>${v.tries.slice().reverse().slice(0,6).map(t=>`<div class="x-day x-fr"><p>${t.ok?'Passed':'Not yet'}${t.ret?' (check)':''}, ${esc(fmtLong(t.k))}<small>${esc([x13Dots(t.sum||''),t.ch?'Change: '+t.ch:''].filter(Boolean).join('. '))}</small></p></div>`).join('')}</section>`;
+  return h}
+
+/* ---- Cast: swipe through the characters ---- */
+function x13Cast(){const C=qc(),s=qs(),act=qActive(),slots=qSlots('charSlots'),full=act.length>=slots,sug=(C.rules.suggest||{}).char,sun=parse(todayKey()).getDay()===0,feat=act[0]||sug;
+  let h=`<p class="x-soft">${act.length?`${act.length} of ${slots} slot${slots>1?'s':''} used.`:'Each character opens their own quest lines.'} ${slots<2?'Rank D opens the second.':'Master a character to free their slot.'}</p><div class="x-cast">`;
+  for(const c of [...C.chars].sort((x,y)=>act.includes(y.id)-act.includes(x.id)||(y.id===feat)-(x.id===feat))){const on=act.includes(c.id),mast=qInHall(c.id),lk=!on&&!mast&&full,sy='Sync '+qSync(c.id).pct+'%',
+      sub=mast?'Mastered':lk?qLockWhy(act,slots):on?c.title+', '+sy:c.id===sug&&!act.length?c.title+'. Start here':c.title+(qSync(c.id).pct?', '+sy:'');
+    h+=`<button class="${mast?'got':lk?'lk':''}" data-qchar="${esc(c.id)}" style="--xa:${c.c}" aria-label="${esc(c.name+', '+c.title+(lk?', locked':on?', active':''))}">${x13QI(mast&&c.mastery||c.img,c.pos)}${lk?x13ic('lock'):''}<div><b>${esc(c.name)}</b><span class="x-soft">${esc(sub)}</span></div></button>`}
+  h+='</div>';
+  if(sun&&act.length)h+=`<section class="x-sec"><h2 class="x-h">Release<span>Sundays only</span></h2><p class="x-soft">Only if a path has become impossible, such as no real event to run a Boss on. Progress and Sync are kept, and lines nobody else opens are parked.</p><div class="x-btns">${act.map(id=>`<button class="x-btn q" data-qrel="${esc(id)}">Release ${esc(qChar(id).name)}</button>`).join('')}</div></section>`;
+  return h}
+
+/* ---- Titles: mastered characters, then each line's last title ---- */
+function x13Titles(){const all=qc().lines||[],won=l=>!!qV(l.n,l.levels.length-1).ok,ord=l=>won(l)?0:qAvail(l.n)?1:2,L=all.slice().sort((a,b)=>ord(a)-ord(b)||a.n-b.n);
+  let h=qs().hall.map(x=>{const c=qChar(x.id);return c?`<a class="x-line got" href="#quests/cast" style="--xa:${c.c}">${x13QI(c.mastery||c.img,c.pos)}<div><b>${esc(c.name)}</b><span class="x-path"><span>Mastered ${esc(fmtLong(x.at))}</span></span></div></a>`:''}).join('');
+  h+=qActive().map(id=>{const y=qSync(id);return `<div class="x-sync"><div class="m"><b>${esc(qChar(id).name)}</b><span>Sync ${y.pct}%, ${y.got} of ${y.tot} points</span></div><div class="x-meter" style="--p:${y.pct}%"><i></i></div></div>`}).join('');
+  return h+`<p class="x-soft">Clear a line’s Boss to earn its title. ${all.filter(won).length} of ${all.length} earned.</p><div class="x-rows">${L.map(l=>`<a class="x-ttl${won(l)?' got':''}" href="#quests/${l.n}">${x13QI(l.img,X13QP[l.n])}<span class="tx"><b>${esc(l.levels[l.levels.length-1].title||l.name)}</b><small>${esc(l.name)}${won(l)?'':qAvail(l.n)?', not cleared yet':', opens with '+esc(qChar(l.owner).name)}</small></span></a>`).join('')}</div>`}
+
+/* ===================== PROGRESS (v52, Dec 22, 2026, his "Build") =====================
+   Rank (level card, emblem, rank road, records), Rust (lifetime against Rank XP, by week, left on the table), Stats (where
+   the XP came from, a bar per day, the weeks, Sunday measurements), Flow (his runs). Every number comes from the same
+   functions as before; only the open tab is built. animateBase() finds its parts by id: stlv, stbar, stxp, sbnum, sbp. */
+const pgR1=v=>Math.round(v*10)/10,pgS=(n,w)=>n+' '+w+(n===1?'':'s');
+const pgSec=(t,side,body,cls)=>`<section class="x-sec ${cls||''}"><h2 class="x-h">${t}${side?`<span>${side}</span>`:''}</h2>${body}</section>`;
+const pgTile=(b,l,s)=>`<div><b>${b}</b><span>${l}</span>${s?`<small>${s}</small>`:''}</div>`;
+function renderProgress(){const o=$('#v-progress'),X=rust();o.innerHTML={rank:pgRank,rust:rProgHTML,stats:pgStats,flow:flowSection}[x13tab]();
+  if(x13tab==='rank')animateBase();const am=$('#amb');if(am)am.style.setProperty('--rkc',RANKS[X.rank][2])}
+/* what the next rank opens in Quests */
+function pgUnlock(letter){const C=qc();if(!C||!C.rules)return '';const R=C.rules,cur=rust().peakL,o=[];
+  const at=(tab,rk)=>{let v=1;for(const k in tab||{})if(QR.indexOf(k)<=QR.indexOf(rk))v=Math.max(v,tab[k]);return v},ord=n=>n+(n===2?'nd':n===3?'rd':'th');
+  const cs=at(R.charSlots,letter),ls=at(R.lineSlots,letter);if(cs>at(R.charSlots,cur))o.push('a '+ord(cs)+' character slot');if(ls>at(R.lineSlots,cur))o.push('a '+ord(ls)+' quest line slot');
+  return o.length?'Opens '+o.join(' and ')+'.':''}
+
+/* the level card: Rank XP, rust, hold, slips and pace */
+function statusHTML(){const{daily}=baseTotals(),X=rust(),tot=Math.round(X.rx),life=Math.round(X.life),t=todayKey(),D=daily.length?daily[daily.length-1]:null,today=D?D[1]:0,todayR=D?D[3]:0,i=info(t),st=stats();
+  const from=shownXP!=null&&shownXP<tot?shownXP:tot,Lf=levelOf(from),L=levelOf(tot),rk=RANKS[X.rank],done=T.filter(tr=>(i.lv[tr.id]||0)>=1||i.sk[tr.id]).length,clear=done===3;
+  const pts=X.rows.slice(-21),W=300,H=42;let spark='';
+  if(pts.length>1){const lo=Math.min(...pts.map(p=>p.rx)),hi=Math.max(lo+1,...pts.map(p=>p.rx)),line=pts.map((p,j)=>(j?'L':'M')+(j/(pts.length-1)*W).toFixed(1)+' '+(H-3-(p.rx-lo)/(hi-lo)*(H-8)).toFixed(1)).join(' ');
+    spark=`<svg class="spark" viewBox="0 0 ${W} ${H}" preserveAspectRatio="none" aria-hidden="true"><path d="${line} L${W} ${H} L0 ${H} Z" class="fl"/><path d="${line}" class="ln"/></svg>`}
+  const gap=X.gap,span=L.next-L.at,pc2=v=>Math.max(0,Math.min(100,100*(v-L.at)/span)),ru=gap>=.5?Math.min(100,pc2(tot+gap))-pc2(tot):0,pace=rPace(),gh=pace.want>L.at&&pace.want<L.next?pc2(pace.want):null,rr=from<tot?todayR-1:todayR;
+  return `<section class="x-lvc${clear?' clear':''}" aria-label="Level ${L.l}, rank ${rk[0]}, ${tot} Rank XP">
+   <div class="hd"><div><span>Level</span><b id="stlv">${Lf.l}</b></div><div class="rk${X.holdLeft?' hold':''}" style="--rk:${rk[2]}"><span>${X.holdLeft?`Rank on hold, ${pgS(X.holdLeft,'day')} left`:'Rank'}</span><b>${rk[0]}</b></div></div>
+   <div class="bar"><i id="stbar" style="width:${Lf.l===L.l?pctIn(from,L):0}%"></i>${ru>0?`<u style="left:${pc2(tot).toFixed(1)}%;width:${ru.toFixed(1)}%"></u>`:''}${gh!=null?`<b style="left:${gh.toFixed(1)}%" title="85% pace since Monday"></b>`:''}</div>
+   <div class="tx"><span><b id="stxp">${tot-L.at}</b> of ${span} XP to level ${L.l+1}</span><span>${gap>=.5?`<em>−${Math.round(gap)} rust</em>, comes back 2× as fast`:`${L.next-tot} to go`}</span></div>
+   <div class="tx"><span class="${st.slips?'risk':''}">${st.slips>1?`Slips this week: ${st.slips}, chain broken`:st.slips===1?'Slips this week: 1 of 1, the next breaks the chain':'Slips this week: 0 of 1'}</span><span>${pace.behind?`Pace: ${pace.behind} XP behind`:'Pace: on track'}</span></div>
+   <div class="x-lvb"><div class="ring" title="Today: rows Mind, Body, Look; columns Base, +1, +2"><svg viewBox="0 0 110 110" aria-hidden="true"><circle cx="55" cy="55" r="46" class="t"/><circle cx="55" cy="55" r="46" class="p" id="sbp" stroke-dasharray="${ringDash(from<tot?Math.max(0,todayR-1):todayR)}" style="stroke-opacity:${rr>0?1:0}"/></svg><div>${T.map(tr=>[1,2,3].map(n=>`<i class="${tr.id}${(i.lv[tr.id]||0)>=n?' on':''}"></i>`).join('')).join('')}</div></div>
+    <div><span>Rank XP</span><b id="sbnum">${from}</b><span class="sub">${today?'+'+today+' XP today, '+todayR+' of 9 rungs':'Lifetime '+life+' XP'}</span></div></div>${spark}
+   <div class="tx dq"><span>Daily quest</span><span>${T.map(tr=>{const on=(i.lv[tr.id]||0)>=1,sk=!on&&i.sk[tr.id];return `<i class="${tr.id}${on||sk?' on':''}">${tr.n}</i>`}).join('')}<b>${done} of 3</b></span></div></section>`}
+
+function pgRank(){const st=stats(),c=cfg(),X=rust(),tot=Math.round(X.rx),L=levelOf(tot),R=RANKS,r=R[X.rank],nx=R[X.rank+1]||null,into=tot-L.at,need=L.next-L.at,C2=2*Math.PI*84,un=nx?pgUnlock(nx[0]):'';
+  let p=1;for(let j=0;j<R.length-1;j++)if(L.l<R[j+1][1]){p=(j+(L.l-R[j][1])/(R[j+1][1]-R[j][1]))/(R.length-1);break}
+  return statusHTML()+`<section class="x-sec x-emb" style="--rk:${r[2]}"><div class="em"><svg viewBox="0 0 200 200" aria-hidden="true"><circle cx="100" cy="100" r="84" class="t"/><circle cx="100" cy="100" r="84" class="p" style="stroke-dasharray:${C2.toFixed(1)};stroke-dashoffset:${(C2*(1-(need?Math.min(1,into/need):0))).toFixed(1)}"/></svg><b>${r[0]}</b></div>
+    <div><h2>Day ${st.day} of the build</h2><p class="x-soft">Rank ${r[0]}, level ${L.l}</p><p class="x-soft">${tot} Rank XP, ${Math.round(X.life)} lifetime</p></div></section>`
+   +pgSec('Rank road',nx?`Rank ${nx[0]} at level ${nx[1]}`:'Top rank reached',`<div class="x-meter x-big" style="--p:${(p*100).toFixed(1)}%"><i></i></div><div class="x-ranks x-road">${R.map((x,j)=>`<div class="${j<X.rank?'done':j===X.rank?'cur':''}" style="--rk:${x[2]}">${x[0]}<small>Lv ${x[1]}</small></div>`).join('')}</div>${nx?`<p class="x-soft">${pgS(nx[1]-L.l,'level')} to go. ${un}</p>`:''}`)
+   +pgSec('Records','',`<div class="x-stats three">${pgTile(st.run,'Day chain',st.miss===1?'At risk: clear today':`Best ${st.best}, repaired ${st.rep}`)}${pgTile(st.life,'Quests cleared','All three Bases')}${pgTile(st.peak,'Peak days','All nine rungs')}${pgTile(st.floor==null?'–':st.floor,'Floor',st.floor==null?'After a full week':'Worst week of 4')}${pgTile(st.left,'Skips left','This week, of '+c.skips)}${pgTile(X.peakL,'Best rank','Unlocks stay')}</div>`)}
+
+/* ---- Rust ---- */
+function rProgHTML(){const X=rust(),t=todayKey(),rows=X.rows.slice(-28),W=336,H=120;
+  if(rows.length<2)return '<p class="x-soft">The rust picture starts on day two.</p>';
+  const lo=Math.min(...rows.map(r=>r.rx)),hi=Math.max(lo+1,...rows.map(r=>r.life)),ln=f=>rows.map((r,j)=>(j?'L':'M')+(j/(rows.length-1)*W).toFixed(1)+' '+(H-4-(f(r)-lo)/(hi-lo)*(H-10)).toFixed(1)).join(' ');
+  let h=pgSec('Lifetime and Rank XP','',`<div class="x-duo"><div><b>${Math.round(X.life)}</b><span><i class="lf"></i>Lifetime</span></div><div><b>${Math.round(X.rx)}</b><span><i></i>Rank XP</span></div></div><p class="x-soft">${X.gap>=.5?`−${Math.round(X.gap)} rust right now. Training wins it back at double speed.`:'Nothing is rusting right now.'}</p>
+   <svg class="x-chart" viewBox="0 0 ${W} ${H}" preserveAspectRatio="none" role="img" aria-label="Lifetime XP and Rank XP, last ${rows.length} days"><path d="${ln(r=>r.life)}" class="lf"/><path d="${ln(r=>r.rx)}"/></svg><div class="x-ax"><span>${esc(fmtDM(rows[0].k))}</span><span>Today</span></div>`);
+  const wks=[];for(let j=3;j>=0;j--){const ws=add(monday(t),-7*j);if(add(ws,6)<cfg().start)continue;wks.push([ws,rWeek(ws)])}
+  const mx=Math.max(1,...wks.map(w=>Math.max(w[1].rust,w[1].rep)));
+  h+=pgSec('Rust by week','',`<div class="x-wk hd"><span></span><span>Lost</span><span>Won back</span></div>${wks.map(([ws,w])=>`<div class="x-wk"><span>${esc(fmtDM(ws))}</span><div class="lo" style="--p:${(100*w.rust/mx).toFixed(0)}%"><i></i><b>${w.rust>=.05?'−'+pgR1(w.rust):'0'}</b></div><div class="wo" style="--p:${(100*w.rep/mx).toFixed(0)}%"><i></i><b>${w.rep>=.05?'+'+pgR1(w.rep):'0'}</b></div></div>`).join('')}<p class="x-soft">Missed Bases and sun marks count as lost.</p>`);
+  return h+pgSec('Left on the table','',`<div class="x-stats three">${pgTile(rLeft(),'XP not taken','Last 7 days')}${pgTile(rSickDays(),'Sick days','Last 8 weeks, of '+RC().sick.per56)}${pgTile(X.sun,'Sun marks','Since '+esc(fmtDM(RC().start)))}</div>`)}
+
+/* ---- Stats ---- */
+function pgStats(){const st=stats(),c=cfg(),t=todayKey(),{daily}=baseTotals(),X=rust(),ks=T.map(x=>x.id),KE=ks.map(k=>rKept(k)),vals=KE.map(o=>o.k),sum=Math.max(1,...KE.map(o=>o.e));
+  let h=pgSec('Where your XP came from','',`<div class="x-from">${radar(ks.map(k=>STAT[k]),vals,Math.max(3,...vals))}<div>${T.map((tr,j)=>`<div class="fr ${tr.id}"><span>${tr.n}</span><b>${KE[j].k}<small> of ${KE[j].e}</small></b><i><u style="width:${(100*KE[j].k/sum).toFixed(1)}%"></u><s style="width:${(100*KE[j].l/sum).toFixed(1)}%"></s></i></div>`).join('')}</div></div><p class="x-soft">Kept, of earned. Red is what rust, missed Bases and sun marks took.</p>`);
+  /* XP per day, 28 days, stacked by track; what the day lost hangs below the line */
+  const s0=add(t,-27)>c.start?add(t,-27):c.start,nd=Math.max(7,Math.round((parse(t)-parse(s0))/864e5)+1),ds=Array.from({length:nd},(_,j)=>add(s0,j)),W=336,H=96,RW={};for(const z of X.rows)RW[z.k]=z;
+  const mxL=Math.max(0,...ds.map(k=>(RW[k]||{}).rust||0)),LH=mxL>=.05?26:0,bw=Math.min(28,Math.max(6,(W*.72)/nd)),gap=nd>1?(W-nd*bw)/(nd-1):0,DX={};for(const d of daily)DX[d[0]]=d[4]||{};const mxD=Math.max(9,...daily.slice(-nd).map(d=>d[1]));let bars='';
+  ds.forEach((k,j)=>{const x=j*(bw+gap),dx=DX[k]||{};let y=H,any=false;if(parse(k).getDay()===1&&j)bars+=`<line x1="${(x-gap/2).toFixed(1)}" y1="0" x2="${(x-gap/2).toFixed(1)}" y2="${H}" class="wk"/>`;
+    if(k<c.start||k>t){bars+=`<rect x="${x.toFixed(1)}" y="${H-2}" width="${bw}" height="2" class="pre"/>`;return}
+    for(const tr of T){const v=dx[tr.id]||0;if(!v)continue;any=true;const hh=v/mxD*(H-4);y-=hh;bars+=`<rect x="${x.toFixed(1)}" y="${y.toFixed(1)}" width="${bw}" height="${(hh-1).toFixed(1)}" class="${tr.id}"/>`}
+    if(!any)bars+=`<rect x="${x.toFixed(1)}" y="${H-2}" width="${bw}" height="2" class="zero"/>`;
+    const l=(RW[k]||{}).rust||0;if(LH&&l>=.05)bars+=`<rect x="${x.toFixed(1)}" y="${H+1}" width="${bw}" height="${Math.max(1.5,l/mxL*(LH-2)).toFixed(1)}" class="lost"><title>${esc(fmtDM(k))}: −${pgR1(l)} XP</title></rect>`});
+  const w7=X.rows.filter(z=>z.k>add(t,-7)&&z.k<=t),l7=w7.reduce((a,z)=>a+z.rust,0),b7=w7.reduce((a,z)=>a+z.rep,0),d7=daily.slice(-7).reduce((a,x)=>a+x[1],0),d14=daily.slice(-14,-7).reduce((a,x)=>a+x[1],0);
+  h+=pgSec('XP per day',nd>=28?'Last 28 days':'Since day 1',`<svg class="pgbars${LH?' wl':''}" viewBox="0 0 ${W} ${H+LH}" preserveAspectRatio="none" role="img" aria-label="XP per day, with what each day lost below the line">${LH?`<line x1="0" y1="${H+.5}" x2="${W}" y2="${H+.5}" class="base"/>`:''}${bars}</svg><div class="x-ax"><span>${esc(fmtDM(ds[0]))}</span><span>${ds[ds.length-1]===t?'Today':esc(fmtDM(ds[ds.length-1]))}</span></div>
+   <p class="x-soft">Last 7 days: +${d7} earned, −${Math.round(l7)} lost, +${Math.round(b7)} won back.${daily.length>7?` ${d7>=d14?'Up '+(d7-d14):'Down '+(d14-d7)} on the week before.`:''}</p>`);
+  /* the weeks: tap a day to open it */
+  const m0=add(monday(t),-21)<monday(c.start)?monday(c.start):add(monday(t),-21),nw=Math.round((parse(monday(t))-parse(m0))/6048e5)+1;
+  let g=`<div class="x-gr hd">${['M','T','W','T','F','S','S'].map(x=>`<span>${x}</span>`).join('')}<span>Clear</span></div>`;
+  for(let w=0;w<nw;w++){const ws=add(m0,7*w);let n=0;g+='<div class="x-gr">';
+    for(let j=0;j<7;j++){const k=add(ws,j),pre=k<c.start,fut=k>t,i=info(k),s=st.status[k]||'';if(!pre&&i.all)n++;
+      g+=`<button class="cell ${pre?'pre':''} ${fut?'fut':''} ${s} ${k===t?'now':''}" data-k="${k}" ${pre||fut?'disabled':''} aria-label="${fmtLong(k)}">${pre||fut?'':`<span>${T.map(tr=>`<i class="${tr.id} ${i.sk[tr.id]?'sk':''}" style="--h:${i.sk[tr.id]?1:(i.lv[tr.id]||0)}"></i>`).join('')}</span>`}<em>${parse(k).getDate()}</em></button>`}
+    g+=`<span class="wn">${ws>t||add(ws,6)<c.start?'':n+' of 7'}</span></div>`}
+  h+=pgSec(nw<4?'Your weeks so far':'Last 4 weeks','Tap a day to open it',g+'<div class="x-key"><span><i class="mind"></i>Mind</span><span><i class="body"></i>Body</span><span><i class="look"></i>Look</span><span><i class="miss"></i>Missed</span><span><i class="rep"></i>Repaired</span><span><i class="sk"></i>Skip</span></div>','x-grid');
+  const sn=Object.keys(S.sun||{}).filter(k=>S.sun[k]&&(S.sun[k].w||S.sun[k].waist)).sort().reverse();let m='';
+  if(!sn.length)m=`<p class="x-soft">No Sunday check yet. First one: ${fmtLong(sunKey())}.</p>`;
+  else{const rr=x=>x==null||x===''?'–':Number(x).toFixed(1);m=`<table class="x-tab"><thead><tr><th>Sunday</th><th>kg</th><th>Waist</th><th>Chest</th><th>V</th></tr></thead><tbody>${sn.slice(0,6).map(k=>{const s=S.sun[k];return `<tr><td>${fmtDM(k)}</td><td>${rr(s.w)}</td><td>${rr(s.waist)}</td><td>${rr(s.chest)}</td><td>${s.waist&&s.chest?(s.waist/s.chest).toFixed(2):'–'}</td></tr>`}).join('')}</tbody></table>`;
+    const a=S.sun[sn[0]],old=sn.find(k=>k<=add(sn[0],-28))||sn[sn.length-1],o=S.sun[old];if(old!==sn[0]&&a.waist&&o.waist){const d=a.waist-o.waist;m+=`<p class="x-soft">Waist ${d<=0?'down':'up'} ${Math.abs(d).toFixed(1)} cm since ${fmtDM(old)}. The waist moves before the scale does.</p>`}}
+  return h+pgSec('Sunday measurements','',m)+'<p class="x-soft x-end">A gym habit takes about six months to set; one missed day barely changes that.</p>'}
+
+/* ---- Flow ---- */
+function flowSection(){const t=todayKey(),m=monday(t),all=allRuns(),wk=all.filter(r=>r.day>=m&&r.day<=t);
+  if(!all.length)return '<section class="x-sec"><h2 class="x-h">No runs yet</h2><p class="x-soft">Start one with the Start button on a Mind task.</p></section>';
+  const mins=wk.reduce((s,r)=>s+(r.min||0),0),ab=wk.filter(r=>r.abs),av=(a,f)=>(a.reduce((s,r)=>s+(f(r)||0),0)/a.length).toFixed(1);
+  let h=pgSec('This week','',`<div class="x-stats two">${pgTile(wk.length,wk.length===1?'Run':'Runs')}${pgTile((mins/60).toFixed(1),'Hours in runs')}${pgTile(ab.length?av(ab,r=>r.abs):'–','Absorption, of 5')}${pgTile(wk.length?av(wk,r=>r.lapses):'–','Lapses per run')}</div>`);
+  const cols=[['easy','Too easy'],['right','Just right'],['hard','Too hard']],cnt={};let mx=1;for(const r of all){if(!r.abs||!r.ch)continue;const k=r.ch+r.abs;cnt[k]=(cnt[k]||0)+1;if(cnt[k]>mx)mx=cnt[k]}
+  let f=`<div class="x-fm"><span></span>${cols.map(c=>`<span>${c[1]}</span>`).join('')}`;for(let a=5;a>=1;a--){f+=`<span>${a}</span>`;for(const c of cols){const n=cnt[c[0]+a]||0;f+=`<b class="${c[0]==='right'&&a>=4?'zone':''}" style="--o:${n?Math.round(25+75*n/mx):0}%">${n||''}</b>`}}
+  h+=pgSec('Flow map','Every run',f+'</div><p class="x-soft">Rows are how absorbed you were, 5 at the top. Flow lives in the two outlined boxes: just right, 4 or 5.</p>');
+  const W=[['Early morning',4,8],['Morning',8,12],['Afternoon',12,16],['Evening',16,20],['Night',20,24],['Late night',0,4]],rows=W.map(w=>{const rs=all.filter(r=>r.abs&&r.hour>=w[1]&&r.hour<w[2]);return{n:w[0],c:rs.length,a:rs.length?rs.reduce((s,r)=>s+r.abs,0)/rs.length:0}}).filter(x=>x.c),best=rows.slice().sort((a,b)=>b.a-a.a)[0];
+  return h+pgSec('Best flow window','',(all.length<10?`<p class="x-soft">Fair after 10 runs, ${all.length} so far. An early read:</p>`:'')+rows.map(x=>`<div class="x-fw${all.length>=10&&x===best?' best':''}"><span>${x.n}</span><div class="x-meter" style="--p:${Math.round(x.a/5*100)}%"><i></i></div><b>${x.a.toFixed(1)}</b><small>${pgS(x.c,'run')}</small></div>`).join(''))}
 
 mergeAdds();
 

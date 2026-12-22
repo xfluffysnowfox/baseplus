@@ -37,7 +37,7 @@ with sync_playwright() as p:
     ta.fill('Did the walk'); pg.locator('#sheet button.btn').last.click(); pg.wait_for_timeout(1200)
     if pg.locator('#hype:not([hidden])').count(): pg.locator('#h-done').click(); pg.wait_for_timeout(300); pg.locator('#h-close').click(); pg.wait_for_timeout(500)
     after=J(pg,"baseTotals().tot"); p2=json.load(open(DATA+'/plan/2026-12-10.json'))['body']['p2'].get('xp',1); print('body +2 adds', after-before,'(plan says',p2,')'); assert after-before==p2
-    go(pg,'progress/rank'); print('status sub', J(pg,"(document.querySelector('.sb-sub')||{}).textContent")); go(pg,'progress/stats',2500); shot('progress',True)
+    go(pg,'progress/rank'); print('status sub', J(pg,"(document.querySelector('.x-lvb .sub')||{}).textContent")); go(pg,'progress/stats',2500); shot('progress',True)
     print('xp bars', J(pg,"document.querySelectorAll('.pgbars rect.mind,.pgbars rect.body,.pgbars rect.look').length"))
     print('ERRORS',errs)
     b.close()

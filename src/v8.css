@@ -20,7 +20,7 @@ body.v8op .tabs{opacity:0;pointer-events:none}
 
 /* feel: a little give under the thumb */
 @media (hover:none){
-  button:not(:disabled):not(.rung):not(.wd):active,.btn:active,.qcard:active{scale:.965}
+  button:not(:disabled):not(.rung):not(.wd):active,.btn:active{scale:.965}
   .rung:not(:disabled):active{scale:.985}
   .wd:active{scale:.92}
 }

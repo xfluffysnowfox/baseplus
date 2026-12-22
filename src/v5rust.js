@@ -211,28 +211,6 @@ function stats(){
   const day=Math.round((parse(t)-parse(st))/864e5)+1;
   return{run,best,miss,life,rep,peak,status,floor:l4.length?Math.min(...l4):null,day,left:skipsLeft(t),slips:slips[monday(t)]||0}}
 
-/* ===== Main status: Rank XP, rust, hold, slips and pace ===== */
-function statusHTML(){
-  const{daily,by}=baseTotals(),X=rust(),tot=Math.round(X.rx),life=Math.round(X.life),t=todayKey(),today=daily.length?daily[daily.length-1][1]:0,todayR=daily.length?daily[daily.length-1][3]:0,i=info(t),st=stats();
-  const from=shownXP!=null&&shownXP<tot?shownXP:tot,Lf=levelOf(from),L=levelOf(tot),rk=RANKS[X.rank],r={n:rk[0],c:rk[2]};
-  const done=T.filter(tr=>(i.lv[tr.id]||0)>=1||i.sk[tr.id]).length,clear=done===3;
-  const grid=T.map(tr=>[1,2,3].map(n=>`<i class="g ${tr.id}${(i.lv[tr.id]||0)>=n?' on':''}"></i>`).join('')).join('');
-  const pts=X.rows.slice(-21),W=300,H=42;let spark='';
-  if(pts.length>1){const lo=Math.min(...pts.map(p=>p.rx)),hi=Math.max(lo+1,...pts.map(p=>p.rx));
-    const Xc=j=>(j/(pts.length-1)*W).toFixed(1),Yc=v=>(H-3-(v-lo)/(hi-lo)*(H-8)).toFixed(1);
-    const line=pts.map((p,j)=>(j?'L':'M')+Xc(j)+' '+Yc(p.rx)).join(' ');
-    spark=`<svg class="sb-spark" viewBox="0 0 ${W} ${H}" preserveAspectRatio="none" aria-hidden="true"><defs><linearGradient id="sbs" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5ec8ff" stop-opacity=".35"/><stop offset="1" stop-color="#5ec8ff" stop-opacity="0"/></linearGradient></defs><path d="${line} L${W} ${H} L0 ${H} Z" fill="url(#sbs)"/><path d="${line}" fill="none" stroke="#9fd8ff" stroke-width="2" vector-effect="non-scaling-stroke"/></svg>`}
-  const gap=X.gap,span=L.next-L.at,pc2=v=>Math.max(0,Math.min(100,100*(v-L.at)/span)),ru=gap>=.5?Math.min(100,pc2(tot+gap))-pc2(tot):0,pace=rPace(),gh=pace.want>L.at&&pace.want<L.next?pc2(pace.want):null;
-  return `<section class="st${clear?' clear':''}" aria-label="Level ${L.l}, rank ${r.n}, ${tot} Rank XP">
-  <div class="st-top"><div class="st-lv"><span class="st-k">Level</span><b id="stlv">${Lf.l}</b></div><div class="st-rk${X.holdLeft?' hold':''}" style="--rk:${r.c}"><span class="st-k">Rank</span><b>${r.n}</b>${X.holdLeft?`<em class="st-hold">hold · ${X.holdLeft} day${X.holdLeft===1?'':'s'}</em>`:''}</div></div>
-  <div class="st-xp"><div class="st-bar"><i id="stbar" style="width:${Lf.l===L.l?pctIn(from,L):0}%"></i>${ru>0?`<u class="st-rust" style="left:${pc2(tot).toFixed(1)}%;width:${ru.toFixed(1)}%"></u>`:''}${gh!=null?`<b class="st-ghost" style="left:${gh.toFixed(1)}%" title="85% pace since Monday"></b>`:''}</div>
-   <div class="st-xpt"><span><b id="stxp">${tot-L.at}</b> / ${span} XP to level ${L.l+1}</span><span>${gap>=.5?`<em class="st-rt">−${Math.round(gap)} rust · earn it back at 2×</em>`:`${L.next-tot} to go`}</span></div>
-   <div class="st-rl"><span class="${st.slips?'risk':''}">${st.slips>1?`Slips this week: ${st.slips} · chain broken`:st.slips===1?'Slips this week: 1 of 1 · the next one breaks the chain':'Slips this week: 0 of 1'}</span><span>${pace.behind?`Pace: ${pace.behind} XP behind this week`:'Pace: on track this week'}</span></div></div>
-  <div class="st-base"><div class="sb-ring" title="Today: rows Mind, Body, Look; columns Base, +1, +2"><svg viewBox="0 0 110 110" aria-hidden="true"><defs><linearGradient id="sbg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#5ec8ff"/><stop offset="1" stop-color="#ffd166"/></linearGradient></defs><circle cx="55" cy="55" r="46" class="sb-t"/><circle cx="55" cy="55" r="46" class="sb-p" id="sbp" stroke="url(#sbg)" stroke-dasharray="${ringDash(from<tot?Math.max(0,todayR-1):todayR)}" style="stroke-opacity:${(from<tot?todayR-1:todayR)>0?1:0}"/></svg><div class="sb-grid">${grid}</div></div>
-   <div><span class="st-k">Rank XP</span><b class="sb-num" id="sbnum">${from}</b><span class="sb-sub${today?'':' zero'}">${today?'+'+today+' XP today, '+todayR+' of 9 rungs':'Lifetime '+life+' XP'}</span></div>${spark}</div>
-  <div class="st-stats">${T.map(tr=>`<div class="sv ${tr.id}${rKept(tr.id).l>0?' lossy':''}"><span>${STAT[tr.id]}</span>${rKeptHTML(tr.id)}</div>`).join('')}</div>
-  <div class="st-q"><span class="st-qt">Daily quest</span>${T.map(tr=>{const on=(i.lv[tr.id]||0)>=1,sk=!on&&i.sk[tr.id];return `<span class="qd ${tr.id}${on||sk?' on':''}${sk?' sk':''}">${tr.n}</span>`}).join('')}<b class="st-qn"${clear?' title="Daily quest cleared"':''}>${done}/3</b></div>
-  </section>`}
 /* level up, rank up, rank adjusted (the rank badge follows the hold, levels follow Rank XP) */
 /* the best rank reached, saved once when it rises: the nightly planner's rank watch reads panels/state.json xrank */
 function rPeakSave(X){try{if(!(M.last||G.skip))return;const ps=pst(),o=ps.xrank||{},have=o.r?RANKS.findIndex(r=>r[0]===o.r):-1;if(X.peak<=have)return;ps.xrank={r:RANKS[X.peak][0],at:todayKey()};put('panels/state',ps)}catch(e){}}
@@ -290,15 +268,3 @@ function rSkillHTML(){const X=rust(),ks=['code','build','talk','focus','wr'];
   return `<div class="rskills">${ks.map(k=>{const p=X.pools[k],r=Math.round(rRet(k)*100),dbt=p?p.debt:0,n=Math.ceil(dbt/2);
     return `<div class="rsk${r<100?' rusty':''}" style="--p:${r}"><i></i><b>${RNAME[k]}</b><span>${p&&p.Br>0?(r<100?`${r}% · ${n} session${n===1?'':'s'} to repair`:'Kept'):'Not started'}</span></div>`}).join('')}</div>`}
 
-/* ===== Progress: lifetime vs Rank XP, weekly rust, XP left on the table ===== */
-function rProgHTML(){const X=rust(),t=todayKey(),rows=X.rows.slice(-28),W=336,H=96;if(rows.length<2)return '';
-  const lo=Math.min(...rows.map(r=>r.rx)),hi=Math.max(lo+1,...rows.map(r=>r.life)),xs=j=>(j/(rows.length-1)*W).toFixed(1),ys=v=>(H-4-(v-lo)/(hi-lo)*(H-10)).toFixed(1);
-  const ln=f=>rows.map((r,j)=>(j?'L':'M')+xs(j)+' '+ys(f(r))).join(' ');
-  let h=`<section class="pgs prust"><div class="pgt"><small>Lifetime and Rank XP</small><b>${Math.round(X.life)} lifetime · ${Math.round(X.rx)} Rank XP</b><span>${X.gap>=.5?`−${Math.round(X.gap)} rust right now; training wins it back at double speed`:'Nothing rusting right now'}</span></div>
-   <svg class="pgline" viewBox="0 0 ${W} ${H}" preserveAspectRatio="none" role="img" aria-label="Lifetime XP and Rank XP, last ${rows.length} days"><path d="${ln(r=>r.life)}" class="lf"/><path d="${ln(r=>r.rx)}" class="rk"/></svg>
-   <div class="pgax"><span>${esc(fmtDM(rows[0].k))}</span><span><i class="kl lf"></i>Lifetime <i class="kl rk"></i>Rank XP</span><span>Today</span></div></section>`;
-  const wks=[];for(let j=3;j>=0;j--){const ws=add(monday(t),-7*j);if(add(ws,6)<cfg().start)continue;wks.push([ws,rWeek(ws)])}
-  const mx=Math.max(1,...wks.map(w=>Math.max(w[1].rust,w[1].rep)));
-  h+=`<section class="pgs prw"><div class="pgt"><small>Rust by week</small><b>Lost and won back</b><span>Missed Bases and sun marks count as lost</span></div><div class="rwk">${wks.map(([ws,w])=>`<div><span>${esc(fmtDM(ws))}</span><i class="l" style="--w:${(100*w.rust/mx).toFixed(0)}%"></i><b>${w.rust>=.05?'−'+Math.round(w.rust*10)/10:'0'}</b><i class="g" style="--w:${(100*w.rep/mx).toFixed(0)}%"></i><b>${w.rep>=.05?'+'+Math.round(w.rep*10)/10:'0'}</b></div>`).join('')}</div></section>`;
-  h+=`<section class="pgs pgrec rx2"><div><b>${rLeft()}</b><span>XP left on the table</span><small>Last 7 days</small></div><div><b>${rSickDays()}</b><span>Sick days</span><small>Last 8 weeks, of ${RC().sick.per56}</small></div><div><b>${X.sun}</b><span>Sun marks</span><small>Since ${esc(fmtDM(RC().start))}</small></div><div><b>${X.peakL}</b><span>Best rank</span><small>Unlocks stay</small></div></section>`;
-  return h}

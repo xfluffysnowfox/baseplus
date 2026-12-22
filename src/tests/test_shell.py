@@ -49,8 +49,8 @@ with sync_playwright() as p:
     if D()['op']: pg.click('#op'); w(900)
     pg.click('#dock .x-orb'); w(900); check('Main button after a direct link',D()['view']=='today',D())
     # scroll and folds survive a render; tab swap starts at the top
-    go(pg,'progress/stats'); pg.evaluate('scrollTo(0,260)'); w(200); pg.evaluate('render()'); w(300)
-    check('a render keeps the scroll',abs(pg.evaluate('scrollY')-260)<3,pg.evaluate('scrollY'))
+    go(pg,'progress/stats'); pg.evaluate('scrollTo(0,200)'); w(200); pg.evaluate('render()'); w(300)
+    check('a render keeps the scroll',abs(pg.evaluate('scrollY')-200)<3,pg.evaluate('scrollY'))
     tap('Rank'); check('a new tab starts at the top',pg.evaluate('scrollY')<3)
     vids=pg.evaluate("[...document.querySelectorAll('video')].filter(x=>!x.paused&&!x.closest('#amb,.hglow,.qhg')).length"); check('no hero video left playing',vids==0,vids)
     # profile sheet: Back closes it and stays

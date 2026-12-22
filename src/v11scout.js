@@ -19,35 +19,35 @@ function scoPending(){const t=todayKey(),M=scoMine();return scoAll().filter(o=>{
   if(!m)return !o.added||scoDays(o.added,t)<=6;if(m.st==='maybe')return o.deadline&&scoDays(t,o.deadline)<=7&&!m.asked7;return false})}
 function scoOpen(){const t=todayKey(),M=scoMine(),P=new Set(scoPending().map(o=>o.id));return scoAll().filter(o=>!P.has(o.id)&&(!o.deadline||o.deadline>=t)&&(!M[o.id]||M[o.id].st==='maybe'))}
 function scoIn(){const M=scoMine();return scoAll().filter(o=>M[o.id]&&M[o.id].st==='in'&&!M[o.id].fin)}
-function scoLine(o){const t=todayKey(),R=(o.rounds||[]).map((r,i)=>{const bl=r.date&&scoBlack(r.date);return `<span class="scr k-${r.kind==='offline'?'off':'on'}${bl?' clash':''}${r.date&&r.date<t?' past':''}" title="${bl?esc('Clashes with '+(bl.why||'your blocked dates')):''}"><i></i>${esc(r.kind==='offline'?'Offline':'Online')}${r.date?' · '+esc(fmtDM(r.date)):''}${bl?' · clash':''}</span>`}).join('');
-  return R?`<div class="scrounds">${R}</div>`:''}
-function scoDue(o){if(!o.deadline)return '';const t=todayKey(),n=scoDays(t,o.deadline);return `<span class="scdue${n<=3?' hot':''}">${n<0?'Registration closed':n===0?'Registration closes today':n===1?'Registration closes tomorrow':'Registration closes in '+n+' days'} · ${esc(fmtDM(o.deadline))}</span>`}
-function scoCard(o,mode){const M=scoMine(),m=M[o.id]||{},u=scoUrl(o.url);
-  let h=`<article class="scc" data-scid="${esc(o.id)}"><div class="sch"><b>${esc(o.name)}</b><small>${esc(o.organiser||'')}</small></div>`;
-  if(o.why)h+=`<p class="scwhy">${esc(o.why)}</p>`;
-  h+=`<div class="scf">${o.incentive?`<span><small>Prize</small>${esc(o.incentive)}</span>`:''}${o.travel?`<span><small>Travel</small>${esc(o.travel)}</span>`:''}</div>`+scoLine(o)+scoDue(o);
-  if(mode==='decide'){if(SCO_UI.form.has(o.id))h+=scoForm(o);
-    else h+=`<div class="scact">${u?`<a class="btn ghost" href="${esc(u)}" target="_blank" rel="noopener noreferrer">Open the page</a>`:''}<button class="btn" data-sco="in|${esc(o.id)}">I'm in</button><button class="btn ghost" data-sco="maybe|${esc(o.id)}">Maybe</button><button class="btn ghost" data-sco="no|${esc(o.id)}">Not for me</button></div>`+(SCO_UI.no.has(o.id)?scoNoHTML(o):'')}
+function scoLine(o){const t=todayKey(),R=(o.rounds||[]).map(r=>{const bl=r.date&&scoBlack(r.date);return `<span class="${r.kind==='offline'?'off':'on'}${bl?' clash':''}${r.date&&r.date<t?' past':''}" title="${bl?esc('Clashes with '+(bl.why||'your blocked dates')):''}">${esc(r.kind==='offline'?'Offline':'Online')}${r.date?', '+esc(fmtDM(r.date)):''}${bl?', clash':''}</span>`}).join('');
+  return R?`<div class="rd">${R}</div>`:''}
+function scoDue(o){if(!o.deadline)return '';const t=todayKey(),n=scoDays(t,o.deadline);return `<p class="due${n<=3?' hot':''}">${n<0?'Registration closed':n===0?'Registration closes today':n===1?'Registration closes tomorrow':'Registration closes in '+n+' days'}, ${esc(fmtDM(o.deadline))}</p>`}
+const scoPage=o=>{const u=scoUrl(o.url);return u?`<a class="x-btn q" href="${esc(u)}" target="_blank" rel="noopener noreferrer">Open the page</a>`:''};
+function scoCard(o){const id=esc(o.id);
+  let h=`<article class="scc x-con" data-scid="${id}"><h3>${esc(o.name)}</h3><p class="x-soft">${esc(o.organiser||'')}</p>${o.why?`<p>${esc(o.why)}</p>`:''}`;
+  if(o.incentive||o.travel)h+=`<dl>${o.incentive?`<div><dt>Prize</dt><dd>${esc(o.incentive)}</dd></div>`:''}${o.travel?`<div><dt>Travel</dt><dd>${esc(o.travel)}</dd></div>`:''}</dl>`;
+  h+=scoLine(o)+scoDue(o);
+  if(SCO_UI.form.has(o.id))h+=scoForm(o);
+  else h+=`<div class="x-btns"><button class="x-btn q yes" data-sco="in|${id}">I'm in</button><button class="x-btn q" data-sco="maybe|${id}">Maybe</button><button class="x-btn q" data-sco="no|${id}">Not for me</button>${scoPage(o)}</div>`+(SCO_UI.no.has(o.id)?scoNoHTML(o):'');
   return h+'</article>'}
-function scoNoHTML(o){return `<div class="scno"><small>Why not? It helps the next picks.</small>${[['dates','Dates don’t work'],['field','Not my field'],['far','Too far'],['other','Other']].map(([k,l])=>`<button class="chip" data-sco="why|${esc(o.id)}|${k}">${l}</button>`).join('')}</div>`}
-function scoForm(o){const m=scoMine()[o.id]||{};return `<div class="scform"><label><span>Registered?</span><select data-scf="reg"><option value="later" ${m.reg!==true?'selected':''}>Not yet, I’ll register by the deadline</option><option value="yes" ${m.reg===true?'selected':''}>Yes, registered</option></select></label>
-  <label><span>Team</span><select data-scf="team"><option value="solo" ${m.team!=='team'?'selected':''}>Solo</option><option value="team" ${m.team==='team'?'selected':''}>With others</option></select></label>
-  <label><span>Teammates (optional)</span><input type="text" data-scf="with" value="${esc(m.with||'')}" placeholder="New people only; names are optional"></label>
-  <label><span>Track or problem</span><input type="text" data-scf="track" value="${esc(m.track||'')}" placeholder="What you’ll build or solve"></label>
-  <label><span>Prep hours a week</span><input type="number" inputmode="numeric" min="1" max="20" data-scf="hours" value="${esc(m.hours||4)}"></label>
-  <div class="scact"><button class="btn" data-sco="save|${esc(o.id)}">Add to my quests</button><button class="btn ghost" data-sco="cancel|${esc(o.id)}">Cancel</button></div></div>`}
+function scoNoHTML(o){return `<div class="no"><p class="x-soft">Why not? It helps the next picks.</p><div class="x-chips">${[['dates','Dates don’t work'],['field','Not my field'],['far','Too far'],['other','Other']].map(([k,l])=>`<button class="x-chip" data-sco="why|${esc(o.id)}|${k}">${l}</button>`).join('')}</div></div>`}
+function scoForm(o){const m=scoMine()[o.id]||{};return `<div class="x-ff"><label>Registered?<select data-scf="reg"><option value="later" ${m.reg!==true?'selected':''}>Not yet, I’ll register by the deadline</option><option value="yes" ${m.reg===true?'selected':''}>Yes, registered</option></select></label>
+  <label>Team<select data-scf="team"><option value="solo" ${m.team!=='team'?'selected':''}>Solo</option><option value="team" ${m.team==='team'?'selected':''}>With others</option></select></label>
+  <label>Teammates (optional)<input type="text" data-scf="with" value="${esc(m.with||'')}" placeholder="New people only; names are optional"></label>
+  <label>Track or problem<input type="text" data-scf="track" value="${esc(m.track||'')}" placeholder="What you’ll build or solve"></label>
+  <label>Prep hours a week<input type="number" inputmode="numeric" min="1" max="20" data-scf="hours" value="${esc(m.hours||4)}"></label>
+  <div class="x-btns"><button class="x-btn q yes" data-sco="save|${esc(o.id)}">Add to my quests</button><button class="x-btn q" data-sco="cancel|${esc(o.id)}">Cancel</button></div></div>`}
 /* an accepted contest as a side quest: register, each round, result */
-function scoQuest(o){const m=scoMine()[o.id]||{},t=todayKey(),u=scoUrl(o.url),took=m.took||{};
-  let h=`<article class="scc scq" data-scid="${esc(o.id)}"><div class="sch"><b>${esc(o.name)}</b><small>${esc(o.organiser||'')}${m.track?' · '+esc(m.track):''}</small></div><ol class="scsteps">`;
-  h+=`<li class="${m.reg===true?'done':''}"><span>Register${o.deadline?' by '+esc(fmtDM(o.deadline)):''}</span>${m.reg===true?'<em>Done</em>':`<button class="chip" data-sco="reg|${esc(o.id)}">I registered</button>`}</li>`;
-  (o.rounds||[]).forEach((r,i)=>{const dn=!!took[i],can=r.date&&r.date<=t;h+=`<li class="${dn?'done':''}"><span>${esc(r.kind==='offline'?'Offline':'Online')} round${r.date?' · '+esc(fmtDM(r.date)):''}${scoFinal(o,i)?' · final':''}</span>${dn?'<em>Done</em>':can&&m.reg===true?`<button class="chip" data-sco="took|${esc(o.id)}|${i}">I took part</button>`:''}</li>`});
-  h+=`</ol>${m.hours?`<p class="scmu">Prep: about ${esc(m.hours)} h a week.</p>`:''}<div class="scact">${u?`<a class="btn ghost" href="${esc(u)}" target="_blank" rel="noopener noreferrer">Open the page</a>`:''}<button class="btn ghost" data-sco="fin|${esc(o.id)}">Finished or dropped</button></div></article>`;return h}
-function scoutHTML(){if(!S.sco||!scoAll().length)return '';const P=scoPending(),I=scoIn(),O=scoOpen(),sun=parse(todayKey()).getDay()===0;let h='';
-  if(P.length&&(sun||P.some(o=>(scoMine()[o.id]||{}).st==='maybe')))h+=`<section class="scout top"><h2>Scouted this week</h2><p class="scmu">Recommended side quests from Sunday’s search. Decide on each; nothing is added until you say I’m in.</p>${P.map(o=>scoCard(o,'decide')).join('')}</section>`;
-  if(I.length)h+=`<section class="scout"><h2>Your contests</h2>${I.map(scoQuest).join('')}</section>`;
+function scoQuest(o){const m=scoMine()[o.id]||{},t=todayKey(),took=m.took||{},id=esc(o.id);
+  let h=`<article class="scc x-con" data-scid="${id}"><h3>${esc(o.name)}</h3><p class="x-soft">${esc([o.organiser,m.track].filter(Boolean).join(', '))}</p><ol><li class="${m.reg===true?'done':''}"><span>Register${o.deadline?' by '+esc(fmtDM(o.deadline)):''}</span>${m.reg===true?'<em>Done</em>':`<button class="x-chip" data-sco="reg|${id}">I registered</button>`}</li>`;
+  (o.rounds||[]).forEach((r,i)=>{const dn=!!took[i],can=r.date&&r.date<=t;h+=`<li class="${dn?'done':''}"><span>${esc(r.kind==='offline'?'Offline':'Online')} round${r.date?', '+esc(fmtDM(r.date)):''}${scoFinal(o,i)?', final':''}</span>${dn?'<em>Done</em>':can&&m.reg===true?`<button class="x-chip" data-sco="took|${id}|${i}">I took part</button>`:''}</li>`});
+  return h+`</ol>${m.hours?`<p class="x-soft">Prep: about ${esc(m.hours)} h a week.</p>`:''}<div class="x-btns">${scoPage(o)}<button class="x-btn q" data-sco="fin|${id}">Finished or dropped</button></div></article>`}
+function scoutHTML(){if(!S.sco||!scoAll().length)return '';const P=scoPending(),I=scoIn(),sun=parse(todayKey()).getDay()===0;let h='';
+  if(P.length&&(sun||P.some(o=>(scoMine()[o.id]||{}).st==='maybe')))h+=`<section class="x-sec"><h2 class="x-h">Scouted this week</h2><p class="x-soft">Recommended side quests from Sunday’s search. Nothing is added until you say I’m in.</p>${P.map(scoCard).join('')}</section>`;
+  if(I.length)h+=`<section class="x-sec"><h2 class="x-h">Your contests</h2>${I.map(scoQuest).join('')}</section>`;
   return h}
 function scoutLowHTML(){if(!S.sco)return '';const sun=parse(todayKey()).getDay()===0,P=sun?[]:scoPending().filter(o=>(scoMine()[o.id]||{}).st!=='maybe'),O=scoOpen().concat(P);
-  return O.length?`<section class="scout low"><h2>Open contests</h2>${O.map(o=>scoCard(o,'decide')).join('')}</section>`:''}
+  return O.length?`<section class="x-sec"><h2 class="x-h">Open contests</h2>${O.map(scoCard).join('')}</section>`:''}
 function scoDot(){const d=$('#dock');if(d){d.dataset.dot=scoPending().some(o=>parse(todayKey()).getDay()===0||(scoMine()[o.id]||{}).st==='maybe')?'1':'0';x13Dock()}}
 function scoXP(L){let x=0;for(const v of Object.values((L&&L.sco)||{}))x+=Math.max(0,Math.min(4,+v||0));return x}
 function scoLog(key,xp){setLog(todayKey(),L=>{L.sco=L.sco||{};L.sco[key]=xp},false)}
@@ -56,7 +56,7 @@ function scoItems(t){const out=[];for(const o of scoIn()){const m=scoMine()[o.id
     if(m.reg!==true&&o.deadline&&(o.deadline===t||o.deadline===add(t,1)))out.push({id:'c-'+o.id+'-reg',kind:'sco',track:'quest',o,act:'reg',slot:'day',pr:1,min:10,title:'Register for '+o.name,sub:o.deadline===t?'Registration closes today':'Registration closes tomorrow',done:false});
     (o.rounds||[]).forEach((r,i)=>{if(r.date===t&&m.reg===true)out.push({id:'c-'+o.id+'-r'+i,kind:'sco',track:'quest',o,act:'took',ri:i,slot:'day',pr:1,min:60,title:o.name+': '+(r.kind==='offline'?'offline':'online')+' round today',sub:scoFinal(o,i)?'The final':'',done:!!(m.took||{})[i]})})}
   return out}
-function scoQAct(x){const u=scoUrl(x.o.url);return (x.act==='reg'?`<button class="qnb" data-sco="reg|${esc(x.o.id)}">I registered · 2 XP</button>`:`<button class="qnb" data-sco="took|${esc(x.o.id)}|${x.ri}">I took part · ${scoFinal(x.o,x.ri)?4:3} XP</button>`)+(u?`<a class="qnb ghost" href="${esc(u)}" target="_blank" rel="noopener noreferrer">Open the page</a>`:'')}
+function scoQAct(x){return (x.act==='reg'?`<button class="x-btn" data-sco="reg|${esc(x.o.id)}">I registered, 2 XP</button>`:`<button class="x-btn" data-sco="took|${esc(x.o.id)}|${x.ri}">I took part, ${scoFinal(x.o,x.ri)?4:3} XP</button>`)+scoPage(x.o)}
 document.addEventListener('click',e=>{const b=e.target.closest('[data-sco]');if(!b||b.disabled)return;const[act,id,arg]=b.dataset.sco.split('|'),M=scoMine(),o=scoAll().find(z=>z.id===id);if(!o)return;const m=M[id]||(M[id]={});
   if(act==='in'){SCO_UI.form.add(id);SCO_UI.no.delete(id);if(!m.st)delete M[id];render();return}
   if(act==='cancel'){SCO_UI.form.delete(id);if(!m.st)delete M[id];render();return}

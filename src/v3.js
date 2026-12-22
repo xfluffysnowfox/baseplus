@@ -222,22 +222,6 @@ function wrSaveNote(b){const[id,d]=b.dataset.wrn.split('|'),i=document.querySele
 $('#v-mind').addEventListener('keydown',e=>{const i=e.target.closest&&e.target.closest('[data-wrn-in]');if(i&&e.key==='Enter'){e.preventDefault();const b=i.parentNode.querySelector('[data-wrn]');if(b)wrSaveNote(b)}});
 $('#v-mind').addEventListener('toggle',e=>{const d=e.target;if(d&&d.dataset&&d.dataset.lad){if(d.open)ladOpen.add(d.dataset.lad);else ladOpen.delete(d.dataset.lad)}},true);
 
-/* ===================== QUESTS: hero, roster, path ===================== */
-const qHX={};
-function qLoop(id){const Q=v3C().quests||{};return(Q.loops||{})[id]||null}
-function qHeroHTML(cid){const c=qChar(cid);if(!c)return '';return `<div class="qhx-slot" data-c="${esc(cid)}"></div>`}
-function qHeroEl(cid){const c=qChar(cid),loop=qLoop(cid);let el=qHX[cid];
-  if(!el){el=document.createElement('div');el.className='qhx';el.style.setProperty('--qc',c.c);
-    el.innerHTML=`<div class="qhg" aria-hidden="true"><video></video></div><div class="qhv">${loop?pImg(loop+'.webp'):qPic(c.img,'',c.pos,1.6)}<video aria-hidden="true"></video></div><div class="qht"></div>`;qHX[cid]=el;
-    if(loop){const v=el.querySelector('.qhv video');v3Vid(v,loop,false);v3Glow(el.querySelector('.qhg video'),loop.replace(/([^/]+)$/,'glow-$1')+'.mp4');v3Sync(v,el.querySelector('.qhg video'));v.addEventListener('playing',()=>v.classList.add('on'))}}
-  const sy=qSync(cid),own=c.own.map(n=>qLine(n)).filter(Boolean);
-  el.querySelector('.qht').innerHTML=`<small>Quests · ${esc(c.title)}</small><h2>${esc(c.name)}</h2>
-    <div class="qtrk" aria-label="Sync ${sy.pct}%"><div class="qtb"><i style="--w:${sy.pct}%"></i>${own.map((L,j)=>`<u style="left:${((j+1)/own.length*100).toFixed(1)}%" class="${qV(L.n,L.levels.length-1).ok?'on':''}"></u>`).join('')}</div>
-    <div class="qtl">${own.map(L=>`<span class="${qV(L.n,L.levels.length-1).ok?'on':''}">${esc(L.levels[L.levels.length-1].title||L.name)}</span>`).join('')}</div></div>
-    <div class="qhs"><b>Sync ${sy.pct}%</b><a href="#quests/pick">Characters ›</a></div>`;
-  return el}
-function qMount(o){o.querySelectorAll('.qhx-slot').forEach(s=>{const el=qHeroEl(s.dataset.c);s.replaceWith(el);pHydrate(el);qHydrate(el)});
-  o.querySelectorAll('video[data-qv]').forEach(v=>{const base=qLoop(v.dataset.qv);if(base){v3Vid(v,base,false);v.addEventListener('playing',()=>v.classList.add('on'),{once:true})}});v3Play()}
 
 /* settings: sound switch */
 function sndBox(){return `<div class="box"><h2>Sound</h2><label class="sndl"><input type="checkbox" id="snd-on" ${SFX.on()?'checked':''}><span>Soft System tones for hits, K.O., rank-ups, ARISE and the round timer. They follow your phone's media volume.</span></label></div>`}

@@ -104,18 +104,11 @@ function x13QLine(){for(const st of ['due','re','go'])for(const n of qActiveLine
     return st==='due'?'Retention check due':st==='re'?'Pass it again':p>=lv.u.n?'Ready for the test':/^days?\b/i.test(lv.u.l)?`Day ${p} of ${lv.u.n}`:`${p} of ${lv.u.n} ${lv.u.l}`}
   return qActive().length?'No level running':'Choose a character'}
 
-/* ---- the four apps, one tab at a time ----
-   A page is still built whole by its render function; only the parts of the open tab stay in the DOM. `of` names the tab of a
-   part: 'x' for this part alone, 'x>' for this part and what follows it, '' to follow the part before. */
-function x13Keep(box,first,of){let run=first;for(const el of [...box.children]){let t=of(el);if(t.slice(-1)==='>')t=run=t.slice(0,-1);if((t||run)!==x13tab)el.remove()}}
+/* ---- the four apps, one tab at a time: a tab builds only its own parts ---- */
 function x13Hero(){return !X13A[view]||x13First(view,x13tab)}
 function x13Tabs(){const is=(e,s)=>e.matches(s);
   for(const w of ['mind','shadow']){const on=view===w&&x13Hero();$('#hero-'+w).hidden=!on;const g=$('#v-'+w+' .hglow');if(g)g.hidden=!on}
-  if(view==='progress')x13Keep($('#v-progress'),'stats',e=>is(e,'.st,.pgh,.pgroad')||is(e,'.pgrec:not(.rx2)')?'rank':is(e,'.prust,.prw,.rx2')?'rust':is(e,'.pgflow')?'flow':'stats');
   pHeroes()}
 /* render() calls this just before the background and the end-of-render hooks */
 function x13After(){const th=x13Theme(),b=document.body.classList;for(const c of X13TH)b.toggle(c,c===th);b.toggle('x-plain',view==='today'&&cur!==todayKey());
-  const h=$('#x13bar');h.classList.toggle('over',(view==='mind'&&(x13tab==='room'||x13Hero()))||(view==='shadow'&&(x13tab==='army'||x13Hero())));x13Bar();x13Tabs();x13Dock()}
-/* Quests, Titles: each line's last title, then the Hall */
-function x13Titles(){const L=qc().lines||[],got=L.filter(l=>qV(l.n,l.levels.length-1).ok);
-  return `<h2 class="qh2">Titles<small>${got.length} of ${L.length} earned</small></h2><div class="x-rows">${L.map(l=>{const b=l.levels[l.levels.length-1],on=qV(l.n,l.levels.length-1).ok;return `<a class="x-ttl${on?' got':''}" href="#quests/${l.n}">${qPic(l.img,'',null,1.4)}<span class="tx"><b>${esc(b.title||l.name)}</b><small>${esc(l.name)}${on?'':', clear the Boss'}</small></span></a>`}).join('')}</div>`+qHallHTML()}
+  const h=$('#x13bar');h.classList.toggle('over',(view==='mind'&&(x13tab==='room'||x13Hero()))||(view==='shadow'&&(x13tab==='army'||x13Hero()))||(view==='quests'&&x13tab==='active'&&!!$('#v-quests .x-qh')));x13Bar();x13Tabs();x13Dock()}

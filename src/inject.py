@@ -7,7 +7,7 @@ subprocess.run(['git', '-C', REPO, 'show', '068c2ae:index.html'], check=True, st
 subprocess.run(['git', '-C', REPO, 'show', '068c2ae:sw.js'], check=True, stdout=open(REPO+'/sw.js','w'))
 s = open(P).read()
 css = open(SRC+'/panels.css').read() + '\n' + open(SRC+'/v3.css').read() + '\n' + open(SRC+'/v4.css').read() + '\n' + open(SRC+'/v5.css').read() + '\n' + open(SRC+'/v6.css').read() + '\n' + open(SRC+'/v7.css').read() + '\n' + open(SRC+'/v8.css').read() + '\n' + open(SRC+'/v9.css').read() + '\n' + open(SRC+'/v10.css').read() + '\n' + open(SRC+'/v11.css').read() + '\n' + open(SRC+'/v12.css').read() + '\n' + open(SRC+'/v13.css').read()
-js = open(SRC+'/panels_v3.js').read() + '\n' + open(SRC+'/v3.js').read() + '\n' + open(SRC+'/v4mind.js').read() + '\n' + open(SRC+'/v5rust.js').read() + '\n' + open(SRC+'/v6social.js').read() + '\n' + open(SRC+'/v7queue.js').read() + '\n' + open(SRC+'/v8polish.js').read() + '\n' + open(SRC+'/v9flow.js').read() + '\n' + open(SRC+'/v10diary.js').read() + '\n' + open(SRC+'/v11scout.js').read() + '\n' + open(SRC+'/v12eq.js').read() + '\n' + open(SRC+'/v13shell.js').read() + '\n' + open(SRC+'/v13screens.js').read() + '\n' + open(SRC+'/v13mind.js').read() + '\n' + open(SRC+'/v13shadow.js').read() + '\n' + open(SRC+'/v13session.js').read()
+js = open(SRC+'/panels_v3.js').read() + '\n' + open(SRC+'/v3.js').read() + '\n' + open(SRC+'/v4mind.js').read() + '\n' + open(SRC+'/v5rust.js').read() + '\n' + open(SRC+'/v6social.js').read() + '\n' + open(SRC+'/v7queue.js').read() + '\n' + open(SRC+'/v8polish.js').read() + '\n' + open(SRC+'/v9flow.js').read() + '\n' + open(SRC+'/v10diary.js').read() + '\n' + open(SRC+'/v11scout.js').read() + '\n' + open(SRC+'/v12eq.js').read() + '\n' + open(SRC+'/v13shell.js').read() + '\n' + open(SRC+'/v13screens.js').read() + '\n' + open(SRC+'/v13mind.js').read() + '\n' + open(SRC+'/v13shadow.js').read() + '\n' + open(SRC+'/v13session.js').read() + '\n' + open(SRC+'/v13quests.js').read() + '\n' + open(SRC+'/v13prog.js').read()
 
 def rep(old, new, count=1):
     global s
@@ -103,13 +103,12 @@ rep('<div class="wrap">', '<div id="amb" aria-hidden="true"></div>\n<div class="
 rep('  for(const tr of T)h+=trackCard(tr,k,P,i,L,c,ed,t);\n  if(k===t)h+=qTodayCard();\n', '  if(k!==t)for(const tr of T)h+=trackCard(tr,k,P,i,L,c,ed,t);\n')
 rep('  if(k<=t)h+=`<label class="rough">', '  if(k===t)h+=qnHTML(P,i,L,c)+mainTiles(P,i,L,c);\n  if(k<=t)h+=`<label class="rough">')
 rep("(or Add to Home screen).</p>'}</div>`}", "(or Add to Home screen).</p>'}</div>`+sndBox()}")
-q = open(SRC+'/v3q.js').read()
+# v52: Quests and Progress live in v13quests.js and v13prog.js; the old screens leave the index base
 import re as _re
-for fn in ['renderQuests','qPickHTML','qBoardHTML','qLineHTML','qNode','renderProgress']:
-    a = s.index('function '+fn+'(')
-    b = s.index('\nfunction ', a+10)+1
-    s = s[:a] + s[b:]
-rep('function qLevelHTML(n,i){', q + '\n' + open(SRC+'/v3prog.js').read() + '\nfunction qLevelHTML(n,i){')
+_top = _re.compile(r'\n(?:async function|function|const|let|var|document\.|window\.|\$\(|/\*|\n)')
+for fn in ['renderQuests','qPickHTML','qBoardHTML','qLineCard','qLineHTML','qNode','qLevelHTML','qHallHTML','renderProgress','flowSection']:
+    a = s.index('\nfunction '+fn+'(')+1; m = _top.search(s, a+10); s = s[:a] + s[m.start()+1:]
+rep("num.closest('.st-base')||lv.closest('.st')", "num.closest('.x-lvb')")
 
 # ===== V4: XP by stakes =====
 rep("const lvCost=l=>3+Math.ceil(.7*l);", "const lvCost=l=>Math.min(57,4+Math.ceil(6.3*(l-1)));")
@@ -166,7 +165,7 @@ rep("<dt>INT, STR, CHA</dt><dd>Rungs ticked in Mind, Body and Look.</dd>",
     "<dt>INT, STR, CHA</dt><dd>XP you keep in Mind, Body and Look, shown as kept of earned. Earned is every XP that track has ever given you. Each track's rust and missed Bases come off its own stat, and sun marks come off CHA; the lost part shows in red, and no stat goes below 0. Together they make your Rank XP.</dd>")
 
 # 10b. version you can see, and an open app that reloads itself when a new version lands
-CACHE = 51  # raise with every release: sw.js and Settings both show it
+CACHE = 52  # raise with every release: sw.js and Settings both show it
 APPV = f'v{CACHE} · 22 Dec'
 rep("<p class=\"fb\">Data repo: ", "<p class=\"fb\">App version " + APPV + "</p>\n  <p class=\"fb\">Data repo: ")
 rep("if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});",
