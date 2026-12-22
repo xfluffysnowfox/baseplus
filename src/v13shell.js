@@ -63,8 +63,14 @@ function x13Show(p){const nv=p.v,boot=x13boot,moved=nv!==view||p.t!==x13tab||p.q
   if((nv==='mind'||nv==='shadow')&&p.t!=='room'&&lastView!==nv&&opPlay(nv,go)){lastView=nv;x13Hint();return}
   if(OP)opEnd();lastView=nv;go();if(!boot)x13Hint()}
 function x13Focus(){const h=view==='today'?$('#dname'):$('#x13bar h1');if(h){h.tabIndex=-1;h.focus({preventScroll:true})}}
-/* tabs inside an app swap at once */
-function x13Fade(fn){fn();const m=$('main');if(m&&!PCALM()&&m.animate&&!OP)m.animate([{opacity:0},{opacity:1}],{duration:120,easing:'ease-out'})}
+/* tabs inside an app swap at once. Shadow keeps one stage: the title, the picture and the window change where they stand */
+const X14VT=['shadow'];
+function x14Turn(fn){const r=document.documentElement;r.dataset.vt=view;document.body.dataset.tabsw=1;
+  const end=()=>{delete document.body.dataset.tabsw;delete r.dataset.vt};
+  try{const t=document.startViewTransition(async()=>{fn();x14Still(true);const c=x13Cover(),im=c&&c.querySelector('img');for(let i=0;im&&!im.classList.contains('ld')&&i<14;i++)await new Promise(z=>setTimeout(z,16))});
+    t.ready.catch(()=>{});t.updateCallbackDone.catch(()=>{});t.finished.then(end,end)}catch(x){end();fn()}}
+function x13Fade(fn){if(X14VT.includes(view)&&document.startViewTransition&&!PCALM()&&!OP&&!document.hidden){x14Turn(fn);return}
+  fn();const m=$('main');if(m&&!PCALM()&&m.animate&&!OP)m.animate([{opacity:0},{opacity:1}],{duration:120,easing:'ease-out'})}
 /* leave a sheet first (it owns the top history entry), then go */
 function x13Go(h){if(history.state&&history.state.sosh){addEventListener('popstate',()=>setTimeout(()=>{location.hash=h},0),{once:true});socShClose()}else location.hash=h}
 function x13Swap(p,hash){history.replaceState(x13st,'',hash);x13Show(p)}
@@ -104,16 +110,16 @@ $('#x13sw').addEventListener('click',e=>{const a=e.target.closest('a');if(a&&a.h
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('#x13sw').hidden){x13Sw(false);const o=$('#dock .x-orb');if(o)o.focus()}});
 /* the tapped tile's picture grows into the app's cover: v8Swap reads this */
 document.addEventListener('click',e=>{const t=e.target.closest('a.x-tile');x13tap=t?{el:t.querySelector('img'),at:Date.now()}:null},true);
-function x13Cover(){return view==='mind'?(x13tab==='room'?$('#mwr .x-hero'):$('#hero-mind')):view==='shadow'?(x13tab==='army'?$('#shadow-body .x-hero'):$('#hero-shadow')):view==='quests'?$('#v-quests .x-hero'):null}
+function x13Cover(){return view==='mind'?(x13tab==='room'?$('#mwr .x-hero'):$('#hero-mind')):view==='shadow'?(x13tab==='fight'?$('#hero-shadow'):$('#shadow-body .x-hero')):view==='quests'?$('#v-quests .x-hero'):null}
 
 /* ---- the bar at the top of every tab ---- */
-const X13T={quests:{active:'Quests',lines:'Quest lines',cast:'Choose your character',titles:'Titles'}};
+const X13T={shadow:{fight:'Shadow'},quests:{active:'Quests',lines:'Quest lines',cast:'Choose your character',titles:'Titles'}};
 function x13Badge(){const b=(l,r,at)=>`<button type="button" class="x-badge" ${at} aria-label="${esc(l+' '+r)}. Open"><span>${esc(l)}</span><b>${esc(r)}</b></button>`;
   if(view==='quests'){if(!qc()||qPath[1]!=null||(qPath[0]&&qPath[0]!=='pick'))return '';const c=qActive()[0];
     return x13tab==='active'&&c?b('Sync',String(qSync(c).pct),'data-x13to="quests/titles"'):x13tab==='lines'?`<span class="x-soft">${qActiveLines().length} of ${qSlots('lineSlots')} slot${qSlots('lineSlots')>1?'s':''} used</span>`:''}
   try{if(!pc())return '';
     if(view==='mind')return x13tab==='social'?b('Contribution',grade(Math.round(socCalc().v)),'data-x13me'):x13tab==='room'?'':b('Mind rank',mindRank().r,'data-x13me');
-    if(view==='shadow')return x13tab==='look'?b('Kept',String(rKept('look').k),'data-x13to="progress/rust"'):x13tab==='army'?'':b('Hunter',shS().rank||'E','data-x13to="shadow/status"')}catch(e){}return ''}
+    if(view==='shadow')return x13tab==='look'?b('Kept',String(rKept('look').k),'data-x13to="progress/rust"'):x13tab==='army'?`<span class="x-badge"><span>Risen</span><b>${Object.keys(shS().arise||{}).length}</b></span>`:b('Hunter',shS().rank||'E','data-x13to="shadow/status"')}catch(e){}return ''}
 function x13Bar(){const h=$('#x13bar'),A=X13A[view];h.hidden=view==='today';if(h.hidden)return;
   const T2=X13T[view]||{},t=A?T2[x13tab]||A.tabs.find(x=>x[0]===x13tab)[1]:'Sunday and settings',L=view==='quests'&&qc()&&qPath[0]?qLine(qPath[0]):null, /* a line or level page: the title leads one step up */
     x=(L?`<h1><a href="#quests/${qPath[1]!=null?L.n:'lines'}">${esc(qPath[1]!=null?L.name:t)}</a></h1>`:`<h1>${esc(t)}</h1>`)+x13Badge();

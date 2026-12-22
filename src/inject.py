@@ -6,7 +6,7 @@ P = REPO+'/index.html'
 subprocess.run(['git', '-C', REPO, 'show', '068c2ae:index.html'], check=True, stdout=open(REPO+'/index.html','w'))
 subprocess.run(['git', '-C', REPO, 'show', '068c2ae:sw.js'], check=True, stdout=open(REPO+'/sw.js','w'))
 s = open(P).read()
-V14 = ['', 'base', 'main']  # the new look, page by page
+V14 = ['', 'base', 'main', 'shadow']  # the new look, page by page
 css = open(SRC+'/panels.css').read() + '\n' + open(SRC+'/v3.css').read() + '\n' + open(SRC+'/v4.css').read() + '\n' + open(SRC+'/v5.css').read() + '\n' + open(SRC+'/v6.css').read() + '\n' + open(SRC+'/v7.css').read() + '\n' + open(SRC+'/v8.css').read() + '\n' + open(SRC+'/v9.css').read() + '\n' + open(SRC+'/v10.css').read() + '\n' + open(SRC+'/v11.css').read() + '\n' + open(SRC+'/v12.css').read() + '\n' + open(SRC+'/v13.css').read() + ''.join('\n' + open(SRC+f'/v14{x}.css').read() for x in V14)
 js = open(SRC+'/panels_v3.js').read() + '\n' + open(SRC+'/v3.js').read() + '\n' + open(SRC+'/v4mind.js').read() + '\n' + open(SRC+'/v5rust.js').read() + '\n' + open(SRC+'/v6social.js').read() + '\n' + open(SRC+'/v7queue.js').read() + '\n' + open(SRC+'/v8polish.js').read() + '\n' + open(SRC+'/v9flow.js').read() + '\n' + open(SRC+'/v10diary.js').read() + '\n' + open(SRC+'/v11scout.js').read() + '\n' + open(SRC+'/v12eq.js').read() + '\n' + open(SRC+'/v13shell.js').read() + '\n' + open(SRC+'/v13screens.js').read() + '\n' + open(SRC+'/v13mind.js').read() + '\n' + open(SRC+'/v13shadow.js').read() + '\n' + open(SRC+'/v13session.js').read() + '\n' + open(SRC+'/v13quests.js').read() + '\n' + open(SRC+'/v13prog.js').read()
 
@@ -25,7 +25,7 @@ rep('</style>', css + '\n</style>')
 rep('<section id="v-today"></section>',
     '<section id="v-today"><div class="arena" id="arena" hidden></div><div id="tbody"></div></section>\n'
     '    <section id="v-mind" class="pv" hidden><div class="hero" id="hero-mind"></div><div id="mind-body"></div></section>\n'
-    '    <section id="v-shadow" class="pv" hidden><div class="hero" id="hero-shadow"></div><div id="shadow-body"></div></section>')
+    '    <section id="v-shadow" class="pv" hidden><div class="hero" id="hero-shadow"></div><div id="shadow-body"></div>' + open(SRC+'/v14shadow.html').read().strip() + '</section>')
 # 4. header gear
 rep('<span class="chainc" id="chain" hidden></span></div>',
     '<span class="chainc" id="chain" hidden></span><a href="#sunday" class="gear" id="gear" aria-label="Sunday check, rules and edits"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3.2"/><path d="M19.4 13.5a7.6 7.6 0 000-3l2-1.6-2-3.4-2.4 1a7.7 7.7 0 00-2.6-1.5L14 2.5h-4l-.4 2.5A7.7 7.7 0 007 6.5l-2.4-1-2 3.4 2 1.6a7.6 7.6 0 000 3l-2 1.6 2 3.4 2.4-1a7.7 7.7 0 002.6 1.5l.4 2.5h4l.4-2.5a7.7 7.7 0 002.6-1.5l2.4 1 2-3.4z"/></svg></a></div>')
@@ -166,7 +166,7 @@ rep("<dt>INT, STR, CHA</dt><dd>Rungs ticked in Mind, Body and Look.</dd>",
     "<dt>INT, STR, CHA</dt><dd>XP you keep in Mind, Body and Look, shown as kept of earned. Earned is every XP that track has ever given you. Each track's rust and missed Bases come off its own stat, and sun marks come off CHA; the lost part shows in red, and no stat goes below 0. Together they make your Rank XP.</dd>")
 
 # 10b. version you can see, and an open app that reloads itself when a new version lands
-CACHE = 53  # raise with every release: sw.js and Settings both show it
+CACHE = 54  # raise with every release: sw.js and Settings both show it
 APPV = f'v{CACHE} · 22 Dec'
 rep("<p class=\"fb\">Data repo: ", "<p class=\"fb\">App version " + APPV + "</p>\n  <p class=\"fb\">Data repo: ")
 rep("if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});",

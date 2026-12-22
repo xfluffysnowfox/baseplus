@@ -1933,6 +1933,9 @@ body.x14[data-still] .x-task::after,body.x14[data-still]:not([data-tk]) .x-row::
 ::view-transition-group(x-dock){z-index:9}
 /* wide screens: the bar runs edge to edge, its buttons stay under the page */
 @media (min-width:600px){.x14 .x-dock{padding-left:calc(50% - 280px)!important;padding-right:calc(50% - 280px)!important}}
+@media (prefers-reduced-motion:reduce){body.x14[class],body.x14[class]::before,body.x14[class]::after,body.x14[class] *,body.x14[class] *::before,body.x14[class] *::after{animation:none!important}body.x14[class]::before,body.x14[class]::after{display:none!important}}
+.x14 .toast,.x14 #toast{font-family:var(--fb)!important;border-radius:0!important}
+.x14.x-shadow .toast,.x14.x-shadow #toast{font-family:'Chakra Petch'!important}
 
 /* ===================== v14 Main: page parts ===================== */
 .x14 .x-who,.x14 .x-lvl,.x14 #top .sub,.x14 #top .chainc,.x14 #top .wd{font-family:var(--fc)!important;letter-spacing:0!important}
@@ -2075,6 +2078,137 @@ body.x14[data-still] .x-task::after,body.x14[data-still]:not([data-tk]) .x-row::
 @media (max-width:380px){.x14 .shard.hm .sl b{font-size:29px!important}.x14 .x-tile[href="#mind/room"] b{font-size:27px!important}.x14 .v-shadow .x-btns .x-btn.q{flex-basis:78px!important}}
 .x14 #home{border-radius:0!important;background:#f3f1ec!important;color:#050508!important;border:0!important;box-shadow:none!important;font:700 18px/1 var(--f-main)!important}
 
+/* ===================== v14 Shadow: the System window, four tabs on one stage ===================== */
+.x14 .x-win,.x14 .x-win>div{background:none!important;border:0!important;box-shadow:none!important;border-radius:0!important;padding-left:0!important;padding-right:0!important;clip-path:none!important}
+.x14 .x-win::before,.x14 .x-win::after{display:none!important}
+.x14.x-shadow .x-bar.over{top:300px}
+.x14 #hero-shadow .x-hud{top:calc(100% + 10px)!important;bottom:auto!important}
+.x14 #hero-shadow .x-hud *{font-family:var(--fc)!important;text-shadow:none!important}
+.x14 #hero-shadow .x-hud span{font-size:18px!important;font-weight:600}
+.x14.x-shadow .x-bar.over h1{position:static!important;width:auto!important;height:auto!important;clip-path:none!important}
+.x14 .x-win header{background:none!important;border:0!important;height:auto!important;padding:0!important;text-align:left!important;justify-content:flex-start!important;font:800 20px/1.2 var(--fc)!important;color:var(--xa)!important;clip-path:none!important;box-shadow:none!important}
+.x14 .x-win>div{padding-top:0!important}
+.x14 .x-win .x-task{padding-top:4px!important}
+.x14.x-shadow .x-tick[aria-pressed=false] .tick{border-color:var(--xi)!important}
+.x14 .x-win>.x-stats{background:none!important;box-shadow:none!important;border-top:1px solid var(--xl)!important;padding:0!important;gap:0!important}
+.x14.x-shadow,.x14 .x-dock.x-shadow{--xr:transparent;--xc:0px;--xg:#05020d;--xl:#2f1a5c;--xi:#fff;--xj:#b9a7e0;--xa:#a566ff;--xoa:#fff;--fd:'Chakra Petch',sans-serif;--fc:'Chakra Petch',sans-serif}
+body.x14.x-shadow{background:#05020d!important}
+body.x14.x-shadow .x-bar.over{top:300px;height:108px!important}
+body.x14.x-shadow #hero-shadow .x-hud *{font-family:'Chakra Petch'!important}
+body.x14.x-shadow #hero-shadow .x-hud span{font-size:15px!important}
+body.x14.x-shadow #hero-shadow .hp i{animation:kFill .8s cubic-bezier(.1,.9,.2,1) both .3s;transform-origin:0 50%}
+body.x14.x-shadow #hero-shadow .foe .hp i{transform-origin:100% 50%}
+.x14 #hero-shadow:not([hidden])~#shadow-body{padding-top:166px!important}
+body.x14.x-shadow .x-win{position:relative;background:rgba(9,3,26,.88)!important;border:1px solid #b27dff!important;box-shadow:0 0 0 4px rgba(9,3,26,.9),0 0 0 5px rgba(140,80,255,.55),0 0 46px rgba(130,60,255,.6),inset 0 0 46px rgba(120,50,255,.3)!important;margin:0 6px;animation:kWin .52s cubic-bezier(.2,.8,.2,1) both .42s,kGlow 3.2s ease-in-out infinite 1.2s}
+body.x14.x-shadow .x-win header{display:block!important;width:max-content;margin:18px auto 0!important;padding:7px 18px!important;border:1px solid rgba(178,125,255,.75)!important;font:700 19px/1.2 'Chakra Petch'!important;color:#fff!important;text-shadow:0 0 12px #a566ff,0 0 26px #8b3dff;text-align:center!important}
+body.x14.x-shadow .x-win>div{padding:12px 16px 8px!important}
+body.x14.x-shadow .x-task .m{font:500 15px/1.3 'Chakra Petch'!important}
+body.x14.x-shadow .x-task h3{font:600 23px/1.25 'Chakra Petch'!important;letter-spacing:-.01em;margin-top:6px}
+body.x14.x-shadow .x-btns{margin:16px 0 0!important;gap:10px!important}
+body.x14.x-shadow .x-btns .x-btn{min-height:58px!important;font:700 19px/1 'Chakra Petch'!important;position:relative;overflow:hidden}
+body.x14.x-shadow .x-btns .x-btn:first-child{justify-content:center;padding:0!important;color:#fff!important;background:linear-gradient(180deg,#9a4dff,#6a1fe6)!important;box-shadow:0 0 26px rgba(140,70,255,.85),inset 0 0 0 1px #d6b8ff!important}
+body.x14.x-shadow .x-btns .x-btn:first-child::after{content:""!important;display:block!important;position:absolute;left:0;top:-20%;height:140%;width:3px;background:#fff;box-shadow:0 0 16px 5px #d6b8ff;transform:translateX(-40px) rotate(22deg);animation:kEdge 3.4s cubic-bezier(.6,0,.2,1) infinite 1.6s}
+body.x14.x-shadow .x-btns .x-btn.q{flex-basis:92px;background:none!important;color:#fff!important;box-shadow:inset 0 0 0 1px rgba(178,125,255,.7)!important}
+body.x14.x-shadow .x-btns .x-btn:active{filter:brightness(1.7)}
+body.x14.x-shadow .x-link,body.x14.x-shadow .x-row .tx small,body.x14.x-shadow .x-row .lv small{font:500 14px/1.3 'Chakra Petch'!important}
+body.x14.x-shadow .x-rows{margin-top:22px;border:0!important}
+body.x14.x-shadow .x-row{animation:kIn .3s ease-out both .95s}
+body.x14.x-shadow .x-row+.x-row{animation-delay:1.03s}
+.x14 .x-dock.x-shadow a,.x14 .x-dock.x-shadow button{font:600 13px/1 'Chakra Petch'!important}
+.x14 .x-dock.x-shadow .on{box-shadow:inset 0 2px 0 #a566ff}
+.x14 .x-dock.x-shadow .x-orb span{background:#7a2dff!important;color:#fff;box-shadow:0 0 22px rgba(140,70,255,.9),inset 0 0 0 1px #d6b8ff!important}
+.x14 #sring g{transform-origin:310px 310px;animation:kSpin 80s linear infinite}
+.x14 #sring g+g{animation-direction:reverse;animation-duration:55s}
+.x14 #semb i{position:fixed;bottom:-20px;width:3px;height:16px;background:#c9a0ff;box-shadow:0 0 10px 2px #8b3dff;clip-path:polygon(50% 0,100% 50%,50% 100%,0 50%);z-index:0;pointer-events:none;opacity:0;animation:kRise 6s linear infinite}
+body.x14.x-shadow::before,body.x14.x-shadow::after{content:"";position:fixed;z-index:50;left:-30%;top:50%;width:160%;height:5px;pointer-events:none;background:linear-gradient(90deg,transparent,#c9a0ff 30%,#fff 50%,#c9a0ff 70%,transparent);box-shadow:0 0 26px 8px rgba(140,70,255,.9);opacity:0;animation:kSlash .42s cubic-bezier(.1,.9,.2,1) both;--r:-58deg}
+body.x14.x-shadow::after{--r:38deg;animation-delay:.1s}
+body.x14.x-shadow .x-bar.over h1{font:700 112px/108px 'Grenze Gotisch'!important;letter-spacing:-.01em!important;color:#fff;text-shadow:0 0 26px rgba(150,80,255,.95),0 0 70px rgba(120,40,255,.7)!important;animation:kCut .5s cubic-bezier(.1,.9,.2,1) both .18s;font-size:92px!important;font-weight:600!important}
+body.x14.x-shadow .x-bar.over .x-badge{height:108px!important;font:500 15px/1 'Chakra Petch'!important;color:var(--xj)!important;gap:8px!important}
+body.x14.x-shadow .x-bar.over .x-badge b{color:#c9a0ff;text-shadow:0 0 24px rgba(150,80,255,.9);animation:kRank .45s cubic-bezier(.1,.9,.2,1) both .5s;font:700 52px/108px 'Chakra Petch'!important}
+body.x14.x-shadow .x-row .lv{color:#c9a0ff!important;font:700 22px/1.1 'Chakra Petch'!important}
+body.x14.x-shadow .x-h{font:700 25px/1.2 'Chakra Petch'!important}
+.x14 #sring{position:absolute;left:50%;z-index:-1;pointer-events:none;filter:drop-shadow(0 0 7px #8b3dff);animation:kRing 1.1s cubic-bezier(.1,.9,.2,1) both .3s;width:540px;margin-left:-270px;top:262px;opacity:.55;-webkit-mask:linear-gradient(#000 60%,transparent 88%);mask:linear-gradient(#000 60%,transparent 88%)}
+body.x14.x-shadow .x-win>*{animation:kFade .25s ease both .86s;animation-delay:.76s}
+body.x14[data-xt=look] #x13bar{position:absolute!important;left:0;right:0;top:132px;margin:0!important;padding:0 16px!important;height:108px!important;background:none!important;z-index:3}
+body.x14[data-xt=look] #x13bar h1{overflow:visible!important;font:600 92px/108px 'Grenze Gotisch'!important;letter-spacing:-.01em!important;text-shadow:0 0 26px rgba(150,80,255,.95),0 0 70px rgba(120,40,255,.7);animation:kCut .5s cubic-bezier(.1,.9,.2,1) both .18s}
+body.x14[data-xt=look] #x13bar .x-badge{height:108px!important;gap:8px!important;font:500 15px/1 'Chakra Petch'!important;color:var(--xj)!important}
+body.x14[data-xt=look] #x13bar .x-badge b{font:700 52px/108px 'Chakra Petch'!important;color:#c9a0ff!important;text-shadow:0 0 24px rgba(150,80,255,.9);animation:kRank .45s cubic-bezier(.1,.9,.2,1) both .5s}
+body.x14[data-xt=look] .x-hero.slim{margin-bottom:130px!important}
+body.x14[data-xt=look] #sring{top:96px}
+body.x14[data-xt=look] section:has(>.x-doses){position:relative;margin:0 6px;padding:18px 14px 12px;background:rgba(9,3,26,.88);border:1px solid #b27dff;box-shadow:0 0 0 4px rgba(9,3,26,.9),0 0 0 5px rgba(140,80,255,.55),0 0 46px rgba(130,60,255,.6),inset 0 0 46px rgba(120,50,255,.3);animation:kWin .52s cubic-bezier(.2,.8,.2,1) both .42s,kGlow 3.2s ease-in-out infinite 1.2s}
+body.x14[data-xt=look] section:has(>.x-doses)>*{animation:kFade .25s ease both .76s}
+
+
+body.x14[data-xt=look] .x-doses{margin:0!important}
+body.x14[data-xt=look] .x-dose{margin:0!important;background:none!important;box-shadow:none!important;border-top:1px solid rgba(140,80,255,.35)!important;padding:0 4px!important;min-height:58px!important;font:600 17px/1.2 'Chakra Petch'!important;--xa:#a566ff}
+body.x14[data-xt=look] .x-dose small{font:500 14px/1.2 'Chakra Petch'!important}
+body.x14[data-xt=look] .x-dose .x-tick{justify-items:start!important}
+body.x14[data-xt=look] .x-dose[aria-pressed=true] .tick{border-color:#d6b8ff!important;background-color:#7a2dff!important;box-shadow:0 0 16px rgba(150,80,255,.95)!important}
+body.x14[data-xt=look] .x-dose[aria-pressed=false] .tick{animation:kWait 1.8s ease-in-out infinite}
+body.x14.x-shadow .x-stats b{font:700 28px/1 'Chakra Petch'!important}
+body.x14:is([data-xt=look],[data-xt=status],[data-xt=army]) #x13bar h1{position:static!important;width:auto!important;height:auto!important;clip:auto!important;clip-path:none!important;opacity:1;flex:1;overflow:visible!important;font:600 92px/108px 'Grenze Gotisch'!important;letter-spacing:-.01em!important;color:#fff;text-shadow:0 0 26px rgba(150,80,255,.95),0 0 70px rgba(120,40,255,.7)!important}
+body.x14:is([data-xt=look],[data-xt=status],[data-xt=army]) #x13bar .x-badge{height:108px!important;gap:8px!important;font:500 15px/1 'Chakra Petch'!important;color:var(--xj)!important}
+body.x14:is([data-xt=look],[data-xt=status],[data-xt=army]) #x13bar .x-badge b{font:700 52px/108px 'Chakra Petch'!important;color:#c9a0ff!important;text-shadow:0 0 24px rgba(150,80,255,.9)}
+body.x14:is([data-xt=look],[data-xt=status],[data-xt=army]) main,body.x14:is([data-xt=look],[data-xt=status],[data-xt=army]) #shadow-body{padding-top:0!important}
+.x14 #shadow-body>.x-hero img{width:100%;height:100%;object-fit:cover}
+body.x14[data-xt=look] #shadow-body>.x-hero img{filter:contrast(1.25) brightness(.95);object-position:62% 30%!important}
+body.x14[data-xt=look] #shadow-body>.x-hero::before{mix-blend-mode:multiply;background:radial-gradient(90% 90% at 74% 34%,#c79bff,#7a35ff 46%,#2c0a86 100%)}
+body.x14[data-xt=look] #shadow-body>.x-hero::after{mix-blend-mode:screen;background:linear-gradient(#12052e,#1a0640)}
+body.x14:is([data-xt=status],[data-xt=army]) #shadow-body>.x-hero::after{background:radial-gradient(80% 90% at 50% 35%,transparent 40%,rgba(5,2,13,.55))}
+body.x14.x-shadow #sring,body.x14[data-xt=look] #sring{top:262px}
+body.x14.x-shadow .x-win>header{font:700 19px/1.2 'Chakra Petch'!important}
+body.x14[data-xt=look] section.x-win:has(>.x-doses){padding:0 14px 12px;margin:0 6px!important}
+
+body.x14.x-shadow .x-win.flat{margin:0 6px!important}
+body.x14.x-shadow .x-win svg text,body.x14.x-shadow .x-army,body.x14.x-shadow .x-army span,body.x14.x-shadow .x-ranks div{font-family:'Chakra Petch'!important}
+body.x14.x-shadow .x-win.army>p{padding:12px 16px 0;margin:0!important;text-align:center;text-wrap:balance}
+body.x14.x-shadow .x-win .x-army{padding:10px 12px 14px!important;margin:0!important;gap:6px!important}
+body.x14.x-shadow .x-army div{background:linear-gradient(rgba(122,45,255,0),rgba(122,45,255,.16))!important;height:112px;font-weight:600!important}
+body.x14.x-shadow .x-army .nxt{box-shadow:inset 0 0 0 1px #c9a0ff,0 0 22px rgba(130,60,255,.7)!important}
+body.x14.x-shadow .x-army svg{fill:#4a2f86}
+body.x14.x-shadow .x-army .nxt svg{fill:#c9a0ff}
+body.x14.x-shadow .x-fold summary{font:600 19px/1.25 'Chakra Petch'!important}
+body.x14.x-shadow[data-still] :is(#x13bar h1,#x13bar .x-badge b,#sring,#shadow-body>*,.x-win>*,section>*){animation-name:none!important}
+body.x14.x-shadow[data-still] .x-win{animation:kGlow 3.2s ease-in-out infinite!important}
+body.x14.x-shadow[data-still]::before,body.x14.x-shadow[data-still]::after{display:none!important}
+body.x14.x-shadow #x13bar h1{view-transition-name:s-title}
+body.x14.x-shadow #x13bar .x-badge{view-transition-name:s-rank}
+body.x14.x-shadow #shadow-body>.x-hero,body.x14[data-xt=fight] #hero-shadow{view-transition-name:s-hero}
+body.x14.x-shadow #shadow-body .x-win{view-transition-name:s-win}
+body.x14.x-shadow #sring{view-transition-name:s-ring}
+::view-transition-group(s-title),::view-transition-group(s-rank){z-index:4}
+::view-transition-group(s-win){z-index:3}
+::view-transition-old(s-hero),::view-transition-new(s-hero){animation-duration:.6s;height:auto}
+::view-transition-old(s-title){animation:tOut .2s ease-in both}
+::view-transition-new(s-title){animation:tIn .42s cubic-bezier(.1,.9,.2,1) both .12s}
+::view-transition-image-pair(s-win){overflow:clip;overflow-clip-margin:50px}
+body.x14:is([data-xt=look],[data-xt=status],[data-xt=army]) #x13bar{position:absolute!important;left:0;right:0;margin:0!important;padding:0 16px!important;height:108px!important;background:none!important;z-index:3;top:299px!important}
+.x14 #shadow-body>.x-hero,.x14 #shadow-body>.x-hero.slim{--hh:300px;height:300px!important;margin-top:0!important;isolation:isolate;overflow:hidden;-webkit-mask:linear-gradient(#000 58%,transparent);mask:linear-gradient(#000 58%,transparent);margin-bottom:126px!important}
+body.x14:is([data-xt=status],[data-xt=army]) #shadow-body>.x-hero::before{mix-blend-mode:color;background:#7a35ff;opacity:.8}
+body.x14.x-shadow .x-win+.x-soft{margin-top:20px!important}
+.x14 #shadow-body>.x-hero::before,.x14 #shadow-body>.x-hero::after{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;background:none;top:0!important;left:0!important;right:0!important;bottom:0!important;height:100%!important;width:100%!important}
+body.x14[data-xt=status] #shadow-body>.x-hero::before{mix-blend-mode:color!important;background:#8a4dff!important;opacity:.7}
+body.x14[data-xt=status] #shadow-body>.x-hero img{filter:grayscale(1) contrast(1.15) brightness(.92)!important}
+body.x14[data-xt=army] #shadow-body>.x-hero img{filter:grayscale(1) contrast(1.3) brightness(1.5)!important}
+body.x14[data-xt=army] #shadow-body>.x-hero::before{mix-blend-mode:multiply!important;opacity:1;background:linear-gradient(#a678ff,#7a35ff)!important}
+@keyframes kSlash{0%{opacity:1;transform:rotate(var(--r)) scaleX(0)}45%{opacity:1;transform:rotate(var(--r)) scaleX(1)}100%{opacity:0;transform:rotate(var(--r)) scale(1,.05)}}
+@keyframes kCut{0%{opacity:0;transform:translateX(-46px) skewX(-24deg);filter:brightness(3) blur(6px)}100%{opacity:1;transform:none;filter:none}}
+@keyframes kRank{0%{opacity:0;transform:scale(2.4);filter:brightness(3)}}
+@keyframes kFill{from{transform:scaleX(0)}}
+@keyframes kWin{0%{transform:scale(0,.006);filter:brightness(4)}45%{transform:scale(1,.006);filter:brightness(4)}100%{transform:none;filter:none}}
+@keyframes kGlow{50%{box-shadow:0 0 0 4px rgba(9,3,26,.9),0 0 0 5px rgba(170,110,255,.9),0 0 70px rgba(140,70,255,.85),inset 0 0 60px rgba(130,60,255,.42)}}
+@keyframes kFade{from{opacity:0}}
+@keyframes kIn{from{opacity:0;transform:translateY(16px)}}
+@keyframes kEdge{0%{transform:translateX(-40px) rotate(22deg)}30%,100%{transform:translateX(330px) rotate(22deg)}}
+@keyframes kSpin{to{transform:rotate(360deg)}}
+@keyframes kRing{from{opacity:0;transform:scale(.3) rotate(-60deg)}}
+@keyframes kRise{0%{opacity:0;transform:none}15%{opacity:.9}100%{opacity:0;transform:translate(24px,-92vh)}}
+@keyframes kWait{50%{box-shadow:0 0 14px 2px rgba(200,160,255,.9)}}
+@keyframes tOut{to{opacity:0;transform:translateX(38px) skewX(-24deg);filter:blur(6px) brightness(3)}}
+@keyframes tIn{from{opacity:0;transform:translateX(-46px) skewX(-24deg);filter:blur(6px) brightness(3)}}
+body.x14.x-shadow .x-win .x-tk{margin:14px 0 10px!important;text-align:center;font:500 14px/1.2 'Chakra Petch';color:var(--xj)}
+@media (max-width:392px){html body.x14.x-shadow[data-xt] #x13bar h1{font-size:76px!important}html body.x14.x-shadow[data-xt] #x13bar .x-badge b{font-size:44px!important}}
+
 .rung .tag .rx{display:block;font:600 9.5px/1 var(--fd);font-style:normal;letter-spacing:.02em;opacity:.8;margin-top:4px;color:var(--ink)}
 .rung.on .tag .rx{opacity:.5}
 </style>
@@ -2092,7 +2226,7 @@ body.x14[data-still] .x-task::after,body.x14[data-still]:not([data-tk]) .x-row::
     <section id="v-diary" hidden></section>
     <section id="v-today"><div id="eqtopw"></div><div class="arena" id="arena" hidden></div><div id="tbody"></div></section>
     <section id="v-mind" class="pv" hidden><div class="hero" id="hero-mind"></div><div id="mind-body"></div></section>
-    <section id="v-shadow" class="pv" hidden><div class="hero" id="hero-shadow"></div><div id="shadow-body"></div></section>
+    <section id="v-shadow" class="pv" hidden><div class="hero" id="hero-shadow"></div><div id="shadow-body"></div><svg id="sring" aria-hidden="true" viewBox="0 0 620 620" fill="none" stroke="#b27dff" stroke-width="1.3"><g><circle cx="310" cy="310" r="300"/><circle cx="310" cy="310" r="286" stroke-width=".7"/><path d="M596.0 310.0L568.0 310.0"/><path d="M594.9 334.9L581.0 333.7"/><path d="M591.7 359.7L577.9 357.2"/><path d="M586.3 384.0L572.7 380.4"/><path d="M578.8 407.8L565.6 403.0"/><path d="M569.2 430.9L556.5 425.0"/><path d="M557.7 453.0L533.4 439.0"/><path d="M544.3 474.0L532.8 466.0"/><path d="M529.1 493.8L518.4 484.8"/><path d="M512.2 512.2L502.3 502.3"/><path d="M493.8 529.1L484.8 518.4"/><path d="M474.0 544.3L466.0 532.8"/><path d="M453.0 557.7L439.0 533.4"/><path d="M430.9 569.2L425.0 556.5"/><path d="M407.8 578.8L403.0 565.6"/><path d="M384.0 586.3L380.4 572.7"/><path d="M359.7 591.7L357.2 577.9"/><path d="M334.9 594.9L333.7 581.0"/><path d="M310.0 596.0L310.0 568.0"/><path d="M285.1 594.9L286.3 581.0"/><path d="M260.3 591.7L262.8 577.9"/><path d="M236.0 586.3L239.6 572.7"/><path d="M212.2 578.8L217.0 565.6"/><path d="M189.1 569.2L195.0 556.5"/><path d="M167.0 557.7L181.0 533.4"/><path d="M146.0 544.3L154.0 532.8"/><path d="M126.2 529.1L135.2 518.4"/><path d="M107.8 512.2L117.7 502.3"/><path d="M90.9 493.8L101.6 484.8"/><path d="M75.7 474.0L87.2 466.0"/><path d="M62.3 453.0L86.6 439.0"/><path d="M50.8 430.9L63.5 425.0"/><path d="M41.2 407.8L54.4 403.0"/><path d="M33.7 384.0L47.3 380.4"/><path d="M28.3 359.7L42.1 357.2"/><path d="M25.1 334.9L39.0 333.7"/><path d="M24.0 310.0L52.0 310.0"/><path d="M25.1 285.1L39.0 286.3"/><path d="M28.3 260.3L42.1 262.8"/><path d="M33.7 236.0L47.3 239.6"/><path d="M41.2 212.2L54.4 217.0"/><path d="M50.8 189.1L63.5 195.0"/><path d="M62.3 167.0L86.6 181.0"/><path d="M75.7 146.0L87.2 154.0"/><path d="M90.9 126.2L101.6 135.2"/><path d="M107.8 107.8L117.7 117.7"/><path d="M126.2 90.9L135.2 101.6"/><path d="M146.0 75.7L154.0 87.2"/><path d="M167.0 62.3L181.0 86.6"/><path d="M189.1 50.8L195.0 63.5"/><path d="M212.2 41.2L217.0 54.4"/><path d="M236.0 33.7L239.6 47.3"/><path d="M260.3 28.3L262.8 42.1"/><path d="M285.1 25.1L286.3 39.0"/><path d="M310.0 24.0L310.0 52.0"/><path d="M334.9 25.1L333.7 39.0"/><path d="M359.7 28.3L357.2 42.1"/><path d="M384.0 33.7L380.4 47.3"/><path d="M407.8 41.2L403.0 54.4"/><path d="M430.9 50.8L425.0 63.5"/><path d="M453.0 62.3L439.0 86.6"/><path d="M474.0 75.7L466.0 87.2"/><path d="M493.8 90.9L484.8 101.6"/><path d="M512.2 107.8L502.3 117.7"/><path d="M529.1 126.2L518.4 135.2"/><path d="M544.3 146.0L532.8 154.0"/><path d="M557.7 167.0L533.4 181.0"/><path d="M569.2 189.1L556.5 195.0"/><path d="M578.8 212.2L565.6 217.0"/><path d="M586.3 236.0L572.7 239.6"/><path d="M591.7 260.3L577.9 262.8"/><path d="M594.9 285.1L581.0 286.3"/></g><g><circle cx="310" cy="310" r="246"/><path d="M310.0 64.0L523.0 433.0L97.0 433.0Z"/><path d="M523.0 187.0L310.0 556.0L97.0 187.0Z"/><circle cx="310" cy="310" r="142"/><circle cx="310" cy="310" r="123" stroke-width=".7"/></g></svg><div id="semb" aria-hidden="true"><i style="left:0%;animation-delay:1.2s;animation-duration:5s"></i><i style="left:37%;animation-delay:2.9s;animation-duration:6s"></i><i style="left:74%;animation-delay:4.6s;animation-duration:7s"></i><i style="left:14%;animation-delay:6.3s;animation-duration:8s"></i><i style="left:51%;animation-delay:2.0s;animation-duration:5s"></i><i style="left:88%;animation-delay:3.7s;animation-duration:6s"></i><i style="left:28%;animation-delay:5.4s;animation-duration:7s"></i><i style="left:65%;animation-delay:7.1s;animation-duration:8s"></i><i style="left:5%;animation-delay:2.8s;animation-duration:5s"></i><i style="left:42%;animation-delay:4.5s;animation-duration:6s"></i><i style="left:79%;animation-delay:6.2s;animation-duration:7s"></i><i style="left:19%;animation-delay:1.9s;animation-duration:8s"></i></div></section>
     <section id="v-progress" hidden></section>
     <section id="v-quests" hidden></section>
     <section id="v-sunday" hidden></section>
@@ -2303,7 +2437,7 @@ async function connect(){
 function syncBox(){
   const standalone=matchMedia('(display-mode: standalone)').matches;
   return `<div class="box"><h2>Sync</h2><p class="fb" style="margin-top:0">${esc(statusText()||'Not connected')}</p>
-  <p class="fb">App version v53 · 22 Dec</p>
+  <p class="fb">App version v54 · 22 Dec</p>
   <p class="fb">Data repo: ${esc(G.owner+'/'+G.repo)}${G.exp?' · token expires '+esc(fmtLong(G.exp)):''}</p>
   <div class="row"><button class="btn" id="sy-now" ${G.token?'':'disabled'}>Sync now</button><button class="btn ghost" id="sy-token">${G.token?'Change token':'Connect'}</button>${installEvt?'<button class="btn ghost" id="sy-install">Install app</button>':''}</div>
   ${standalone||installEvt?'':'<p class="fb">To install: Chrome menu ⋮ → Install app (or Add to Home screen).</p>'}</div>`+sndBox()+pushBox()+diaryBox()}
@@ -4786,8 +4920,14 @@ function x13Show(p){const nv=p.v,boot=x13boot,moved=nv!==view||p.t!==x13tab||p.q
   if((nv==='mind'||nv==='shadow')&&p.t!=='room'&&lastView!==nv&&opPlay(nv,go)){lastView=nv;x13Hint();return}
   if(OP)opEnd();lastView=nv;go();if(!boot)x13Hint()}
 function x13Focus(){const h=view==='today'?$('#dname'):$('#x13bar h1');if(h){h.tabIndex=-1;h.focus({preventScroll:true})}}
-/* tabs inside an app swap at once */
-function x13Fade(fn){fn();const m=$('main');if(m&&!PCALM()&&m.animate&&!OP)m.animate([{opacity:0},{opacity:1}],{duration:120,easing:'ease-out'})}
+/* tabs inside an app swap at once. Shadow keeps one stage: the title, the picture and the window change where they stand */
+const X14VT=['shadow'];
+function x14Turn(fn){const r=document.documentElement;r.dataset.vt=view;document.body.dataset.tabsw=1;
+  const end=()=>{delete document.body.dataset.tabsw;delete r.dataset.vt};
+  try{const t=document.startViewTransition(async()=>{fn();x14Still(true);const c=x13Cover(),im=c&&c.querySelector('img');for(let i=0;im&&!im.classList.contains('ld')&&i<14;i++)await new Promise(z=>setTimeout(z,16))});
+    t.ready.catch(()=>{});t.updateCallbackDone.catch(()=>{});t.finished.then(end,end)}catch(x){end();fn()}}
+function x13Fade(fn){if(X14VT.includes(view)&&document.startViewTransition&&!PCALM()&&!OP&&!document.hidden){x14Turn(fn);return}
+  fn();const m=$('main');if(m&&!PCALM()&&m.animate&&!OP)m.animate([{opacity:0},{opacity:1}],{duration:120,easing:'ease-out'})}
 /* leave a sheet first (it owns the top history entry), then go */
 function x13Go(h){if(history.state&&history.state.sosh){addEventListener('popstate',()=>setTimeout(()=>{location.hash=h},0),{once:true});socShClose()}else location.hash=h}
 function x13Swap(p,hash){history.replaceState(x13st,'',hash);x13Show(p)}
@@ -4827,16 +4967,16 @@ $('#x13sw').addEventListener('click',e=>{const a=e.target.closest('a');if(a&&a.h
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('#x13sw').hidden){x13Sw(false);const o=$('#dock .x-orb');if(o)o.focus()}});
 /* the tapped tile's picture grows into the app's cover: v8Swap reads this */
 document.addEventListener('click',e=>{const t=e.target.closest('a.x-tile');x13tap=t?{el:t.querySelector('img'),at:Date.now()}:null},true);
-function x13Cover(){return view==='mind'?(x13tab==='room'?$('#mwr .x-hero'):$('#hero-mind')):view==='shadow'?(x13tab==='army'?$('#shadow-body .x-hero'):$('#hero-shadow')):view==='quests'?$('#v-quests .x-hero'):null}
+function x13Cover(){return view==='mind'?(x13tab==='room'?$('#mwr .x-hero'):$('#hero-mind')):view==='shadow'?(x13tab==='fight'?$('#hero-shadow'):$('#shadow-body .x-hero')):view==='quests'?$('#v-quests .x-hero'):null}
 
 /* ---- the bar at the top of every tab ---- */
-const X13T={quests:{active:'Quests',lines:'Quest lines',cast:'Choose your character',titles:'Titles'}};
+const X13T={shadow:{fight:'Shadow'},quests:{active:'Quests',lines:'Quest lines',cast:'Choose your character',titles:'Titles'}};
 function x13Badge(){const b=(l,r,at)=>`<button type="button" class="x-badge" ${at} aria-label="${esc(l+' '+r)}. Open"><span>${esc(l)}</span><b>${esc(r)}</b></button>`;
   if(view==='quests'){if(!qc()||qPath[1]!=null||(qPath[0]&&qPath[0]!=='pick'))return '';const c=qActive()[0];
     return x13tab==='active'&&c?b('Sync',String(qSync(c).pct),'data-x13to="quests/titles"'):x13tab==='lines'?`<span class="x-soft">${qActiveLines().length} of ${qSlots('lineSlots')} slot${qSlots('lineSlots')>1?'s':''} used</span>`:''}
   try{if(!pc())return '';
     if(view==='mind')return x13tab==='social'?b('Contribution',grade(Math.round(socCalc().v)),'data-x13me'):x13tab==='room'?'':b('Mind rank',mindRank().r,'data-x13me');
-    if(view==='shadow')return x13tab==='look'?b('Kept',String(rKept('look').k),'data-x13to="progress/rust"'):x13tab==='army'?'':b('Hunter',shS().rank||'E','data-x13to="shadow/status"')}catch(e){}return ''}
+    if(view==='shadow')return x13tab==='look'?b('Kept',String(rKept('look').k),'data-x13to="progress/rust"'):x13tab==='army'?`<span class="x-badge"><span>Risen</span><b>${Object.keys(shS().arise||{}).length}</b></span>`:b('Hunter',shS().rank||'E','data-x13to="shadow/status"')}catch(e){}return ''}
 function x13Bar(){const h=$('#x13bar'),A=X13A[view];h.hidden=view==='today';if(h.hidden)return;
   const T2=X13T[view]||{},t=A?T2[x13tab]||A.tabs.find(x=>x[0]===x13tab)[1]:'Sunday and settings',L=view==='quests'&&qc()&&qPath[0]?qLine(qPath[0]):null, /* a line or level page: the title leads one step up */
     x=(L?`<h1><a href="#quests/${qPath[1]!=null?L.n:'lines'}">${esc(qPath[1]!=null?L.name:t)}</a></h1>`:`<h1>${esc(t)}</h1>`)+x13Badge();
@@ -4966,9 +5106,12 @@ function x13Tabs(){const is=(e,s)=>e.matches(s);
   for(const w of ['mind','shadow']){const on=view===w&&x13Hero();$('#hero-'+w).hidden=!on;const g=$('#v-'+w+' .hglow');if(g)g.hidden=!on}
   pHeroes()}
 /* apps already in the new look */
-const X14ON=['today'];
+const X14ON=['today','shadow'];
+/* a tab plays its entrance once: two seconds in, or straight after a tab change, body[data-still] holds it still so a tick never replays it */
+let x14tk='',x14st=0;
+function x14Still(now){clearTimeout(x14st);const b=document.body;if(now){b.dataset.still=1;return}delete b.dataset.still;const w=()=>{x14st=OP?setTimeout(w,300):setTimeout(()=>{b.dataset.still=1},2000)};w()}
 /* render() calls this just before the background and the end-of-render hooks */
-function x13After(){const th=x13Theme(),b=document.body.classList;for(const c of X13TH)b.toggle(c,c===th);b.toggle('x-plain',view==='today'&&cur!==todayKey());b.toggle('x14',X14ON.includes(view));document.body.dataset.xt=x13tab||'';
+function x13After(){const th=x13Theme(),b=document.body.classList;for(const c of X13TH)b.toggle(c,c===th);b.toggle('x-plain',view==='today'&&cur!==todayKey());b.toggle('x14',X14ON.includes(view));document.body.dataset.xt=x13tab||'';if(x14tk!==view+x13tab){x14tk=view+x13tab;x14Still()}
   const h=$('#x13bar');h.classList.toggle('over',(view==='mind'&&(x13tab==='room'||x13Hero()))||(view==='shadow'&&(x13tab==='army'||x13Hero()))||(view==='quests'&&x13tab==='active'&&!!$('#v-quests .x-qh')));x13Bar();x13Tabs();x13Dock()}
 
 /* ===================== MIND (v50, his "Build") =====================
@@ -5158,7 +5301,7 @@ function x13Fight(Sh,st,f){const o=x13Day(),t=o.t,tr=T.find(x=>x.id==='body'),pt
 /* ---- Look: the doses, then the rungs ---- */
 function x13Look(Sh){const o=x13Day(),tr=T.find(x=>x.id==='look'),pt=o.P.tracks.look||{},b=pt.b||{},dz=((o.L.dose||{}).look)||[],isD=b.in==='doses'&&!o.i.sk.look;let h=`<div class="x-hero slim">${pImg((Sh.art||{}).manga||Sh.photo,'','50% 22%')}</div>${x13Pz('look')}`;
   if(isD){const D=(b.doses||[]).map((n,j)=>[n,j,(b.doseAt||[])[j]]),ord=x=>/morning/i.test(x[0])?0:/night/i.test(x[0])?2:1;D.sort((a,c)=>ord(a)-ord(c)||a[1]-c[1]);
-    h+=`<section><h2 class="x-h">Doses <span>${D.filter(x=>dz[x[1]]).length} of ${D.length} taken</span></h2><div class="x-doses" role="group" aria-label="Doses">${D.map(x=>x13Dose('look',x[1],/,/.test(x[0])?x[0]:x[0]+', once a day',!!dz[x[1]],o.ed)).join('')}</div></section>`}
+    h+=`<section class="x-win"><header>[ DAILY DOSES ]</header><p class="x-tk">${D.filter(x=>dz[x[1]]).length} of ${D.length} taken</p><div class="x-doses" role="group" aria-label="Doses">${D.map(x=>x13Dose('look',x[1],/,/.test(x[0])?x[0]:x[0]+', once a day',!!dz[x[1]],o.ed)).join('')}</div></section>`}
   const J=isD?{ix:-1,html:''}:x13Job(tr,o);if(!isD)h+=J.html||x13Calm(tr,o);
   return h+`<div class="x-rows">${LV.map((lk,ix)=>ix===J.ix?'':x13Row(tr,lk,ix,Object.assign({dosed:isD},o))).join('')}</div>${pt.fb?'<p class="x-soft">+1 and +2 are not loaded for this day.</p>':''}${x13Skip('look',o)}${rLookHTML()}${o.c.cue.look?`<p class="x-soft x-cue">${esc(o.c.cue.look)}</p>`:''}`}
 function rLookHTML(){const X=rust(),t=todayKey(),m=t.slice(0,7),sun=X.rows.filter(z=>z.sunC&&z.k.slice(0,7)===m).length,p=n=>Math.round(rRet(n)*100),c=(v,n,bad)=>`<div${bad?' class="low"':''}><b>${v}</b>${n}</div>`;
@@ -5194,9 +5337,9 @@ function x13Status(Sh,st){const t=todayKey(),streak=bodyStreak(),ri=HRANK.indexO
 /* ---- Army ---- */
 const X13SIL='<svg viewBox="0 0 60 80" aria-hidden="true"><path d="M30 8c6 0 10 5 10 11s-4 11-10 11-10-5-10-11 4-11 10-11zm-17 66c1-16 7-26 17-26s16 10 17 26z"/></svg>';
 function x13Army(Sh,st){const up=st.arise||{},art=(Sh.art||{}).shadows||{},A=Sh.army||[],nm=a=>a.sh||(st.names||{})[a.n]||'',n=A.filter(a=>up[a.n]).length,nx=A.find(a=>!up[a.n]),nw=Object.entries(up).sort((a,b)=>a[1]<b[1]?1:-1)[0],na=nw&&A.find(a=>String(a.n)===String(nw[0])),vol=new Set((st.vols||[]).map(Number)),w=(S.hwhy&&S.hwhy.letter)||'';
-  return `<div class="x-hero">${pImg((Sh.art||{}).army||Sh.photo,'','50% 50%')}<h2>${n} of ${A.length} risen</h2></div>
-   <p class="x-soft">Master a skill and its shadow rises.${na?` Newest: ${esc(nm(na)||'unnamed')}, ${esc(fmtDM(nw[1]))}.`:''}${nx?` Next: <b>${esc(nx.sh||'unknown')}</b>, for ${esc(nx.m.charAt(0).toLowerCase()+nx.m.slice(1))}. ${esc(nx.p)}. It adds 3 ${esc(nx.s)}.`:''}</p>
-   <div class="x-army">${A.map(a=>{const u=up[a.n],pic=u&&art[nm(a).toLowerCase()];return `<div class="${u?'up':a===nx?'nxt':''}" title="${esc(a.m)}">${pic?pImg(pic):X13SIL}<span>${esc(u?nm(a)||'Unnamed':a.sh||'Unknown')}</span></div>`}).join('')}</div>
+  return `<div class="x-hero">${pImg((Sh.art||{}).army||Sh.photo,'','50% 50%')}</div><section class="x-win army"><header>[ SHADOW ARMY ]</header>
+   <p class="x-soft">${n} of ${A.length} risen. Master a skill and its shadow rises.${na?` Newest: ${esc(nm(na)||'unnamed')}, ${esc(fmtDM(nw[1]))}.`:''}${nx?` Next: <b>${esc(nx.sh||'unknown')}</b>, for ${esc(nx.m.charAt(0).toLowerCase()+nx.m.slice(1))}. ${esc(nx.p)}. It adds 3 ${esc(nx.s)}.`:''}</p>
+   <div class="x-army">${A.map(a=>{const u=up[a.n],pic=u&&art[nm(a).toLowerCase()];return `<div class="${u?'up':a===nx?'nxt':''}" title="${esc(a.m)}">${pic?pImg(pic):X13SIL}<span>${esc(u?nm(a)||'Unnamed':a.sh||'Unknown')}</span></div>`}).join('')}</div></section>
    <div class="x-sec">${x13Fold('sh-vols',`Sealed Artifacts, ${+st.chapters||0} chapters banked`,`<p>Lord of the Mysteries. Volume numbers only, no spoilers.</p>${(Sh.volumes||[]).map(v=>`<div class="x-vol${vol.has(v.v)?' open':''}"><b>Volume ${v.v}</b><span>${vol.has(v.v)?'Unsealed':'Opens at: '+esc(v.by)}</span></div>`).join('')}`)}
    ${x13Fold('sh-why','Why you train in the shadows',`<p>${(Sh.motives||[]).map(esc).join(' ')}</p>${w?`<p class="let">${esc(w)}</p>`:'<p>Your letter appears here once it is written (Sunday page, Edits).</p>'}`)}</div>`}
 
