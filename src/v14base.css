@@ -62,3 +62,4 @@ body.x14[data-still] .x-task::after,body.x14[data-still]:not([data-tk]) .x-row::
 @media (prefers-reduced-motion:reduce){body.x14[class],body.x14[class]::before,body.x14[class]::after,body.x14[class] *,body.x14[class] *::before,body.x14[class] *::after{animation:none!important}body.x14[class]::before,body.x14[class]::after{display:none!important}}
 .x14 .toast,.x14 #toast{font-family:var(--fb)!important;border-radius:0!important}
 .x14.x-shadow .toast,.x14.x-shadow #toast{font-family:'Chakra Petch'!important}
+.x14 #toast{background:var(--xg)!important;border:1px solid var(--xj)!important;color:var(--xi)!important;box-shadow:none!important}

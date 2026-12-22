@@ -11,7 +11,7 @@
 .x14 .x-win .x-task{padding-top:4px!important}
 .x14.x-shadow .x-tick[aria-pressed=false] .tick{border-color:var(--xi)!important}
 .x14 .x-win>.x-stats{background:none!important;box-shadow:none!important;border-top:1px solid var(--xl)!important;padding:0!important;gap:0!important}
-.x14.x-shadow,.x14 .x-dock.x-shadow{--xr:transparent;--xc:0px;--xg:#05020d;--xl:#2f1a5c;--xi:#fff;--xj:#b9a7e0;--xa:#a566ff;--xoa:#fff;--fd:'Chakra Petch',sans-serif;--fc:'Chakra Petch',sans-serif}
+.x14.x-shadow,.x14 .x-dock.x-shadow,.x14 #run.x-shadow{--xr:transparent;--xc:0px;--xg:#05020d;--xl:#2f1a5c;--xi:#fff;--xj:#b9a7e0;--xa:#a566ff;--xoa:#fff;--fd:'Chakra Petch',sans-serif;--fc:'Chakra Petch',sans-serif}
 body.x14.x-shadow{background:#05020d!important}
 body.x14.x-shadow .x-bar.over{top:300px;height:108px!important}
 body.x14.x-shadow #hero-shadow .x-hud *{font-family:'Chakra Petch'!important}

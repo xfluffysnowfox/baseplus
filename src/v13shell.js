@@ -63,8 +63,8 @@ function x13Show(p){const nv=p.v,boot=x13boot,moved=nv!==view||p.t!==x13tab||p.q
   if((nv==='mind'||nv==='shadow')&&p.t!=='room'&&lastView!==nv&&opPlay(nv,go)){lastView=nv;x13Hint();return}
   if(OP)opEnd();lastView=nv;go();if(!boot)x13Hint()}
 function x13Focus(){const h=view==='today'?$('#dname'):$('#x13bar h1');if(h){h.tabIndex=-1;h.focus({preventScroll:true})}}
-/* tabs inside an app swap at once. Shadow keeps one stage: the title, the picture and the window change where they stand */
-const X14VT=['shadow'];
+/* tabs inside an app swap at once. Shadow keeps one stage; in Mind the seal grows into the next room */
+const X14VT=['shadow','mind'];
 function x14Turn(fn){const r=document.documentElement;r.dataset.vt=view;document.body.dataset.tabsw=1;
   const end=()=>{delete document.body.dataset.tabsw;delete r.dataset.vt};
   try{const t=document.startViewTransition(async()=>{fn();x14Still(true);const c=x13Cover(),im=c&&c.querySelector('img');for(let i=0;im&&!im.classList.contains('ld')&&i<14;i++)await new Promise(z=>setTimeout(z,16))});
@@ -110,7 +110,7 @@ $('#x13sw').addEventListener('click',e=>{const a=e.target.closest('a');if(a&&a.h
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('#x13sw').hidden){x13Sw(false);const o=$('#dock .x-orb');if(o)o.focus()}});
 /* the tapped tile's picture grows into the app's cover: v8Swap reads this */
 document.addEventListener('click',e=>{const t=e.target.closest('a.x-tile');x13tap=t?{el:t.querySelector('img'),at:Date.now()}:null},true);
-function x13Cover(){return view==='mind'?(x13tab==='room'?$('#mwr .x-hero'):$('#hero-mind')):view==='shadow'?(x13tab==='fight'?$('#hero-shadow'):$('#shadow-body .x-hero')):view==='quests'?$('#v-quests .x-hero'):null}
+function x13Cover(){return view==='mind'?(x13tab==='room'?$('#mwr .x-hero'):x13tab==='study'?$('#mind-body .x-hero'):x13tab==='social'?null:$('#hero-mind')):view==='shadow'?(x13tab==='fight'?$('#hero-shadow'):$('#shadow-body .x-hero')):view==='quests'?$('#v-quests .x-hero'):null}
 
 /* ---- the bar at the top of every tab ---- */
 const X13T={shadow:{fight:'Shadow'},quests:{active:'Quests',lines:'Quest lines',cast:'Choose your character',titles:'Titles'}};

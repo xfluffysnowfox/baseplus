@@ -8,14 +8,20 @@ function renderMind(){const C=pc(),body=$('#mind-body');if(!C){body.innerHTML='<
   /* a half-filled 'How did it go?' form keeps its answers when something else redraws the page */
   const pick=body.querySelector('[data-socur] [data-sost][aria-pressed="true"]'),form=pick&&pick.closest('[data-socur]');
   body.innerHTML=x13tab==='study'?x13Study(M2):x13tab==='social'?socAssignHTML()+dosHTML():x13tab==='room'?wrHTML():x13MindDay();if(form){const n=[...body.querySelectorAll('[data-socur]')].find(x=>x.dataset.socur===form.dataset.socur);if(n)n.replaceWith(form)}pHydrate(body);
-  const v=(logOf(t).lv||{}).mind||0;if(mPrev&&mPrev.d===t&&v>mPrev.v)SFX.play(v===1?'base':'hit');mPrev={d:t,v};
+  const v=(logOf(t).lv||{}).mind||0;if(mPrev&&mPrev.d===t&&v>mPrev.v)SFX.play(v===1?'base':'hit');mPrev={d:t,v};x14Seal(Math.min(3,v));
   socNotice();ambScroll()}
+
+/* the seal on the cover: a light walks it once each time Mind opens, and each finished rung lights a third of it. Study and Social say which room they belong to */
+let x14sl=false;
+function x14Seal(n){const l=$('#mtour .lit');if(l)requestAnimationFrame(()=>l.style.setProperty('--k',n/3));$('#crumb').textContent=x13tab==='study'?'Mind':x13tab==='social'?'White Room':'';
+  if(x13tab!=='today'){x14sl=false;return}if(x14sl||PCALM())return;x14sl=true;let k=0;const iv=setInterval(()=>{if(OP&&++k<60)return;clearInterval(iv);if(view!=='mind')return;try{$('#mtour animateMotion').beginElement()}catch(e){}},250)}
+function x14Fin(m){const d=new Date(Date.now()+m*6e4);return d.getHours()+':'+String(d.getMinutes()).padStart(2,'0')}
 
 /* ---- Today: the first open rung is the job, the rest are lines ---- */
 function x13Job(tr,o){const{k,t,P,i,L,ed}=o,pt=P.tracks[tr.id]||{},v=i.lv[tr.id]||0,ix=i.sk[tr.id]?-1:LV.findIndex((lk,j)=>pt[lk]&&!pt[lk].rest&&j>=v&&!(L.rough&&j>0));if(ix<0)return{ix,html:''};
   const lk=LV[ix],lv=pt[lk],[ti,more]=qnSplit(lv.t),d=lv.d||[],id='det-'+tr.id+lk,open=openDet.has(id),run=k===t&&ed&&(tr.id==='mind'||(tr.id==='body'&&ix>0)),dis=ed?'':'disabled';
-  return{ix,html:`<article class="x-task"><div class="m"><span>${LN[ix]}, ${xpOfLv(lv,ix)} XP</span>${lv.min?`<span>about ${qnFmt(lv.min)}</span>`:''}</div><h3>${esc(ti)}</h3>${more?`<p class="x-soft">${esc(more)}</p>`:''}${run&&tr.id==='body'&&sessionBlocks(d).blocks.length?`<p class="x-soft">${sessionBlocks(d).blocks.length} blocks. No typing until the end.</p>`:''}${ix===0&&lv.in&&lv.in!=='doses'?x13In(tr.id,lv,L,ed,'in-'+tr.id):''}
-   <div class="x-btns">${run?`<button class="x-btn runb" data-run="${tr.id}|${lk}|${ix}">${tr.id==='body'?'Enter the gate':'Start focus'}</button>`:''}<button class="x-btn rung${run?' q':''}" data-t="${tr.id}" data-l="${ix+1}" ${dis}>Tick it</button></div>
+  return{ix,html:`<article class="x-task"><div class="m"><span>${LN[ix]}, ${xpOfLv(lv,ix)} XP</span>${lv.min?`<span>about ${qnFmt(lv.min)}</span>`:''}</div><h3>${esc(ti).replace(/(\d)–(\d)/g,'$1\u2060–\u2060$2')}</h3>${more?`<p class="x-soft">${esc(more)}</p>`:''}${run&&tr.id==='body'&&sessionBlocks(d).blocks.length?`<p class="x-soft">${sessionBlocks(d).blocks.length} blocks. No typing until the end.</p>`:''}${ix===0&&lv.in&&lv.in!=='doses'?x13In(tr.id,lv,L,ed,'in-'+tr.id):''}
+   <div class="x-btns">${run?`<button class="x-btn runb" data-run="${tr.id}|${lk}|${ix}"${tr.id==='mind'&&lv.min?' data-fin="1"':''}>${tr.id==='body'?'Enter the gate':lv.min?`<span>Start focus<span class="fin">Now, and done by ${x14Fin(lv.min)}</span></span>`:'Start focus'}</button>`:''}<button class="x-btn rung${run?' q':''}" data-t="${tr.id}" data-l="${ix+1}" ${dis}>Tick it</button></div>
    ${d.length?`<button type="button" class="x-link" data-x13det="${id}" aria-expanded="${open}" aria-controls="${id}">${d.length} step${d.length===1?'':'s'}</button><div class="x-steps" id="${id}"${open?'':' hidden'}><ol>${d.map(x=>`<li>${esc(x)}</li>`).join('')}</ol></div>`:''}</article>`}}
 /* nothing left to tick: say so, and what tomorrow opens with */
 function x13Calm(tr,o){const{t,i,L}=o,v=i.lv[tr.id]||0,nx=planFor(add(t,1)).tracks[tr.id]||{},f=(tr.id==='mind'&&(L.next||'').trim())||(nx.b&&!nx.b.rest?qnTitle(nx.b.t):'');
@@ -41,7 +47,7 @@ function examHTML(){const C=pc(),t=todayKey(),A=C.mind.exams||[],E=A.filter(e=>e
   h+='</section>';
   if(SY.some(s=>s.exam>=t))h+=`<section class="x-sec"><h2 class="x-h">Syllabus</h2><div id="msyl">${sylHTML()}</div></section>`;
   if(P.length){const tg=[...new Set(P.map(mTarget))],one=tg.length===1,row=e=>{const r=R.find(x=>x.n===e.n&&x.d===e.d);
-      if(r){const p=Math.round(100*r.score/r.max),ok=mBeat(r);return `<div class="x-paper${ok?' won':''}"><b>${esc(e.n)}</b><span>${esc(fmtDM(e.d))}, ${r.score} of ${r.max}${ok?'. Exam boss beaten':one?'':', target '+mTarget(e)+'%'}</span><em>${p}%</em></div>`}
+      if(r){const p=Math.round(100*r.score/r.max),ok=mBeat(r);return `<div class="x-paper${ok?' won':''}" style="--s:${Math.max(0,Math.min(100,p))}%;--t:${mTarget(e)}%"><b>${esc(e.n)}</b><span>${esc(fmtDM(e.d))}, ${r.score} of ${r.max}${ok?'. Exam boss beaten':one?'':', target '+mTarget(e)+'%'}</span><em>${p}%</em></div>`}
       const id=(e.n+e.d).replace(/[^A-Za-z0-9]/g,'');return `<div class="x-paper ask"><b>${esc(e.n)}</b><span>${esc(fmtDM(e.d))}. How did it go? ${mTarget(e)}% or more beats this exam boss.</span></div><div class="x-inp x-score"><input type="number" inputmode="decimal" min="0" step="any" id="exs-${id}" placeholder="Marks" aria-label="Marks in ${esc(e.n)}"><i>of</i><input type="number" inputmode="decimal" min="1" step="any" id="exm-${id}" placeholder="Out of" aria-label="Out of"><button class="x-btn q" data-exsave="${esc(e.n)}|${esc(e.d)}|${id}">Save</button></div>`},
       ask=P.filter(e=>!R.some(x=>x.n===e.n&&x.d===e.d)),got=P.filter(e=>!ask.includes(e)),more=got.slice(3);
     h+=`<section class="x-sec" id="x-papers"><h2 class="x-h">Last papers ${one?`<span>target ${tg[0]}%</span>`:''}</h2>${ask.map(row).join('')}${got.slice(0,3).map(row).join('')}${more.length?x13Fold('x-more-papers',`${more.length} more paper${more.length===1?'':'s'}`,more.map(row).join('')):''}</section>`}
@@ -54,7 +60,7 @@ function sylHTML(){const C=pc(),t=todayKey(),L=(C.mind.syllabus||[]).filter(s=>s
 function heatHTML(){const t=todayKey(),end=add(monday(t),6),W=12,start=add(monday(t),-(W-1)*7);let cells='',n=0;
   for(let w=0;w<W;w++)for(let d=0;d<7;d++){const k=add(start,w*7+d),at=`style="grid-column:${w+1};grid-row:${d+1}"`;if(k>t||k<cfg().start){cells+=`<i class="e" ${at}></i>`;continue}
     const v=Math.min(3,((logOf(k).lv||{}).mind)||0);if(v)n++;cells+=`<i class="${v?'abc'[v-1]:''}${k===t?' now':''}" ${at} title="${fmtDM(k)}: ${v} rung${v===1?'':'s'}"></i>`}
-  return `<div class="x-heat" role="img" aria-label="Mind rungs per day over 12 weeks: ${n} days with at least the Base">${cells}</div><p class="x-soft x-under">One square a day, Monday at the top. Brighter means more rungs.</p>`}
+  return `<div class="x-heat" role="img" aria-label="Mind rungs per day over 12 weeks: ${n} days with at least the Base">${cells}</div><p class="x-soft x-under">One stone a day, Monday at the top. A bigger stone means more rungs.</p>`}
 
 /* ---- Social: today's challenge, the week, the tree ---- */
 function socWeekRow(t){if(!socD())return'';const ws=monday(t),all=socChAll(),ix=socIdx().ix,SK=socSk(),L=socStrip(t),SM={};for(const x of L)SM[x.d]=x;const N=socWeekN(t);
