@@ -59,7 +59,7 @@ function x13Level(){const tot=Math.round(rust().rx),was=x13xp,grew=was!=null&&to
 
 /* the Next card: one job, three buttons */
 /* whose voice a task speaks in */
-const x14V=x=>({mind:'mind',body:'shadow',look:'shadow',soc:'room',wr:'room',quest:'quests'}[x.track]||(x.kind==='quest'?'quests':x.kind==='eq'?'shadow':'mind'));
+const x14V=x=>({mind:'mind',body:'shadow',look:'shadow',soc:'room',wr:'room',quest:'quests'}[x.track]||(x.kind==='quest'?'quests':x.kind==='eq'?'eq':'mind'));
 const X13C={mind:'var(--mind)',body:'var(--body)',look:'var(--look)',soc:'#e9f2ff',wr:'#e9f2ff',quest:'var(--gold)',eq:'var(--miss)'};
 function x13Who(x){return (QN_TN[x.track]||'')+(x.kind==='rung'?' '+LN[x.ix]:'')}
 function qnCard(x,ed,L){const Q=qnLogQ(),sd=(Q.st||{})[x.id]||0,steps=x.steps||[],left=steps.length&&sd<steps.length,dis=ed?'':'disabled';

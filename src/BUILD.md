@@ -39,7 +39,11 @@ Before every release, raise `CACHE` in `src/inject.py` (one number: it sets both
 
 ## Notification image
 
-`eq-alert.jpg` (1024×512, original art, at the repo root) is the large picture on every quest alert (`image` in the service worker's `showNotification`; a payload `image` overrides it). Android shows it when the notification is expanded; iPhones don't show notification images. Since v45 the alert's `icon` is `eq-icon-192.png` (the Base+ bars in white on red) and its `badge` is `badge-96.png` (the bars in white on transparent: Android draws the status-bar icon from the badge's transparency only, so an opaque badge shows as a white square).
+`eq-alert.jpg` (1024×512, original art, at the repo root) is the large picture on every quest alert (`image` in the service worker's `showNotification`; a payload `image` overrides it). Android shows it when the notification is expanded; iPhones don't show notification images. Since v45 the alert's `icon` is `eq-icon-192.png` (the Base+ bars in white on red) and its `badge` is `badge-96.png` (the bars in white on transparent: Android draws the status-bar icon from the badge's transparency only, so an opaque badge shows as a white square). Since v59 all three match the red banner on Main: flat `#c4001d`, slanted bars, the warning tape.
+
+## When quest alerts are sent
+
+GitHub starts timed jobs late or not at all (Dec 21, 2026: two runs all day instead of one every 10 minutes, so an alert was missed). So the `push` branch has its own workflow, "Quest alerts on time": pushing a queue there starts it, `.github/push-wait.mjs` sleeps until each drop time and runs `.github/push-send.mjs`. A job can last 6 hours, so four run one after the other. A new push replaces the one that is waiting. `quest-alerts.yml` on `main` stays as the backup; both keep `sent.json`, so an alert goes out once.
 
 ## Test
 
@@ -54,3 +58,4 @@ The rust tests: `test_rust_parity.py` replays 91 days through the app and throug
 `test_mind.py` drives the Mind tabs: job card, ticks, steps, the Social form, papers, Room.
 `test_shadow.py` drives Shadow and a whole session: start screen, blocks, reload, overtime, round timer, report.
 `test_quests.py` drives Quests (missions, log, undo, pass sheet, lines, park, cast, titles, forecasts, contests) and the four Progress tabs.
+`test_eq14.py` drives the emergency quest banner with made-up quests: clock, tape, ticks, Done, Skip, a drop while the app rests, 360 to 1280 px.

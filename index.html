@@ -2837,6 +2837,66 @@ body[data-pt=rust] #pblade .b14bl{transform:translate(calc(50cqw - 330px),-262px
 @media (max-width:380px){.x14 #qx h1{font-size:50px!important}.x14 #qx .qxb{padding-left:30px;padding-right:30px}.x14 #lock h1{font-size:56px!important}}
 @media (max-width:392px){body.x14.x14:is(.x-mind,.x-room) #sheet .row{flex-wrap:nowrap}body.x14.x14:is(.x-mind,.x-room) #sheet button{padding:0 12px!important}}
 
+/* ===================== v14: the emergency quest =====================
+   All red, edge to edge, above everything, cut on the same slant as Main. The warning tape is the clock: it runs out as the window closes. */
+.x14 .eqtop{--red:#c4001d;position:relative;z-index:2;margin:0 -16px -46px;padding:18px 16px 78px;border:0;border-radius:0;background:var(--red);box-shadow:none;color:#fff;animation:none;clip-path:polygon(0 0,100% 0,100% calc(100% - 52px),0 100%)}
+.x14 .eqtop+.eqtop{margin-top:46px}
+.x14 .eqtop::after{content:"";position:absolute;left:0;right:0;bottom:0;height:58px;background:#fff;clip-path:polygon(0 52px,100% 0,100% 6px,0 100%)}
+.x14 .eqtop-hd{margin:0;flex-wrap:nowrap}
+.x14 .eqtop-hd b{display:block;font:700 21px/1.1 var(--f-sys);letter-spacing:0;color:#fff}
+.x14 .eqtop-hd span{padding:0;border:0;border-radius:0;background:none;font:600 17px/1.1 var(--f-sys);color:#fff;white-space:nowrap}
+.x14 .eqtop-ck{display:flex;align-items:flex-end;gap:12px;margin:14px 0 0}
+.x14 .eqtop-ck b{font:700 132px/.74 var(--f-sys);letter-spacing:-.055em;margin-left:-6px;padding:.03em .05em 0 0}
+.x14 .eqtop-ck span{font:600 20px/1.1 var(--f-sys)}
+.x14 .eqtop-tp{position:relative;height:22px;margin:22px -16px 24px;background:#4a000b;overflow:hidden}
+.x14 .eqtop-tp i{position:absolute;inset:0 auto 0 0;width:var(--p);overflow:hidden;clip-path:polygon(0 0,100% 0,calc(100% - 13px) 100%,0 100%);transition:width .6s}
+.x14 .eqtop-tp i::before{content:"";position:absolute;inset:0 -44px 0 0;background:repeating-linear-gradient(120deg,#fff 0 16px,#0c0002 16px 32px);background-size:36.95px 100%;animation:eqT 1.6s linear infinite}
+@keyframes eqT{to{transform:translateX(-36.95px)}}
+.x14 .eqtop.hot .eqtop-tp i::before{animation-duration:.5s}
+.x14 .eqtop h2{margin:0;font:700 34px/1.1 var(--f-sys)!important;letter-spacing:-.015em;color:#fff;text-wrap:balance}
+.x14 .eqtop-meta{margin:10px 0 0;font:500 16px/1.3 'Geist',sans-serif;color:#ffd9dd}
+/* the task, spelled out */
+.x14 .eqb{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0 18px;margin-top:22px}
+.x14 .eqb>*{grid-column:1/-1}
+.x14 .eqb>.eqh:has(+.eqh),.x14 .eqb>.eqh+.eqh{grid-column:auto}
+.x14 .eqb>p{margin:0;padding:14px 0;border-top:1px solid var(--eql);font:400 16px/1.45 'Geist',sans-serif;color:var(--eqi)}
+.x14 .eqb small{margin:0 0 5px;font:700 16px/1.2 var(--f-sys);letter-spacing:0;text-transform:none;color:var(--eqs)}
+.x14 .eqtop .eqb,.x14 .v-eq .eqb{--eql:rgba(255,255,255,.38);--eqi:#fff;--eqs:#ffd0d5}
+.x14 .eqb :is(.eqs,.eqt){margin:0;padding:14px 0 6px;border:0;border-top:1px solid var(--eql);border-radius:0;background:none}
+.x14 .eqs ol{counter-reset:q;margin:14px 0 0;padding:0;list-style:none}
+.x14 .eqs li{counter-increment:q;display:grid;grid-template-columns:34px minmax(0,1fr);padding:0 0 14px;font:500 18px/1.38 'Geist',sans-serif;color:#fff}
+.x14 .eqs li::before{content:counter(q);font:700 34px/.8 var(--f-sys);color:#fff}
+.x14 .eqt label{gap:14px;align-items:center;min-height:56px;padding:8px 0;font:500 17px/1.35 'Geist',sans-serif;color:#fff}
+.x14 .eqt input[type=checkbox]{appearance:none;-webkit-appearance:none;flex:none;width:34px;height:34px;margin:0;border:2px solid #fff;border-radius:0;background:none}
+.x14 .eqt input[type=checkbox]:checked{background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23c4001d' stroke-width='4'%3E%3Cpath d='M3.5 12.5l5.5 5.5L20.5 6.5'/%3E%3C/svg%3E") 50%/24px no-repeat}
+.x14 .eqt input[type=checkbox]:focus-visible{outline:2px solid #fff;outline-offset:3px}
+.x14 .eqb .eqy{color:var(--eqi)}
+.x14 .eqb .eqn{min-height:54px;margin:4px 0 0;padding:0;border:0!important;border-bottom:2px solid #fff!important;border-radius:0!important;background:none!important;color:#fff!important;font:400 17px/1.4 'Geist',sans-serif!important;outline:0;box-shadow:none!important}
+.x14 .eqb .eqn::placeholder{color:#ffd0d5}
+.x14 :is(.eqtop-act,.v-eq .x-btns){display:flex;gap:10px!important;margin:22px 0 0!important}
+.x14 :is(.eqtop-act,.v-eq .x-btns) :is(.qnb,.x-btn){flex:1 1 auto;min-height:64px!important;padding:0 18px!important;border:0!important;border-radius:0!important;background:#fff!important;color:#a80019!important;font:700 24px/1 var(--f-sys)!important;text-align:left;justify-content:flex-start;box-shadow:none!important;clip-path:polygon(0 0,100% 0,calc(100% - 18px) 100%,0 100%)!important}
+.x14 :is(.eqtop-act,.v-eq .x-btns) :is(.qnb.ghost,.x-btn.q){flex:0 0 96px;padding:0!important;background:none!important;color:#fff!important;font-size:19px!important;text-align:center;justify-content:center;clip-path:none!important}
+/* two of three ticked: it counts, so the button says so by turning black on white */
+.x14 .eqtop.ok .qnb:not(.ghost){background:#0c0002!important;color:#fff!important}
+/* the drop: the slab is cut in from the right, the clock lands, the tape runs out across the screen */
+.x14 .eqtop.in{animation:eqDrop .5s cubic-bezier(.1,.9,.2,1)}
+@keyframes eqDrop{0%{clip-path:polygon(100% 0,100% 0,100% 0,100% 100%)}100%{clip-path:polygon(0 0,100% 0,100% calc(100% - 52px),0 100%)}}
+.x14 .eqtop.in .eqtop-ck b{transform-origin:0 100%;animation:eqLand .34s .3s cubic-bezier(.2,.9,.2,1) backwards}
+@keyframes eqLand{0%{transform:scale(1.7);opacity:0}100%{transform:none;opacity:1}}
+.x14 .eqtop.in .eqtop-tp i{animation:eqTape .7s .42s cubic-bezier(.2,.8,.2,1) backwards}
+@keyframes eqTape{0%{width:0}}
+/* waiting its turn: the row in the list, and the card if he opens it early */
+.x14 .x-then .x-who.t-eq i{border:0;border-radius:0!important;width:12px!important;height:12px!important;background:repeating-linear-gradient(120deg,#ff3b52 0 3px,#2a0006 3px 6px)!important}
+.x14 .x-then .x-who.t-eq:not(.off) em{color:#ff6b7c}
+.x14 .v-eq{margin:0 -16px;padding:20px 16px 18px;background:#5c000e;color:#fff}
+.x14 .v-eq .x-who{color:#fff!important;font:700 19px/1.2 var(--f-sys)!important}.x14 .v-eq .x-who i{display:none}
+.x14 .v-eq h2{font:700 30px/1.12 var(--f-sys)!important;letter-spacing:-.015em}
+.x14 .v-eq .x-btns{flex-wrap:wrap!important}.x14 .v-eq .x-btns .x-btn.q{flex:0 0 80px}
+@media (max-width:380px){.x14 .eqtop-ck b{font-size:112px}.x14 .eqtop h2{font-size:30px!important}}
+/* the app rests its animations after 25 s without a touch, which is just when a quest drops: its entrance always plays to the end */
+body.x14.zz .eqtop.in,body.x14.zz .eqtop.in .eqtop-ck b,body.x14.zz .eqtop.in .eqtop-tp i{animation-play-state:running!important}
+.x14 .eqt input[type=checkbox]::before,.x14 .eqt input[type=checkbox]::after{display:none!important}
+
 .rung .tag .rx{display:block;font:600 9.5px/1 var(--fd);font-style:normal;letter-spacing:.02em;opacity:.8;margin-top:4px;color:var(--ink)}
 .rung.on .tag .rx{opacity:.5}
 </style>
@@ -3067,7 +3127,7 @@ async function connect(){
 function syncBox(){
   const standalone=matchMedia('(display-mode: standalone)').matches;
   return `<div class="box"><h2>Sync</h2><p class="fb" style="margin-top:0">${esc(statusText()||'Not connected')}</p>
-  <p class="fb">App version v58 · 23 Dec</p>
+  <p class="fb">App version v59 · 23 Dec</p>
   <p class="fb">Data repo: ${esc(G.owner+'/'+G.repo)}${G.exp?' · token expires '+esc(fmtLong(G.exp)):''}</p>
   <div class="row"><button class="btn" id="sy-now" ${G.token?'':'disabled'}>Sync now</button><button class="btn ghost" id="sy-token">${G.token?'Change token':'Connect'}</button>${installEvt?'<button class="btn ghost" id="sy-install">Install app</button>':''}</div>
   ${standalone||installEvt?'':'<p class="fb">To install: Chrome menu ⋮ → Install app (or Add to Home screen).</p>'}</div>`+sndBox()+pushBox()+diaryBox()}
@@ -5358,7 +5418,7 @@ function eqItems(t,L){const E=eqDay(t);if(!E||!Array.isArray(E.quests))return[];
   return out}
 function eqBody(x,L){const q=x.q,r=((L.eq||{})[q.id])||{},hit=r.hit||[],ticks=(q.done||q.ticks||[]).slice(0,3),ed=editable(todayKey());
   let h=`<div class="eqb">${q.until?`<p class="eqw">Window until ${esc(eqTime(q.until))}</p>`:''}`;
-  if(q.where)h+=`<p><small>Where</small>${esc(q.where)}</p>`;if(q.who)h+=`<p><small>Who</small>${esc(q.who)}</p>`;
+  if(q.where)h+=`<p class="eqh"><small>Where</small>${esc(q.where)}</p>`;if(q.who)h+=`<p class="eqh"><small>Who</small>${esc(q.who)}</p>`;
   const say=Array.isArray(q.say)?q.say:q.say?[q.say]:[];if(say.length)h+=`<div class="eqs"><small>What to say</small><ol>${say.map(s=>`<li>${esc(s)}</li>`).join('')}</ol></div>`;
   if(q.exit)h+=`<p><small>Easy exit</small>${esc(q.exit)}</p>`;
   if(ticks.length)h+=`<div class="eqt"><small>Done when (2 of ${ticks.length})</small>${ticks.map((t,i)=>`<label><input type="checkbox" data-eqhit="${esc(q.id)}|${i}" ${hit[i]?'checked':''} ${ed?'':'disabled'}><span>${esc(t)}</span></label>`).join('')}</div>`;
@@ -5476,15 +5536,21 @@ document.addEventListener('click',e=>{if(e.target.closest('#push-on'))pushOn();e
    while it is up it leaves the Next queue so it never shows twice. Ticks, note, Done and Skip are the same eq log as before. */
 let eqTopSig='';
 function eqLive(t,L){try{return eqItems(t,L).filter(x=>x.live)}catch(e){return[]}}
-function eqLeft(hm){const u=eqMin(hm);if(u==null)return '';const m=u-eqNowMin();if(m<=0)return 'closing now';return (m<60?m+' min':Math.floor(m/60)+' h'+(m%60?' '+(m%60)+' min':''))+' left'}
+/* the clock: hours:minutes, or bare minutes in the last hour. The tape under it is the window: --p is the share still left */
+function eqClk(d,u){const m=eqMin(u)-eqNowMin(),a=eqMin(d),w=a==null?m:eqMin(u)-a;if(m<=0)return{b:'0',s:'closing now',p:0,hot:true};
+  return{b:m<60?String(m):Math.floor(m/60)+':'+String(m%60).padStart(2,'0'),s:(m<60?(m===1?'minute':'minutes'):'hours')+' left',p:Math.max(10,Math.min(100,100*m/Math.max(1,w))),hot:m<=15}}
+const eqIn=new Set(),eqOk=n=>n>=2?' ok':'';
+$('#v-today').addEventListener('change',e=>{const b=e.target.closest('[data-eqhit]')&&e.target.closest('.eqtop');if(b)b.classList.toggle('ok',b.querySelectorAll('[data-eqhit]:checked').length>=2)});
 function eqTopHTML(L){const t=todayKey(),xs=eqLive(t,L);eqTopSig=xs.map(x=>x.id).join(',');if(!xs.length)return '';
   let sk={};try{sk=socSk()||{}}catch(e){}
   return xs.map(x=>{const q=x.q,xp=Math.max(1,Math.min(4,Math.round(+q.xp||2))),meta=[q.min?'about '+q.min+' min':'',xp+' XP',q.soc?'Social: '+((sk[q.soc]||{}).n||q.soc):''].filter(Boolean).join(' · ');
-    return `<section class="eqtop" role="alert" aria-label="Emergency quest"><div class="eqtop-hd"><b><i></i>EMERGENCY QUEST</b>${q.until?`<span data-eqleft="${esc(q.until)}">${esc(eqLeft(q.until))} · until ${esc(eqTime(q.until))}</span>`:''}</div>
+    const k=q.until&&eqMin(q.until)!=null?eqClk(q.drop,q.until):null,fresh=!eqIn.has(x.id);if(fresh)setTimeout(()=>eqIn.add(x.id),900);
+    return `<section class="eqtop${fresh?' in':''}${k&&k.hot?' hot':''}${eqOk((((L.eq||{})[q.id]||{}).hit||[]).filter(Boolean).length)}" role="alert" aria-label="Emergency quest"><div class="eqtop-hd"><b>Emergency quest</b>${q.until?`<span>until ${esc(eqTime(q.until))}</span>`:''}</div>
+      ${k?`<p class="eqtop-ck" data-eqleft="${esc(q.until)}" data-eqdrop="${esc(q.drop||'')}"><b>${k.b}</b><span>${k.s}</span></p><div class="eqtop-tp" style="--p:${k.p.toFixed(1)}%" aria-hidden="true"><i></i></div>`:''}
       <h2>${esc(q.t||'Emergency quest')}</h2>${meta?`<p class="eqtop-meta">${esc(meta)}</p>`:''}${eqBody(x,L)}<div class="eqtop-act">${eqAct(x)}</div></section>`}).join('')}
 function eqTopTick(){if(document.hidden||typeof view==='undefined'||view!=='today'||cur!==todayKey())return;const t=todayKey(),sig=eqLive(t,logOf(t)).map(x=>x.id).join(',');
   if(sig!==eqTopSig){render();return}
-  document.querySelectorAll('[data-eqleft]').forEach(s=>{const u=s.dataset.eqleft;s.textContent=eqLeft(u)+' · until '+eqTime(u)})}
+  document.querySelectorAll('[data-eqleft]').forEach(s=>{const k=eqClk(s.dataset.eqdrop,s.dataset.eqleft),b=s.closest('.eqtop');s.firstChild.textContent=k.b;s.lastChild.textContent=k.s;b.classList.toggle('hot',k.hot);b.querySelector('.eqtop-tp').style.setProperty('--p',k.p.toFixed(1)+'%')})}
 setInterval(eqTopTick,30000);
 document.addEventListener('visibilitychange',()=>{if(!document.hidden)setTimeout(eqTopTick,300)});
 
@@ -5686,7 +5752,7 @@ function x13Level(){const tot=Math.round(rust().rx),was=x13xp,grew=was!=null&&to
 
 /* the Next card: one job, three buttons */
 /* whose voice a task speaks in */
-const x14V=x=>({mind:'mind',body:'shadow',look:'shadow',soc:'room',wr:'room',quest:'quests'}[x.track]||(x.kind==='quest'?'quests':x.kind==='eq'?'shadow':'mind'));
+const x14V=x=>({mind:'mind',body:'shadow',look:'shadow',soc:'room',wr:'room',quest:'quests'}[x.track]||(x.kind==='quest'?'quests':x.kind==='eq'?'eq':'mind'));
 const X13C={mind:'var(--mind)',body:'var(--body)',look:'var(--look)',soc:'#e9f2ff',wr:'#e9f2ff',quest:'var(--gold)',eq:'var(--miss)'};
 function x13Who(x){return (QN_TN[x.track]||'')+(x.kind==='rung'?' '+LN[x.ix]:'')}
 function qnCard(x,ed,L){const Q=qnLogQ(),sd=(Q.st||{})[x.id]||0,steps=x.steps||[],left=steps.length&&sd<steps.length,dis=ed?'':'disabled';

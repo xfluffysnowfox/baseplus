@@ -215,7 +215,7 @@ function eqItems(t,L){const E=eqDay(t);if(!E||!Array.isArray(E.quests))return[];
   return out}
 function eqBody(x,L){const q=x.q,r=((L.eq||{})[q.id])||{},hit=r.hit||[],ticks=(q.done||q.ticks||[]).slice(0,3),ed=editable(todayKey());
   let h=`<div class="eqb">${q.until?`<p class="eqw">Window until ${esc(eqTime(q.until))}</p>`:''}`;
-  if(q.where)h+=`<p><small>Where</small>${esc(q.where)}</p>`;if(q.who)h+=`<p><small>Who</small>${esc(q.who)}</p>`;
+  if(q.where)h+=`<p class="eqh"><small>Where</small>${esc(q.where)}</p>`;if(q.who)h+=`<p class="eqh"><small>Who</small>${esc(q.who)}</p>`;
   const say=Array.isArray(q.say)?q.say:q.say?[q.say]:[];if(say.length)h+=`<div class="eqs"><small>What to say</small><ol>${say.map(s=>`<li>${esc(s)}</li>`).join('')}</ol></div>`;
   if(q.exit)h+=`<p><small>Easy exit</small>${esc(q.exit)}</p>`;
   if(ticks.length)h+=`<div class="eqt"><small>Done when (2 of ${ticks.length})</small>${ticks.map((t,i)=>`<label><input type="checkbox" data-eqhit="${esc(q.id)}|${i}" ${hit[i]?'checked':''} ${ed?'':'disabled'}><span>${esc(t)}</span></label>`).join('')}</div>`;
