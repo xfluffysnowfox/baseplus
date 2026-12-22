@@ -70,7 +70,7 @@ function x14Turn(fn){const r=document.documentElement;r.dataset.vt=view;document
   try{const t=document.startViewTransition(async()=>{fn();x14Still(true);const c=x13Cover(),im=c&&c.querySelector('img');for(let i=0;im&&!im.classList.contains('ld')&&i<14;i++)await new Promise(z=>setTimeout(z,16))});
     t.ready.catch(()=>{});t.updateCallbackDone.catch(()=>{});t.finished.then(end,end)}catch(x){end();fn()}}
 function x13Fade(fn){if(X14VT.includes(view)&&document.startViewTransition&&!PCALM()&&!OP&&!document.hidden){x14Turn(fn);return}
-  fn();const m=$('main');if(m&&!PCALM()&&m.animate&&!OP)m.animate([{opacity:0},{opacity:1}],{duration:120,easing:'ease-out'})}
+  fn();const m=view==='progress'?$('#v-progress'):$('main');if(m&&!PCALM()&&m.animate&&!OP)m.animate([{opacity:0},{opacity:1}],{duration:120,easing:'ease-out'})}
 /* leave a sheet first (it owns the top history entry), then go */
 function x13Go(h){if(history.state&&history.state.sosh){addEventListener('popstate',()=>setTimeout(()=>{location.hash=h},0),{once:true});socShClose()}else location.hash=h}
 function x13Swap(p,hash){history.replaceState(x13st,'',hash);x13Show(p)}

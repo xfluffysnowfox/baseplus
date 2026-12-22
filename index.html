@@ -1870,6 +1870,8 @@ button.x-row{width:100%;border:0;border-top:1px solid var(--xl);background:none;
 @font-face{font-family:"Geist";font-weight:200 600;font-display:swap;src:url(fonts/geist-latin-var.woff2) format("woff2")}
 @font-face{font-family:"IM Fell";font-weight:400;font-display:swap;src:url(fonts/im-fell-dw-pica-latin-400.woff2) format("woff2")}
 @font-face{font-family:"IM Fell";font-weight:400;font-style:italic;font-display:swap;src:url(fonts/im-fell-dw-pica-latin-400-italic.woff2) format("woff2")}
+@font-face{font-family:"Saira XC";font-weight:500;font-display:swap;src:url(fonts/saira-extra-condensed-latin-500-normal.woff2) format("woff2")}
+@font-face{font-family:"Saira XC";font-weight:700;font-display:swap;src:url(fonts/saira-extra-condensed-latin-700-normal.woff2) format("woff2")}
 @font-face{font-family:"Chakra Petch";font-weight:600;font-display:swap;src:url(fonts/chakra-petch-latin-600-normal.woff2) format("woff2")}
 .x14{--f-mind:"Noto Serif Display",serif;--f-shadow:"Grenze Gotisch",serif;--f-sys:"Chakra Petch",sans-serif;--f-room:"Geist",sans-serif;--f-deck:"IM Fell",serif;--f-iron:"Saira XC",sans-serif;--f-main:"Barlow Condensed",sans-serif}
 
@@ -2553,6 +2555,92 @@ html body.x14.x-room[data-xt=room] .x-hero h2{font-size:49px!important}body.x14[
 .x14 #v-quests .x-con>b,.x14 #v-quests .x-con h3{font:400 26px/1.15 var(--f-deck)!important}
 @media (max-width:380px){.x14.x-quests .x-qh .x-hero h2{font-size:56px!important}}
 
+/* ===================== v14 Progress: a sword that rusts ===================== */
+@property --b{syntax:"<length>";inherits:true;initial-value:-120px}
+.x14.x-prog,.x14 .x-dock.x-prog{--xg:#0a0a0a;--xr:transparent;--xl:#2d2b29;--xi:#eceae6;--xj:#b9b4ad;--xa:#eceae6;--xoa:#0a0a0a;--ru:#d9682f;--miss:#d9682f;--mind:#ece7dd;--body:#a566ff;--look:#3fcf9a;--fd:var(--f-iron);--fb:"Geist",sans-serif;--fc:var(--f-iron)}
+.x14.x-prog .x-bar{background:none!important;border:0!important;height:76px!important}
+.x14.x-prog .x-bar h1{font:700 58px/1 var(--f-iron)!important;letter-spacing:-.01em}
+#pblade{container-type:inline-size;position:absolute;left:0;right:0;top:0;height:900px;overflow:hidden;pointer-events:none;z-index:0}
+#pblade[hidden]{display:none}
+#pblade .b14bl{position:absolute;left:0;top:0;width:150px;height:780px;transform-origin:75px 390px;transform:translate(calc(100cqw - 146px),88px);transition:transform .8s cubic-bezier(.6,0,.15,1);will-change:transform}
+#pblade .b14bl>*{position:absolute;inset:0;width:150px;height:780px}
+#pblade .b14st{background:url(fx/steel.webp) 0 0/150px 780px}
+#pblade .b14gl{-webkit-mask:url(fx/steel.webp) 0 0/150px 780px;mask:url(fx/steel.webp) 0 0/150px 780px;overflow:hidden}
+#pblade .b14gl::before{content:"";position:absolute;left:-40px;right:-40px;top:0;height:150px;background:linear-gradient(180deg,transparent,rgba(255,255,255,.85) 48%,rgba(255,255,255,.85) 52%,transparent);transform:translateY(-240px) rotate(-14deg);animation:gleam 7s 1.1s cubic-bezier(.5,0,.3,1) infinite}
+@keyframes gleam{0%{transform:translateY(620px) rotate(-14deg)}22%,100%{transform:translateY(-240px) rotate(-14deg)}}
+#pblade .b14ru{background:url(fx/rust.webp) 0 0/150px 780px;transition:--b 1.4s cubic-bezier(.3,.7,.2,1);
+ -webkit-mask:linear-gradient(#000,#000) 0 0/100% calc(var(--b) - 98px) no-repeat,url(fx/ragged.webp) 0 calc(var(--b) - 100px)/100% 200px no-repeat;mask:linear-gradient(#000,#000) 0 0/100% calc(var(--b) - 98px) no-repeat,url(fx/ragged.webp) 0 calc(var(--b) - 100px)/100% 200px no-repeat}
+#pblade .b14hi{background:url(fx/hilt.webp) 0 0/150px 780px}
+#pblade .b14du i{position:absolute;left:var(--l);top:var(--t);width:3px;height:3px;background:#d9682f;opacity:0;animation:dust var(--d) var(--w) linear infinite}
+@keyframes dust{0%{opacity:0;transform:none}8%{opacity:.9}100%{opacity:0;transform:translate(var(--m),190px) rotate(200deg)}}
+#pblade.clean .b14du{display:none}
+body[data-pt=rust] #pblade .b14bl{transform:translate(calc(50cqw - 370px),-222px) rotate(97deg) scale(1.25)}
+body[data-pt=stats] #pblade .b14bl{transform:translate(calc(50cqw + 120px),-236px) rotate(97deg) scale(1.25)}
+body[data-pt=flow] #pblade .b14bl{transform:translate(calc(50cqw - 20px),-262px) rotate(97deg) scale(2.1)}
+#pblade.in .b14bl{animation:bIn .62s cubic-bezier(.15,.9,.2,1)}
+@keyframes bIn{0%{transform:translate(calc(100cqw - 146px),-820px)}70%{transform:translate(calc(100cqw - 146px),100px)}100%{transform:translate(calc(100cqw - 146px),88px)}}
+#v-progress{position:relative;z-index:1}
+body.x14:not([data-pt=rank]) #v-progress{padding-top:132px!important}
+.x14 .p-stage{position:relative;height:750px}
+.x14 .p-col{width:210px}
+.x14 .p-rk{display:block;margin:-6px 0 0}
+.x14 .p-rk b{display:block;font:700 236px/.78 var(--f-iron);letter-spacing:-.03em;margin:14px 0 14px -8px;color:var(--xi)}
+.x14 .p-rk span{font:500 20px/1.2 var(--f-iron);color:var(--xj)}.x14 .p-rk.hold span{color:var(--ru)}
+.x14 .p-lv{display:flex;align-items:baseline;gap:10px;font:500 24px/1 var(--f-iron);color:var(--xj)}.x14 .p-lv b{font:700 46px/1 var(--f-iron);color:var(--xi);transform-origin:left bottom}
+.x14 .p-stage .bar{position:relative;width:206px;height:8px;margin:12px 0 10px;background:var(--xl);overflow:hidden}
+.x14 .p-stage .bar i{position:absolute;inset:0 auto 0 0;background:var(--xi);transition:width .8s var(--out)}
+.x14 .p-stage .bar u{position:absolute;top:0;bottom:0;background:url(fx/tile.webp) 0 0/120px}
+.x14 .p-stage .bar b{position:absolute;top:0;bottom:0;width:2px;background:#fff}
+.x14 .p-stage p{margin:0!important;font:500 20px/1.25 var(--f-iron);color:var(--xj)}.x14 .p-stage p b{font-weight:700;color:var(--xi)}
+.x14 .p-stage .ruw{margin-top:22px!important;font:700 46px/1 var(--f-iron);color:var(--ru)}.x14 .p-stage .ruw small{display:block;margin-top:4px;font:500 19px/1.2 var(--f-iron);color:var(--xj)}
+.x14 .p-stage .x-lvb{display:block!important;border:0;padding:0;margin-top:22px;position:relative}
+.x14 .p-stage dl{margin:0;display:grid;grid-template-columns:104px 1fr;gap:7px 8px;font:500 19px/1.2 var(--f-iron)}.x14 .p-stage dt{color:var(--xj)}.x14 .p-stage dd{margin:0;color:var(--xi)}.x14 .p-stage dd.risk{color:var(--ru)}
+.x14 .p-stage #sbnum{font:700 19px/1.2 var(--f-iron)!important}
+.x14 .p-road{position:absolute;inset:0;margin:0;padding:0;list-style:none}
+.x14 .p-road li{position:absolute;top:var(--y);right:var(--r);display:flex;align-items:center;gap:6px;font:700 25px/1 var(--f-iron);color:#8f8a83;transform:translateY(-50%)}
+.x14 .p-road li small{font:500 16px/1 var(--f-iron)}
+.x14 .p-road li::after{content:"";width:16px;height:2px;background:currentColor}
+.x14 .p-road li.cur{color:#fff}.x14 .p-road li.cur::after{width:26px}
+.x14.x-prog .x-sec{margin-top:34px}
+.x14.x-prog .x-h{align-items:baseline;font:700 34px/1.05 var(--f-iron)!important;margin-bottom:12px}.x14.x-prog .x-h span{font:500 19px/1 var(--f-iron)!important;color:var(--xj)}
+.x14.x-prog #v-progress .x-soft{font:400 15px/1.5 var(--fb)}
+.x14 .p-day{display:grid;gap:12px}.x14 .p-day div{display:grid;grid-template-columns:64px repeat(3,1fr);gap:6px;align-items:center;font:500 21px/1 var(--f-iron);color:var(--xj)}
+.x14 .p-day div.on{color:var(--xi)}
+.x14 .p-day i{height:26px;background:var(--xl);clip-path:polygon(0 0,100% 0,calc(100% - 8px) 100%,0 100%)}.x14 .p-day i:nth-child(n+3){clip-path:polygon(8px 0,100% 0,calc(100% - 8px) 100%,0 100%);margin-left:-8px}.x14 .p-day i:last-child{clip-path:polygon(8px 0,100% 0,100% 100%,0 100%)}
+.x14 .p-day i.on{background:var(--c)}
+.x14.x-prog .x-stats{border:0!important;border-radius:0!important;gap:22px 14px!important}
+.x14.x-prog .x-stats div{padding:0!important}
+.x14.x-prog .x-stats b{font:700 60px/.9 var(--f-iron)!important}.x14.x-prog .x-stats span{font:500 20px/1.15 var(--f-iron);color:var(--xi)}.x14.x-prog .x-stats small{font:400 14px/1.35 var(--fb);color:var(--xj)}
+.x14 .x-duo b{font:700 74px/.85 var(--f-iron)!important}.x14 .x-duo span{font:500 20px/1.2 var(--f-iron)!important}.x14 .x-duo i{height:4px}.x14 .x-duo div:last-child i{background:var(--xi)}
+.x14 .x-chart{height:190px!important;margin-top:18px}
+.x14 .x-chart .gap{fill:url(#rustP);stroke:none}
+.x14 .x-chart path:not(.gap):not(.lf){stroke:#fff;stroke-width:3}.x14 .x-chart .lf{stroke:#e9a274;stroke-dasharray:none;stroke-width:1.5}
+.x14 .x-ax{font:500 17px/1 var(--f-iron)}
+.x14 .x-wk{font:500 20px/1 var(--f-iron);min-height:52px;grid-template-columns:62px 1fr 1fr}
+.x14 .x-wk i{height:16px;border-radius:0;background:linear-gradient(var(--c),var(--c)) 0/var(--p) 100% no-repeat!important}
+.x14 .x-wk .lo{--c:var(--ru)}.x14 .x-wk .lo i{background:url(fx/tile.webp) 0 0/120px no-repeat!important;width:var(--p);min-width:2px}.x14 .x-wk .wo{--c:#dfe5ea}.x14 .x-wk b{font:700 21px/1 var(--f-iron)}
+.x14 .x-from .fr span{font:500 21px/1 var(--f-iron);color:var(--xi)}.x14 .x-from b{font:700 28px/1 var(--f-iron)}.x14 .x-from small{font:500 17px/1 var(--f-iron)}
+.x14 .x-from .fr i{height:14px;border-radius:0;background:var(--xl)}.x14 .x-from .fr s{background:url(fx/tile.webp) 0 0/120px}
+.x14.x-prog .radar text{font-family:var(--f-iron)!important;font-size:21px}.x14.x-prog .radar .val{fill:rgba(236,234,230,.2)}
+.x14 .pgbars{height:150px}.x14 .pgbars.wl{height:190px}.x14 .pgbars .lost{fill:url(#rustP2)}
+.x14 .x-gr{font:500 17px/1 var(--f-iron)!important}
+.x14 .x-gr .cell{border-radius:0!important;background:#161514!important;height:56px}.x14 .x-gr .cell em{font:500 17px/1 var(--f-iron)!important}.x14 .x-gr .cell i{border-radius:0}
+.x14 .x-gr .cell.miss{border:0!important;box-shadow:inset 0 -3px 0 var(--ru)!important}.x14 .x-gr .cell.now{border:1.5px solid #fff!important}
+.x14 .x-gr .cell.pre,.x14 .x-gr .cell.fut{background:none!important}
+.x14 .x-key{font:500 17px/1 var(--f-iron)}.x14 .x-key i{border-radius:0}.x14 .x-key .miss{border:0;box-shadow:inset 0 -3px 0 var(--ru);background:#161514}
+.x14 .x-tab{font:500 20px/1.2 var(--f-iron)}
+.x14 .x-fm{font:500 19px/1 var(--f-iron)!important;gap:4px}.x14 .x-fm b{height:52px;border-radius:0;background:color-mix(in srgb,#eceae6 var(--o),#161514);color:#0a0a0a;font:700 26px/1 var(--f-iron)!important}.x14 .x-fm .zone{box-shadow:inset 0 0 0 2px #eceae6}
+.x14 .x-fw{font:500 20px/1 var(--f-iron);min-height:52px}.x14 .x-fw b{font:700 24px/1 var(--f-iron)}.x14 .x-fw small{font:500 18px/1 var(--f-iron)}
+.x14.x-prog .x-meter{height:8px;border-radius:0}.x14.x-prog .x-meter i{border-radius:0;background:var(--xa)}
+@media (prefers-reduced-motion:reduce){#pblade .b14bl,#pblade .b14ru{transition:none}#pblade .b14gl::before,#pblade .b14du i,#pblade.in .b14bl,.x14 .x-deal *,.x14 .x-pips i,.x14 .v-shadow,.x14 .arena.intro *{animation:none!important}#pblade .b14du{display:none}}
+.x14.x-prog #amb{display:none}
+.x14 .p-stage .bar{height:10px}
+.x14 .x-wk div{grid-template-columns:minmax(0,1fr) 52px}
+.x14.x-prog.scr .x-bar{background:linear-gradient(180deg,var(--xg) 82%,transparent)!important}
+body[data-pt=rust] #pblade .b14bl{transform:translate(calc(50cqw - 330px),-262px) rotate(94deg) scale(1.2)!important}
+@media (max-width:392px){.x14 .p-col{width:144px}.x14 .p-stage .bar{width:140px}.x14 .p-stage dl{grid-template-columns:58px minmax(0,1fr);font-size:18px}.x14 .p-stage .ruw{font-size:40px}.x14 .p-road li{gap:4px;font-size:22px}}
+.x14 .x-gr .cell em{color:var(--xj)}.x14 .x-duo i.lf{background:#e9a274}
+
 .rung .tag .rx{display:block;font:600 9.5px/1 var(--fd);font-style:normal;letter-spacing:.02em;opacity:.8;margin-top:4px;color:var(--ink)}
 .rung.on .tag .rx{opacity:.5}
 </style>
@@ -2574,6 +2662,7 @@ html body.x14.x-room[data-xt=room] .x-hero h2{font-size:49px!important}body.x14[
     <section id="v-progress" hidden></section>
     <section id="v-quests" hidden></section>
     <svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="q-back" viewBox="0 0 120 200"><g fill="none" stroke="currentColor" stroke-width=".8"><path stroke-width="1.3" d="M16 4H104A12 12 0 0 0 116 16V184A12 12 0 0 0 104 196H16A12 12 0 0 0 4 184V16A12 12 0 0 0 16 4Z"/><path d="M19 8H101A14 14 0 0 0 112 19V181A14 14 0 0 0 101 192H19A14 14 0 0 0 8 181V19A14 14 0 0 0 19 8Z"/><path d="M60 14L108 100L60 186L12 100Z"/><path d="M60 24L101 100L60 176L19 100Z" stroke-width=".5"/><path d="M60.0 75.0L60.0 58.0M63.8 73.3L64.8 66.3M67.0 76.0L71.8 59.7M71.2 75.4L74.1 69.1M73.5 79.0L82.7 64.7M77.7 79.6L82.3 74.3M78.9 83.6L91.7 72.5M82.7 85.4L88.6 81.6M82.7 89.6L98.2 82.6M85.9 92.4L92.6 90.4M84.7 96.4L101.6 94.0M87.0 100.0L94.0 100.0M84.7 103.6L101.6 106.0M85.9 107.6L92.6 109.6M82.7 110.4L98.2 117.4M82.7 114.6L88.6 118.4M78.9 116.4L91.7 127.5M77.7 120.4L82.3 125.7M73.5 121.0L82.7 135.3M71.2 124.6L74.1 130.9M67.0 124.0L71.8 140.3M63.8 126.7L64.8 133.7M60.0 125.0L60.0 142.0M56.2 126.7L55.2 133.7M53.0 124.0L48.2 140.3M48.8 124.6L45.9 130.9M46.5 121.0L37.3 135.3M42.3 120.4L37.7 125.7M41.1 116.4L28.3 127.5M37.3 114.6L31.4 118.4M37.3 110.4L21.8 117.4M34.1 107.6L27.4 109.6M35.3 103.6L18.4 106.0M33.0 100.0L26.0 100.0M35.3 96.4L18.4 94.0M34.1 92.4L27.4 90.4M37.3 89.6L21.8 82.6M37.3 85.4L31.4 81.6M41.1 83.6L28.3 72.5M42.3 79.6L37.7 74.3M46.5 79.0L37.3 64.7M48.8 75.4L45.9 69.1M53.0 76.0L48.2 59.7M56.2 73.3L55.2 66.3"/><circle cx="60" cy="100" r="24"/><circle cx="60" cy="100" r="46" stroke-width=".5"/><path stroke-width="1.2" d="M38 100Q60 80 82 100Q60 120 38 100Z"/><circle cx="60" cy="100" r="8.5" stroke-width="1.2"/><circle cx="60" cy="100" r="3.4" fill="currentColor"/></g><path fill="currentColor" d="M60 36L61.6 42.4L68 44L61.6 45.6L60 52L58.4 45.6L52 44L58.4 42.4ZM60 148L61.6 154.4L68 156L61.6 157.6L60 164L58.4 157.6L52 156L58.4 154.4ZM24 35L25.0 39.0L29 40L25.0 41.0L24 45L23.0 41.0L19 40L23.0 39.0ZM96 35L97.0 39.0L101 40L97.0 41.0L96 45L95.0 41.0L91 40L95.0 39.0ZM24 155L25.0 159.0L29 160L25.0 161.0L24 165L23.0 161.0L19 160L23.0 159.0ZM96 155L97.0 159.0L101 160L97.0 161.0L96 165L95.0 161.0L91 160L95.0 159.0ZM9 5L9.8 8.2L13 9L9.8 9.8L9 13L8.2 9.8L5 9L8.2 8.2ZM111 5L111.8 8.2L115 9L111.8 9.8L111 13L110.2 9.8L107 9L110.2 8.2ZM9 187L9.8 190.2L13 191L9.8 191.8L9 195L8.2 191.8L5 191L8.2 190.2ZM111 187L111.8 190.2L115 191L111.8 191.8L111 195L110.2 191.8L107 191L110.2 190.2Z"/></symbol></svg>
+    <div id="pblade" aria-hidden="true" hidden></div>
     <section id="v-sunday" hidden></section>
   </main>
 </div>
@@ -2782,7 +2871,7 @@ async function connect(){
 function syncBox(){
   const standalone=matchMedia('(display-mode: standalone)').matches;
   return `<div class="box"><h2>Sync</h2><p class="fb" style="margin-top:0">${esc(statusText()||'Not connected')}</p>
-  <p class="fb">App version v56 · 22 Dec</p>
+  <p class="fb">App version v57 · 22 Dec</p>
   <p class="fb">Data repo: ${esc(G.owner+'/'+G.repo)}${G.exp?' · token expires '+esc(fmtLong(G.exp)):''}</p>
   <div class="row"><button class="btn" id="sy-now" ${G.token?'':'disabled'}>Sync now</button><button class="btn ghost" id="sy-token">${G.token?'Change token':'Connect'}</button>${installEvt?'<button class="btn ghost" id="sy-install">Install app</button>':''}</div>
   ${standalone||installEvt?'':'<p class="fb">To install: Chrome menu ⋮ → Install app (or Add to Home screen).</p>'}</div>`+sndBox()+pushBox()+diaryBox()}
@@ -5275,7 +5364,7 @@ function x14Turn(fn){const r=document.documentElement;r.dataset.vt=view;document
   try{const t=document.startViewTransition(async()=>{fn();x14Still(true);const c=x13Cover(),im=c&&c.querySelector('img');for(let i=0;im&&!im.classList.contains('ld')&&i<14;i++)await new Promise(z=>setTimeout(z,16))});
     t.ready.catch(()=>{});t.updateCallbackDone.catch(()=>{});t.finished.then(end,end)}catch(x){end();fn()}}
 function x13Fade(fn){if(X14VT.includes(view)&&document.startViewTransition&&!PCALM()&&!OP&&!document.hidden){x14Turn(fn);return}
-  fn();const m=$('main');if(m&&!PCALM()&&m.animate&&!OP)m.animate([{opacity:0},{opacity:1}],{duration:120,easing:'ease-out'})}
+  fn();const m=view==='progress'?$('#v-progress'):$('main');if(m&&!PCALM()&&m.animate&&!OP)m.animate([{opacity:0},{opacity:1}],{duration:120,easing:'ease-out'})}
 /* leave a sheet first (it owns the top history entry), then go */
 function x13Go(h){if(history.state&&history.state.sosh){addEventListener('popstate',()=>setTimeout(()=>{location.hash=h},0),{once:true});socShClose()}else location.hash=h}
 function x13Swap(p,hash){history.replaceState(x13st,'',hash);x13Show(p)}
@@ -5454,12 +5543,12 @@ function x13Tabs(){const is=(e,s)=>e.matches(s);
   for(const w of ['mind','shadow']){const on=view===w&&x13Hero();$('#hero-'+w).hidden=!on;const g=$('#v-'+w+' .hglow');if(g)g.hidden=!on}
   pHeroes()}
 /* apps already in the new look */
-const X14ON=['today','shadow','mind','quests'];
+const X14ON=['today','shadow','mind','quests','progress'];
 /* a tab plays its entrance once: two seconds in, or straight after a tab change, body[data-still] holds it still so a tick never replays it */
 let x14tk='',x14st=0;
 function x14Still(now){clearTimeout(x14st);const b=document.body;if(now){b.dataset.still=1;return}delete b.dataset.still;const w=()=>{x14st=OP?setTimeout(w,300):setTimeout(()=>{b.dataset.still=1},2000)};w()}
 /* render() calls this just before the background and the end-of-render hooks */
-function x13After(){const th=x13Theme(),b=document.body.classList;for(const c of X13TH)b.toggle(c,c===th);b.toggle('x-plain',view==='today'&&cur!==todayKey());b.toggle('x14',X14ON.includes(view));document.body.dataset.xt=x13tab||'';if(x14tk!==view+x13tab){x14tk=view+x13tab;if(view!=='mind')x14sl=false;x14Still()}
+function x13After(){const th=x13Theme(),b=document.body.classList;for(const c of X13TH)b.toggle(c,c===th);b.toggle('x-plain',view==='today'&&cur!==todayKey());b.toggle('x14',X14ON.includes(view));document.body.dataset.xt=x13tab||'';x14Blade();if(x14tk!==view+x13tab){x14tk=view+x13tab;if(view!=='mind')x14sl=false;x14Still()}
   const h=$('#x13bar');h.classList.toggle('over',(view==='mind'&&(x13tab==='room'||x13Hero()))||(view==='shadow'&&(x13tab==='army'||x13Hero()))||(view==='quests'&&x13tab==='active'&&!!$('#v-quests .x-qh')));x13Bar();x13Tabs();x13Dock()}
 
 /* ===================== MIND (v50, his "Build") =====================
@@ -5910,34 +5999,34 @@ const pgR1=v=>Math.round(v*10)/10,pgS=(n,w)=>n+' '+w+(n===1?'':'s');
 const pgSec=(t,side,body,cls)=>`<section class="x-sec ${cls||''}"><h2 class="x-h">${t}${side?`<span>${side}</span>`:''}</h2>${body}</section>`;
 const pgTile=(b,l,s)=>`<div><b>${b}</b><span>${l}</span>${s?`<small>${s}</small>`:''}</div>`;
 function renderProgress(){const o=$('#v-progress'),X=rust();o.innerHTML={rank:pgRank,rust:rProgHTML,stats:pgStats,flow:flowSection}[x13tab]();
-  if(x13tab==='rank')animateBase();const am=$('#amb');if(am)am.style.setProperty('--rkc',RANKS[X.rank][2])}
+  x14Blade();if(x13tab==='rank')animateBase();const am=$('#amb');if(am)am.style.setProperty('--rkc',RANKS[X.rank][2])}
 /* what the next rank opens in Quests */
 function pgUnlock(letter){const C=qc();if(!C||!C.rules)return '';const R=C.rules,cur=rust().peakL,o=[];
   const at=(tab,rk)=>{let v=1;for(const k in tab||{})if(QR.indexOf(k)<=QR.indexOf(rk))v=Math.max(v,tab[k]);return v},ord=n=>n+(n===2?'nd':n===3?'rd':'th');
   const cs=at(R.charSlots,letter),ls=at(R.lineSlots,letter);if(cs>at(R.charSlots,cur))o.push('a '+ord(cs)+' character slot');if(ls>at(R.lineSlots,cur))o.push('a '+ord(ls)+' quest line slot');
   return o.length?'Opens '+o.join(' and ')+'.':''}
 
-/* the level card: Rank XP, rust, hold, slips and pace */
-function statusHTML(){const{daily}=baseTotals(),X=rust(),tot=Math.round(X.rx),life=Math.round(X.life),t=todayKey(),D=daily.length?daily[daily.length-1]:null,today=D?D[1]:0,todayR=D?D[3]:0,i=info(t),st=stats();
-  const from=shownXP!=null&&shownXP<tot?shownXP:tot,Lf=levelOf(from),L=levelOf(tot),rk=RANKS[X.rank],done=T.filter(tr=>(i.lv[tr.id]||0)>=1||i.sk[tr.id]).length,clear=done===3;
-  const pts=X.rows.slice(-21),W=300,H=42;let spark='';
-  if(pts.length>1){const lo=Math.min(...pts.map(p=>p.rx)),hi=Math.max(lo+1,...pts.map(p=>p.rx)),line=pts.map((p,j)=>(j?'L':'M')+(j/(pts.length-1)*W).toFixed(1)+' '+(H-3-(p.rx-lo)/(hi-lo)*(H-8)).toFixed(1)).join(' ');
-    spark=`<svg class="spark" viewBox="0 0 ${W} ${H}" preserveAspectRatio="none" aria-hidden="true"><path d="${line} L${W} ${H} L0 ${H} Z" class="fl"/><path d="${line}" class="ln"/></svg>`}
-  const gap=X.gap,span=L.next-L.at,pc2=v=>Math.max(0,Math.min(100,100*(v-L.at)/span)),ru=gap>=.5?Math.min(100,pc2(tot+gap))-pc2(tot):0,pace=rPace(),gh=pace.want>L.at&&pace.want<L.next?pc2(pace.want):null,rr=from<tot?todayR-1:todayR;
-  return `<section class="x-lvc${clear?' clear':''}" aria-label="Level ${L.l}, rank ${rk[0]}, ${tot} Rank XP">
-   <div class="hd"><div><span>Level</span><b id="stlv">${Lf.l}</b></div><div class="rk${X.holdLeft?' hold':''}" style="--rk:${rk[2]}"><span>${X.holdLeft?`Rank on hold, ${pgS(X.holdLeft,'day')} left`:'Rank'}</span><b>${rk[0]}</b></div></div>
-   <div class="bar"><i id="stbar" style="width:${Lf.l===L.l?pctIn(from,L):0}%"></i>${ru>0?`<u style="left:${pc2(tot).toFixed(1)}%;width:${ru.toFixed(1)}%"></u>`:''}${gh!=null?`<b style="left:${gh.toFixed(1)}%" title="85% pace since Monday"></b>`:''}</div>
-   <div class="tx"><span><b id="stxp">${tot-L.at}</b> of ${span} XP to level ${L.l+1}</span><span>${gap>=.5?`<em>−${Math.round(gap)} rust</em>, comes back 2× as fast`:`${L.next-tot} to go`}</span></div>
-   <div class="tx"><span class="${st.slips?'risk':''}">${st.slips>1?`Slips this week: ${st.slips}, chain broken`:st.slips===1?'Slips this week: 1 of 1, the next breaks the chain':'Slips this week: 0 of 1'}</span><span>${pace.behind?`Pace: ${pace.behind} XP behind`:'Pace: on track'}</span></div>
-   <div class="x-lvb"><div class="ring" title="Today: rows Mind, Body, Look; columns Base, +1, +2"><svg viewBox="0 0 110 110" aria-hidden="true"><circle cx="55" cy="55" r="46" class="t"/><circle cx="55" cy="55" r="46" class="p" id="sbp" stroke-dasharray="${ringDash(from<tot?Math.max(0,todayR-1):todayR)}" style="stroke-opacity:${rr>0?1:0}"/></svg><div>${T.map(tr=>[1,2,3].map(n=>`<i class="${tr.id}${(i.lv[tr.id]||0)>=n?' on':''}"></i>`).join('')).join('')}</div></div>
-    <div><span>Rank XP</span><b id="sbnum">${from}</b><span class="sub">${today?'+'+today+' XP today, '+todayR+' of 9 rungs':'Lifetime '+life+' XP'}</span></div></div>${spark}
-   <div class="tx dq"><span>Daily quest</span><span>${T.map(tr=>{const on=(i.lv[tr.id]||0)>=1,sk=!on&&i.sk[tr.id];return `<i class="${tr.id}${on||sk?' on':''}">${tr.n}</i>`}).join('')}<b>${done} of 3</b></span></div></section>`}
+/* the sword stays on the page between renders, so changing tab turns it. --b is where the rust ends */
+function x14Blade(){const e=$('#pblade'),on=view==='progress',b=document.body;if(!on){e.hidden=true;b.removeAttribute('data-pt');return}
+  if(!e.childElementCount)e.innerHTML='<div class="b14bl"><div class="b14st"></div><div class="b14gl"></div><div class="b14ru"></div><div class="b14hi"></div><div class="b14du">'+Array.from({length:14},(_,i)=>`<i style="--l:${40+(i*37)%62}px;--t:${60+(i*83)%460}px;--d:${(3.4+(i%5)*.7).toFixed(1)}s;--w:${(i*.61).toFixed(1)}s;--m:${(i%2?1:-1)*(8+i*2)}px"></i>`).join('')+'</div></div>';
+  const X=rust(),r=X.life>0?Math.min(1,X.gap/X.life):0;b.dataset.pt=x13tab;const fresh=e.hidden;e.hidden=false;
+  e.querySelector('.b14ru').style.setProperty('--b',(r<.005?-120:r>.995?700:40+r*510).toFixed(0)+'px');e.classList.toggle('clean',r<.005);
+  if(fresh&&x13tab==='rank'&&!PCALM()){e.classList.add('in');setTimeout(()=>e.classList.remove('in'),700)}}
 
-function pgRank(){const st=stats(),c=cfg(),X=rust(),tot=Math.round(X.rx),L=levelOf(tot),R=RANKS,r=R[X.rank],nx=R[X.rank+1]||null,into=tot-L.at,need=L.next-L.at,C2=2*Math.PI*84,un=nx?pgUnlock(nx[0]):'';
-  let p=1;for(let j=0;j<R.length-1;j++)if(L.l<R[j+1][1]){p=(j+(L.l-R[j][1])/(R[j+1][1]-R[j][1]))/(R.length-1);break}
-  return statusHTML()+`<section class="x-sec x-emb" style="--rk:${r[2]}"><div class="em"><svg viewBox="0 0 200 200" aria-hidden="true"><circle cx="100" cy="100" r="84" class="t"/><circle cx="100" cy="100" r="84" class="p" style="stroke-dasharray:${C2.toFixed(1)};stroke-dashoffset:${(C2*(1-(need?Math.min(1,into/need):0))).toFixed(1)}"/></svg><b>${r[0]}</b></div>
-    <div><h2>Day ${st.day} of the build</h2><p class="x-soft">Rank ${r[0]}, level ${L.l}</p><p class="x-soft">${tot} Rank XP, ${Math.round(X.life)} lifetime</p></div></section>`
-   +pgSec('Rank road',nx?`Rank ${nx[0]} at level ${nx[1]}`:'Top rank reached',`<div class="x-meter x-big" style="--p:${(p*100).toFixed(1)}%"><i></i></div><div class="x-ranks x-road">${R.map((x,j)=>`<div class="${j<X.rank?'done':j===X.rank?'cur':''}" style="--rk:${x[2]}">${x[0]}<small>Lv ${x[1]}</small></div>`).join('')}</div>${nx?`<p class="x-soft">${pgS(nx[1]-L.l,'level')} to go. ${un}</p>`:''}`)
+function pgRank(){const{daily}=baseTotals(),st=stats(),c=cfg(),X=rust(),tot=Math.round(X.rx),life=Math.round(X.life),t=todayKey(),D=daily.length?daily[daily.length-1]:null,today=D?D[1]:0,todayR=D?D[3]:0,i=info(t),R=RANKS;
+  const from=shownXP!=null&&shownXP<tot?shownXP:tot,Lf=levelOf(from),L=levelOf(tot),rk=R[X.rank],nx=R[X.rank+1]||null,done=T.filter(tr=>(i.lv[tr.id]||0)>=1||i.sk[tr.id]).length;
+  const gap=X.gap,span=L.next-L.at,pc2=v=>Math.max(0,Math.min(100,100*(v-L.at)/span)),ru=gap>=.5?Math.min(100,pc2(tot+gap))-pc2(tot):0,pace=rPace(),gh=pace.want>L.at&&pace.want<L.next?pc2(pace.want):null;
+  const edge=[118,119,117,112,104,90];
+  return `<section class="p-stage" aria-label="Level ${L.l}, rank ${rk[0]}, ${tot} Rank XP"><div class="p-col">
+   <div class="p-rk${X.holdLeft?' hold':''}"><b>${rk[0]}</b>${X.holdLeft?`<span>On hold, ${pgS(X.holdLeft,'day')} left</span>`:''}</div>
+   <div class="p-lv">Level <b id="stlv">${Lf.l}</b></div>
+   <div class="bar"><i id="stbar" style="width:${Lf.l===L.l?pctIn(from,L):0}%"></i>${ru>0?`<u style="left:${pc2(tot).toFixed(1)}%;width:${ru.toFixed(1)}%"></u>`:''}${gh!=null?`<b style="left:${gh.toFixed(1)}%" title="85% pace since Monday"></b>`:''}</div>
+   <p><b id="stxp">${tot-L.at}</b> of ${span} XP to level ${L.l+1}</p>
+   ${gap>=.5?`<p class="ruw">−${Math.round(gap)} rust<small>Comes back 2× as fast</small></p>`:''}
+   <div class="x-lvb"><dl><dt>Rank XP</dt><dd id="sbnum">${from}</dd><dt>Lifetime</dt><dd>${life}</dd><dt>Today</dt><dd>+${today} XP</dd><dt>Pace</dt><dd>${pace.behind?`${pace.behind} XP behind`:'On track'}</dd><dt>Slips</dt><dd class="${st.slips?'risk':''}">${st.slips>1?`${st.slips}, chain broken`:st.slips===1?'1 of 1, no more':'0 of 1'}</dd><dt>Build</dt><dd>Day ${st.day}</dd></dl></div></div>
+   <ol class="p-road" aria-label="Rank road">${R.map((x,j)=>`<li class="${j<X.rank?'done':j===X.rank?'cur':''}" style="--y:${(548-j*(500/(R.length-1))).toFixed(0)}px;--r:${edge[j]||90}px">${x[0]}<small>${x[1]}</small></li>`).join('')}</ol></section>`
+   +pgSec('Today',`${todayR} of 9 rungs, ${done} of 3 Bases`,`<div class="p-day">${T.map(tr=>{const v=i.lv[tr.id]||0;return `<div class="${v||i.sk[tr.id]?'on':''}">${tr.n}${[1,2,3].map(n=>`<i class="${tr.id}${v>=n?' on':''}"></i>`).join('')}</div>`}).join('')}</div>`)
+   +(nx?pgSec('Next rank',`${nx[0]} at level ${nx[1]}`,`<p class="x-soft">${pgS(nx[1]-L.l,'level')} to go. ${pgUnlock(nx[0])}</p>`):'')
    +pgSec('Records','',`<div class="x-stats three">${pgTile(st.run,'Day chain',st.miss===1?'At risk: clear today':`Best ${st.best}, repaired ${st.rep}`)}${pgTile(st.life,'Quests cleared','All three Bases')}${pgTile(st.peak,'Peak days','All nine rungs')}${pgTile(st.floor==null?'–':st.floor,'Floor',st.floor==null?'After a full week':'Worst week of 4')}${pgTile(st.left,'Skips left','This week, of '+c.skips)}${pgTile(X.peakL,'Best rank','Unlocks stay')}</div>`)}
 
 /* ---- Rust ---- */
@@ -5945,7 +6034,7 @@ function rProgHTML(){const X=rust(),t=todayKey(),rows=X.rows.slice(-28),W=336,H=
   if(rows.length<2)return '<p class="x-soft">The rust picture starts on day two.</p>';
   const lo=Math.min(...rows.map(r=>r.rx)),hi=Math.max(lo+1,...rows.map(r=>r.life)),ln=f=>rows.map((r,j)=>(j?'L':'M')+(j/(rows.length-1)*W).toFixed(1)+' '+(H-4-(f(r)-lo)/(hi-lo)*(H-10)).toFixed(1)).join(' ');
   let h=pgSec('Lifetime and Rank XP','',`<div class="x-duo"><div><b>${Math.round(X.life)}</b><span><i class="lf"></i>Lifetime</span></div><div><b>${Math.round(X.rx)}</b><span><i></i>Rank XP</span></div></div><p class="x-soft">${X.gap>=.5?`−${Math.round(X.gap)} rust right now. Training wins it back at double speed.`:'Nothing is rusting right now.'}</p>
-   <svg class="x-chart" viewBox="0 0 ${W} ${H}" preserveAspectRatio="none" role="img" aria-label="Lifetime XP and Rank XP, last ${rows.length} days"><path d="${ln(r=>r.life)}" class="lf"/><path d="${ln(r=>r.rx)}"/></svg><div class="x-ax"><span>${esc(fmtDM(rows[0].k))}</span><span>Today</span></div>`);
+   <svg class="x-chart" viewBox="0 0 ${W} ${H}" preserveAspectRatio="none" role="img" aria-label="Lifetime XP and Rank XP, last ${rows.length} days"><defs><pattern id="rustP" patternUnits="userSpaceOnUse" width="120" height="120"><image href="fx/tile.webp" width="120" height="120"/></pattern></defs><path class="gap" d="${ln(r=>r.life)} ${rows.map((r,j)=>[j,r]).reverse().map(([j,r])=>'L'+(j/(rows.length-1)*W).toFixed(1)+' '+(H-4-(r.rx-lo)/(hi-lo)*(H-10)).toFixed(1)).join(' ')}Z"/><path d="${ln(r=>r.life)}" class="lf"/><path d="${ln(r=>r.rx)}"/></svg><div class="x-ax"><span>${esc(fmtDM(rows[0].k))}</span><span>Today</span></div>`);
   const wks=[];for(let j=3;j>=0;j--){const ws=add(monday(t),-7*j);if(add(ws,6)<cfg().start)continue;wks.push([ws,rWeek(ws)])}
   const mx=Math.max(1,...wks.map(w=>Math.max(w[1].rust,w[1].rep)));
   h+=pgSec('Rust by week','',`<div class="x-wk hd"><span></span><span>Lost</span><span>Won back</span></div>${wks.map(([ws,w])=>`<div class="x-wk"><span>${esc(fmtDM(ws))}</span><div class="lo" style="--p:${(100*w.rust/mx).toFixed(0)}%"><i></i><b>${w.rust>=.05?'−'+pgR1(w.rust):'0'}</b></div><div class="wo" style="--p:${(100*w.rep/mx).toFixed(0)}%"><i></i><b>${w.rep>=.05?'+'+pgR1(w.rep):'0'}</b></div></div>`).join('')}<p class="x-soft">Missed Bases and sun marks count as lost.</p>`);
@@ -5953,7 +6042,7 @@ function rProgHTML(){const X=rust(),t=todayKey(),rows=X.rows.slice(-28),W=336,H=
 
 /* ---- Stats ---- */
 function pgStats(){const st=stats(),c=cfg(),t=todayKey(),{daily}=baseTotals(),X=rust(),ks=T.map(x=>x.id),KE=ks.map(k=>rKept(k)),vals=KE.map(o=>o.k),sum=Math.max(1,...KE.map(o=>o.e));
-  let h=pgSec('Where your XP came from','',`<div class="x-from">${radar(ks.map(k=>STAT[k]),vals,Math.max(3,...vals))}<div>${T.map((tr,j)=>`<div class="fr ${tr.id}"><span>${tr.n}</span><b>${KE[j].k}<small> of ${KE[j].e}</small></b><i><u style="width:${(100*KE[j].k/sum).toFixed(1)}%"></u><s style="width:${(100*KE[j].l/sum).toFixed(1)}%"></s></i></div>`).join('')}</div></div><p class="x-soft">Kept, of earned. Red is what rust, missed Bases and sun marks took.</p>`);
+  let h=pgSec('Where your XP came from','',`<div class="x-from">${radar(ks.map(k=>STAT[k]),vals,Math.max(3,...vals))}<div>${T.map((tr,j)=>`<div class="fr ${tr.id}"><span>${tr.n}</span><b>${KE[j].k}<small> of ${KE[j].e}</small></b><i><u style="width:${(100*KE[j].k/sum).toFixed(1)}%"></u><s style="width:${(100*KE[j].l/sum).toFixed(1)}%"></s></i></div>`).join('')}</div></div><p class="x-soft">Kept, of earned. Orange is what rust, missed Bases and sun marks took.</p>`);
   /* XP per day, 28 days, stacked by track; what the day lost hangs below the line */
   const s0=add(t,-27)>c.start?add(t,-27):c.start,nd=Math.max(7,Math.round((parse(t)-parse(s0))/864e5)+1),ds=Array.from({length:nd},(_,j)=>add(s0,j)),W=336,H=96,RW={};for(const z of X.rows)RW[z.k]=z;
   const mxL=Math.max(0,...ds.map(k=>(RW[k]||{}).rust||0)),LH=mxL>=.05?26:0,bw=Math.min(28,Math.max(6,(W*.72)/nd)),gap=nd>1?(W-nd*bw)/(nd-1):0,DX={};for(const d of daily)DX[d[0]]=d[4]||{};const mxD=Math.max(9,...daily.slice(-nd).map(d=>d[1]));let bars='';
@@ -5963,7 +6052,7 @@ function pgStats(){const st=stats(),c=cfg(),t=todayKey(),{daily}=baseTotals(),X=
     if(!any)bars+=`<rect x="${x.toFixed(1)}" y="${H-2}" width="${bw}" height="2" class="zero"/>`;
     const l=(RW[k]||{}).rust||0;if(LH&&l>=.05)bars+=`<rect x="${x.toFixed(1)}" y="${H+1}" width="${bw}" height="${Math.max(1.5,l/mxL*(LH-2)).toFixed(1)}" class="lost"><title>${esc(fmtDM(k))}: −${pgR1(l)} XP</title></rect>`});
   const w7=X.rows.filter(z=>z.k>add(t,-7)&&z.k<=t),l7=w7.reduce((a,z)=>a+z.rust,0),b7=w7.reduce((a,z)=>a+z.rep,0),d7=daily.slice(-7).reduce((a,x)=>a+x[1],0),d14=daily.slice(-14,-7).reduce((a,x)=>a+x[1],0);
-  h+=pgSec('XP per day',nd>=28?'Last 28 days':'Since day 1',`<svg class="pgbars${LH?' wl':''}" viewBox="0 0 ${W} ${H+LH}" preserveAspectRatio="none" role="img" aria-label="XP per day, with what each day lost below the line">${LH?`<line x1="0" y1="${H+.5}" x2="${W}" y2="${H+.5}" class="base"/>`:''}${bars}</svg><div class="x-ax"><span>${esc(fmtDM(ds[0]))}</span><span>${ds[ds.length-1]===t?'Today':esc(fmtDM(ds[ds.length-1]))}</span></div>
+  h+=pgSec('XP per day',nd>=28?'Last 28 days':'Since day 1',`<svg class="pgbars${LH?' wl':''}" viewBox="0 0 ${W} ${H+LH}" preserveAspectRatio="none" role="img" aria-label="XP per day, with what each day lost below the line"><defs><pattern id="rustP2" patternUnits="userSpaceOnUse" width="120" height="120"><image href="fx/tile.webp" width="120" height="120"/></pattern></defs>${LH?`<line x1="0" y1="${H+.5}" x2="${W}" y2="${H+.5}" class="base"/>`:''}${bars}</svg><div class="x-ax"><span>${esc(fmtDM(ds[0]))}</span><span>${ds[ds.length-1]===t?'Today':esc(fmtDM(ds[ds.length-1]))}</span></div>
    <p class="x-soft">Last 7 days: +${d7} earned, −${Math.round(l7)} lost, +${Math.round(b7)} won back.${daily.length>7?` ${d7>=d14?'Up '+(d7-d14):'Down '+(d14-d7)} on the week before.`:''}</p>`);
   /* the weeks: tap a day to open it */
   const m0=add(monday(t),-21)<monday(c.start)?monday(c.start):add(monday(t),-21),nw=Math.round((parse(monday(t))-parse(m0))/6048e5)+1;
@@ -5989,6 +6078,7 @@ function flowSection(){const t=todayKey(),m=monday(t),all=allRuns(),wk=all.filte
   h+=pgSec('Flow map','Every run',f+'</div><p class="x-soft">Rows are how absorbed you were, 5 at the top. Flow lives in the two outlined boxes: just right, 4 or 5.</p>');
   const W=[['Early morning',4,8],['Morning',8,12],['Afternoon',12,16],['Evening',16,20],['Night',20,24],['Late night',0,4]],rows=W.map(w=>{const rs=all.filter(r=>r.abs&&r.hour>=w[1]&&r.hour<w[2]);return{n:w[0],c:rs.length,a:rs.length?rs.reduce((s,r)=>s+r.abs,0)/rs.length:0}}).filter(x=>x.c),best=rows.slice().sort((a,b)=>b.a-a.a)[0];
   return h+pgSec('Best flow window','',(all.length<10?`<p class="x-soft">Fair after 10 runs, ${all.length} so far. An early read:</p>`:'')+rows.map(x=>`<div class="x-fw${all.length>=10&&x===best?' best':''}"><span>${x.n}</span><div class="x-meter" style="--p:${Math.round(x.a/5*100)}%"><i></i></div><b>${x.a.toFixed(1)}</b><small>${pgS(x.c,'run')}</small></div>`).join(''))}
+addEventListener('scroll',()=>document.body.classList.toggle('scr',scrollY>70),{passive:true});
 
 mergeAdds();
 

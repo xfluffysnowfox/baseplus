@@ -35,8 +35,8 @@ with sync_playwright() as p:
     go(pg,'quests/cast',900); check('Cast: one open, three locked',n('.x-cast button')==4 and n('.x-cast .lk')==3)
     J("document.querySelector('.x-cast').scrollLeft=300"); J('render()'); check('the swipe position stays after a render',J("document.querySelector('.x-cast').scrollLeft")>200)
     check('no release button on a weekday',n('[data-qrel]')==0); go(pg,'quests/titles',700); check('Titles lists every line',n('.x-ttl')==14 and n('.x-ttl.got')==0,n('.x-ttl'))
-    for t,s in (('rank','.x-lvc'),('rust','.x-wk'),('stats','.pgbars'),('flow','.x-sec')):
-        go(pg,'progress/'+t,500); check('Progress '+t+' builds its own parts',n(s)>0 and all(n(x)==0 for x in ('.x-lvc','.x-wk','.pgbars') if x!=s))
+    for t,s in (('rank','.p-stage'),('rust','.x-wk'),('stats','.pgbars'),('flow','.x-sec')):
+        go(pg,'progress/'+t,500); check('Progress '+t+' builds its own parts',n(s)>0 and all(n(x)==0 for x in ('.p-stage','.x-wk','.pgbars') if x!=s))
     go(pg,'progress/stats',400); pg.locator('.cell:not([disabled])').first.click(); pg.wait_for_timeout(500); check('a day in the weeks grid opens it',J("location.hash")=='#today')
     pg.wait_for_timeout(3500); check('the log is saved',Q(repo)['lines']['8']['lv']['0']['p']==14,Q(repo)['lines']['8']['lv']['0']); check('no errors',not real(errs),errs[:4]); b.close()
     # a line with a check due, a second level open, on a Sunday

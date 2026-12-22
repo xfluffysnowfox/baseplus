@@ -12,7 +12,7 @@ with sync_playwright() as p:
     if pg.locator('#promo:not([hidden])').count(): pg.click('#pr-ok')
     life=J(pg,"[rust().life,baseTotals().tot]"); check('Lifetime XP equals the XP the level bar always counted',life[0]==life[1],life)
     pg.evaluate("location.hash='#progress/rank'"); pg.wait_for_timeout(1500)
-    st=J(pg,"document.querySelector('.x-lvc').innerText"); check('Rank tab shows Rank XP and slips',('Rank XP' in st and 'Slips this week' in st),st[:80])
+    st=J(pg,"document.querySelector('.p-stage').innerText"); check('Rank tab shows Rank XP and slips',('Rank XP' in st and 'Slips' in st),st[:80])
     pg.goto(f'http://127.0.0.1:{PORT}/#shadow/look'); pg.wait_for_timeout(3500)
     check('Look Base has the Sunscreen box',J(pg,"[...document.querySelectorAll('.x-dose')].some(x=>/Sunscreen/.test(x.textContent))"),'')
     go(pg,'shadow/status'); pg.evaluate("document.querySelector('#x-lic').open=true"); pg.click('[data-sick]'); pg.wait_for_timeout(300); t1=J(pg,"document.querySelector('#sh-t').textContent"); pg.click('#sh-no'); pg.wait_for_timeout(300)

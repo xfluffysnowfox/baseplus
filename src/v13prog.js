@@ -6,34 +6,34 @@ const pgR1=v=>Math.round(v*10)/10,pgS=(n,w)=>n+' '+w+(n===1?'':'s');
 const pgSec=(t,side,body,cls)=>`<section class="x-sec ${cls||''}"><h2 class="x-h">${t}${side?`<span>${side}</span>`:''}</h2>${body}</section>`;
 const pgTile=(b,l,s)=>`<div><b>${b}</b><span>${l}</span>${s?`<small>${s}</small>`:''}</div>`;
 function renderProgress(){const o=$('#v-progress'),X=rust();o.innerHTML={rank:pgRank,rust:rProgHTML,stats:pgStats,flow:flowSection}[x13tab]();
-  if(x13tab==='rank')animateBase();const am=$('#amb');if(am)am.style.setProperty('--rkc',RANKS[X.rank][2])}
+  x14Blade();if(x13tab==='rank')animateBase();const am=$('#amb');if(am)am.style.setProperty('--rkc',RANKS[X.rank][2])}
 /* what the next rank opens in Quests */
 function pgUnlock(letter){const C=qc();if(!C||!C.rules)return '';const R=C.rules,cur=rust().peakL,o=[];
   const at=(tab,rk)=>{let v=1;for(const k in tab||{})if(QR.indexOf(k)<=QR.indexOf(rk))v=Math.max(v,tab[k]);return v},ord=n=>n+(n===2?'nd':n===3?'rd':'th');
   const cs=at(R.charSlots,letter),ls=at(R.lineSlots,letter);if(cs>at(R.charSlots,cur))o.push('a '+ord(cs)+' character slot');if(ls>at(R.lineSlots,cur))o.push('a '+ord(ls)+' quest line slot');
   return o.length?'Opens '+o.join(' and ')+'.':''}
 
-/* the level card: Rank XP, rust, hold, slips and pace */
-function statusHTML(){const{daily}=baseTotals(),X=rust(),tot=Math.round(X.rx),life=Math.round(X.life),t=todayKey(),D=daily.length?daily[daily.length-1]:null,today=D?D[1]:0,todayR=D?D[3]:0,i=info(t),st=stats();
-  const from=shownXP!=null&&shownXP<tot?shownXP:tot,Lf=levelOf(from),L=levelOf(tot),rk=RANKS[X.rank],done=T.filter(tr=>(i.lv[tr.id]||0)>=1||i.sk[tr.id]).length,clear=done===3;
-  const pts=X.rows.slice(-21),W=300,H=42;let spark='';
-  if(pts.length>1){const lo=Math.min(...pts.map(p=>p.rx)),hi=Math.max(lo+1,...pts.map(p=>p.rx)),line=pts.map((p,j)=>(j?'L':'M')+(j/(pts.length-1)*W).toFixed(1)+' '+(H-3-(p.rx-lo)/(hi-lo)*(H-8)).toFixed(1)).join(' ');
-    spark=`<svg class="spark" viewBox="0 0 ${W} ${H}" preserveAspectRatio="none" aria-hidden="true"><path d="${line} L${W} ${H} L0 ${H} Z" class="fl"/><path d="${line}" class="ln"/></svg>`}
-  const gap=X.gap,span=L.next-L.at,pc2=v=>Math.max(0,Math.min(100,100*(v-L.at)/span)),ru=gap>=.5?Math.min(100,pc2(tot+gap))-pc2(tot):0,pace=rPace(),gh=pace.want>L.at&&pace.want<L.next?pc2(pace.want):null,rr=from<tot?todayR-1:todayR;
-  return `<section class="x-lvc${clear?' clear':''}" aria-label="Level ${L.l}, rank ${rk[0]}, ${tot} Rank XP">
-   <div class="hd"><div><span>Level</span><b id="stlv">${Lf.l}</b></div><div class="rk${X.holdLeft?' hold':''}" style="--rk:${rk[2]}"><span>${X.holdLeft?`Rank on hold, ${pgS(X.holdLeft,'day')} left`:'Rank'}</span><b>${rk[0]}</b></div></div>
-   <div class="bar"><i id="stbar" style="width:${Lf.l===L.l?pctIn(from,L):0}%"></i>${ru>0?`<u style="left:${pc2(tot).toFixed(1)}%;width:${ru.toFixed(1)}%"></u>`:''}${gh!=null?`<b style="left:${gh.toFixed(1)}%" title="85% pace since Monday"></b>`:''}</div>
-   <div class="tx"><span><b id="stxp">${tot-L.at}</b> of ${span} XP to level ${L.l+1}</span><span>${gap>=.5?`<em>−${Math.round(gap)} rust</em>, comes back 2× as fast`:`${L.next-tot} to go`}</span></div>
-   <div class="tx"><span class="${st.slips?'risk':''}">${st.slips>1?`Slips this week: ${st.slips}, chain broken`:st.slips===1?'Slips this week: 1 of 1, the next breaks the chain':'Slips this week: 0 of 1'}</span><span>${pace.behind?`Pace: ${pace.behind} XP behind`:'Pace: on track'}</span></div>
-   <div class="x-lvb"><div class="ring" title="Today: rows Mind, Body, Look; columns Base, +1, +2"><svg viewBox="0 0 110 110" aria-hidden="true"><circle cx="55" cy="55" r="46" class="t"/><circle cx="55" cy="55" r="46" class="p" id="sbp" stroke-dasharray="${ringDash(from<tot?Math.max(0,todayR-1):todayR)}" style="stroke-opacity:${rr>0?1:0}"/></svg><div>${T.map(tr=>[1,2,3].map(n=>`<i class="${tr.id}${(i.lv[tr.id]||0)>=n?' on':''}"></i>`).join('')).join('')}</div></div>
-    <div><span>Rank XP</span><b id="sbnum">${from}</b><span class="sub">${today?'+'+today+' XP today, '+todayR+' of 9 rungs':'Lifetime '+life+' XP'}</span></div></div>${spark}
-   <div class="tx dq"><span>Daily quest</span><span>${T.map(tr=>{const on=(i.lv[tr.id]||0)>=1,sk=!on&&i.sk[tr.id];return `<i class="${tr.id}${on||sk?' on':''}">${tr.n}</i>`}).join('')}<b>${done} of 3</b></span></div></section>`}
+/* the sword stays on the page between renders, so changing tab turns it. --b is where the rust ends */
+function x14Blade(){const e=$('#pblade'),on=view==='progress',b=document.body;if(!on){e.hidden=true;b.removeAttribute('data-pt');return}
+  if(!e.childElementCount)e.innerHTML='<div class="b14bl"><div class="b14st"></div><div class="b14gl"></div><div class="b14ru"></div><div class="b14hi"></div><div class="b14du">'+Array.from({length:14},(_,i)=>`<i style="--l:${40+(i*37)%62}px;--t:${60+(i*83)%460}px;--d:${(3.4+(i%5)*.7).toFixed(1)}s;--w:${(i*.61).toFixed(1)}s;--m:${(i%2?1:-1)*(8+i*2)}px"></i>`).join('')+'</div></div>';
+  const X=rust(),r=X.life>0?Math.min(1,X.gap/X.life):0;b.dataset.pt=x13tab;const fresh=e.hidden;e.hidden=false;
+  e.querySelector('.b14ru').style.setProperty('--b',(r<.005?-120:r>.995?700:40+r*510).toFixed(0)+'px');e.classList.toggle('clean',r<.005);
+  if(fresh&&x13tab==='rank'&&!PCALM()){e.classList.add('in');setTimeout(()=>e.classList.remove('in'),700)}}
 
-function pgRank(){const st=stats(),c=cfg(),X=rust(),tot=Math.round(X.rx),L=levelOf(tot),R=RANKS,r=R[X.rank],nx=R[X.rank+1]||null,into=tot-L.at,need=L.next-L.at,C2=2*Math.PI*84,un=nx?pgUnlock(nx[0]):'';
-  let p=1;for(let j=0;j<R.length-1;j++)if(L.l<R[j+1][1]){p=(j+(L.l-R[j][1])/(R[j+1][1]-R[j][1]))/(R.length-1);break}
-  return statusHTML()+`<section class="x-sec x-emb" style="--rk:${r[2]}"><div class="em"><svg viewBox="0 0 200 200" aria-hidden="true"><circle cx="100" cy="100" r="84" class="t"/><circle cx="100" cy="100" r="84" class="p" style="stroke-dasharray:${C2.toFixed(1)};stroke-dashoffset:${(C2*(1-(need?Math.min(1,into/need):0))).toFixed(1)}"/></svg><b>${r[0]}</b></div>
-    <div><h2>Day ${st.day} of the build</h2><p class="x-soft">Rank ${r[0]}, level ${L.l}</p><p class="x-soft">${tot} Rank XP, ${Math.round(X.life)} lifetime</p></div></section>`
-   +pgSec('Rank road',nx?`Rank ${nx[0]} at level ${nx[1]}`:'Top rank reached',`<div class="x-meter x-big" style="--p:${(p*100).toFixed(1)}%"><i></i></div><div class="x-ranks x-road">${R.map((x,j)=>`<div class="${j<X.rank?'done':j===X.rank?'cur':''}" style="--rk:${x[2]}">${x[0]}<small>Lv ${x[1]}</small></div>`).join('')}</div>${nx?`<p class="x-soft">${pgS(nx[1]-L.l,'level')} to go. ${un}</p>`:''}`)
+function pgRank(){const{daily}=baseTotals(),st=stats(),c=cfg(),X=rust(),tot=Math.round(X.rx),life=Math.round(X.life),t=todayKey(),D=daily.length?daily[daily.length-1]:null,today=D?D[1]:0,todayR=D?D[3]:0,i=info(t),R=RANKS;
+  const from=shownXP!=null&&shownXP<tot?shownXP:tot,Lf=levelOf(from),L=levelOf(tot),rk=R[X.rank],nx=R[X.rank+1]||null,done=T.filter(tr=>(i.lv[tr.id]||0)>=1||i.sk[tr.id]).length;
+  const gap=X.gap,span=L.next-L.at,pc2=v=>Math.max(0,Math.min(100,100*(v-L.at)/span)),ru=gap>=.5?Math.min(100,pc2(tot+gap))-pc2(tot):0,pace=rPace(),gh=pace.want>L.at&&pace.want<L.next?pc2(pace.want):null;
+  const edge=[118,119,117,112,104,90];
+  return `<section class="p-stage" aria-label="Level ${L.l}, rank ${rk[0]}, ${tot} Rank XP"><div class="p-col">
+   <div class="p-rk${X.holdLeft?' hold':''}"><b>${rk[0]}</b>${X.holdLeft?`<span>On hold, ${pgS(X.holdLeft,'day')} left</span>`:''}</div>
+   <div class="p-lv">Level <b id="stlv">${Lf.l}</b></div>
+   <div class="bar"><i id="stbar" style="width:${Lf.l===L.l?pctIn(from,L):0}%"></i>${ru>0?`<u style="left:${pc2(tot).toFixed(1)}%;width:${ru.toFixed(1)}%"></u>`:''}${gh!=null?`<b style="left:${gh.toFixed(1)}%" title="85% pace since Monday"></b>`:''}</div>
+   <p><b id="stxp">${tot-L.at}</b> of ${span} XP to level ${L.l+1}</p>
+   ${gap>=.5?`<p class="ruw">−${Math.round(gap)} rust<small>Comes back 2× as fast</small></p>`:''}
+   <div class="x-lvb"><dl><dt>Rank XP</dt><dd id="sbnum">${from}</dd><dt>Lifetime</dt><dd>${life}</dd><dt>Today</dt><dd>+${today} XP</dd><dt>Pace</dt><dd>${pace.behind?`${pace.behind} XP behind`:'On track'}</dd><dt>Slips</dt><dd class="${st.slips?'risk':''}">${st.slips>1?`${st.slips}, chain broken`:st.slips===1?'1 of 1, no more':'0 of 1'}</dd><dt>Build</dt><dd>Day ${st.day}</dd></dl></div></div>
+   <ol class="p-road" aria-label="Rank road">${R.map((x,j)=>`<li class="${j<X.rank?'done':j===X.rank?'cur':''}" style="--y:${(548-j*(500/(R.length-1))).toFixed(0)}px;--r:${edge[j]||90}px">${x[0]}<small>${x[1]}</small></li>`).join('')}</ol></section>`
+   +pgSec('Today',`${todayR} of 9 rungs, ${done} of 3 Bases`,`<div class="p-day">${T.map(tr=>{const v=i.lv[tr.id]||0;return `<div class="${v||i.sk[tr.id]?'on':''}">${tr.n}${[1,2,3].map(n=>`<i class="${tr.id}${v>=n?' on':''}"></i>`).join('')}</div>`}).join('')}</div>`)
+   +(nx?pgSec('Next rank',`${nx[0]} at level ${nx[1]}`,`<p class="x-soft">${pgS(nx[1]-L.l,'level')} to go. ${pgUnlock(nx[0])}</p>`):'')
    +pgSec('Records','',`<div class="x-stats three">${pgTile(st.run,'Day chain',st.miss===1?'At risk: clear today':`Best ${st.best}, repaired ${st.rep}`)}${pgTile(st.life,'Quests cleared','All three Bases')}${pgTile(st.peak,'Peak days','All nine rungs')}${pgTile(st.floor==null?'–':st.floor,'Floor',st.floor==null?'After a full week':'Worst week of 4')}${pgTile(st.left,'Skips left','This week, of '+c.skips)}${pgTile(X.peakL,'Best rank','Unlocks stay')}</div>`)}
 
 /* ---- Rust ---- */
@@ -41,7 +41,7 @@ function rProgHTML(){const X=rust(),t=todayKey(),rows=X.rows.slice(-28),W=336,H=
   if(rows.length<2)return '<p class="x-soft">The rust picture starts on day two.</p>';
   const lo=Math.min(...rows.map(r=>r.rx)),hi=Math.max(lo+1,...rows.map(r=>r.life)),ln=f=>rows.map((r,j)=>(j?'L':'M')+(j/(rows.length-1)*W).toFixed(1)+' '+(H-4-(f(r)-lo)/(hi-lo)*(H-10)).toFixed(1)).join(' ');
   let h=pgSec('Lifetime and Rank XP','',`<div class="x-duo"><div><b>${Math.round(X.life)}</b><span><i class="lf"></i>Lifetime</span></div><div><b>${Math.round(X.rx)}</b><span><i></i>Rank XP</span></div></div><p class="x-soft">${X.gap>=.5?`−${Math.round(X.gap)} rust right now. Training wins it back at double speed.`:'Nothing is rusting right now.'}</p>
-   <svg class="x-chart" viewBox="0 0 ${W} ${H}" preserveAspectRatio="none" role="img" aria-label="Lifetime XP and Rank XP, last ${rows.length} days"><path d="${ln(r=>r.life)}" class="lf"/><path d="${ln(r=>r.rx)}"/></svg><div class="x-ax"><span>${esc(fmtDM(rows[0].k))}</span><span>Today</span></div>`);
+   <svg class="x-chart" viewBox="0 0 ${W} ${H}" preserveAspectRatio="none" role="img" aria-label="Lifetime XP and Rank XP, last ${rows.length} days"><defs><pattern id="rustP" patternUnits="userSpaceOnUse" width="120" height="120"><image href="fx/tile.webp" width="120" height="120"/></pattern></defs><path class="gap" d="${ln(r=>r.life)} ${rows.map((r,j)=>[j,r]).reverse().map(([j,r])=>'L'+(j/(rows.length-1)*W).toFixed(1)+' '+(H-4-(r.rx-lo)/(hi-lo)*(H-10)).toFixed(1)).join(' ')}Z"/><path d="${ln(r=>r.life)}" class="lf"/><path d="${ln(r=>r.rx)}"/></svg><div class="x-ax"><span>${esc(fmtDM(rows[0].k))}</span><span>Today</span></div>`);
   const wks=[];for(let j=3;j>=0;j--){const ws=add(monday(t),-7*j);if(add(ws,6)<cfg().start)continue;wks.push([ws,rWeek(ws)])}
   const mx=Math.max(1,...wks.map(w=>Math.max(w[1].rust,w[1].rep)));
   h+=pgSec('Rust by week','',`<div class="x-wk hd"><span></span><span>Lost</span><span>Won back</span></div>${wks.map(([ws,w])=>`<div class="x-wk"><span>${esc(fmtDM(ws))}</span><div class="lo" style="--p:${(100*w.rust/mx).toFixed(0)}%"><i></i><b>${w.rust>=.05?'−'+pgR1(w.rust):'0'}</b></div><div class="wo" style="--p:${(100*w.rep/mx).toFixed(0)}%"><i></i><b>${w.rep>=.05?'+'+pgR1(w.rep):'0'}</b></div></div>`).join('')}<p class="x-soft">Missed Bases and sun marks count as lost.</p>`);
@@ -49,7 +49,7 @@ function rProgHTML(){const X=rust(),t=todayKey(),rows=X.rows.slice(-28),W=336,H=
 
 /* ---- Stats ---- */
 function pgStats(){const st=stats(),c=cfg(),t=todayKey(),{daily}=baseTotals(),X=rust(),ks=T.map(x=>x.id),KE=ks.map(k=>rKept(k)),vals=KE.map(o=>o.k),sum=Math.max(1,...KE.map(o=>o.e));
-  let h=pgSec('Where your XP came from','',`<div class="x-from">${radar(ks.map(k=>STAT[k]),vals,Math.max(3,...vals))}<div>${T.map((tr,j)=>`<div class="fr ${tr.id}"><span>${tr.n}</span><b>${KE[j].k}<small> of ${KE[j].e}</small></b><i><u style="width:${(100*KE[j].k/sum).toFixed(1)}%"></u><s style="width:${(100*KE[j].l/sum).toFixed(1)}%"></s></i></div>`).join('')}</div></div><p class="x-soft">Kept, of earned. Red is what rust, missed Bases and sun marks took.</p>`);
+  let h=pgSec('Where your XP came from','',`<div class="x-from">${radar(ks.map(k=>STAT[k]),vals,Math.max(3,...vals))}<div>${T.map((tr,j)=>`<div class="fr ${tr.id}"><span>${tr.n}</span><b>${KE[j].k}<small> of ${KE[j].e}</small></b><i><u style="width:${(100*KE[j].k/sum).toFixed(1)}%"></u><s style="width:${(100*KE[j].l/sum).toFixed(1)}%"></s></i></div>`).join('')}</div></div><p class="x-soft">Kept, of earned. Orange is what rust, missed Bases and sun marks took.</p>`);
   /* XP per day, 28 days, stacked by track; what the day lost hangs below the line */
   const s0=add(t,-27)>c.start?add(t,-27):c.start,nd=Math.max(7,Math.round((parse(t)-parse(s0))/864e5)+1),ds=Array.from({length:nd},(_,j)=>add(s0,j)),W=336,H=96,RW={};for(const z of X.rows)RW[z.k]=z;
   const mxL=Math.max(0,...ds.map(k=>(RW[k]||{}).rust||0)),LH=mxL>=.05?26:0,bw=Math.min(28,Math.max(6,(W*.72)/nd)),gap=nd>1?(W-nd*bw)/(nd-1):0,DX={};for(const d of daily)DX[d[0]]=d[4]||{};const mxD=Math.max(9,...daily.slice(-nd).map(d=>d[1]));let bars='';
@@ -59,7 +59,7 @@ function pgStats(){const st=stats(),c=cfg(),t=todayKey(),{daily}=baseTotals(),X=
     if(!any)bars+=`<rect x="${x.toFixed(1)}" y="${H-2}" width="${bw}" height="2" class="zero"/>`;
     const l=(RW[k]||{}).rust||0;if(LH&&l>=.05)bars+=`<rect x="${x.toFixed(1)}" y="${H+1}" width="${bw}" height="${Math.max(1.5,l/mxL*(LH-2)).toFixed(1)}" class="lost"><title>${esc(fmtDM(k))}: −${pgR1(l)} XP</title></rect>`});
   const w7=X.rows.filter(z=>z.k>add(t,-7)&&z.k<=t),l7=w7.reduce((a,z)=>a+z.rust,0),b7=w7.reduce((a,z)=>a+z.rep,0),d7=daily.slice(-7).reduce((a,x)=>a+x[1],0),d14=daily.slice(-14,-7).reduce((a,x)=>a+x[1],0);
-  h+=pgSec('XP per day',nd>=28?'Last 28 days':'Since day 1',`<svg class="pgbars${LH?' wl':''}" viewBox="0 0 ${W} ${H+LH}" preserveAspectRatio="none" role="img" aria-label="XP per day, with what each day lost below the line">${LH?`<line x1="0" y1="${H+.5}" x2="${W}" y2="${H+.5}" class="base"/>`:''}${bars}</svg><div class="x-ax"><span>${esc(fmtDM(ds[0]))}</span><span>${ds[ds.length-1]===t?'Today':esc(fmtDM(ds[ds.length-1]))}</span></div>
+  h+=pgSec('XP per day',nd>=28?'Last 28 days':'Since day 1',`<svg class="pgbars${LH?' wl':''}" viewBox="0 0 ${W} ${H+LH}" preserveAspectRatio="none" role="img" aria-label="XP per day, with what each day lost below the line"><defs><pattern id="rustP2" patternUnits="userSpaceOnUse" width="120" height="120"><image href="fx/tile.webp" width="120" height="120"/></pattern></defs>${LH?`<line x1="0" y1="${H+.5}" x2="${W}" y2="${H+.5}" class="base"/>`:''}${bars}</svg><div class="x-ax"><span>${esc(fmtDM(ds[0]))}</span><span>${ds[ds.length-1]===t?'Today':esc(fmtDM(ds[ds.length-1]))}</span></div>
    <p class="x-soft">Last 7 days: +${d7} earned, −${Math.round(l7)} lost, +${Math.round(b7)} won back.${daily.length>7?` ${d7>=d14?'Up '+(d7-d14):'Down '+(d14-d7)} on the week before.`:''}</p>`);
   /* the weeks: tap a day to open it */
   const m0=add(monday(t),-21)<monday(c.start)?monday(c.start):add(monday(t),-21),nw=Math.round((parse(monday(t))-parse(m0))/6048e5)+1;
@@ -85,3 +85,4 @@ function flowSection(){const t=todayKey(),m=monday(t),all=allRuns(),wk=all.filte
   h+=pgSec('Flow map','Every run',f+'</div><p class="x-soft">Rows are how absorbed you were, 5 at the top. Flow lives in the two outlined boxes: just right, 4 or 5.</p>');
   const W=[['Early morning',4,8],['Morning',8,12],['Afternoon',12,16],['Evening',16,20],['Night',20,24],['Late night',0,4]],rows=W.map(w=>{const rs=all.filter(r=>r.abs&&r.hour>=w[1]&&r.hour<w[2]);return{n:w[0],c:rs.length,a:rs.length?rs.reduce((s,r)=>s+r.abs,0)/rs.length:0}}).filter(x=>x.c),best=rows.slice().sort((a,b)=>b.a-a.a)[0];
   return h+pgSec('Best flow window','',(all.length<10?`<p class="x-soft">Fair after 10 runs, ${all.length} so far. An early read:</p>`:'')+rows.map(x=>`<div class="x-fw${all.length>=10&&x===best?' best':''}"><span>${x.n}</span><div class="x-meter" style="--p:${Math.round(x.a/5*100)}%"><i></i></div><b>${x.a.toFixed(1)}</b><small>${pgS(x.c,'run')}</small></div>`).join(''))}
+addEventListener('scroll',()=>document.body.classList.toggle('scr',scrollY>70),{passive:true});

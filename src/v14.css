@@ -7,5 +7,7 @@
 @font-face{font-family:"Geist";font-weight:200 600;font-display:swap;src:url(fonts/geist-latin-var.woff2) format("woff2")}
 @font-face{font-family:"IM Fell";font-weight:400;font-display:swap;src:url(fonts/im-fell-dw-pica-latin-400.woff2) format("woff2")}
 @font-face{font-family:"IM Fell";font-weight:400;font-style:italic;font-display:swap;src:url(fonts/im-fell-dw-pica-latin-400-italic.woff2) format("woff2")}
+@font-face{font-family:"Saira XC";font-weight:500;font-display:swap;src:url(fonts/saira-extra-condensed-latin-500-normal.woff2) format("woff2")}
+@font-face{font-family:"Saira XC";font-weight:700;font-display:swap;src:url(fonts/saira-extra-condensed-latin-700-normal.woff2) format("woff2")}
 @font-face{font-family:"Chakra Petch";font-weight:600;font-display:swap;src:url(fonts/chakra-petch-latin-600-normal.woff2) format("woff2")}
 .x14{--f-mind:"Noto Serif Display",serif;--f-shadow:"Grenze Gotisch",serif;--f-sys:"Chakra Petch",sans-serif;--f-room:"Geist",sans-serif;--f-deck:"IM Fell",serif;--f-iron:"Saira XC",sans-serif;--f-main:"Barlow Condensed",sans-serif}
