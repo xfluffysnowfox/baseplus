@@ -5,7 +5,7 @@ JS = """()=>{const r=q=>{const e=document.querySelector(q);if(!e)return null;con
  return {w:innerWidth,sw:document.documentElement.scrollWidth,halves:[...document.querySelectorAll('#arena .shard')].map(e=>e.dataset.go),lead:[...document.querySelectorAll('#arena .shard.lead')].map(e=>e.dataset.go),
   eyes:[...document.querySelectorAll('#arena .eyes button')].map(e=>e.dataset.go),arena:r('#arena'),tiles:r('.x-tiles'),lvl:r('.x-lvl'),then:r('.x-then'),h1:r('#top h1'),x:document.querySelector('#arena').style.getPropertyValue('--x')}}"""
 with sync_playwright() as p:
-    b, ctx, pg, errs = open_app(p, Repo(DATA))
+    b, ctx, pg, errs = open_app(p, Repo(DATA), fixed='2026-12-22T10:00:00+05:30')
     for w in (360, 412, 480):
         pg.set_viewport_size({'width': w, 'height': 860})
         pg.goto(f'http://127.0.0.1:{PORT}/index.html#today'); pg.wait_for_timeout(3200)

@@ -6,7 +6,7 @@ P = REPO+'/index.html'
 subprocess.run(['git', '-C', REPO, 'show', '068c2ae:index.html'], check=True, stdout=open(REPO+'/index.html','w'))
 subprocess.run(['git', '-C', REPO, 'show', '068c2ae:sw.js'], check=True, stdout=open(REPO+'/sw.js','w'))
 s = open(P).read()
-V14 = ['', 'base', 'main', 'shadow', 'mind']  # the new look, page by page
+V14 = ['', 'base', 'main', 'shadow', 'mind', 'quests']  # the new look, page by page
 css = open(SRC+'/panels.css').read() + '\n' + open(SRC+'/v3.css').read() + '\n' + open(SRC+'/v4.css').read() + '\n' + open(SRC+'/v5.css').read() + '\n' + open(SRC+'/v6.css').read() + '\n' + open(SRC+'/v7.css').read() + '\n' + open(SRC+'/v8.css').read() + '\n' + open(SRC+'/v9.css').read() + '\n' + open(SRC+'/v10.css').read() + '\n' + open(SRC+'/v11.css').read() + '\n' + open(SRC+'/v12.css').read() + '\n' + open(SRC+'/v13.css').read() + ''.join('\n' + open(SRC+f'/v14{x}.css').read() for x in V14)
 js = open(SRC+'/panels_v3.js').read() + '\n' + open(SRC+'/v3.js').read() + '\n' + open(SRC+'/v4mind.js').read() + '\n' + open(SRC+'/v5rust.js').read() + '\n' + open(SRC+'/v6social.js').read() + '\n' + open(SRC+'/v7queue.js').read() + '\n' + open(SRC+'/v8polish.js').read() + '\n' + open(SRC+'/v9flow.js').read() + '\n' + open(SRC+'/v10diary.js').read() + '\n' + open(SRC+'/v11scout.js').read() + '\n' + open(SRC+'/v12eq.js').read() + '\n' + open(SRC+'/v13shell.js').read() + '\n' + open(SRC+'/v13screens.js').read() + '\n' + open(SRC+'/v13mind.js').read() + '\n' + open(SRC+'/v13shadow.js').read() + '\n' + open(SRC+'/v13session.js').read() + '\n' + open(SRC+'/v13quests.js').read() + '\n' + open(SRC+'/v13prog.js').read()
 
@@ -16,11 +16,19 @@ def rep(old, new, count=1):
     assert n == count, (n, old[:90])
     s = s.replace(old, new)
 
+# 0. v56: a sync that ends, or a field that closes, never redraws the page under a finger that is down; a fold's state is kept
+# at the tap itself (the toggle event comes later, and a redraw in between closed the fold again)
+rep('finally{syncing=false;status();render()}', 'finally{syncing=false;status();x14Rd()}')
+rep("document.addEventListener('focusout',()=>setTimeout(()=>{if(pending)render()},0));", '''let x14Dn=false;function x14Rd(){if(x14Dn){setTimeout(x14Rd,60);return}render()}
+addEventListener('pointerdown',()=>{x14Dn=true},true);for(const e of ['pointerup','pointercancel'])addEventListener(e,()=>setTimeout(()=>{x14Dn=false},60),true);
+document.addEventListener('click',e=>{const m=e.target.closest&&e.target.closest('summary'),d=m&&m.parentElement;if(!d||e.defaultPrevented||e.target.closest('a,button'))return;if(d.id)d.open?openDet.delete(d.id):openDet.add(d.id);if(d.dataset.lad)d.open?ladOpen.delete(d.dataset.lad):ladOpen.add(d.dataset.lad)});
+document.addEventListener('focusout',()=>setTimeout(()=>{if(pending)x14Rd()},0));''')
 # 1. colours: tracks follow their panels
 rep('--mind:#9d99ff', '--mind:#6fd3ff')
 rep('--body:#ff8a4c', '--body:#b07cff')
 # 2. CSS
 rep('</style>', css + '\n</style>')
+rep('<section id="v-quests" hidden></section>', '<section id="v-quests" hidden></section>\n    ' + open(SRC+'/v14quests.html').read().strip())
 # 3. sections
 rep('<section id="v-today"></section>',
     '<section id="v-today"><div class="arena" id="arena" hidden></div><div id="tbody"></div></section>\n'
@@ -166,7 +174,7 @@ rep("<dt>INT, STR, CHA</dt><dd>Rungs ticked in Mind, Body and Look.</dd>",
     "<dt>INT, STR, CHA</dt><dd>XP you keep in Mind, Body and Look, shown as kept of earned. Earned is every XP that track has ever given you. Each track's rust and missed Bases come off its own stat, and sun marks come off CHA; the lost part shows in red, and no stat goes below 0. Together they make your Rank XP.</dd>")
 
 # 10b. version you can see, and an open app that reloads itself when a new version lands
-CACHE = 55  # raise with every release: sw.js and Settings both show it
+CACHE = 56  # raise with every release: sw.js and Settings both show it
 APPV = f'v{CACHE} · 22 Dec'
 rep("<p class=\"fb\">Data repo: ", "<p class=\"fb\">App version " + APPV + "</p>\n  <p class=\"fb\">Data repo: ")
 rep("if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});",

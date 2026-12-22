@@ -112,7 +112,7 @@ function x13Tabs(){const is=(e,s)=>e.matches(s);
   for(const w of ['mind','shadow']){const on=view===w&&x13Hero();$('#hero-'+w).hidden=!on;const g=$('#v-'+w+' .hglow');if(g)g.hidden=!on}
   pHeroes()}
 /* apps already in the new look */
-const X14ON=['today','shadow','mind'];
+const X14ON=['today','shadow','mind','quests'];
 /* a tab plays its entrance once: two seconds in, or straight after a tab change, body[data-still] holds it still so a tick never replays it */
 let x14tk='',x14st=0;
 function x14Still(now){clearTimeout(x14st);const b=document.body;if(now){b.dataset.still=1;return}delete b.dataset.still;const w=()=>{x14st=OP?setTimeout(w,300):setTimeout(()=>{b.dataset.still=1},2000)};w()}

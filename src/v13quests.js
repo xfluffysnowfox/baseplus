@@ -4,7 +4,13 @@
    in the index base (qStatus, qStart, qTry, qPark...). Only the open tab is built. */
 /* where the subject sits in each line's picture, by line number (212 px cards, cover) */
 const X13QP={1:'50% 34%',2:'50% 66%',3:'50% 25%',4:'50% 20%',5:'50% 22%',6:'50% 30%',7:'50% 12%',8:'50% 18%',9:'50% 16%',10:'50% 20%',11:'50% 30%',12:'50% 8%',13:'50% 52%',14:'50% 25%'};
+/* the same pictures cut as tall cards, and where the eyes are in each character's clip */
+const X14QP={1:'50% 30%',2:'46% 60%',5:'62% 30%',7:'52% 12%',8:'78% 18%',11:'50% 30%'};
+const X14SL={alastor:['-50%','-25%','170%'],lelouch:['-50%','-60%','210%'],jinwoo:['-47%','-35%','210%']};
 const x13QI=(name,pos,cls)=>pImg('quests/img/'+name+'.webp',cls,pos);
+const x14Ro=n=>{let o='';for(const[v,r]of [[10,'X'],[9,'IX'],[5,'V'],[4,'IV'],[1,'I']])while(n>=v){o+=r;n-=v}return o};
+const x14Bk='<svg class="qback" viewBox="0 0 120 200" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><use href="#q-back"/></svg>';
+let x14Was='',x14Pn={};
 const x13Dots=s=>String(s).replace(/ · /g,', ');
 function renderQuests(){const o=$('#v-quests');
   if(!qc()){o.innerHTML=`<div class="x-ban note">The quests load from your data repo. ${G.token?'Syncing…':'Connect it in settings first, under Sync.'}</div>`;return}
@@ -14,6 +20,8 @@ function renderQuests(){const o=$('#v-quests');
   const cast=x13tab==='cast'||(x13tab==='active'&&!L&&fresh),row=o.querySelector('.x-cast'),at=row?row.scrollLeft:0;
   o.innerHTML=lvl?x13Level1(+a,+b):L?x13Line(+a):cast?x13Cast():x13tab==='titles'?x13Titles():x13tab==='lines'?x13Lines()+scoutLowHTML():x13Active()+scoutHTML();
   o.querySelectorAll('.x-qslot').forEach(z=>z.replaceWith(qHeroEl(z.dataset.c)));pHydrate(o);v3Play();
+  {const w=x13tab+'/'+qPath.join('/');if(w!==x14Was||view!==v8Prev.view){x14Was=w;o.querySelectorAll('.x-line,.x-cast>button,.x-ttl').forEach((e,i)=>e.style.setProperty('--i',i));o.classList.remove('x-deal');void o.offsetWidth;o.classList.add('x-deal');clearTimeout(o._d);o._d=setTimeout(()=>o.classList.remove('x-deal'),2600)}}
+  o.querySelectorAll('.x-mis').forEach(m=>{const b=m.querySelector('[data-qlog]'),d=m.querySelectorAll('.x-pips .d'),k=b&&b.dataset.qlog;if(!k)return;if(x14Pn[k]!=null&&d.length>x14Pn[k])d[d.length-1].classList.add('new');x14Pn[k]=d.length});
   if(at){const r=o.querySelector('.x-cast');if(r)r.scrollLeft=at}
   if(qDraw){qDraw=false;o.classList.remove('x-draw');void o.offsetWidth;o.classList.add('x-draw');setTimeout(()=>o.classList.remove('x-draw'),1200)}
   if(qCanEdit())loadYT().catch(()=>{});
@@ -43,7 +51,7 @@ function x13Why(n,i,named){const lv=qLine(n).levels[i],a='qd-mis-'+n+'-'+i,b='qd
 function x13Mission(n,i,main,full){const L=qLine(n),lv=L.levels[i],c=qChar(L.owner),st=qStatus(n,i),v=qV(n,i),boss=lv.id==='Boss',ls=(qL(n)||{}).st||'new',p=qProg(n,i),N=lv.u.n,run=!!v.s&&!v.ok;
   const say={due:v.redo?'Back from parking: redo this pass once before going on.':'Retention check due: redo this pass once, cold, with no warm-up.',re:'Reopened after a retention check. Pass it again before this line’s Boss. Your Sync stays.',lk:st==='lk'?'Locked. '+x13Dots(qOpensWhen(n,i))+'.':'',
     ok:`Passed ${v.ok?fmtLong(v.ok):''}${v.ret?'. Retention check on '+fmtLong(v.ret):v.rk?'. Retention check passed '+fmtLong(v.rk):''}.`}[st];
-  let h=`<section class="x-mis st-${st}" style="--xa:${c.c}"><p class="x-soft">${full?esc([boss?'The Boss':'Level '+(i+1)+' of '+L.levels.length,lv.time||(boss?'a real event':''),lv.stars?'★'.repeat(lv.stars)+(lv.guide?' (guide only)':''):'',qPts(lv.r)+' Sync'].filter(Boolean).join(', ')):esc(L.name)+', '+(boss?'the Boss':`level ${i+1} of ${L.levels.length}`)}</p>
+  let h=`<section class="x-mis st-${st}" style="--xa:${c.c}"><b class="x-num">${boss?'Boss':x14Ro(i+1)}</b><p class="x-soft">${full?esc([boss?'The Boss':'Level '+(i+1)+' of '+L.levels.length,lv.time||(boss?'a real event':''),lv.stars?'★'.repeat(lv.stars)+(lv.guide?' (guide only)':''):'',qPts(lv.r)+' Sync'].filter(Boolean).join(', ')):esc(L.name)+', '+(boss?'the Boss':`level ${i+1} of ${L.levels.length}`)}</p>
    <h3>${full?`<i class="x-let" style="--rc:${QRC[lv.r]||'#8fa3bf'}">${lv.r}</i>`:''}${esc(lv.name)}</h3>${say?`<p class="x-say">${esc(say)}</p>`:''}<p class="${full?'':'x-clip'}">${esc(lv.mission)}</p>`;
   if(full)h+='<h4>To pass</h4>';
   if(full||!run)h+=`<p class="${full?'':'x-soft'}">${full?'':'To pass: '}${esc(lv.pass)}</p>`;
@@ -71,8 +79,8 @@ function x13Path(L){return L.levels.map((x,i)=>`<i class="${qV(L.n,i).ok?'d':''}
 function x13Lines(){const s=qs(),sug=(qc().rules.suggest||{}).line,none=!Object.keys(s.lines).some(n=>(s.lines[n].st||'new')!=='new'),ord={active:0,new:1,parked:2,done:3},L=qc().lines.filter(l=>qAvail(l.n)).map(l=>[ord[(qL(l.n)||{}).st||'new']??1,l]);
   if(!L.length)return '<section class="x-mis"><h3>No lines open yet</h3><p class="x-soft">Choose a character to open their quest lines.</p><div class="x-btns"><a class="x-btn" href="#quests/cast">Choose a character</a></div></section>';
   L.sort((a,b)=>a[0]-b[0]||(b[1].n===sug)-(a[1].n===sug)||a[1].n-b[1].n);
-  return L.map(([g,l])=>{const c=qCur(l.n),lv=l.levels[c],p=qProg(l.n,c),fl=g?'':qFlags(l.n),st=g===0?(fl?x13Dots(fl):qStatus(l.n,c)==='go'?`Running, ${p} of ${lv.u.n}`:'Running'):g===2?'Parked':g===3?l.levels[l.levels.length-1].title:none&&l.n===sug?'Start here':'Ready';
-    return `<a class="x-line${g===0?' on':g===3?' got':''}" href="#quests/${l.n}" style="--xa:${qChar(l.owner).c}">${x13QI(l.img,X13QP[l.n])}<div><b>${esc(l.name)}</b><span class="x-path">${x13Path(l)}<span${fl?' class="hot"':''}>${esc(st)}</span></span></div></a>`}).join('')}
+  return '<div class="x-deck">'+L.map(([g,l])=>{const c=qCur(l.n),lv=l.levels[c],p=qProg(l.n,c),fl=g?'':qFlags(l.n),st=g===0?(fl?x13Dots(fl):qStatus(l.n,c)==='go'?`Running, ${p} of ${lv.u.n}`:'Running'):g===2?'Parked':g===3?l.levels[l.levels.length-1].title:none&&l.n===sug?'Start here':'Ready';
+    return `<a class="x-line${g===0?' on':g===3?' got':''}" href="#quests/${l.n}" style="--xa:${qChar(l.owner).c}"><span class="k">${x14Bk}</span><span class="f">${x13QI(l.img,X14QP[l.n]||X13QP[l.n])}<i class="n">${x14Ro(l.n)}</i><div><b>${esc(l.name)}</b><span class="x-path">${x13Path(l)}<span${fl?' class="hot"':''}>${esc(st)}</span></span></div></span></a>`}).join('')+'</div>'}
 
 /* one line: its picture, what it trains, its levels */
 function x13Line(n){const L=qLine(n),st=(qL(n)||{}).st||'new',via=qVia(n),boss=L.levels.length-1,done=L.levels.filter((_,i)=>qV(n,i).ok).length,id='qd-ab-'+n;
@@ -96,13 +104,13 @@ function x13Cast(){const C=qc(),s=qs(),act=qActive(),slots=qSlots('charSlots'),f
   let h=`<p class="x-soft">${act.length?`${act.length} of ${slots} slot${slots>1?'s':''} used.`:'Each character opens their own quest lines.'} ${slots<2?'Rank D opens the second.':'Master a character to free their slot.'}</p><div class="x-cast">`;
   for(const c of [...C.chars].sort((x,y)=>act.includes(y.id)-act.includes(x.id)||(y.id===feat)-(x.id===feat))){const on=act.includes(c.id),mast=qInHall(c.id),lk=!on&&!mast&&full,sy='Sync '+qSync(c.id).pct+'%',
       sub=mast?'Mastered':lk?qLockWhy(act,slots):on?c.title+', '+sy:c.id===sug&&!act.length?c.title+'. Start here':c.title+(qSync(c.id).pct?', '+sy:'');
-    h+=`<button class="${mast?'got':lk?'lk':''}" data-qchar="${esc(c.id)}" style="--xa:${c.c}" aria-label="${esc(c.name+', '+c.title+(lk?', locked':on?', active':''))}">${x13QI(mast&&c.mastery||c.img,c.pos)}${lk?x13ic('lock'):''}<div><b>${esc(c.name)}</b><span class="x-soft">${esc(sub)}</span></div></button>`}
+    h+=`<button class="${mast?'got':lk?'lk':''}" data-qchar="${esc(c.id)}" style="--xa:${c.c}" aria-label="${esc(c.name+', '+c.title+(lk?', locked':on?', active':''))}">${lk?x14Bk+`<span class="slit" style="${(e=>`--ex:${e[0]};--ey:${e[1]};--ew:${e[2]}`)(X14SL[c.id]||['0','-40%','100%'])}">${pImg(qLoop(c.id)?qLoop(c.id)+'.webp':'quests/img/'+c.img+'.webp')}</span>`+x13ic('lock'):x13QI(mast&&c.mastery||c.img,c.pos)}<i class="n">${x14Ro(C.chars.indexOf(c)+1)}</i><div><b>${esc(c.name)}</b><span class="x-soft">${esc(sub)}</span></div></button>`}
   h+='</div>';
   if(sun&&act.length)h+=`<section class="x-sec"><h2 class="x-h">Release<span>Sundays only</span></h2><p class="x-soft">Only if a path has become impossible, such as no real event to run a Boss on. Progress and Sync are kept, and lines nobody else opens are parked.</p><div class="x-btns">${act.map(id=>`<button class="x-btn q" data-qrel="${esc(id)}">Release ${esc(qChar(id).name)}</button>`).join('')}</div></section>`;
   return h}
 
 /* ---- Titles: mastered characters, then each line's last title ---- */
 function x13Titles(){const all=qc().lines||[],won=l=>!!qV(l.n,l.levels.length-1).ok,ord=l=>won(l)?0:qAvail(l.n)?1:2,L=all.slice().sort((a,b)=>ord(a)-ord(b)||a.n-b.n);
-  let h=qs().hall.map(x=>{const c=qChar(x.id);return c?`<a class="x-line got" href="#quests/cast" style="--xa:${c.c}">${x13QI(c.mastery||c.img,c.pos)}<div><b>${esc(c.name)}</b><span class="x-path"><span>Mastered ${esc(fmtLong(x.at))}</span></span></div></a>`:''}).join('');
+  let h=qs().hall.map(x=>{const c=qChar(x.id);return c?`<a class="x-line got" href="#quests/cast" style="--xa:${c.c}"><span class="k">${x14Bk}</span><span class="f">${x13QI(c.mastery||c.img,c.pos)}<div><b>${esc(c.name)}</b><span class="x-path"><span>Mastered ${esc(fmtLong(x.at))}</span></span></div></span></a>`:''}).join('');if(h)h=`<div class="x-deck x-hall">${h}</div>`;
   h+=qActive().map(id=>{const y=qSync(id);return `<div class="x-sync"><div class="m"><b>${esc(qChar(id).name)}</b><span>Sync ${y.pct}%, ${y.got} of ${y.tot} points</span></div><div class="x-meter" style="--p:${y.pct}%"><i></i></div></div>`}).join('');
-  return h+`<p class="x-soft">Clear a line’s Boss to earn its title. ${all.filter(won).length} of ${all.length} earned.</p><div class="x-rows">${L.map(l=>`<a class="x-ttl${won(l)?' got':''}" href="#quests/${l.n}">${x13QI(l.img,X13QP[l.n])}<span class="tx"><b>${esc(l.levels[l.levels.length-1].title||l.name)}</b><small>${esc(l.name)}${won(l)?'':qAvail(l.n)?', not cleared yet':', opens with '+esc(qChar(l.owner).name)}</small></span></a>`).join('')}</div>`}
+  return h+`<p class="x-soft">Clear a line’s Boss to earn its title. ${all.filter(won).length} of ${all.length} earned.</p><div class="x-minis">${L.map(l=>`<a class="x-ttl${won(l)?' got':qAvail(l.n)?'':' far'}" href="#quests/${l.n}"><span class="c">${won(l)?x13QI(l.img,X13QP[l.n]):x14Bk}</span><span class="tx"><b>${esc(l.levels[l.levels.length-1].title||l.name)}</b><small>${qAvail(l.n)?esc(l.name):'Opens with '+esc(qChar(l.owner).name)}</small></span></a>`).join('')}</div>`}

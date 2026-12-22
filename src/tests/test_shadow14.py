@@ -5,7 +5,7 @@ JS = """()=>{const r=q=>{const b=document.querySelector(q).getBoundingClientRect
  return {t:x13Debug().tab,h:document.querySelector('#x13bar h1').textContent,title:r('#x13bar h1')[1],gap:(()=>{const g=document.createRange();g.selectNodeContents(document.querySelector('#x13bar h1'));return Math.round(document.querySelector('#x13bar .x-badge span').getBoundingClientRect().left-g.getBoundingClientRect().right)})(),win:r('.x-win'),sw:document.documentElement.scrollWidth,w:innerWidth}}"""
 TAP = "t=>document.querySelector(`#dock a[href='#shadow/${t}']`).click()"
 with sync_playwright() as p:
-    b, ctx, pg, errs = open_app(p, Repo(DATA))
+    b, ctx, pg, errs = open_app(p, Repo(DATA), fixed='2026-12-22T10:00:00+05:30')
     for w in (360, 412):
         pg.set_viewport_size({'width': w, 'height': 860})
         pg.goto(f'http://127.0.0.1:{PORT}/index.html#today'); pg.wait_for_timeout(800)

@@ -1869,6 +1869,7 @@ button.x-row{width:100%;border:0;border-top:1px solid var(--xl);background:none;
 @font-face{font-family:"Grenze Gotisch";font-weight:600;font-display:swap;src:url(fonts/grenze-gotisch-latin-600.woff2) format("woff2")}
 @font-face{font-family:"Geist";font-weight:200 600;font-display:swap;src:url(fonts/geist-latin-var.woff2) format("woff2")}
 @font-face{font-family:"IM Fell";font-weight:400;font-display:swap;src:url(fonts/im-fell-dw-pica-latin-400.woff2) format("woff2")}
+@font-face{font-family:"IM Fell";font-weight:400;font-style:italic;font-display:swap;src:url(fonts/im-fell-dw-pica-latin-400-italic.woff2) format("woff2")}
 @font-face{font-family:"Chakra Petch";font-weight:600;font-display:swap;src:url(fonts/chakra-petch-latin-600-normal.woff2) format("woff2")}
 .x14{--f-mind:"Noto Serif Display",serif;--f-shadow:"Grenze Gotisch",serif;--f-sys:"Chakra Petch",sans-serif;--f-room:"Geist",sans-serif;--f-deck:"IM Fell",serif;--f-iron:"Saira XC",sans-serif;--f-main:"Barlow Condensed",sans-serif}
 
@@ -2421,6 +2422,137 @@ html body.x14.x-room[data-xt=room] .x-hero h2{font-size:49px!important}body.x14[
 .x14 #sosheet .rsk i{left:0;width:20px;height:20px;margin-top:-10px;background:conic-gradient(#ece7dd calc(var(--p)*1%),rgba(255,255,255,.12) 0)}.x14 #sosheet .rsk i::after{background:#09090a;inset:3px}.x14 #sosheet .rsk b{font:400 16px/1.2 'Geist'}
 .x14 #sosheet{--mute:#97928a;--mind:#ece7dd}
 
+/* ===================== v14 Quests: the deck ===================== */
+.x14.x-quests,.x14 .x-dock.x-quests{--xg:#030a0c;--xr:transparent;--xl:#25363a;--xi:#e9efe9;--xj:#aebdba;--xa:var(--qc,#6fd3ff);--xoa:#02131a;--fd:var(--f-deck);--fb:"Geist",sans-serif;--fc:"Geist",sans-serif;--ink:#cfdcd6}
+.x14.x-quests .x-bar.over h1{font:400 66px/104px var(--f-deck)!important;letter-spacing:-.02em!important}
+.x14.x-quests .x-hero h2{font:400 66px/104px var(--f-deck)!important;letter-spacing:-.02em!important}
+.x14.x-quests .x-bar:not(.over) h1{font:400 44px/1.1 var(--f-deck)!important;letter-spacing:-.01em}
+.x14.x-quests .x-bar.over .x-badge{font:400 18px/1 var(--f-deck)!important}
+.x14.x-quests .x-bar.over .x-badge b{font:400 66px/104px var(--f-deck)!important}
+.x14.x-quests .x-bar:not(.over){background:linear-gradient(180deg,var(--xg) 78%,transparent)!important;border:0!important}
+.x14.x-quests .x-h,.x14.x-quests .x-fold summary{font:400 26px/1.15 var(--f-deck)!important}
+.x-card14{border:18px solid;border-image:var(--frame) 30 stretch}
+.x14{--frame:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120' viewBox='0 0 120 120' fill='none' stroke='%23cfdcd6'%3E%3Cpath stroke-width='1.6' d='M22 3H98A19 19 0 0 0 117 22V98A19 19 0 0 0 98 117H22A19 19 0 0 0 3 98V22A19 19 0 0 0 22 3Z'/%3E%3Cpath stroke-width='.8' d='M25 8H95A22 22 0 0 0 112 25V95A22 22 0 0 0 95 112H25A22 22 0 0 0 8 95V25A22 22 0 0 0 25 8Z'/%3E%3Cg fill='%23cfdcd6' stroke='none'%3E%3Cpath id='s' d='M9 2L10.6 7.4 16 9 10.6 10.6 9 16 7.4 10.6 2 9 7.4 7.4Z'/%3E%3Cpath d='M111 2L112.6 7.4 118 9 112.6 10.6 111 16 109.4 10.6 104 9 109.4 7.4Z'/%3E%3Cpath d='M9 104L10.6 109.4 16 111 10.6 112.6 9 118 7.4 112.6 2 111 7.4 109.4Z'/%3E%3Cpath d='M111 104L112.6 109.4 118 111 112.6 112.6 111 118 109.4 112.6 104 111 109.4 109.4Z'/%3E%3C/g%3E%3C/svg%3E")}
+.qback{display:block;width:100%;height:100%;color:var(--ink);background:radial-gradient(70% 46% at 50% 50%,color-mix(in srgb,var(--xa) 22%,#061317),#061317 75%)}
+/* the mission is the card in play */
+.x14 .x-qh+.x-mis{margin-top:14px}
+.x14 .x-mis{margin:0 0 0;padding:20px 10px 8px!important;background:rgba(3,10,12,.78)!important;clip-path:none!important;border:20px solid!important;border-image:var(--frame) 30 stretch!important;background-clip:padding-box!important;text-align:center}
+.x14 .x-mis .x-num{display:block;width:max-content;margin:-42px auto 10px;padding:0 16px;background:var(--xg);font:400 34px/44px var(--f-deck);color:var(--xa)}
+.x14 .x-mis h3{justify-content:center;margin:4px 0 10px!important;font:400 38px/1.05 var(--f-deck)!important;letter-spacing:-.01em;text-wrap:balance!important}
+.x14 .x-mis p{font:400 16px/1.5 var(--fb)!important;text-wrap:pretty}
+.x14 .x-mis>.x-soft:first-of-type{font:italic 400 19px/1.25 var(--f-deck)!important;color:var(--ink)}
+.x14 .x-mis .x-soft{font-size:15px!important;color:var(--xj)}
+.x14 .x-mis .x-btns{margin:18px 0 0!important;gap:10px!important}
+.x14 .x-mis .x-btns .x-btn{min-height:58px!important;font:400 23px/1 var(--f-deck)!important}
+.x14 .x-mis .x-btns .x-btn:first-child{justify-content:center;padding:0 12px!important;flex:1 1 0}
+.x14 .x-mis .x-btns .x-btn.q{flex:1 1 0!important;background:none!important;color:var(--xi)!important;box-shadow:inset 0 0 0 1px var(--ink)!important}
+.x14.x-quests .x-btn:not(.q){clip-path:none!important}
+.x14 .x-lks{justify-content:center;margin-bottom:0}.x14 .x-lks .x-link{font:400 16px/1 var(--fb)!important}
+/* one small card per day; a logged day lies face up */
+.x14 .x-pips{grid-template-columns:repeat(7,30px)!important;justify-content:center;gap:7px 9px!important;margin:18px 0 14px!important;perspective:500px}
+.x14 .x-pips i{position:relative;height:46px!important;background:none!important;box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--ink) 55%,transparent)}
+.x14 .x-pips i::before{content:"";position:absolute;left:50%;top:50%;width:12px;height:12px;border:1px solid color-mix(in srgb,var(--ink) 55%,transparent);transform:translate(-50%,-50%) rotate(45deg);box-sizing:border-box}
+.x14 .x-pips .d{background:var(--xa)!important;box-shadow:none}
+.x14 .x-pips .d::before{width:20px;height:20px;border:0;background:var(--xoa);transform:translate(-50%,-50%);clip-path:polygon(50% 0,60% 40%,100% 50%,60% 60%,50% 100%,40% 60%,0 50%,40% 40%)}
+.x14 .x-pips i:not(.d):not(i:not(.d)~i){animation:pipW 2.2s ease-in-out infinite}
+.x14 .x-pips i.new{animation:pipF .8s cubic-bezier(.3,.8,.3,1)}
+@keyframes pipW{50%{box-shadow:inset 0 0 0 1px var(--xa),0 0 14px color-mix(in srgb,var(--xa) 60%,transparent)}}
+@keyframes pipF{0%{transform:rotateY(180deg) scale(1.25);filter:brightness(.2)}60%{transform:rotateY(0) scale(1.35);filter:brightness(1.7)}100%{transform:none}}
+/* Lines: the deck */
+.x14 .x-deck{display:grid;grid-template-columns:1fr 1fr;gap:14px 12px;perspective:1100px;padding-top:4px}
+.x14 .x-line{height:auto!important;aspect-ratio:184/304;margin:0!important;overflow:visible!important;clip-path:none!important;background:none!important;border:0!important;transform-style:preserve-3d}
+.x14 .x-line .f,.x14 .x-line .k{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;overflow:hidden}
+.x14 .x-line .k{transform:rotateY(180deg)}
+.x14 .x-line::after{content:none!important}
+.x14 .x-line .f::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(3,10,12,.98) 22%,rgba(3,10,12,.7) 38%,transparent 56%),linear-gradient(180deg,rgba(3,10,12,.6),transparent 22%)}
+.x14 .x-line .f::before{content:"";position:absolute;inset:0;z-index:2;border:16px solid;border-image:var(--frame) 30 stretch}
+.x14 .x-line .n{position:absolute;z-index:3;top:9px;left:0;right:0;text-align:center;font:400 24px/1 var(--f-deck);color:#fff;font-style:normal}
+.x14 .x-line .f>div{position:absolute;z-index:3;left:12px;right:12px;bottom:16px;text-align:center}
+.x14 .x-line b{font:400 24px/1.02 var(--f-deck)!important;text-wrap:balance}
+.x14 .x-line .x-path{justify-content:center;flex-wrap:wrap;gap:0!important;margin-top:8px}
+.x14 .x-line .x-path i{width:19px!important;height:20px!important;background:none!important;box-shadow:none!important;color:color-mix(in srgb,var(--ink) 62%,transparent)!important;font:400 17px/1 var(--f-deck)!important;font-style:normal!important}
+.x14 .x-line .x-path i.d{color:var(--xa)!important}
+.x14 .x-line .x-path span{flex:0 0 100%;margin:5px 0 0!important;text-align:center!important;font:500 14px/1.2 var(--fb)!important;color:var(--xj)}
+.x14 .x-line.on .x-path span{color:var(--xa)}
+.x14 .x-line.on .f{box-shadow:0 0 0 1px var(--xa),0 0 34px color-mix(in srgb,var(--xa) 40%,transparent)}
+.x14 .x-deal .x-line{animation:deal .95s cubic-bezier(.2,.75,.2,1) calc(var(--i)*.1s) backwards}
+@keyframes deal{0%{transform:translateY(70px) rotateY(180deg) rotateZ(6deg);opacity:0}25%{opacity:1}45%{transform:translateY(0) rotateY(180deg)}100%{transform:none}}
+/* Cast: only the eyes of those not opened yet */
+.x14.x-quests .x-cast{margin-top:14px;gap:16px}
+.x14.x-quests #v-quests>.x-soft{font:400 15px/1.45 var(--fb)}
+.x14 .x-cast button{height:min(588px,68dvh)!important;clip-path:none!important;background:#061317!important}
+.x14 .x-cast button::before{content:"";position:absolute;inset:0;z-index:3;border:22px solid;border-image:var(--frame) 30 stretch;pointer-events:none}
+.x14 .x-cast button::after{background:linear-gradient(0deg,rgba(3,10,12,.97) 14%,rgba(3,10,12,.6) 28%,transparent 46%)!important}
+.x14 .x-cast button>div{left:22px!important;right:22px!important;bottom:32px!important;text-align:center;z-index:4!important}
+.x14 .x-cast b{font:400 46px/1 var(--f-deck)!important;letter-spacing:-.02em}
+.x14 .x-cast .x-soft{margin-top:8px!important;font:400 15px/1.4 var(--fb)!important;color:var(--ink)}
+.x14 .x-cast .n{position:absolute;z-index:4;top:14px;left:0;right:0;text-align:center;font:400 34px/1 var(--f-deck);font-style:normal}
+.x14 .x-cast .lk .qback{position:absolute;inset:0}
+.x14 .x-cast .lk .slit{position:absolute;z-index:2;left:0;right:0;top:31%;height:112px;overflow:hidden;clip-path:polygon(0 14px,100% 0,100% calc(100% - 14px),0 100%);background:#000}
+.x14 .x-cast .lk .slit img{position:absolute;left:var(--ex);top:var(--ey);width:var(--ew);height:auto;max-width:none;filter:none!important}
+.x14 .x-cast .lk>svg.x-i{display:none}
+.x14 .x-deal .x-cast button{animation:deal2 .8s cubic-bezier(.2,.8,.2,1) calc(var(--i)*.12s) backwards}
+.x14 .x-deal .x-cast .slit{animation:slit .5s .8s cubic-bezier(.2,.9,.2,1) backwards}
+@keyframes deal2{from{transform:translateX(120px) rotate(5deg);opacity:0}}
+@keyframes slit{from{clip-path:polygon(0 50%,100% 50%,100% 50%,0 50%)}}
+/* Titles: face down until earned */
+.x14 .x-minis{display:grid;grid-template-columns:repeat(3,1fr);gap:20px 12px;margin-top:20px;perspective:900px}
+.x14 .x-ttl{display:block!important;min-height:0!important;border:0!important;text-align:center;opacity:1}
+.x14 .x-ttl .c{display:block;position:relative;width:100%!important;height:auto!important;aspect-ratio:120/200;overflow:hidden;filter:none!important;clip-path:none!important}
+.x14 .x-ttl .c .qback{background:none}
+.x14 .x-ttl .c::after{content:"";position:absolute;inset:0;border:11px solid;border-image:var(--frame) 30 stretch}
+.x14 .x-ttl:not(.got) .c::after{content:none}
+.x14 .x-ttl .tx{display:block;margin-top:8px}
+.x14 .x-ttl .tx b{font:400 19px/1.08 var(--f-deck)!important;text-wrap:balance}
+.x14 .x-ttl .tx small{font:400 13px/1.3 var(--fb)!important;text-wrap:balance}
+.x14 .x-ttl.far .c{opacity:.45}
+.x14 .x-deal .x-ttl{animation:deal2 .5s cubic-bezier(.2,.8,.2,1) calc(var(--i)*.05s) backwards}
+.x14 .x-sync .m b{font:400 26px/1 var(--f-deck)!important}.x14 .x-sync .m span{font:400 15px/1 var(--fb)}
+.x14.x-quests .x-meter{height:3px;border-radius:0}.x14.x-quests .x-meter i{border-radius:0}
+.x14.x-quests .x-bar.over{top:340px;height:92px!important}
+.x14.x-quests .x-bar.over .x-badge{height:92px!important;gap:8px!important}
+.x14.x-quests .x-bar.over .x-badge b{font:400 46px/92px var(--f-deck)!important}
+.x14.x-quests .x-bar.over .x-badge b::after{content:"%"}
+.x14.x-quests .x-qh .x-hero h2{line-height:92px!important;font-size:62px!important}
+.x14 .x-qh+.x-mis{margin-top:26px}
+.x14.x-quests .x-lh{margin-bottom:0!important;overflow:hidden!important}
+.x14.x-quests .x-lh h2{top:auto!important;bottom:10px!important;font:400 44px/1 var(--f-deck)!important;white-space:normal!important}
+.x14.x-quests .x-lh::after{background:linear-gradient(0deg,var(--xg) 2%,rgba(3,10,12,.72) 30%,transparent 62%)!important}
+.x14.x-quests .x-lh+.x-soft{padding-top:10px;font:400 15px/1.5 var(--fb)}
+.x14 .x-lvr{grid-template-columns:46px minmax(0,1fr) auto!important;gap:14px!important}
+.x14 .x-lvr .x-let{width:42px!important;height:62px!important;background:none;box-shadow:inset 0 0 0 1px var(--rc),inset 0 0 0 4px var(--xg),inset 0 0 0 5px color-mix(in srgb,var(--rc) 50%,transparent)!important;font:400 26px/1 var(--f-deck)!important}
+.x14 .x-lvr .x-let.d{background:var(--rc);box-shadow:none!important}
+.x14 .x-lvr .tx{font:400 23px/1.1 var(--f-deck)!important}.x14 .x-lvr .tx small{font:400 14px/1.3 var(--fb)!important}
+.x14 .x-lvr em{font:500 15px/1 var(--fb)!important}
+.x14.x-quests[data-xt=cast] .x-bar h1{font-size:36px!important}
+.x14.x-quests .x-bar.over .x-badge b{display:block!important;white-space:nowrap}
+.x14 .x-mis{background:none!important}.x14 .x-mis .x-num{background:var(--xg);padding:0 14px}
+.x14 .x-cast .lk>svg.qback{inset:0!important;left:0!important;top:0!important;margin:0!important;width:100%!important;height:100%!important;color:var(--ink)!important}
+.x14 .x-cast .lk::before{border-image:none!important;border-color:transparent!important}
+.x14 .x-ttl svg.qback{width:100%!important;height:100%!important}
+.x14 .x-ttl .c svg.qback{position:absolute!important;inset:0!important;margin:0!important}
+.x14 .x-cast .lk::after{z-index:1!important;background:linear-gradient(0deg,#061317 20%,rgba(6,19,23,.9) 27%,transparent 36%)!important}
+.x14 .x-cast .lk .slit{top:calc(50% - 62px)!important;height:124px!important}
+.x14 .x-cast .n{top:22px}
+@keyframes deal{0%{transform:translateY(46px) rotateY(180deg) rotateZ(5deg)}40%{transform:translateY(0) rotateY(180deg)}100%{transform:none}}
+.x14 .x-deal .x-ttl{animation-delay:calc(var(--i)*.03s)}
+.x14 .x-cast .lk .n{top:26px;z-index:4}.x14 .x-cast .lk .n{width:max-content;margin:0 auto;padding:0 12px;background:#061317;line-height:30px}
+.x14.x-quests .x-bar.over .x-badge b{font:300 34px/92px "Geist",sans-serif!important;letter-spacing:-.03em}
+@media (max-width:380px){.x14 .x-line b{font-size:21px!important}.x14.x-quests[data-xt=cast] .x-bar h1{font-size:32px!important}.x14 .x-mis .x-btns .x-btn{font-size:20px!important}.x14 .x-pips{gap:6px!important}}
+/* a line's own name fits the bar, and the letter sits above its title */
+.x14.x-quests .x-bar:not(.over) h1:has(a){font-size:28px!important}
+.x14 .x-mis h3:has(.x-let){flex-direction:column;gap:14px}
+@media (max-width:380px){.x14.x-quests .x-bar:not(.over) h1:has(a){font-size:24px!important}}
+.x14 .x-bar h1 a{font:inherit}
+.x14 .x-mis+.x-mis{margin-top:40px}
+.x14 .x-hall{margin-bottom:24px}
+/* every other pair of buttons on this page: Release, contests, park */
+.x14 #v-quests .x-btns:not(.x-mis .x-btns){margin:16px 0 0!important;gap:10px!important;flex-wrap:wrap}
+.x14 #v-quests .x-btns:not(.x-mis .x-btns) .x-btn{flex:1 1 auto!important;min-height:52px!important;padding:0 16px!important;justify-content:center;font:400 20px/1.1 var(--f-deck)!important}
+.x14 #v-quests .x-btns:not(.x-mis .x-btns) .x-btn.q{background:none!important;color:var(--xi)!important;box-shadow:inset 0 0 0 1px var(--ink)!important}
+.x14 #v-quests .x-con>b,.x14 #v-quests .x-con h3{font:400 26px/1.15 var(--f-deck)!important}
+@media (max-width:380px){.x14.x-quests .x-qh .x-hero h2{font-size:56px!important}}
+
 .rung .tag .rx{display:block;font:600 9.5px/1 var(--fd);font-style:normal;letter-spacing:.02em;opacity:.8;margin-top:4px;color:var(--ink)}
 .rung.on .tag .rx{opacity:.5}
 </style>
@@ -2441,6 +2573,7 @@ html body.x14.x-room[data-xt=room] .x-hero h2{font-size:49px!important}body.x14[
     <section id="v-shadow" class="pv" hidden><div class="hero" id="hero-shadow"></div><div id="shadow-body"></div><svg id="sring" aria-hidden="true" viewBox="0 0 620 620" fill="none" stroke="#b27dff" stroke-width="1.3"><g><circle cx="310" cy="310" r="300"/><circle cx="310" cy="310" r="286" stroke-width=".7"/><path d="M596.0 310.0L568.0 310.0"/><path d="M594.9 334.9L581.0 333.7"/><path d="M591.7 359.7L577.9 357.2"/><path d="M586.3 384.0L572.7 380.4"/><path d="M578.8 407.8L565.6 403.0"/><path d="M569.2 430.9L556.5 425.0"/><path d="M557.7 453.0L533.4 439.0"/><path d="M544.3 474.0L532.8 466.0"/><path d="M529.1 493.8L518.4 484.8"/><path d="M512.2 512.2L502.3 502.3"/><path d="M493.8 529.1L484.8 518.4"/><path d="M474.0 544.3L466.0 532.8"/><path d="M453.0 557.7L439.0 533.4"/><path d="M430.9 569.2L425.0 556.5"/><path d="M407.8 578.8L403.0 565.6"/><path d="M384.0 586.3L380.4 572.7"/><path d="M359.7 591.7L357.2 577.9"/><path d="M334.9 594.9L333.7 581.0"/><path d="M310.0 596.0L310.0 568.0"/><path d="M285.1 594.9L286.3 581.0"/><path d="M260.3 591.7L262.8 577.9"/><path d="M236.0 586.3L239.6 572.7"/><path d="M212.2 578.8L217.0 565.6"/><path d="M189.1 569.2L195.0 556.5"/><path d="M167.0 557.7L181.0 533.4"/><path d="M146.0 544.3L154.0 532.8"/><path d="M126.2 529.1L135.2 518.4"/><path d="M107.8 512.2L117.7 502.3"/><path d="M90.9 493.8L101.6 484.8"/><path d="M75.7 474.0L87.2 466.0"/><path d="M62.3 453.0L86.6 439.0"/><path d="M50.8 430.9L63.5 425.0"/><path d="M41.2 407.8L54.4 403.0"/><path d="M33.7 384.0L47.3 380.4"/><path d="M28.3 359.7L42.1 357.2"/><path d="M25.1 334.9L39.0 333.7"/><path d="M24.0 310.0L52.0 310.0"/><path d="M25.1 285.1L39.0 286.3"/><path d="M28.3 260.3L42.1 262.8"/><path d="M33.7 236.0L47.3 239.6"/><path d="M41.2 212.2L54.4 217.0"/><path d="M50.8 189.1L63.5 195.0"/><path d="M62.3 167.0L86.6 181.0"/><path d="M75.7 146.0L87.2 154.0"/><path d="M90.9 126.2L101.6 135.2"/><path d="M107.8 107.8L117.7 117.7"/><path d="M126.2 90.9L135.2 101.6"/><path d="M146.0 75.7L154.0 87.2"/><path d="M167.0 62.3L181.0 86.6"/><path d="M189.1 50.8L195.0 63.5"/><path d="M212.2 41.2L217.0 54.4"/><path d="M236.0 33.7L239.6 47.3"/><path d="M260.3 28.3L262.8 42.1"/><path d="M285.1 25.1L286.3 39.0"/><path d="M310.0 24.0L310.0 52.0"/><path d="M334.9 25.1L333.7 39.0"/><path d="M359.7 28.3L357.2 42.1"/><path d="M384.0 33.7L380.4 47.3"/><path d="M407.8 41.2L403.0 54.4"/><path d="M430.9 50.8L425.0 63.5"/><path d="M453.0 62.3L439.0 86.6"/><path d="M474.0 75.7L466.0 87.2"/><path d="M493.8 90.9L484.8 101.6"/><path d="M512.2 107.8L502.3 117.7"/><path d="M529.1 126.2L518.4 135.2"/><path d="M544.3 146.0L532.8 154.0"/><path d="M557.7 167.0L533.4 181.0"/><path d="M569.2 189.1L556.5 195.0"/><path d="M578.8 212.2L565.6 217.0"/><path d="M586.3 236.0L572.7 239.6"/><path d="M591.7 260.3L577.9 262.8"/><path d="M594.9 285.1L581.0 286.3"/></g><g><circle cx="310" cy="310" r="246"/><path d="M310.0 64.0L523.0 433.0L97.0 433.0Z"/><path d="M523.0 187.0L310.0 556.0L97.0 187.0Z"/><circle cx="310" cy="310" r="142"/><circle cx="310" cy="310" r="123" stroke-width=".7"/></g></svg><div id="semb" aria-hidden="true"><i style="left:0%;animation-delay:1.2s;animation-duration:5s"></i><i style="left:37%;animation-delay:2.9s;animation-duration:6s"></i><i style="left:74%;animation-delay:4.6s;animation-duration:7s"></i><i style="left:14%;animation-delay:6.3s;animation-duration:8s"></i><i style="left:51%;animation-delay:2.0s;animation-duration:5s"></i><i style="left:88%;animation-delay:3.7s;animation-duration:6s"></i><i style="left:28%;animation-delay:5.4s;animation-duration:7s"></i><i style="left:65%;animation-delay:7.1s;animation-duration:8s"></i><i style="left:5%;animation-delay:2.8s;animation-duration:5s"></i><i style="left:42%;animation-delay:4.5s;animation-duration:6s"></i><i style="left:79%;animation-delay:6.2s;animation-duration:7s"></i><i style="left:19%;animation-delay:1.9s;animation-duration:8s"></i></div></section>
     <section id="v-progress" hidden></section>
     <section id="v-quests" hidden></section>
+    <svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="q-back" viewBox="0 0 120 200"><g fill="none" stroke="currentColor" stroke-width=".8"><path stroke-width="1.3" d="M16 4H104A12 12 0 0 0 116 16V184A12 12 0 0 0 104 196H16A12 12 0 0 0 4 184V16A12 12 0 0 0 16 4Z"/><path d="M19 8H101A14 14 0 0 0 112 19V181A14 14 0 0 0 101 192H19A14 14 0 0 0 8 181V19A14 14 0 0 0 19 8Z"/><path d="M60 14L108 100L60 186L12 100Z"/><path d="M60 24L101 100L60 176L19 100Z" stroke-width=".5"/><path d="M60.0 75.0L60.0 58.0M63.8 73.3L64.8 66.3M67.0 76.0L71.8 59.7M71.2 75.4L74.1 69.1M73.5 79.0L82.7 64.7M77.7 79.6L82.3 74.3M78.9 83.6L91.7 72.5M82.7 85.4L88.6 81.6M82.7 89.6L98.2 82.6M85.9 92.4L92.6 90.4M84.7 96.4L101.6 94.0M87.0 100.0L94.0 100.0M84.7 103.6L101.6 106.0M85.9 107.6L92.6 109.6M82.7 110.4L98.2 117.4M82.7 114.6L88.6 118.4M78.9 116.4L91.7 127.5M77.7 120.4L82.3 125.7M73.5 121.0L82.7 135.3M71.2 124.6L74.1 130.9M67.0 124.0L71.8 140.3M63.8 126.7L64.8 133.7M60.0 125.0L60.0 142.0M56.2 126.7L55.2 133.7M53.0 124.0L48.2 140.3M48.8 124.6L45.9 130.9M46.5 121.0L37.3 135.3M42.3 120.4L37.7 125.7M41.1 116.4L28.3 127.5M37.3 114.6L31.4 118.4M37.3 110.4L21.8 117.4M34.1 107.6L27.4 109.6M35.3 103.6L18.4 106.0M33.0 100.0L26.0 100.0M35.3 96.4L18.4 94.0M34.1 92.4L27.4 90.4M37.3 89.6L21.8 82.6M37.3 85.4L31.4 81.6M41.1 83.6L28.3 72.5M42.3 79.6L37.7 74.3M46.5 79.0L37.3 64.7M48.8 75.4L45.9 69.1M53.0 76.0L48.2 59.7M56.2 73.3L55.2 66.3"/><circle cx="60" cy="100" r="24"/><circle cx="60" cy="100" r="46" stroke-width=".5"/><path stroke-width="1.2" d="M38 100Q60 80 82 100Q60 120 38 100Z"/><circle cx="60" cy="100" r="8.5" stroke-width="1.2"/><circle cx="60" cy="100" r="3.4" fill="currentColor"/></g><path fill="currentColor" d="M60 36L61.6 42.4L68 44L61.6 45.6L60 52L58.4 45.6L52 44L58.4 42.4ZM60 148L61.6 154.4L68 156L61.6 157.6L60 164L58.4 157.6L52 156L58.4 154.4ZM24 35L25.0 39.0L29 40L25.0 41.0L24 45L23.0 41.0L19 40L23.0 39.0ZM96 35L97.0 39.0L101 40L97.0 41.0L96 45L95.0 41.0L91 40L95.0 39.0ZM24 155L25.0 159.0L29 160L25.0 161.0L24 165L23.0 161.0L19 160L23.0 159.0ZM96 155L97.0 159.0L101 160L97.0 161.0L96 165L95.0 161.0L91 160L95.0 159.0ZM9 5L9.8 8.2L13 9L9.8 9.8L9 13L8.2 9.8L5 9L8.2 8.2ZM111 5L111.8 8.2L115 9L111.8 9.8L111 13L110.2 9.8L107 9L110.2 8.2ZM9 187L9.8 190.2L13 191L9.8 191.8L9 195L8.2 191.8L5 191L8.2 190.2ZM111 187L111.8 190.2L115 191L111.8 191.8L111 195L110.2 191.8L107 191L110.2 190.2Z"/></symbol></svg>
     <section id="v-sunday" hidden></section>
   </main>
 </div>
@@ -2620,7 +2753,7 @@ async function sync(){
   syncing=true;sst='saving';status();
   try{await pushPending();await pull();mergeAdds();M.last=new Date().toISOString();saveMeta();sst='ok'}
   catch(e){sst=e.status===401||e.status===403?'auth':e.status===404?'norepo':navigator.onLine?'error':'offline';if(sst==='error'||sst==='offline')schedule(30000)}
-  finally{syncing=false;status();render()}}
+  finally{syncing=false;status();x14Rd()}}
 function ago(iso){if(!iso)return 'never';const m=Math.round((Date.now()-new Date(iso))/6e4);return m<1?'just now':m<60?m+' min ago':m<1440?Math.round(m/60)+' h ago':fmtDM(key(new Date(iso)))}
 function statusText(){
   const np=Object.keys(M.pend).length;
@@ -2649,7 +2782,7 @@ async function connect(){
 function syncBox(){
   const standalone=matchMedia('(display-mode: standalone)').matches;
   return `<div class="box"><h2>Sync</h2><p class="fb" style="margin-top:0">${esc(statusText()||'Not connected')}</p>
-  <p class="fb">App version v55 · 22 Dec</p>
+  <p class="fb">App version v56 · 22 Dec</p>
   <p class="fb">Data repo: ${esc(G.owner+'/'+G.repo)}${G.exp?' · token expires '+esc(fmtLong(G.exp)):''}</p>
   <div class="row"><button class="btn" id="sy-now" ${G.token?'':'disabled'}>Sync now</button><button class="btn ghost" id="sy-token">${G.token?'Change token':'Connect'}</button>${installEvt?'<button class="btn ghost" id="sy-install">Install app</button>':''}</div>
   ${standalone||installEvt?'':'<p class="fb">To install: Chrome menu ⋮ → Install app (or Add to Home screen).</p>'}</div>`+sndBox()+pushBox()+diaryBox()}
@@ -2794,7 +2927,10 @@ function render(){
     if(view==='progress')renderProgress();else if(view==='quests')renderQuests();else renderSunday()}
   x13After();ambApply();if(view==='today')mainAfter();mindRankCheck();v8After();try{scoDot()}catch(e){}}
 addEventListener('hashchange',route);
-document.addEventListener('focusout',()=>setTimeout(()=>{if(pending)render()},0));
+let x14Dn=false;function x14Rd(){if(x14Dn){setTimeout(x14Rd,60);return}render()}
+addEventListener('pointerdown',()=>{x14Dn=true},true);for(const e of ['pointerup','pointercancel'])addEventListener(e,()=>setTimeout(()=>{x14Dn=false},60),true);
+document.addEventListener('click',e=>{const m=e.target.closest&&e.target.closest('summary'),d=m&&m.parentElement;if(!d||e.defaultPrevented||e.target.closest('a,button'))return;if(d.id)d.open?openDet.delete(d.id):openDet.add(d.id);if(d.dataset.lad)d.open?ladOpen.delete(d.dataset.lad):ladOpen.add(d.dataset.lad)});
+document.addEventListener('focusout',()=>setTimeout(()=>{if(pending)x14Rd()},0));
 document.addEventListener('toggle',e=>{const d=e.target;if(d.id){d.open?openDet.add(d.id):openDet.delete(d.id)}},true);
 $('#prev').onclick=()=>{cur=add(cur,-1);render()};
 $('#wkd').addEventListener('click',e=>{const d=e.target.closest('.wd');if(d&&!d.disabled){cur=d.dataset.k;render()}});
@@ -5318,7 +5454,7 @@ function x13Tabs(){const is=(e,s)=>e.matches(s);
   for(const w of ['mind','shadow']){const on=view===w&&x13Hero();$('#hero-'+w).hidden=!on;const g=$('#v-'+w+' .hglow');if(g)g.hidden=!on}
   pHeroes()}
 /* apps already in the new look */
-const X14ON=['today','shadow','mind'];
+const X14ON=['today','shadow','mind','quests'];
 /* a tab plays its entrance once: two seconds in, or straight after a tab change, body[data-still] holds it still so a tick never replays it */
 let x14tk='',x14st=0;
 function x14Still(now){clearTimeout(x14st);const b=document.body;if(now){b.dataset.still=1;return}delete b.dataset.still;const w=()=>{x14st=OP?setTimeout(w,300):setTimeout(()=>{b.dataset.still=1},2000)};w()}
@@ -5655,7 +5791,13 @@ $('#run').addEventListener('click',e=>{const b=e.target.closest('button');if(!R|
    in the index base (qStatus, qStart, qTry, qPark...). Only the open tab is built. */
 /* where the subject sits in each line's picture, by line number (212 px cards, cover) */
 const X13QP={1:'50% 34%',2:'50% 66%',3:'50% 25%',4:'50% 20%',5:'50% 22%',6:'50% 30%',7:'50% 12%',8:'50% 18%',9:'50% 16%',10:'50% 20%',11:'50% 30%',12:'50% 8%',13:'50% 52%',14:'50% 25%'};
+/* the same pictures cut as tall cards, and where the eyes are in each character's clip */
+const X14QP={1:'50% 30%',2:'46% 60%',5:'62% 30%',7:'52% 12%',8:'78% 18%',11:'50% 30%'};
+const X14SL={alastor:['-50%','-25%','170%'],lelouch:['-50%','-60%','210%'],jinwoo:['-47%','-35%','210%']};
 const x13QI=(name,pos,cls)=>pImg('quests/img/'+name+'.webp',cls,pos);
+const x14Ro=n=>{let o='';for(const[v,r]of [[10,'X'],[9,'IX'],[5,'V'],[4,'IV'],[1,'I']])while(n>=v){o+=r;n-=v}return o};
+const x14Bk='<svg class="qback" viewBox="0 0 120 200" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><use href="#q-back"/></svg>';
+let x14Was='',x14Pn={};
 const x13Dots=s=>String(s).replace(/ · /g,', ');
 function renderQuests(){const o=$('#v-quests');
   if(!qc()){o.innerHTML=`<div class="x-ban note">The quests load from your data repo. ${G.token?'Syncing…':'Connect it in settings first, under Sync.'}</div>`;return}
@@ -5665,6 +5807,8 @@ function renderQuests(){const o=$('#v-quests');
   const cast=x13tab==='cast'||(x13tab==='active'&&!L&&fresh),row=o.querySelector('.x-cast'),at=row?row.scrollLeft:0;
   o.innerHTML=lvl?x13Level1(+a,+b):L?x13Line(+a):cast?x13Cast():x13tab==='titles'?x13Titles():x13tab==='lines'?x13Lines()+scoutLowHTML():x13Active()+scoutHTML();
   o.querySelectorAll('.x-qslot').forEach(z=>z.replaceWith(qHeroEl(z.dataset.c)));pHydrate(o);v3Play();
+  {const w=x13tab+'/'+qPath.join('/');if(w!==x14Was||view!==v8Prev.view){x14Was=w;o.querySelectorAll('.x-line,.x-cast>button,.x-ttl').forEach((e,i)=>e.style.setProperty('--i',i));o.classList.remove('x-deal');void o.offsetWidth;o.classList.add('x-deal');clearTimeout(o._d);o._d=setTimeout(()=>o.classList.remove('x-deal'),2600)}}
+  o.querySelectorAll('.x-mis').forEach(m=>{const b=m.querySelector('[data-qlog]'),d=m.querySelectorAll('.x-pips .d'),k=b&&b.dataset.qlog;if(!k)return;if(x14Pn[k]!=null&&d.length>x14Pn[k])d[d.length-1].classList.add('new');x14Pn[k]=d.length});
   if(at){const r=o.querySelector('.x-cast');if(r)r.scrollLeft=at}
   if(qDraw){qDraw=false;o.classList.remove('x-draw');void o.offsetWidth;o.classList.add('x-draw');setTimeout(()=>o.classList.remove('x-draw'),1200)}
   if(qCanEdit())loadYT().catch(()=>{});
@@ -5694,7 +5838,7 @@ function x13Why(n,i,named){const lv=qLine(n).levels[i],a='qd-mis-'+n+'-'+i,b='qd
 function x13Mission(n,i,main,full){const L=qLine(n),lv=L.levels[i],c=qChar(L.owner),st=qStatus(n,i),v=qV(n,i),boss=lv.id==='Boss',ls=(qL(n)||{}).st||'new',p=qProg(n,i),N=lv.u.n,run=!!v.s&&!v.ok;
   const say={due:v.redo?'Back from parking: redo this pass once before going on.':'Retention check due: redo this pass once, cold, with no warm-up.',re:'Reopened after a retention check. Pass it again before this line’s Boss. Your Sync stays.',lk:st==='lk'?'Locked. '+x13Dots(qOpensWhen(n,i))+'.':'',
     ok:`Passed ${v.ok?fmtLong(v.ok):''}${v.ret?'. Retention check on '+fmtLong(v.ret):v.rk?'. Retention check passed '+fmtLong(v.rk):''}.`}[st];
-  let h=`<section class="x-mis st-${st}" style="--xa:${c.c}"><p class="x-soft">${full?esc([boss?'The Boss':'Level '+(i+1)+' of '+L.levels.length,lv.time||(boss?'a real event':''),lv.stars?'★'.repeat(lv.stars)+(lv.guide?' (guide only)':''):'',qPts(lv.r)+' Sync'].filter(Boolean).join(', ')):esc(L.name)+', '+(boss?'the Boss':`level ${i+1} of ${L.levels.length}`)}</p>
+  let h=`<section class="x-mis st-${st}" style="--xa:${c.c}"><b class="x-num">${boss?'Boss':x14Ro(i+1)}</b><p class="x-soft">${full?esc([boss?'The Boss':'Level '+(i+1)+' of '+L.levels.length,lv.time||(boss?'a real event':''),lv.stars?'★'.repeat(lv.stars)+(lv.guide?' (guide only)':''):'',qPts(lv.r)+' Sync'].filter(Boolean).join(', ')):esc(L.name)+', '+(boss?'the Boss':`level ${i+1} of ${L.levels.length}`)}</p>
    <h3>${full?`<i class="x-let" style="--rc:${QRC[lv.r]||'#8fa3bf'}">${lv.r}</i>`:''}${esc(lv.name)}</h3>${say?`<p class="x-say">${esc(say)}</p>`:''}<p class="${full?'':'x-clip'}">${esc(lv.mission)}</p>`;
   if(full)h+='<h4>To pass</h4>';
   if(full||!run)h+=`<p class="${full?'':'x-soft'}">${full?'':'To pass: '}${esc(lv.pass)}</p>`;
@@ -5722,8 +5866,8 @@ function x13Path(L){return L.levels.map((x,i)=>`<i class="${qV(L.n,i).ok?'d':''}
 function x13Lines(){const s=qs(),sug=(qc().rules.suggest||{}).line,none=!Object.keys(s.lines).some(n=>(s.lines[n].st||'new')!=='new'),ord={active:0,new:1,parked:2,done:3},L=qc().lines.filter(l=>qAvail(l.n)).map(l=>[ord[(qL(l.n)||{}).st||'new']??1,l]);
   if(!L.length)return '<section class="x-mis"><h3>No lines open yet</h3><p class="x-soft">Choose a character to open their quest lines.</p><div class="x-btns"><a class="x-btn" href="#quests/cast">Choose a character</a></div></section>';
   L.sort((a,b)=>a[0]-b[0]||(b[1].n===sug)-(a[1].n===sug)||a[1].n-b[1].n);
-  return L.map(([g,l])=>{const c=qCur(l.n),lv=l.levels[c],p=qProg(l.n,c),fl=g?'':qFlags(l.n),st=g===0?(fl?x13Dots(fl):qStatus(l.n,c)==='go'?`Running, ${p} of ${lv.u.n}`:'Running'):g===2?'Parked':g===3?l.levels[l.levels.length-1].title:none&&l.n===sug?'Start here':'Ready';
-    return `<a class="x-line${g===0?' on':g===3?' got':''}" href="#quests/${l.n}" style="--xa:${qChar(l.owner).c}">${x13QI(l.img,X13QP[l.n])}<div><b>${esc(l.name)}</b><span class="x-path">${x13Path(l)}<span${fl?' class="hot"':''}>${esc(st)}</span></span></div></a>`}).join('')}
+  return '<div class="x-deck">'+L.map(([g,l])=>{const c=qCur(l.n),lv=l.levels[c],p=qProg(l.n,c),fl=g?'':qFlags(l.n),st=g===0?(fl?x13Dots(fl):qStatus(l.n,c)==='go'?`Running, ${p} of ${lv.u.n}`:'Running'):g===2?'Parked':g===3?l.levels[l.levels.length-1].title:none&&l.n===sug?'Start here':'Ready';
+    return `<a class="x-line${g===0?' on':g===3?' got':''}" href="#quests/${l.n}" style="--xa:${qChar(l.owner).c}"><span class="k">${x14Bk}</span><span class="f">${x13QI(l.img,X14QP[l.n]||X13QP[l.n])}<i class="n">${x14Ro(l.n)}</i><div><b>${esc(l.name)}</b><span class="x-path">${x13Path(l)}<span${fl?' class="hot"':''}>${esc(st)}</span></span></div></span></a>`}).join('')+'</div>'}
 
 /* one line: its picture, what it trains, its levels */
 function x13Line(n){const L=qLine(n),st=(qL(n)||{}).st||'new',via=qVia(n),boss=L.levels.length-1,done=L.levels.filter((_,i)=>qV(n,i).ok).length,id='qd-ab-'+n;
@@ -5747,16 +5891,16 @@ function x13Cast(){const C=qc(),s=qs(),act=qActive(),slots=qSlots('charSlots'),f
   let h=`<p class="x-soft">${act.length?`${act.length} of ${slots} slot${slots>1?'s':''} used.`:'Each character opens their own quest lines.'} ${slots<2?'Rank D opens the second.':'Master a character to free their slot.'}</p><div class="x-cast">`;
   for(const c of [...C.chars].sort((x,y)=>act.includes(y.id)-act.includes(x.id)||(y.id===feat)-(x.id===feat))){const on=act.includes(c.id),mast=qInHall(c.id),lk=!on&&!mast&&full,sy='Sync '+qSync(c.id).pct+'%',
       sub=mast?'Mastered':lk?qLockWhy(act,slots):on?c.title+', '+sy:c.id===sug&&!act.length?c.title+'. Start here':c.title+(qSync(c.id).pct?', '+sy:'');
-    h+=`<button class="${mast?'got':lk?'lk':''}" data-qchar="${esc(c.id)}" style="--xa:${c.c}" aria-label="${esc(c.name+', '+c.title+(lk?', locked':on?', active':''))}">${x13QI(mast&&c.mastery||c.img,c.pos)}${lk?x13ic('lock'):''}<div><b>${esc(c.name)}</b><span class="x-soft">${esc(sub)}</span></div></button>`}
+    h+=`<button class="${mast?'got':lk?'lk':''}" data-qchar="${esc(c.id)}" style="--xa:${c.c}" aria-label="${esc(c.name+', '+c.title+(lk?', locked':on?', active':''))}">${lk?x14Bk+`<span class="slit" style="${(e=>`--ex:${e[0]};--ey:${e[1]};--ew:${e[2]}`)(X14SL[c.id]||['0','-40%','100%'])}">${pImg(qLoop(c.id)?qLoop(c.id)+'.webp':'quests/img/'+c.img+'.webp')}</span>`+x13ic('lock'):x13QI(mast&&c.mastery||c.img,c.pos)}<i class="n">${x14Ro(C.chars.indexOf(c)+1)}</i><div><b>${esc(c.name)}</b><span class="x-soft">${esc(sub)}</span></div></button>`}
   h+='</div>';
   if(sun&&act.length)h+=`<section class="x-sec"><h2 class="x-h">Release<span>Sundays only</span></h2><p class="x-soft">Only if a path has become impossible, such as no real event to run a Boss on. Progress and Sync are kept, and lines nobody else opens are parked.</p><div class="x-btns">${act.map(id=>`<button class="x-btn q" data-qrel="${esc(id)}">Release ${esc(qChar(id).name)}</button>`).join('')}</div></section>`;
   return h}
 
 /* ---- Titles: mastered characters, then each line's last title ---- */
 function x13Titles(){const all=qc().lines||[],won=l=>!!qV(l.n,l.levels.length-1).ok,ord=l=>won(l)?0:qAvail(l.n)?1:2,L=all.slice().sort((a,b)=>ord(a)-ord(b)||a.n-b.n);
-  let h=qs().hall.map(x=>{const c=qChar(x.id);return c?`<a class="x-line got" href="#quests/cast" style="--xa:${c.c}">${x13QI(c.mastery||c.img,c.pos)}<div><b>${esc(c.name)}</b><span class="x-path"><span>Mastered ${esc(fmtLong(x.at))}</span></span></div></a>`:''}).join('');
+  let h=qs().hall.map(x=>{const c=qChar(x.id);return c?`<a class="x-line got" href="#quests/cast" style="--xa:${c.c}"><span class="k">${x14Bk}</span><span class="f">${x13QI(c.mastery||c.img,c.pos)}<div><b>${esc(c.name)}</b><span class="x-path"><span>Mastered ${esc(fmtLong(x.at))}</span></span></div></span></a>`:''}).join('');if(h)h=`<div class="x-deck x-hall">${h}</div>`;
   h+=qActive().map(id=>{const y=qSync(id);return `<div class="x-sync"><div class="m"><b>${esc(qChar(id).name)}</b><span>Sync ${y.pct}%, ${y.got} of ${y.tot} points</span></div><div class="x-meter" style="--p:${y.pct}%"><i></i></div></div>`}).join('');
-  return h+`<p class="x-soft">Clear a line’s Boss to earn its title. ${all.filter(won).length} of ${all.length} earned.</p><div class="x-rows">${L.map(l=>`<a class="x-ttl${won(l)?' got':''}" href="#quests/${l.n}">${x13QI(l.img,X13QP[l.n])}<span class="tx"><b>${esc(l.levels[l.levels.length-1].title||l.name)}</b><small>${esc(l.name)}${won(l)?'':qAvail(l.n)?', not cleared yet':', opens with '+esc(qChar(l.owner).name)}</small></span></a>`).join('')}</div>`}
+  return h+`<p class="x-soft">Clear a line’s Boss to earn its title. ${all.filter(won).length} of ${all.length} earned.</p><div class="x-minis">${L.map(l=>`<a class="x-ttl${won(l)?' got':qAvail(l.n)?'':' far'}" href="#quests/${l.n}"><span class="c">${won(l)?x13QI(l.img,X13QP[l.n]):x14Bk}</span><span class="tx"><b>${esc(l.levels[l.levels.length-1].title||l.name)}</b><small>${qAvail(l.n)?esc(l.name):'Opens with '+esc(qChar(l.owner).name)}</small></span></a>`).join('')}</div>`}
 
 /* ===================== PROGRESS (v52, Dec 22, 2026, his "Build") =====================
    Rank (level card, emblem, rank road, records), Rust (lifetime against Rank XP, by week, left on the table), Stats (where

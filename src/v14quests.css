@@ -1,0 +1,130 @@
+/* ===================== v14 Quests: the deck ===================== */
+.x14.x-quests,.x14 .x-dock.x-quests{--xg:#030a0c;--xr:transparent;--xl:#25363a;--xi:#e9efe9;--xj:#aebdba;--xa:var(--qc,#6fd3ff);--xoa:#02131a;--fd:var(--f-deck);--fb:"Geist",sans-serif;--fc:"Geist",sans-serif;--ink:#cfdcd6}
+.x14.x-quests .x-bar.over h1{font:400 66px/104px var(--f-deck)!important;letter-spacing:-.02em!important}
+.x14.x-quests .x-hero h2{font:400 66px/104px var(--f-deck)!important;letter-spacing:-.02em!important}
+.x14.x-quests .x-bar:not(.over) h1{font:400 44px/1.1 var(--f-deck)!important;letter-spacing:-.01em}
+.x14.x-quests .x-bar.over .x-badge{font:400 18px/1 var(--f-deck)!important}
+.x14.x-quests .x-bar.over .x-badge b{font:400 66px/104px var(--f-deck)!important}
+.x14.x-quests .x-bar:not(.over){background:linear-gradient(180deg,var(--xg) 78%,transparent)!important;border:0!important}
+.x14.x-quests .x-h,.x14.x-quests .x-fold summary{font:400 26px/1.15 var(--f-deck)!important}
+.x-card14{border:18px solid;border-image:var(--frame) 30 stretch}
+.x14{--frame:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120' viewBox='0 0 120 120' fill='none' stroke='%23cfdcd6'%3E%3Cpath stroke-width='1.6' d='M22 3H98A19 19 0 0 0 117 22V98A19 19 0 0 0 98 117H22A19 19 0 0 0 3 98V22A19 19 0 0 0 22 3Z'/%3E%3Cpath stroke-width='.8' d='M25 8H95A22 22 0 0 0 112 25V95A22 22 0 0 0 95 112H25A22 22 0 0 0 8 95V25A22 22 0 0 0 25 8Z'/%3E%3Cg fill='%23cfdcd6' stroke='none'%3E%3Cpath id='s' d='M9 2L10.6 7.4 16 9 10.6 10.6 9 16 7.4 10.6 2 9 7.4 7.4Z'/%3E%3Cpath d='M111 2L112.6 7.4 118 9 112.6 10.6 111 16 109.4 10.6 104 9 109.4 7.4Z'/%3E%3Cpath d='M9 104L10.6 109.4 16 111 10.6 112.6 9 118 7.4 112.6 2 111 7.4 109.4Z'/%3E%3Cpath d='M111 104L112.6 109.4 118 111 112.6 112.6 111 118 109.4 112.6 104 111 109.4 109.4Z'/%3E%3C/g%3E%3C/svg%3E")}
+.qback{display:block;width:100%;height:100%;color:var(--ink);background:radial-gradient(70% 46% at 50% 50%,color-mix(in srgb,var(--xa) 22%,#061317),#061317 75%)}
+/* the mission is the card in play */
+.x14 .x-qh+.x-mis{margin-top:14px}
+.x14 .x-mis{margin:0 0 0;padding:20px 10px 8px!important;background:rgba(3,10,12,.78)!important;clip-path:none!important;border:20px solid!important;border-image:var(--frame) 30 stretch!important;background-clip:padding-box!important;text-align:center}
+.x14 .x-mis .x-num{display:block;width:max-content;margin:-42px auto 10px;padding:0 16px;background:var(--xg);font:400 34px/44px var(--f-deck);color:var(--xa)}
+.x14 .x-mis h3{justify-content:center;margin:4px 0 10px!important;font:400 38px/1.05 var(--f-deck)!important;letter-spacing:-.01em;text-wrap:balance!important}
+.x14 .x-mis p{font:400 16px/1.5 var(--fb)!important;text-wrap:pretty}
+.x14 .x-mis>.x-soft:first-of-type{font:italic 400 19px/1.25 var(--f-deck)!important;color:var(--ink)}
+.x14 .x-mis .x-soft{font-size:15px!important;color:var(--xj)}
+.x14 .x-mis .x-btns{margin:18px 0 0!important;gap:10px!important}
+.x14 .x-mis .x-btns .x-btn{min-height:58px!important;font:400 23px/1 var(--f-deck)!important}
+.x14 .x-mis .x-btns .x-btn:first-child{justify-content:center;padding:0 12px!important;flex:1 1 0}
+.x14 .x-mis .x-btns .x-btn.q{flex:1 1 0!important;background:none!important;color:var(--xi)!important;box-shadow:inset 0 0 0 1px var(--ink)!important}
+.x14.x-quests .x-btn:not(.q){clip-path:none!important}
+.x14 .x-lks{justify-content:center;margin-bottom:0}.x14 .x-lks .x-link{font:400 16px/1 var(--fb)!important}
+/* one small card per day; a logged day lies face up */
+.x14 .x-pips{grid-template-columns:repeat(7,30px)!important;justify-content:center;gap:7px 9px!important;margin:18px 0 14px!important;perspective:500px}
+.x14 .x-pips i{position:relative;height:46px!important;background:none!important;box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--ink) 55%,transparent)}
+.x14 .x-pips i::before{content:"";position:absolute;left:50%;top:50%;width:12px;height:12px;border:1px solid color-mix(in srgb,var(--ink) 55%,transparent);transform:translate(-50%,-50%) rotate(45deg);box-sizing:border-box}
+.x14 .x-pips .d{background:var(--xa)!important;box-shadow:none}
+.x14 .x-pips .d::before{width:20px;height:20px;border:0;background:var(--xoa);transform:translate(-50%,-50%);clip-path:polygon(50% 0,60% 40%,100% 50%,60% 60%,50% 100%,40% 60%,0 50%,40% 40%)}
+.x14 .x-pips i:not(.d):not(i:not(.d)~i){animation:pipW 2.2s ease-in-out infinite}
+.x14 .x-pips i.new{animation:pipF .8s cubic-bezier(.3,.8,.3,1)}
+@keyframes pipW{50%{box-shadow:inset 0 0 0 1px var(--xa),0 0 14px color-mix(in srgb,var(--xa) 60%,transparent)}}
+@keyframes pipF{0%{transform:rotateY(180deg) scale(1.25);filter:brightness(.2)}60%{transform:rotateY(0) scale(1.35);filter:brightness(1.7)}100%{transform:none}}
+/* Lines: the deck */
+.x14 .x-deck{display:grid;grid-template-columns:1fr 1fr;gap:14px 12px;perspective:1100px;padding-top:4px}
+.x14 .x-line{height:auto!important;aspect-ratio:184/304;margin:0!important;overflow:visible!important;clip-path:none!important;background:none!important;border:0!important;transform-style:preserve-3d}
+.x14 .x-line .f,.x14 .x-line .k{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;overflow:hidden}
+.x14 .x-line .k{transform:rotateY(180deg)}
+.x14 .x-line::after{content:none!important}
+.x14 .x-line .f::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(3,10,12,.98) 22%,rgba(3,10,12,.7) 38%,transparent 56%),linear-gradient(180deg,rgba(3,10,12,.6),transparent 22%)}
+.x14 .x-line .f::before{content:"";position:absolute;inset:0;z-index:2;border:16px solid;border-image:var(--frame) 30 stretch}
+.x14 .x-line .n{position:absolute;z-index:3;top:9px;left:0;right:0;text-align:center;font:400 24px/1 var(--f-deck);color:#fff;font-style:normal}
+.x14 .x-line .f>div{position:absolute;z-index:3;left:12px;right:12px;bottom:16px;text-align:center}
+.x14 .x-line b{font:400 24px/1.02 var(--f-deck)!important;text-wrap:balance}
+.x14 .x-line .x-path{justify-content:center;flex-wrap:wrap;gap:0!important;margin-top:8px}
+.x14 .x-line .x-path i{width:19px!important;height:20px!important;background:none!important;box-shadow:none!important;color:color-mix(in srgb,var(--ink) 62%,transparent)!important;font:400 17px/1 var(--f-deck)!important;font-style:normal!important}
+.x14 .x-line .x-path i.d{color:var(--xa)!important}
+.x14 .x-line .x-path span{flex:0 0 100%;margin:5px 0 0!important;text-align:center!important;font:500 14px/1.2 var(--fb)!important;color:var(--xj)}
+.x14 .x-line.on .x-path span{color:var(--xa)}
+.x14 .x-line.on .f{box-shadow:0 0 0 1px var(--xa),0 0 34px color-mix(in srgb,var(--xa) 40%,transparent)}
+.x14 .x-deal .x-line{animation:deal .95s cubic-bezier(.2,.75,.2,1) calc(var(--i)*.1s) backwards}
+@keyframes deal{0%{transform:translateY(70px) rotateY(180deg) rotateZ(6deg);opacity:0}25%{opacity:1}45%{transform:translateY(0) rotateY(180deg)}100%{transform:none}}
+/* Cast: only the eyes of those not opened yet */
+.x14.x-quests .x-cast{margin-top:14px;gap:16px}
+.x14.x-quests #v-quests>.x-soft{font:400 15px/1.45 var(--fb)}
+.x14 .x-cast button{height:min(588px,68dvh)!important;clip-path:none!important;background:#061317!important}
+.x14 .x-cast button::before{content:"";position:absolute;inset:0;z-index:3;border:22px solid;border-image:var(--frame) 30 stretch;pointer-events:none}
+.x14 .x-cast button::after{background:linear-gradient(0deg,rgba(3,10,12,.97) 14%,rgba(3,10,12,.6) 28%,transparent 46%)!important}
+.x14 .x-cast button>div{left:22px!important;right:22px!important;bottom:32px!important;text-align:center;z-index:4!important}
+.x14 .x-cast b{font:400 46px/1 var(--f-deck)!important;letter-spacing:-.02em}
+.x14 .x-cast .x-soft{margin-top:8px!important;font:400 15px/1.4 var(--fb)!important;color:var(--ink)}
+.x14 .x-cast .n{position:absolute;z-index:4;top:14px;left:0;right:0;text-align:center;font:400 34px/1 var(--f-deck);font-style:normal}
+.x14 .x-cast .lk .qback{position:absolute;inset:0}
+.x14 .x-cast .lk .slit{position:absolute;z-index:2;left:0;right:0;top:31%;height:112px;overflow:hidden;clip-path:polygon(0 14px,100% 0,100% calc(100% - 14px),0 100%);background:#000}
+.x14 .x-cast .lk .slit img{position:absolute;left:var(--ex);top:var(--ey);width:var(--ew);height:auto;max-width:none;filter:none!important}
+.x14 .x-cast .lk>svg.x-i{display:none}
+.x14 .x-deal .x-cast button{animation:deal2 .8s cubic-bezier(.2,.8,.2,1) calc(var(--i)*.12s) backwards}
+.x14 .x-deal .x-cast .slit{animation:slit .5s .8s cubic-bezier(.2,.9,.2,1) backwards}
+@keyframes deal2{from{transform:translateX(120px) rotate(5deg);opacity:0}}
+@keyframes slit{from{clip-path:polygon(0 50%,100% 50%,100% 50%,0 50%)}}
+/* Titles: face down until earned */
+.x14 .x-minis{display:grid;grid-template-columns:repeat(3,1fr);gap:20px 12px;margin-top:20px;perspective:900px}
+.x14 .x-ttl{display:block!important;min-height:0!important;border:0!important;text-align:center;opacity:1}
+.x14 .x-ttl .c{display:block;position:relative;width:100%!important;height:auto!important;aspect-ratio:120/200;overflow:hidden;filter:none!important;clip-path:none!important}
+.x14 .x-ttl .c .qback{background:none}
+.x14 .x-ttl .c::after{content:"";position:absolute;inset:0;border:11px solid;border-image:var(--frame) 30 stretch}
+.x14 .x-ttl:not(.got) .c::after{content:none}
+.x14 .x-ttl .tx{display:block;margin-top:8px}
+.x14 .x-ttl .tx b{font:400 19px/1.08 var(--f-deck)!important;text-wrap:balance}
+.x14 .x-ttl .tx small{font:400 13px/1.3 var(--fb)!important;text-wrap:balance}
+.x14 .x-ttl.far .c{opacity:.45}
+.x14 .x-deal .x-ttl{animation:deal2 .5s cubic-bezier(.2,.8,.2,1) calc(var(--i)*.05s) backwards}
+.x14 .x-sync .m b{font:400 26px/1 var(--f-deck)!important}.x14 .x-sync .m span{font:400 15px/1 var(--fb)}
+.x14.x-quests .x-meter{height:3px;border-radius:0}.x14.x-quests .x-meter i{border-radius:0}
+.x14.x-quests .x-bar.over{top:340px;height:92px!important}
+.x14.x-quests .x-bar.over .x-badge{height:92px!important;gap:8px!important}
+.x14.x-quests .x-bar.over .x-badge b{font:400 46px/92px var(--f-deck)!important}
+.x14.x-quests .x-bar.over .x-badge b::after{content:"%"}
+.x14.x-quests .x-qh .x-hero h2{line-height:92px!important;font-size:62px!important}
+.x14 .x-qh+.x-mis{margin-top:26px}
+.x14.x-quests .x-lh{margin-bottom:0!important;overflow:hidden!important}
+.x14.x-quests .x-lh h2{top:auto!important;bottom:10px!important;font:400 44px/1 var(--f-deck)!important;white-space:normal!important}
+.x14.x-quests .x-lh::after{background:linear-gradient(0deg,var(--xg) 2%,rgba(3,10,12,.72) 30%,transparent 62%)!important}
+.x14.x-quests .x-lh+.x-soft{padding-top:10px;font:400 15px/1.5 var(--fb)}
+.x14 .x-lvr{grid-template-columns:46px minmax(0,1fr) auto!important;gap:14px!important}
+.x14 .x-lvr .x-let{width:42px!important;height:62px!important;background:none;box-shadow:inset 0 0 0 1px var(--rc),inset 0 0 0 4px var(--xg),inset 0 0 0 5px color-mix(in srgb,var(--rc) 50%,transparent)!important;font:400 26px/1 var(--f-deck)!important}
+.x14 .x-lvr .x-let.d{background:var(--rc);box-shadow:none!important}
+.x14 .x-lvr .tx{font:400 23px/1.1 var(--f-deck)!important}.x14 .x-lvr .tx small{font:400 14px/1.3 var(--fb)!important}
+.x14 .x-lvr em{font:500 15px/1 var(--fb)!important}
+.x14.x-quests[data-xt=cast] .x-bar h1{font-size:36px!important}
+.x14.x-quests .x-bar.over .x-badge b{display:block!important;white-space:nowrap}
+.x14 .x-mis{background:none!important}.x14 .x-mis .x-num{background:var(--xg);padding:0 14px}
+.x14 .x-cast .lk>svg.qback{inset:0!important;left:0!important;top:0!important;margin:0!important;width:100%!important;height:100%!important;color:var(--ink)!important}
+.x14 .x-cast .lk::before{border-image:none!important;border-color:transparent!important}
+.x14 .x-ttl svg.qback{width:100%!important;height:100%!important}
+.x14 .x-ttl .c svg.qback{position:absolute!important;inset:0!important;margin:0!important}
+.x14 .x-cast .lk::after{z-index:1!important;background:linear-gradient(0deg,#061317 20%,rgba(6,19,23,.9) 27%,transparent 36%)!important}
+.x14 .x-cast .lk .slit{top:calc(50% - 62px)!important;height:124px!important}
+.x14 .x-cast .n{top:22px}
+@keyframes deal{0%{transform:translateY(46px) rotateY(180deg) rotateZ(5deg)}40%{transform:translateY(0) rotateY(180deg)}100%{transform:none}}
+.x14 .x-deal .x-ttl{animation-delay:calc(var(--i)*.03s)}
+.x14 .x-cast .lk .n{top:26px;z-index:4}.x14 .x-cast .lk .n{width:max-content;margin:0 auto;padding:0 12px;background:#061317;line-height:30px}
+.x14.x-quests .x-bar.over .x-badge b{font:300 34px/92px "Geist",sans-serif!important;letter-spacing:-.03em}
+@media (max-width:380px){.x14 .x-line b{font-size:21px!important}.x14.x-quests[data-xt=cast] .x-bar h1{font-size:32px!important}.x14 .x-mis .x-btns .x-btn{font-size:20px!important}.x14 .x-pips{gap:6px!important}}
+/* a line's own name fits the bar, and the letter sits above its title */
+.x14.x-quests .x-bar:not(.over) h1:has(a){font-size:28px!important}
+.x14 .x-mis h3:has(.x-let){flex-direction:column;gap:14px}
+@media (max-width:380px){.x14.x-quests .x-bar:not(.over) h1:has(a){font-size:24px!important}}
+.x14 .x-bar h1 a{font:inherit}
+.x14 .x-mis+.x-mis{margin-top:40px}
+.x14 .x-hall{margin-bottom:24px}
+/* every other pair of buttons on this page: Release, contests, park */
+.x14 #v-quests .x-btns:not(.x-mis .x-btns){margin:16px 0 0!important;gap:10px!important;flex-wrap:wrap}
+.x14 #v-quests .x-btns:not(.x-mis .x-btns) .x-btn{flex:1 1 auto!important;min-height:52px!important;padding:0 16px!important;justify-content:center;font:400 20px/1.1 var(--f-deck)!important}
+.x14 #v-quests .x-btns:not(.x-mis .x-btns) .x-btn.q{background:none!important;color:var(--xi)!important;box-shadow:inset 0 0 0 1px var(--ink)!important}
+.x14 #v-quests .x-con>b,.x14 #v-quests .x-con h3{font:400 26px/1.15 var(--f-deck)!important}
+@media (max-width:380px){.x14.x-quests .x-qh .x-hero h2{font-size:56px!important}}

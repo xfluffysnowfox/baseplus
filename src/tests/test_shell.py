@@ -5,7 +5,7 @@ RES=[]
 def check(n,ok,x=''): RES.append(bool(ok)); print('PASS' if ok else 'FAIL',n,'' if ok else x)
 srv=serve(); repo=Repo(DATA); URL=f'http://127.0.0.1:{PORT}/'
 with sync_playwright() as p:
-    b,ctx,pg,errs=open_app(p,repo)
+    b,ctx,pg,errs=open_app(p,repo,fixed='2026-12-22T10:00:00+05:30')
     D=lambda: pg.evaluate('x13Debug()'); H=lambda: pg.evaluate('location.hash'); at=lambda v,t: (D()['view'],D()['tab'])==(v,t)
     w=lambda ms=700: pg.wait_for_timeout(ms)
     tap=lambda t: (pg.click(f'#dock a:has-text("{t}")'),w())
