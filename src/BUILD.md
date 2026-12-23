@@ -36,6 +36,9 @@ Before every release, raise `CACHE` in `src/inject.py` (one number: it sets both
 | `v13session.js` | The session screen (v51) and Mind's runs. `sessionBlocks(d)` turns a rung's step list into blocks, notes and stop lines. `openPre`, `drawRun` and `tickRun` replace the ones in the index base (cut in `inject.py`); `saveRun` and the run format are unchanged. For Body, `R` also holds `d` (the steps it began with), `bi` (block), `bs` (block start) and `bz` (the end tone has played), so a reload comes back to the same block |
 | `v13quests.js` | Quests (v52, Dec 22, 2026): `renderQuests` builds only the open tab. `x13Active` (cover from `qHeroEl`, one `x13Mission` per level that needs him, checks first), `x13Lines`, `x13Line` and `x13Level1` (line and level pages), `x13Cast`, `x13Titles`. `X13QP` holds where the subject sits in each line's picture. Rules, saves, passes and scenes stay in the index base |
 | `v13prog.js` | Progress (v52): `pgRank` (`statusHTML`, emblem, rank road, records), `rProgHTML` (Rust), `pgStats`, `flowSection`. `inject.py` cuts the old versions of both files' functions from the index base |
+| `v15wins.js` | Small wins and keeping skills (v60, Dec 23, 2026, his "Build"): Social's 36 step-by-step wins, the stages replayed from the logs (`winSt`), due returns, ride-alongs, the pick (`winPick`, reached through `socPickFor`), "Request sent" waiting cards, "Did one on my own" (`L.own`), the skill rows. Numbers: settings `social.win`; content: data repo `mind/social.json` |
+| `v15study.js` | Sets and the Board (v60): counted Mind rungs (`q` in the plan), receipts from `sets/<date>.json`, the day's number by hand (`L.mq`), part-done and unconfirmed days, question types and coverage, the run's pace and load, the Today set card (`mqDay`), the Board (`brdHTML`), quest levels that fill from normal work (`qAuto`). Later `function` declarations here replace earlier ones of the same name (`trackXP`, `mCover`) on purpose. Numbers: settings `mind2`; rules: data README, "Sets, receipts and the Board" |
+| `v15.css` | Styles for both |
 
 ## Notification image
 
@@ -59,3 +62,5 @@ The rust tests: `test_rust_parity.py` replays 91 days through the app and throug
 `test_shadow.py` drives Shadow and a whole session: start screen, blocks, reload, overtime, round timer, report.
 `test_quests.py` drives Quests (missions, log, undo, pass sheet, lines, park, cast, titles, forecasts, contests) and the four Progress tabs.
 `test_eq14.py` drives the emergency quest banner with made-up quests: clock, tape, ticks, Done, Skip, a drop while the app rests, 360 to 1280 px.
+
+`test_v60.py` drives counted days, receipts, part-done and unconfirmed days, a win logged from its card, one skill's whole life (learning to mastered, a failed return and back), the rehearsal, and 360 px. It needs `DATA` pointing at a data repo from Dec 23, 2026 or later.

@@ -193,7 +193,7 @@ function grade(x){x=Math.max(0,Math.min(100,Math.round(x)));const L=x>=81?'A':x>
 function oaa(){const t=todayKey(),days=Array.from({length:14},(_,j)=>add(t,-j)).filter(d=>d>=cfg().start),n=Math.max(1,days.length);
   const avg=id=>days.reduce((a,d)=>a+Math.min(3,(logOf(d).lv||{})[id]||0),0)/n;let fm=0;for(const d of days)for(const r of((S.runs||{})[d]||{}).runs||[])if(r.t==='mind')fm+=+r.min||0;
   const st=shS(),sv=Object.entries(st.stats||{}).map(([k,v])=>rStatShown(k,+v)).filter(x=>x>0),sa=sv.length?sv.reduce((a,b)=>a+b,0)/sv.length:10;
-    const ac=avg('mind')/3*85+Math.min(15,fm/60*2),ph=avg('body')/3*70+Math.max(0,Math.min(30,(sa-10)*1.5)),ad=rAdapt(),so=socialGrade(),sw=SOC().weight;
+    const ac=mqOn()?mqAcad():avg('mind')/3*85+Math.min(15,fm/60*2),ph=avg('body')/3*70+Math.max(0,Math.min(30,(sa-10)*1.5)),ad=rAdapt(),so=socialGrade(),sw=SOC().weight;
   const rows=[['Academic Ability',ac],['Physical Ability',ph],['Adaptability',ad],['Social Contribution',so]].map(r=>[r[0],Math.max(0,Math.min(100,Math.round(r[1])))]);
   return{rows,ov:Math.round((rows[0][1]+rows[1][1]+rows[2][1]+sw*rows[3][1])/(3+sw))}}
 function sylDone(){const C=pc(),out={};if(!C||!C.mind.syllabus)return out;const t=todayKey();

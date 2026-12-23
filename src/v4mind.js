@@ -4,7 +4,7 @@ const MRK='EDCBAS',mrI=c=>Math.max(0,MRK.indexOf(c||'E'));
 function mResults(){return(S.mres&&Array.isArray(S.mres.items))?S.mres.items:[]}
 const mTarget=x=>+(x&&x.t)||75;
 const mBeat=r=>!!r&&+r.max>0&&100*(+r.score)/(+r.max)>=mTarget(r);
-function mCover(){const C=pc();if(!C||!C.mind||!C.mind.syllabus)return{pct:100,dn:0,tot:0,waived:true};const t=todayKey(),D=sylDone(),Mm=rMem();let dn=0,tot=0,cr=0;
+function mCover0(){const C=pc();if(!C||!C.mind||!C.mind.syllabus)return{pct:100,dn:0,tot:0,waived:true};const t=todayKey(),D=sylDone(),Mm=rMem();let dn=0,tot=0,cr=0;
   for(const s of C.mind.syllabus){if(!s.exam||s.exam<add(t,-14))continue;tot+=s.u.length;for(const u of s.u){if(!(D[s.id]||{})[u[0]])continue;dn++;const m=Mm[s.id+'|'+u[0]];cr+=m?m.c:0}}
   if(!tot)return{pct:100,dn:0,tot:0,waived:true};
   if(t<RC().start)return{pct:Math.round(100*dn/tot),dn,tot}; // before rust.start: ticked units, as before

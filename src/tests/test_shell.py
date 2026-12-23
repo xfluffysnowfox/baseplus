@@ -16,9 +16,9 @@ with sync_playwright() as p:
     # openings play once per visit; skip them for the navigation checks
     pg.click('#t-mind'); w(400); op=D()['op']; w(6500)
     check('Mind plays an opening, then opens on Today',op and at('mind','today') and not D()['op'],[op,D()])
-    check('dock now holds Mind\'s tabs',pg.locator('#dock a').all_inner_texts()==['Today','Study','Social','Room'])
+    check('dock now holds Mind\'s tabs',pg.locator('#dock a').all_inner_texts()==['Today','Board','Social','Room'])
     check('one theme class on the body',pg.evaluate("[...document.body.classList].filter(c=>/^x-(main|mind|room|shadow|quests|prog)$/.test(c)).join()")=='x-mind')
-    n0=pg.evaluate('history.length'); tap('Study'); tap('Social'); tap('Room')
+    n0=pg.evaluate('history.length'); tap('Board'); tap('Social'); tap('Room')
     check('Room open, black theme on page and dock',at('mind','room') and pg.evaluate("document.body.classList.contains('x-room')&&document.querySelector('#dock').classList.contains('x-room')"),D())
     check('three tab taps add one Back step',pg.evaluate('history.length')==n0+1,[n0,pg.evaluate('history.length')])
     check('focus is on the new heading',pg.evaluate("document.activeElement.tagName+':'+document.activeElement.textContent")=='H1:Room',pg.evaluate('document.activeElement.outerHTML.slice(0,80)'))

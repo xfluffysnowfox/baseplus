@@ -47,17 +47,19 @@ function rExamWin(k){const C=pc(),L=((C&&C.mind)||{}).syllabus||[],E=((C&&C.mind
 /* one record per day: XP per pool and per track, and the flags the rules need */
 function rDay(k,papers,Lo){const L=Lo||logOf(k),P=planFor(k),lv=L.lv||{},sk=L.skip||{},cr={},off={},xt={mind:0,body:0,look:0},rest={},plan={mind:0,body:0,look:0};
   for(const tr of T){const pt=P.tracks[tr.id]||{},v=Math.max(0,Math.min(3,lv[tr.id]||0));rest[tr.id]=!!((pt.b||{}).rest);
-    LV.forEach((lk,ix)=>{const r=pt[lk];if(r&&!r.rest&&!(L.rough&&ix>0)){const x=xpOfLv(r,ix),tg=rTags(tr.id,ix,r);plan[tr.id]+=x;if(r.t)for(const g of tg)off[g]=(off[g]||0)+x/tg.length}});
+    LV.forEach((lk,ix)=>{const r=pt[lk];if(r&&!r.rest&&!(L.rough&&ix>0)){const x=mqXpOf(tr.id,k,r,ix),tg=rTags(tr.id,ix,r);plan[tr.id]+=x;if(r.t)for(const g of tg)off[g]=(off[g]||0)+x/tg.length}});
     xt[tr.id]=trackXP(k,tr.id,v); // the same XP the level bar has always counted
-    for(let ix=0;ix<v;ix++){const r=pt[LV[ix]]||{},x=ix===0?1:(v<2?0:xpOfLv(r,ix)),tg=rTags(tr.id,ix,r);if(!x)continue;for(const g of tg)cr[g]=(cr[g]||0)+x/tg.length}}
+    for(let ix=0;ix<v;ix++){const r=pt[LV[ix]]||{},x=ix===0?mqXpOf(tr.id,k,r,0):(v<2?0:mqXpOf(tr.id,k,r,ix)),tg=rTags(tr.id,ix,r);if(!x)continue;for(const g of tg)cr[g]=(cr[g]||0)+x/tg.length}
+    if(tr.id==='mind'&&v===0&&xt.mind>0)for(const g of rTags('mind',0,pt.b||{}))cr[g]=(cr[g]||0)+xt.mind/rTags('mind',0,pt.b||{}).length} // v60: a part-done Base
   let wx=0;for(const y of Object.values(L.wr||{})){const x=Math.max(0,Math.min(4,+y||0));wx+=x}
   if(wx){xt.mind+=wx;cr.wr=(cr.wr||0)+wx}
   {const ex=(typeof eqXP==='function'?eqXP(L):0)+(typeof scoXP==='function'?scoXP(L):0);if(ex)xt.mind+=ex} // v40: emergency quests passed count toward Mind XP
   const lk=P.tracks.look||{},si=rSunIdx(lk),dz=((L.dose||{}).look)||[];
   const sun=si>=0?!!dz[si]:(lv.look||0)>=1;
   const s=L.sick&&L.sick.k?L.sick.k:null;
-  return{k,i:rIdx(k),lv,sk,cr,off,xt,rest,plan,sun,sick:s,paper:papers.has(k),hard:(lv.body||0)>=2,earn:xt.mind+xt.body+xt.look}}
-function rCovered(d,id){if((d.lv[id]||0)>=1||d.sk[id]||d.rest[id])return true;if(d.sick==='fever')return true;if(d.sick==='injury'&&id==='body')return true;if(d.paper&&id!=='mind')return true;return false}
+  return{k,mq:mqState(k,Lo),i:rIdx(k),lv,sk,cr,off,xt,rest,plan,sun,sick:s,paper:papers.has(k),hard:(lv.body||0)>=2,earn:xt.mind+xt.body+xt.look}}
+function rCovered(d,id){if(id==='mind'&&d.mq&&d.mq.unc)return true; // v60: an unconfirmed day costs nothing until he answers
+  if((d.lv[id]||0)>=1||d.sk[id]||d.rest[id])return true;if(d.sick==='fever')return true;if(d.sick==='injury'&&id==='body')return true;if(d.paper&&id!=='mind')return true;return false}
 
 /* course memory: each syllabus unit, FSRS recall R = (1 + 19/81 * t/S)^-0.5 */
 function rMemEvents(){const C=pc(),R=RC(),out={};if(!C||!C.mind||!C.mind.syllabus)return out;const c=cfg(),t=todayKey();
@@ -97,8 +99,8 @@ function rRun(days,opt){opt=opt||{};const c=cfg(),R=RC(),P=R.pools,si=rIdx(R.sta
   const ret=p=>p.Br>0?Math.max(p.F,1-p.debt/p.Br):1;
   const memE=opt.mem||rMemEvents(),memIds=Object.keys(memE).filter(id=>memE[id].size);
   const courseG=k=>{const s=[];for(const id of memIds){const x=rMemAt(memE[id],k);if(x)s.push(x.S)}s.sort((a,b)=>a-b);return Math.max(3,Math.round(s.length?s[Math.floor(s.length/2)]:3))};
-  let life=0,sun=0,blost=0,spell=0,frozenLog=[],rank=null,hold=0,peak=0,lastHard=null,lic='valid',drops=0,dropAt=null,lapseAt=null,refSA=1;
-  const bdebt={mind:0,body:0,look:0},blT={mind:0,body:0,look:0},eT={mind:0,body:0,look:0},wk={},rows=[],pass=opt.pass||null;
+  let forg=0,life=0,sun=0,blost=0,spell=0,frozenLog=[],rank=null,hold=0,peak=0,lastHard=null,lic='valid',drops=0,dropAt=null,lapseAt=null,refSA=1;
+  const fT={mind:0,body:0,look:0},bdebt={mind:0,body:0,look:0},blT={mind:0,body:0,look:0},eT={mind:0,body:0,look:0},wk={},rows=[],pass=opt.pass||null;
   for(const d of days){const done=d.i<tI||opt.full,act=d.k>=R.start;let rust=0,rep=0,missC=0,sunC=0;
     // fresh start: on rust.start every clock counts from the day before
     if(d.i===si)for(const n in pools){const p=pools[n];if(p.last!=null&&p.last<si-1)p.last=si-1}
@@ -115,12 +117,13 @@ function rRun(days,opt){opt=opt||{};const c=cfg(),R=RC(),P=R.pools,si=rIdx(R.sta
     life+=d.earn;for(const id in eT)eT[id]+=d.xt[id]||0;
     // missed-Base cost, per track and calendar week: 2 (comes back with that track's next XP), 4, 6
     for(const tr of T){const id=tr.id;if(act&&d.xt[id]>0&&bdebt[id]>0){rep+=bdebt[id];bdebt[id]=0}}
-    if(act&&done)for(const tr of T){const id=tr.id;if(rCovered(d,id))continue;const w=monday(d.k)+'|'+id;wk[w]=(wk[w]||0)+1;const n=wk[w],x=R.miss[n-1]||0;
+    if(act&&done)for(const tr of T){const id=tr.id;if(rCovered(d,id))continue;const w=monday(d.k)+'|'+id;wk[w]=(wk[w]||0)+1;const n=wk[w],x=(R.miss[n-1]||0)*(id==='mind'&&d.mq?1-d.mq.f:1);
       if(!x)continue;missC+=x;if(n===1)bdebt[id]+=x;else{blost+=x;blT[id]+=x}}
     // sun mark: a day without sunscreen, except sick days
     if(act&&done&&!d.sun&&d.sick!=='fever'){sun++;sunC=R.sun}
     const debt=Object.values(pools).reduce((a,p)=>a+p.debt,0),bd=bdebt.mind+bdebt.body+bdebt.look;
-    const rx=Math.max(0,life-debt-bd-blost-sun*R.sun);
+    const raw=life-debt-bd-blost-sun*R.sun;if(R.reset&&d.k>=R.reset&&raw+forg<0)forg=-raw; // v60: no hidden debt: from `reset` zero is really zero
+    const rx=Math.max(0,Math.min(life,raw+forg));
     // rank: instant promotion, a 7-day hold before dropping one letter (hold days pause while sick)
     const tgt=rankOf(levelOf(rx).l).i;
     if(rank==null)rank=tgt;
@@ -144,7 +147,7 @@ function rRun(days,opt){opt=opt||{};const c=cfg(),R=RC(),P=R.pools,si=rIdx(R.sta
       d.idle=idle}
     // INT, STR, CHA: each track's earned XP and what it has lost right now (its pools' rust, its missed Bases, and for CHA the sun marks)
     const tk={},pd={mind:0,body:0,look:0};for(const n in pools)pd[RTRK(n)]+=pools[n].debt;
-    for(const id in eT)tk[id]={e:eT[id],l:pd[id]+bdebt[id]+blT[id]+(id==='look'?sun*R.sun:0)};
+    for(const id in eT){let l=pd[id]+bdebt[id]+blT[id]+(id==='look'?sun*R.sun:0);if(R.reset&&d.k>=R.reset&&l-fT[id]>eT[id])fT[id]=l-eT[id];tk[id]={e:eT[id],l:Math.max(0,l-fT[id])}}
     rows.push({k:d.k,tk,life,rx,rust:rust+missC+sunC,rep,missC,sunC,earn:d.earn,rank,hold,tgt,frz,idle:d.idle||0,lic,drops})}
   return{pools,ret,rows,life,sun,blost,bdebt,rank,hold,peak,lic,drops,dropAt,lapseAt,frozenLog,wk,lastHard}}
 
@@ -202,6 +205,7 @@ function stats(){
     const i=info(k);if(i.all)life++;if(T.every(tr=>(i.lv[tr.id]||0)>=3))peak++;
     const cov=k>=RS&&RD[k]?T.every(tr=>rCovered(RD[k],tr.id)):i.cov;
     if(k===t&&!cov){status[k]='today';break}
+    if(cov&&k!==t&&RD[k]&&RD[k].mq&&RD[k].mq.unc){status[k]='ask';continue} // v60: waits for his answer, neither kept nor broken
     if(cov){if(miss===1){rep++;status[add(k,-1)]='rep'}run++;miss=0;status[k]=i.all?'base':'skip'}
     else{miss++;status[k]='miss';if(k>=RS){const w=monday(k);slips[w]=(slips[w]||0)+1;if(slips[w]>=2&&miss<2)miss=2}if(miss>=2)run=0}
     if(run>best)best=run}

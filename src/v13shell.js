@@ -33,7 +33,7 @@ const X13IC={ // 24 x 24, stroke only
 const x13ic=n=>`<svg class="x-i" viewBox="0 0 24 24" aria-hidden="true">${X13IC[n]}</svg>`;
 /* tabs in dock order, two on each side of the Main button; the first is where the app opens; a third value is the tab's own theme */
 const X13A={
- mind:{n:'Mind',th:'x-mind',tabs:[['today','Today'],['study','Study'],['social','Social','x-room'],['room','Room','x-room']]},
+ mind:{n:'Mind',th:'x-mind',tabs:[['today','Today'],['study','Board'],['social','Social','x-room'],['room','Room','x-room']]},
  shadow:{n:'Shadow',th:'x-shadow',tabs:[['fight','Fight'],['look','Look'],['status','Status'],['army','Army']]},
  quests:{n:'Quests',th:'x-quests',tabs:[['active','Active'],['lines','Lines'],['cast','Cast'],['titles','Titles']]},
  progress:{n:'Progress',th:'x-prog',tabs:[['rank','Rank'],['rust','Rust'],['stats','Stats'],['flow','Flow']]}};

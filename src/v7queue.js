@@ -33,7 +33,7 @@ function qnItems(P,i,L){const t=todayKey(),out=[],strip=[];let ord=0;const qa=o=
           qa({id:'d-'+tr.id+'-'+j,kind:'dose',track:tr.id,slot:qnSlot(ds,n,/night/i.test(n)?'night':'morning'),pr:0,min:1,title:n,sub:'Tick it as you take it',done:!!dz[j],skip:!!sk,dose:j})});
         title=tr.n+' Base: tick once every dose above is in';at=qnSlot(lv.at,'','night')}
       qa({id,kind:'rung',track:tr.id,lk,ix,lv,slot:at,pr:ix===0?0:2,min:qnMin(lv,ix===0?(tr.id==='look'?5:10):ix===1?(tr.id==='look'?15:45):30,ix>0),
-        title:qnTitle(title),more:qnRest(title),done:v>ix||(ix===0&&covered(tr.id,t,i)&&!sk),skip:!!sk,rest:!!lv.rest,wait:ix>0&&v<ix,steps:Array.isArray(lv.d)?lv.d:[]})})}
+        title:qnTitle(title),sub:tr.id==='mind'&&+lv.q&&mqOn()?mqSub(+lv.q):'',more:qnRest(title),done:v>ix||(ix===0&&covered(tr.id,t,i)&&!sk),skip:!!sk,rest:!!lv.rest,wait:ix>0&&v<ix,steps:Array.isArray(lv.d)?lv.d:[]})})}
   /* Social: today's open challenge, or the one logged today */
   try{const N=socNow(),SK=socSk(),c=N.cur,lg=logOf(t).soc||{};
     if(c&&c.d<=t){const B=socBankMap?socBankMap():{},b=B[c.bid]||{};qa({id:'s-'+c.id,kind:'soc',track:'soc',slot:qnSlot(c.at||b.at,'', 'day'),pr:1,min:+c.min||+b.min||10,title:(SK[c.sk]||{}).n||'Social challenge',sub:c.t||b.t||'',done:false})}
@@ -54,7 +54,7 @@ function qnItems(P,i,L){const t=todayKey(),out=[],strip=[];let ord=0;const qa=o=
 function qnNext(items){const Q=qnLogQ(),open=items.filter(x=>!x.done&&!x.skip&&!x.rest&&!x.wait);if(Q.pin){const p=open.find(x=>x.id===Q.pin);if(p)return p}return open[0]||null}
 
 function qnSet(fn){const t=todayKey();setLog(t,L=>{L.qn=L.qn||{};fn(L.qn);for(const k of ['lat','st'])if(L.qn[k]&&!Object.keys(L.qn[k]).length)delete L.qn[k];if(!L.qn.pin)delete L.qn.pin;if(!Object.keys(L.qn).length)delete L.qn})}
-const QN_TAB={'.card.mind':'mind/today','.card.body':'shadow/fight','.card.look':'shadow/look','#msoa':'mind/social','#mdos':'mind/social','#mwr':'mind/room'};
+const QN_TAB={'#mset':'mind/today','.card.mind':'mind/today','.card.body':'shadow/fight','.card.look':'shadow/look','#msoa':'mind/social','#mdos':'mind/social','#mwr':'mind/room'};
 function qnJump(view,sel){x13Go(QN_TAB[sel]||view);let n=0;const iv=setInterval(()=>{const V=$('#v-'+view),el=V&&V.querySelector(sel);if(el&&!V.hidden&&el.offsetParent){el.scrollIntoView({block:'start',behavior:'smooth'});clearInterval(iv)}if(++n>60)clearInterval(iv)},150)}
 $('#v-today').addEventListener('click',e=>{
   const a=e.target.closest('[data-qnall]');if(a){qnOpen=!qnOpen;render();return}

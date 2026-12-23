@@ -7,8 +7,8 @@ subprocess.run(['git', '-C', REPO, 'show', '068c2ae:index.html'], check=True, st
 subprocess.run(['git', '-C', REPO, 'show', '068c2ae:sw.js'], check=True, stdout=open(REPO+'/sw.js','w'))
 s = open(P).read()
 V14 = ['', 'base', 'main', 'shadow', 'mind', 'quests', 'prog', 'sunday', 'pop', 'eq']  # the new look, page by page
-css = open(SRC+'/panels.css').read() + '\n' + open(SRC+'/v3.css').read() + '\n' + open(SRC+'/v4.css').read() + '\n' + open(SRC+'/v5.css').read() + '\n' + open(SRC+'/v6.css').read() + '\n' + open(SRC+'/v7.css').read() + '\n' + open(SRC+'/v8.css').read() + '\n' + open(SRC+'/v9.css').read() + '\n' + open(SRC+'/v10.css').read() + '\n' + open(SRC+'/v11.css').read() + '\n' + open(SRC+'/v12.css').read() + '\n' + open(SRC+'/v13.css').read() + ''.join('\n' + open(SRC+f'/v14{x}.css').read() for x in V14)
-js = open(SRC+'/panels_v3.js').read() + '\n' + open(SRC+'/v3.js').read() + '\n' + open(SRC+'/v4mind.js').read() + '\n' + open(SRC+'/v5rust.js').read() + '\n' + open(SRC+'/v6social.js').read() + '\n' + open(SRC+'/v7queue.js').read() + '\n' + open(SRC+'/v8polish.js').read() + '\n' + open(SRC+'/v9flow.js').read() + '\n' + open(SRC+'/v10diary.js').read() + '\n' + open(SRC+'/v11scout.js').read() + '\n' + open(SRC+'/v12eq.js').read() + '\n' + open(SRC+'/v13shell.js').read() + '\n' + open(SRC+'/v13screens.js').read() + '\n' + open(SRC+'/v13mind.js').read() + '\n' + open(SRC+'/v13shadow.js').read() + '\n' + open(SRC+'/v13session.js').read() + '\n' + open(SRC+'/v13quests.js').read() + '\n' + open(SRC+'/v13prog.js').read() + '\n' + open(SRC+'/v14sunday.js').read()
+css = open(SRC+'/panels.css').read() + '\n' + open(SRC+'/v3.css').read() + '\n' + open(SRC+'/v4.css').read() + '\n' + open(SRC+'/v5.css').read() + '\n' + open(SRC+'/v6.css').read() + '\n' + open(SRC+'/v7.css').read() + '\n' + open(SRC+'/v8.css').read() + '\n' + open(SRC+'/v9.css').read() + '\n' + open(SRC+'/v10.css').read() + '\n' + open(SRC+'/v11.css').read() + '\n' + open(SRC+'/v12.css').read() + '\n' + open(SRC+'/v13.css').read() + ''.join('\n' + open(SRC+f'/v14{x}.css').read() for x in V14) + '\n' + open(SRC+'/v15.css').read()
+js = open(SRC+'/panels_v3.js').read() + '\n' + open(SRC+'/v3.js').read() + '\n' + open(SRC+'/v4mind.js').read() + '\n' + open(SRC+'/v5rust.js').read() + '\n' + open(SRC+'/v6social.js').read() + '\n' + open(SRC+'/v7queue.js').read() + '\n' + open(SRC+'/v8polish.js').read() + '\n' + open(SRC+'/v9flow.js').read() + '\n' + open(SRC+'/v10diary.js').read() + '\n' + open(SRC+'/v11scout.js').read() + '\n' + open(SRC+'/v12eq.js').read() + '\n' + open(SRC+'/v13shell.js').read() + '\n' + open(SRC+'/v13screens.js').read() + '\n' + open(SRC+'/v13mind.js').read() + '\n' + open(SRC+'/v13shadow.js').read() + '\n' + open(SRC+'/v13session.js').read() + '\n' + open(SRC+'/v13quests.js').read() + '\n' + open(SRC+'/v13prog.js').read() + '\n' + open(SRC+'/v14sunday.js').read() + '\n' + open(SRC+'/v15wins.js').read() + '\n' + open(SRC+'/v15study.js').read()
 
 def rep(old, new, count=1):
     global s
@@ -53,11 +53,11 @@ s = s[:m.start()] + nav + s[m.end():]
 # 6. opening overlay
 rep('<div id="qv" hidden', '<div id="op" hidden></div>\n<div id="qv" hidden')
 # 7. state + data files
-rep('qc:{},qs:{}};', 'qc:{},qs:{},pc:{},ps:{},sh:{},mpsy:{},mres:{},mwr:{},msoc:{},eq:{},dia:{},sco:null,scm:{},push:{}};')
-rep("/^(plan|log|sunday|meta|runs|hype|quests)\\/[^/]+\\.json$/", "/^(plan|log|sunday|meta|runs|hype|quests|panels|shadow|mind|eq|scout)\\/[^/]+\\.json$/")
+rep('qc:{},qs:{}};', 'qc:{},qs:{},pc:{},ps:{},sh:{},mpsy:{},mres:{},mwr:{},msoc:{},eq:{},sets:{},mbd:{},dia:{},sco:null,scm:{},push:{}};')
+rep("/^(plan|log|sunday|meta|runs|hype|quests)\\/[^/]+\\.json$/", "/^(plan|log|sunday|meta|runs|hype|quests|panels|shadow|mind|eq|scout|sets)\\/[^/]+\\.json$/")
 rep("/^quests\\/img\\/[^/]+\\.webp$/.test(x.path)", "/^(quests\\/img\\/[^/]+\\.webp|panels\\/(img|vid)\\/.+\\.(webp|mp4)|mind\\/flow\\/[^/]+\\.pdf)$/.test(x.path)")  # v39: flow-run PDFs too
-rep("  else if(p==='hype/sources.json')S.hsrc=o;", "  else if(p==='hype/sources.json')S.hsrc=o;\n  else if(p==='panels/content.json')S.pc=o;\n  else if(p==='panels/state.json')S.ps=o;\n  else if(p==='shadow/state.json')S.sh=o;\n  else if(p==='mind/psych.json')S.mpsy=o;\n  else if(p==='mind/results.json')S.mres=o;\n  else if(p==='mind/whiteroom.json')S.mwr=o;\n  else if(p==='mind/social.json')S.msoc=o;\n  else if(p==='meta/diary.json')S.dia=o;\n  else if(p==='scout/opps.json')S.sco=o;\n  else if(p==='scout/mine.json')S.scm=o;\n  else if(p==='meta/push.json')S.push=o;\n  else if((m=p.match(/^eq\\/(\\d{4}-\\d\\d-\\d\\d)\\.json$/)))S.eq[m[1]]=o;")
-rep("  else if(p==='hype/sources.json')S.hsrc={};", "  else if(p==='hype/sources.json')S.hsrc={};\n  else if(p==='panels/content.json')S.pc={};\n  else if(p==='panels/state.json')S.ps={};\n  else if(p==='shadow/state.json')S.sh={};\n  else if(p==='mind/psych.json')S.mpsy={};\n  else if(p==='mind/results.json')S.mres={};\n  else if(p==='mind/whiteroom.json')S.mwr={};\n  else if(p==='mind/social.json')S.msoc={};\n  else if(p==='meta/diary.json')S.dia={};\n  else if(p==='scout/opps.json')S.sco=null;\n  else if(p==='scout/mine.json')S.scm={};\n  else if(p==='meta/push.json')S.push={};\n  else if((m=p.match(/^eq\\/(.+)\\.json$/)))delete S.eq[m[1]];")
+rep("  else if(p==='hype/sources.json')S.hsrc=o;", "  else if(p==='hype/sources.json')S.hsrc=o;\n  else if(p==='panels/content.json')S.pc=o;\n  else if((m=p.match(/^sets\/(\d{4}-\d\d-\d\d)\.json$/)))S.sets[m[1]]=o;\n  else if(p==='mind/board.json')S.mbd=o;\n  else if(p==='panels/state.json')S.ps=o;\n  else if(p==='shadow/state.json')S.sh=o;\n  else if(p==='mind/psych.json')S.mpsy=o;\n  else if(p==='mind/results.json')S.mres=o;\n  else if(p==='mind/whiteroom.json')S.mwr=o;\n  else if(p==='mind/social.json')S.msoc=o;\n  else if(p==='meta/diary.json')S.dia=o;\n  else if(p==='scout/opps.json')S.sco=o;\n  else if(p==='scout/mine.json')S.scm=o;\n  else if(p==='meta/push.json')S.push=o;\n  else if((m=p.match(/^eq\\/(\\d{4}-\\d\\d-\\d\\d)\\.json$/)))S.eq[m[1]]=o;")
+rep("  else if(p==='hype/sources.json')S.hsrc={};", "  else if(p==='hype/sources.json')S.hsrc={};\n  else if(p==='panels/content.json')S.pc={};\n  else if((m=p.match(/^sets\/(.+)\.json$/)))delete S.sets[m[1]];\n  else if(p==='mind/board.json')S.mbd={};\n  else if(p==='panels/state.json')S.ps={};\n  else if(p==='shadow/state.json')S.sh={};\n  else if(p==='mind/psych.json')S.mpsy={};\n  else if(p==='mind/results.json')S.mres={};\n  else if(p==='mind/whiteroom.json')S.mwr={};\n  else if(p==='mind/social.json')S.msoc={};\n  else if(p==='meta/diary.json')S.dia={};\n  else if(p==='scout/opps.json')S.sco=null;\n  else if(p==='scout/mine.json')S.scm={};\n  else if(p==='meta/push.json')S.push={};\n  else if((m=p.match(/^eq\\/(.+)\\.json$/)))delete S.eq[m[1]];")
 
 # 8. trackCard refactor
 a = s.index('  for(const tr of T){\n    const pt=P.tracks[tr.id]')
@@ -139,7 +139,8 @@ rep("const today=daily.length?daily[daily.length-1][1]:0,setR=()=>{if(ring){ring
 rep('<span class="tag">${LN[ix]}</span>', '<span class="tag">${LN[ix]}<i class="rx">${xpOfLv(lv,ix)} XP</i></span>')
 rep('</style>', '.rung .tag .rx{display:block;font:600 9.5px/1 var(--fd);font-style:normal;letter-spacing:.02em;opacity:.8;margin-top:4px;color:var(--ink)}\n.rung.on .tag .rx{opacity:.5}\n</style>')
 # ===== V4: Mind rank =====
-rep("pending=false;const t=todayKey();", "pending=false;MRC=null;RUST=null;SOCC=null;const t=todayKey();")
+rep("pending=false;const t=todayKey();", "pending=false;MRC=null;RUST=null;SOCC=null;WINC=null;TYC=null;mqSync();const t=todayKey();")
+rep("return lv.fc?(v.fc||[]).filter(f=>f.o!=null).length:(v.p||0)}", "return lv.fc?(v.fc||[]).filter(f=>f.o!=null).length:(v.p||0)+qAuto(n,i)}")  # v60: normal work fills quest levels
 # ===== V5: rust (Dec 12, 2026). New versions of these live in v5rust.js; the originals stay as *0 =====
 rep("function stats(){", "function stats0(){")
 rep("function statusHTML(){", "function statusHTML0(){")
@@ -175,7 +176,7 @@ rep("<dt>INT, STR, CHA</dt><dd>Rungs ticked in Mind, Body and Look.</dd>",
     "<dt>INT, STR, CHA</dt><dd>XP you keep in Mind, Body and Look, shown as kept of earned. Earned is every XP that track has ever given you. Each track's rust and missed Bases come off its own stat, and sun marks come off CHA; the lost part shows in red, and no stat goes below 0. Together they make your Rank XP.</dd>")
 
 # 10b. version you can see, and an open app that reloads itself when a new version lands
-CACHE = 59  # raise with every release: sw.js and Settings both show it
+CACHE = 60  # raise with every release: sw.js and Settings both show it
 APPV = f'v{CACHE} · 23 Dec'
 rep("<p class=\"fb\">Data repo: ", "<p class=\"fb\">App version " + APPV + "</p>\n  <p class=\"fb\">Data repo: ")
 rep("if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});",

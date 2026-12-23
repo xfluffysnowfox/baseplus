@@ -1,5 +1,5 @@
 /* ===================== WHITE ROOM FLOW RUNS (v39, Dec 20, 2026, his "Build") =====================
-   mind/psych.json flow[] = {id, kind ('theory'|'retention'), t, pdf (path in the data repo, mind/flow/*.pdf), min, xp, from?, to?, ideal? (retention)}.
+   mind/psych.json flow[] = {id, kind ('theory'|'retention'|'rehearsal'), t, pdf (path in the data repo, mind/flow/*.pdf), min, xp, from?, to?, ideal? (retention)}.
    Placement, worked out on the first open of each day (before the Social pick) and saved for today in panels/state.json wrSch {wk, at{id: date}}:
    - every day gets a load in minutes: its Mind, Body and Look rungs (min, or the queue's guess), +20 if a Social challenge is picked or likely
      (the Social scheduler simulated forward without flow runs), +180 a full busy day, +60 a light one; paper days take nothing, a paper eve only runs of 20 min or less.
@@ -34,13 +34,13 @@ function wfPlace(t){t=t||todayKey();const key=wfKey(t);if(WFC.k===key)return WFC
     if(dn){at[r.id]=s&&s<=dn?s:dn;why[r.id]='done';if(at[r.id]>=t)taken.add(at[r.id]);continue}
     if(s&&s<=t){at[r.id]=s;why[r.id]=s<t?'missed':'today';taken.add(s)}}
   /* theory: the N lightest days, then book order */
-  const th=runs.filter(r=>r.kind!=='retention'&&!at[r.id]).sort((a,b)=>a.ord-b.ord);
-  const after=runs.filter(r=>r.kind!=='retention'&&at[r.id]).reduce((m,r)=>at[r.id]>m?at[r.id]:m,'');
+  const th=runs.filter(r=>r.kind==='theory'&&!at[r.id]).sort((a,b)=>a.ord-b.ord);
+  const after=runs.filter(r=>r.kind==='theory'&&at[r.id]).reduce((m,r)=>at[r.id]>m?at[r.id]:m,'');
   if(th.length){const cand=[];for(let d=t;d<=hi;d=add(d,1)){if(taken.has(d)||(after&&d<=after))continue;if(th.some(r=>fits(d,r)))cand.push(d)}
     cand.sort((a,b)=>load[a]-load[b]||wfTie(a)-wfTie(b));const pick=cand.slice(0,th.length).sort();
     th.forEach((r,i)=>{const d=pick[i];if(d&&fits(d,r)){at[r.id]=d;why[r.id]='light';taken.add(d)}else why[r.id]='nofit'})}
-  /* retention: the one lightest day left, nearest its ideal date */
-  for(const r of runs.filter(r=>r.kind==='retention'&&!at[r.id])){const id=r.ideal||r.to,ord=(a,b)=>load[a]-load[b]||Math.abs(pDays(id,a))-Math.abs(pDays(id,b))||wfTie(a)-wfTie(b);
+  /* retention and (v60) the week's rehearsal: the one lightest day left, nearest its ideal date */
+  for(const r of runs.filter(r=>r.kind!=='theory'&&!at[r.id])){const id=r.ideal||r.to,ord=(a,b)=>load[a]-load[b]||Math.abs(pDays(id,a))-Math.abs(pDays(id,b))||wfTie(a)-wfTie(b);
     let cand=[];for(let d=t;d<=hi;d=add(d,1))if(!taken.has(d)&&fits(d,r))cand.push(d);
     if(!cand.length)for(let d=t;d<=hi;d=add(d,1))if(fits(d,r))cand.push(d);
     cand.sort(ord);if(cand[0]){at[r.id]=cand[0];why[r.id]='light';taken.add(cand[0])}else why[r.id]='nofit'}

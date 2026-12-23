@@ -10,7 +10,7 @@ function x13Row(tr,lk,ix,o){const{k,t,P,i,L,ed}=o,pt=P.tracks[tr.id]||{},lv=pt[l
   if(dose&&!o.dosed){const dz=((L.dose||{})[tr.id])||[];ex=`<div class="x-doses" role="group" aria-label="Doses">${(lv.doses||[]).map((n,j)=>x13Dose(tr.id,j,n,!!dz[j],ed)).join('')}</div>`}
   else if(ix===0&&lv.in&&!dose)ex=x13In(tr.id,lv,L,ed,'in-'+tr.id);
   const sub=lv.rest?'Rest day':[d.length?d.length+' step'+(d.length===1?'':'s'):'',lv.min?'about '+qnFmt(lv.min):''].filter(Boolean).join(', '),tx=esc(ti)+(sub?`<small>${esc(sub)}</small>`:'');
-  return `<div class="x-row${on?' done':''}"><span class="lv">${LN[ix]}<small class="rx">${xpOfLv(lv,ix)} XP</small></span>${has?`<button type="button" class="tx" data-x13det="${id}" aria-expanded="${open}" aria-controls="${id}">${tx}</button>`:`<span class="tx">${tx}</span>`}<button class="rung x-tick" data-t="${tr.id}" data-l="${ix+1}" aria-pressed="${on}" aria-label="${esc(tr.n+' '+LN[ix])}: ${on?'done, untick it':'tick it'}" ${(!ed||lv.rest||sk)?'disabled':''}><span class="tick"></span></button></div>
+  return `<div class="x-row${on?' done':''}"><span class="lv">${LN[ix]}<small class="rx">${mqXpOf(tr.id,k,lv,ix)} XP</small></span>${has?`<button type="button" class="tx" data-x13det="${id}" aria-expanded="${open}" aria-controls="${id}">${tx}</button>`:`<span class="tx">${tx}</span>`}<button class="rung x-tick" data-t="${tr.id}" data-l="${ix+1}" aria-pressed="${on}" aria-label="${esc(tr.n+' '+LN[ix])}: ${on?'done, untick it':'tick it'}" ${(!ed||lv.rest||sk)?'disabled':''}><span class="tick"></span></button></div>
    ${has?`<div class="x-steps" id="${id}"${open?'':' hidden'}>${dose?`<p>${esc(lv.t)}</p>`:more?`<p>${esc(more)}</p>`:''}${d.length?`<ol>${d.map(x=>`<li>${esc(x)}</li>`).join('')}</ol>`:''}${canRun?`<button class="runb x-btn q" data-run="${tr.id}|${lk}|${ix}">${tr.id==='body'?'Enter the gate':'Start focus'}</button>`:''}</div>`:''}${ex}`}
 function x13Dose(id,j,n,on,ed){const m=String(n).split(/,\s*/),a=m.shift();return `<button class="x-dose" data-dose="${id}|${j}" aria-pressed="${on}" ${ed?'':'disabled'}><span class="x-tick" aria-hidden="true"><span class="tick"></span></span><span>${esc(a)}</span><small>${esc(m.join(', '))}</small></button>`}
 function x13In(id,lv,L,ed,eid){return lv.in==='pct'
@@ -47,7 +47,7 @@ function renderToday(){
   if(!P.has&&k>=c.start)b.push(['note','Only Base is loaded for this day. Ask Claude to load Base+ for the week.']);
   const ban=b.map(x=>`<div class="x-ban ${x[0]}">${esc(x[1])}</div>`).join('')+(now&&st.miss>=1&&S.hwhy&&S.hwhy.letter?'<button class="x-link" id="read-why">Read your why</button>':'');
   const o={k,t,P,i,L,c,ed};
-  let h=now?qnHTML(P,i,L,c)+ban+mainTiles(P,i,L,c):ban+T.map(tr=>x13Track(tr,o)).join('');
+  let h=now?mqAskHTML()+qnHTML(P,i,L,c)+ban+mainTiles(P,i,L,c):ban+T.map(tr=>x13Track(tr,o)).join('');
   if(k<=t)h+=`<label class="x-check"><input type="checkbox" id="rough" ${L.rough?'checked':''} ${ed?'':'disabled'}><span>Slept under 5 h: rough day, Base only</span></label>
    <section class="x-sec"><h2 class="x-h"><label for="nx">${now?"Tomorrow's first step":"Next day's first step"}</label></h2><input id="nx" type="text" value="${esc(L.next||'')}" placeholder="Name where to restart, e.g. EMT Q7" ${ed?'':'disabled'}></section>`;
   $('#tbody').innerHTML=h;$('#eqtopw').innerHTML=now?eqTopHTML(L):'';renderArena(now);pHydrate($('#tbody'));if(now)x13Level()}
@@ -66,7 +66,7 @@ function qnCard(x,ed,L){const Q=qnLogQ(),sd=(Q.st||{})[x.id]||0,steps=x.steps||[
   let body='',act='',low='',sub=x.sub||'';
   if(x.kind==='rung'){const lv=x.lv,run=ed&&!lv.rest&&(x.track==='mind'||(x.track==='body'&&x.ix>0));
     if(x.ix===0&&lv.in&&lv.in!=='doses')body=x13In(x.track,lv,L,ed);
-    act=(run?`<button class="x-btn runb" data-run="${x.track}|${x.lk}|${x.ix}">Start</button>`:'')+`<button class="x-btn rung${run?' q':''}" data-t="${x.track}" data-l="${x.ix+1}" ${dis}>Done</button>`;
+    act=(run?`<button class="x-btn runb" data-run="${x.track}|${x.lk}|${x.ix}">Start</button>`:'')+(x.track==='mind'&&+lv.q&&mqOn()?`<button class="x-btn q" data-qnjump="mind|#mset">Open the set</button>`:`<button class="x-btn rung${run?' q':''}" data-t="${x.track}" data-l="${x.ix+1}" ${dis}>Done</button>`);
     if(steps.length)low=`<div class="x-stp"><p><b>${left?'Step '+(sd+1)+' of '+steps.length:'All '+steps.length+' steps done'}</b>${left?esc(steps[sd]):'Tick it when you are happy with it.'}</p>${left?`<button class="x-link" data-qnstep="${esc(x.id)}|${sd+1}">Next step</button>`:''}</div>`}
   else if(x.kind==='dose'){sub='';act=`<button class="x-btn" data-dose="${x.track}|${x.dose}" aria-pressed="false" ${dis}>Taken</button>`}
   else if(x.kind==='soc')act=`<button class="x-btn" data-qnjump="mind|#msoa">Open the challenge</button>`;
@@ -95,7 +95,7 @@ function mainTiles(P,i,L,c){const C=v3C(),u=v3Urg(),t=todayKey(),pt=id=>P.tracks
   const mm=open('mind'),bo=open('body'),lo=open('look');
   const tile=(href,name,sub,pic,pos,miss,uu)=>`<a class="x-tile${miss?' miss':''}" href="#${href}" style="--u:${miss?uu.toFixed(2):0}">${pic?(/<img/.test(pic)?pic:pImg(pic,'',pos)):'<span class="x-nop"></span>'}<div><b>${name}</b><span>${esc(sub)}</span></div></a>`;
   let h='<section class="x-tiles" aria-label="Your apps">';
-  h+=tile('mind','Mind',mm?'Base still open':line('mind'),x13Pic('mind'),'50% 40%',mm,u);
+  h+=tile('mind','Mind',mm?(mqOn()&&mqGoals(t)?`${mqN(t)} of ${mqGoals(t)[0]} questions`:'Base still open'):line('mind'),x13Pic('mind'),'50% 40%',mm,u);
   h+=tile('shadow','Shadow',bo&&lo?'Both Bases still open':bo?'Body Base still open':lo?'Look Base still open':v('body')>=3&&v('look')>=3?'Every rung in':'Both Bases in',x13Pic('shadow'),'50% 40%',bo||lo,u);
   if(qOn()&&qc())h+=tile('quests','Quests',x13QLine(),x13Pic('quests'),'50% 30%',false,0);
   {const W=wrWeekItems(),psy=((C.mind||{}).psy||{}).img||'';let s='Next file Sunday night',m=false;if(W){const dn=W.items.filter(o=>o.done).length,n=W.items.length,left=pDays(t,W.end);s=n?dn===n?'Done for this week':`${dn} of ${n} this week`:'Nothing this week';m=n>dn&&left<=1;if(m)s+=left?', 1 day left':', last day'}
