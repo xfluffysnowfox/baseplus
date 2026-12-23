@@ -54,10 +54,11 @@ function rDay(k,papers,Lo){const L=Lo||logOf(k),P=planFor(k),lv=L.lv||{},sk=L.sk
   let wx=0;for(const y of Object.values(L.wr||{})){const x=Math.max(0,Math.min(4,+y||0));wx+=x}
   if(wx){xt.mind+=wx;cr.wr=(cr.wr||0)+wx}
   {const ex=(typeof eqXP==='function'?eqXP(L):0)+(typeof scoXP==='function'?scoXP(L):0);if(ex)xt.mind+=ex} // v40: emergency quests passed count toward Mind XP
+  const cx=craDay(k,L,{code:cr.code||0,build:cr.build||0});if(cx.xp){xt.mind+=cx.xp;for(const g of['code','build'])if(cx[g])cr[g]=(cr[g]||0)+cx[g]} // v61: coding and the drone (CRAFT in v16work.js)
   const lk=P.tracks.look||{},si=rSunIdx(lk),dz=((L.dose||{}).look)||[];
   const sun=si>=0?!!dz[si]:(lv.look||0)>=1;
   const s=L.sick&&L.sick.k?L.sick.k:null;
-  return{k,mq:mqState(k,Lo),i:rIdx(k),lv,sk,cr,off,xt,rest,plan,sun,sick:s,paper:papers.has(k),hard:(lv.body||0)>=2,earn:xt.mind+xt.body+xt.look}}
+  return{k,craft:cx.xp,cxc:cx.code,cxb:cx.build,mq:mqState(k,Lo),i:rIdx(k),lv,sk,cr,off,xt,rest,plan,sun,sick:s,paper:papers.has(k),hard:(lv.body||0)>=2,earn:xt.mind+xt.body+xt.look}}
 function rCovered(d,id){if(id==='mind'&&d.mq&&d.mq.unc)return true; // v60: an unconfirmed day costs nothing until he answers
   if((d.lv[id]||0)>=1||d.sk[id]||d.rest[id])return true;if(d.sick==='fever')return true;if(d.sick==='injury'&&id==='body')return true;if(d.paper&&id!=='mind')return true;return false}
 
@@ -179,13 +180,13 @@ function rSickSpell(){let n=0,k=todayKey();while(k>=cfg().start&&(logOf(k).sick|
 function rPZone(){const t=todayKey(),y=add(t,-1);if(y<cfg().start)return[];const x=rust(),d=x.days.find(z=>z.k===y);if(!d)return[];const ti=info(t);
   return T.filter(tr=>!rCovered(d,tr.id)&&(ti.lv[tr.id]||0)<1&&!ti.sk[tr.id]).map(tr=>tr.id)}
 function rWeek(ws){const x=rust(),we=add(ws,6),r=x.rows.filter(z=>z.k>=ws&&z.k<=we);return{rust:r.reduce((a,z)=>a+z.rust,0),rep:r.reduce((a,z)=>a+z.rep,0),earn:r.reduce((a,z)=>a+z.earn,0),miss:r.reduce((a,z)=>a+z.missC,0),sun:r.filter(z=>z.sunC).length,start:(x.rows.find(z=>z.k===add(ws,-1))||{}).rx,end:(r[r.length-1]||{}).rx}}
-function rLeft(){const x=rust(),t=todayKey();let n=0;for(const d of x.days){if(d.k>=t||d.k<add(t,-7))continue;n+=d.plan.mind+d.plan.body+d.plan.look-(d.xt.mind+d.xt.body+d.xt.look-(d.cr.wr||0))}return Math.max(0,Math.round(n))}
+function rLeft(){const x=rust(),t=todayKey();let n=0;for(const d of x.days){if(d.k>=t||d.k<add(t,-7))continue;n+=d.plan.mind+d.plan.body+d.plan.look-(d.xt.mind+d.xt.body+d.xt.look-(d.cr.wr||0)-(d.craft||0))}return Math.max(0,Math.round(n))}
 function rPace(){const x=rust(),R=RC(),t=todayKey(),m=monday(t),b=x.rows.find(z=>z.k===add(m,-1)),base=b?b.rx:0;let want=0;
   for(const d of x.days)if(d.k>=m&&d.k<t&&d.k>=R.start)want+=R.pace*(d.plan.mind+d.plan.body+d.plan.look);return{base,want:base+want,behind:Math.max(0,Math.round(base+want-x.rx))}}
 /* "If next week goes like this one": replays the last 7 complete days again, a week later */
 function rForecast(){const x=rust(),R=RC(),t=todayKey(),papers=rPapers(),days=x.days.slice();if(days.length<8)return null;
   const src=days.filter(d=>d.k<t&&d.k>=add(t,-7)),fut=[];
-  for(const d of src){const k=add(d.k,7);if(k<t)continue;const Ls=logOf(d.k);fut.push(rDay(k,papers,{lv:Ls.lv,skip:Ls.skip,wr:Ls.wr,dose:Ls.dose,rough:Ls.rough}))}
+  for(const d of src){const k=add(d.k,7);if(k<t)continue;const Ls=logOf(d.k);fut.push(rDay(k,papers,{lv:Ls.lv,skip:Ls.skip,wr:Ls.wr,dose:Ls.dose,rough:Ls.rough,cx:{xp:d.craft||0,code:d.cxc||0,build:d.cxb||0}}))}
   const all=days.filter(d=>d.k<t).concat(fut).sort((a,b)=>a.i-b.i),y=rRun(all,{mem:x.mem,full:true,pass:((S.sh||{}).licence||{}).passed||null}),
     end=y.rows[y.rows.length-1],now=x.rows.find(z=>z.k===add(t,-1))||x.rows[x.rows.length-1];
   let drop=null;for(const r of y.rows)if(r.k>=t&&r.rank<(now?now.rank:0)&&!drop)drop=r;

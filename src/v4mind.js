@@ -18,11 +18,11 @@ function mindRankCalc(){
   const LD=wrLad(),NT=LD?LD.traits.length:15,tl=n=>LD?LD.traits.filter(x=>wrLvEff(x)>=n).length:0;
   const season=Object.values(sem).some(a=>a.length>=6&&a.every(mBeat)),cv=mCover(),c=cv.pct,m=(a,b)=>Math.min(a,b),cvt=x=>cv.waived?'Coverage: no paper in the window, so it doesn’t count':cv.cr==null?`Coverage: ${c}% of ${x}%`:`Coverage: ${c}% remembered of ${x}%`;
   const need=[
-    ['D',[[passed>=2,`Quests: ${m(passed,2)} of 2 levels passed`],[true,'Bosses: none needed yet'],[c>=50,cvt(50)],[true,'Traits: none needed yet'],socNeed('D')]],
-    ['C',[[at(1)>=2,`Quests: an L2 passed on ${m(at(1),2)} of 2 lines`],[eb>=1,`Bosses: ${m(eb,1)} of 1 exam boss`],[c>=60,cvt(60)],[tl(1)>=3,`Traits: ${m(tl(1),3)} of 3 at L1 or higher`],socNeed('C')]],
-    ['B',[[at(2)>=2&&ret>=1,`Quests: an L3 on ${m(at(2),2)} of 2 lines, ${m(ret,1)} of 1 retention check`],[qb>=1||eb>=3,`Bosses: 1 Quest Boss (${m(qb,1)}/1) or 3 exam bosses (${m(eb,3)}/3)`],[c>=75,cvt(75)],[tl(2)>=8,`Traits: ${m(tl(2),8)} of 8 at L2 or higher`],socNeed('B')]],
-    ['A',[[at(3)>=2,`Quests: an L4 on ${m(at(3),2)} of 2 lines`],[qb>=1&&eb>=3,`Bosses: Quest Boss ${m(qb,1)}/1 and exam bosses ${m(eb,3)}/3`],[c>=90,cvt(90)],[tl(3)>=12,`Traits: ${m(tl(3),12)} of 12 at L3 or higher`],socNeed('A')]],
-    ['S',[[at(4)>=2,`Quests: an L5 or Boss on ${m(at(4),2)} of 2 lines`],[qb>=2&&season,`Bosses: Quest Bosses ${m(qb,2)}/2 and a full exam season at target${season?' (done)':''}`],[c>=100,cvt(100)],[tl(3)>=NT&&tl(4)>=5,`Traits: all ${NT} at L3 (${m(tl(3),NT)}/${NT}) and 5 at L4 (${m(tl(4),5)}/5)`],socNeed('S')]]];
+    ['D',[[passed>=2,`Quests: ${m(passed,2)} of 2 levels passed`],[true,'Bosses: none needed yet'],[c>=50,cvt(50)],[true,'Traits: none needed yet'],socNeed('D'),craNeed('D')]],
+    ['C',[[at(1)>=2,`Quests: an L2 passed on ${m(at(1),2)} of 2 lines`],[eb>=1,`Bosses: ${m(eb,1)} of 1 exam boss`],[c>=60,cvt(60)],[tl(1)>=3,`Traits: ${m(tl(1),3)} of 3 at L1 or higher`],socNeed('C'),craNeed('C')]],
+    ['B',[[at(2)>=2&&ret>=1,`Quests: an L3 on ${m(at(2),2)} of 2 lines, ${m(ret,1)} of 1 retention check`],[qb>=1||eb>=3,`Bosses: 1 Quest Boss (${m(qb,1)}/1) or 3 exam bosses (${m(eb,3)}/3)`],[c>=75,cvt(75)],[tl(2)>=8,`Traits: ${m(tl(2),8)} of 8 at L2 or higher`],socNeed('B'),craNeed('B')]],
+    ['A',[[at(3)>=2,`Quests: an L4 on ${m(at(3),2)} of 2 lines`],[qb>=1&&eb>=3,`Bosses: Quest Boss ${m(qb,1)}/1 and exam bosses ${m(eb,3)}/3`],[c>=90,cvt(90)],[tl(3)>=12,`Traits: ${m(tl(3),12)} of 12 at L3 or higher`],socNeed('A'),craNeed('A')]],
+    ['S',[[at(4)>=2,`Quests: an L5 or Boss on ${m(at(4),2)} of 2 lines`],[qb>=2&&season,`Bosses: Quest Bosses ${m(qb,2)}/2 and a full exam season at target${season?' (done)':''}`],[c>=100,cvt(100)],[tl(3)>=NT&&tl(4)>=5,`Traits: all ${NT} at L3 (${m(tl(3),NT)}/${NT}) and 5 at L4 (${m(tl(4),5)}/5)`],socNeed('S'),craNeed('S')]]];
   let cur=0;for(let j=0;j<need.length;j++){if(need[j][1].every(x=>x[0]))cur=j+1;else break}
   return{cur:MRK[cur],need,passed,ret,qb,eb,cov:cv,season}}
 /* a trait whose retention check is 14+ days overdue counts one level lower until it is checked */
@@ -46,7 +46,7 @@ function mrkHTML(){const x=mindRank(),L=linkedRank(),j=mrI(x.r),nx=x.need[j]||nu
     <div class="k">Linked with your Hunter Rank · ${esc(L.h)}</div>
     ${held?`<p class="mrh">Your Mind rank is ${esc(L.m)}; held at ${esc(L.e)} until your Hunter Rank catches up.</p>`:mrI(L.h)>mrI(L.m)?`<p class="mrh">Your Hunter Rank is ${esc(L.h)}; it waits at ${esc(L.e)} for this one.</p>`:''}
     ${x.holdLeft?`<p class="mrh">Mind rank ${esc(x.kept)} on hold · ${x.holdLeft} day${x.holdLeft===1?'':'s'} left · ${esc((bad?bad[1].filter(b=>!b[0]).map(b=>b[1].split(':')[0]):[]).join(', ')||'one part')} is holding it</p>`:''}
-    ${nx?`<div class="mrn">Rank ${esc(nx[0])} needs all five</div>`:''}${rows}</div></div>`}
+    ${nx?`<div class="mrn">Rank ${esc(nx[0])} needs all six</div>`:''}${rows}</div></div>`}
 document.addEventListener('click',e=>{const b=e.target.closest('[data-exsave]');if(!b)return;const[n,d,id]=b.dataset.exsave.split('|');
   const sc=parseFloat(($('#exs-'+id)||{}).value),mx=parseFloat(($('#exm-'+id)||{}).value);
   if(!(mx>0)||!(sc>=0)||sc>mx){toast('Enter your marks and what the paper was out of');return}

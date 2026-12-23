@@ -60,7 +60,7 @@ function x13Level(){const tot=Math.round(rust().rx),was=x13xp,grew=was!=null&&to
 /* the Next card: one job, three buttons */
 /* whose voice a task speaks in */
 const x14V=x=>({mind:'mind',body:'shadow',look:'shadow',soc:'room',wr:'room',quest:'quests'}[x.track]||(x.kind==='quest'?'quests':x.kind==='eq'?'eq':'mind'));
-const X13C={mind:'var(--mind)',body:'var(--body)',look:'var(--look)',soc:'#e9f2ff',wr:'#e9f2ff',quest:'var(--gold)',eq:'var(--miss)'};
+const X13C={mind:'var(--mind)',body:'var(--body)',look:'var(--look)',soc:'#e9f2ff',wr:'#e9f2ff',quest:'var(--gold)',eq:'var(--miss)',cod:'var(--mind)',drone:'var(--mind)'};
 function x13Who(x){return (QN_TN[x.track]||'')+(x.kind==='rung'?' '+LN[x.ix]:'')}
 function qnCard(x,ed,L){const Q=qnLogQ(),sd=(Q.st||{})[x.id]||0,steps=x.steps||[],left=steps.length&&sd<steps.length,dis=ed?'':'disabled';
   let body='',act='',low='',sub=x.sub||'';
@@ -72,6 +72,7 @@ function qnCard(x,ed,L){const Q=qnLogQ(),sd=(Q.st||{})[x.id]||0,steps=x.steps||[
   else if(x.kind==='soc')act=`<button class="x-btn" data-qnjump="mind|#msoa">Open the challenge</button>`;
   else if(x.kind==='eq'){body=eqBody(x,L);act=eqAct(x)}
   else if(x.kind==='sco')act=scoQAct(x);
+  else if(x.kind==='cod'||x.kind==='codc'||x.kind==='drone')act=w16QAct(x);
   else if(x.kind==='quest')act=x.plus?`<button class="x-btn" data-qlog="${x.n}|${x.ix}">Log today</button><a class="x-btn q" href="#quests/${x.n}/${x.ix}">Open</a>`:`<a class="x-btn" href="#quests/${x.n}/${x.ix}">Open the level</a>`;
   if(x.more)low=`<details class="x-fold" id="qnm-${esc(x.id)}" ${openDet.has('qnm-'+x.id)?'open':''}><summary>Full task</summary><div>${esc(x.more)}</div></details>`+low;
   return `<div class="x-one v-${x14V(x)}" data-qnid="${esc(x.id)}"><div class="x-who" style="--tc:${X13C[x.track]||'var(--xa)'}"><i></i>${esc(x13Who(x))}${x.min?', about '+qnFmt(x.min):''}</div>

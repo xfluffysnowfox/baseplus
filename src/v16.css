@@ -1,0 +1,87 @@
+/* ===== v61: Coding and Drone. The Board's own words: thin rulers, stones, one red point ===== */
+.c-st{display:inline-block;flex:none;position:relative;width:16px;height:16px;border-radius:50%;vertical-align:-2px}
+.c-st.s,.c-st.u{background:radial-gradient(circle at 36% 30%,#fff,#d9d3c7 45%,#8e887d)}.c-st.u{transform:scale(.62)}
+.c-st.h{box-shadow:inset 0 0 0 1.5px #ece7dd}.c-st.o,.c-st.t{box-shadow:inset 0 0 0 1px rgba(236,231,221,.38)}
+.c-st.x::before,.c-st.x::after{content:"";position:absolute;left:0;right:0;top:7px;height:1.5px;background:#ece7dd;transform:rotate(45deg)}.c-st.x::after{transform:rotate(-45deg)}
+.c-st.n{box-shadow:inset 0 0 0 1px rgba(236,231,221,.5)}.c-st.n::after{content:"";position:absolute;inset:4.5px;border-radius:50%;background:#e2452f}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+/* rows on Today */
+body.x14.x-mind .c-row .lv .c-st{width:20px;height:20px}body.x14.x-mind .c-row .lv .c-st.n::after{inset:6px}body.x14.x-mind .c-row .lv .c-st.x::before,body.x14.x-mind .c-row .lv .c-st.x::after{top:9px}
+body.x14.x-mind .c-row button.tx{border:0;background:none;text-align:left;cursor:pointer;width:100%;min-height:48px!important}
+body.x14.x-mind .c-row.done::before{border-style:solid!important}
+body.x14.x-mind .c-row .c-un{top:14px!important;min-height:48px;border:0;background:none;color:var(--xj);cursor:pointer;text-decoration:underline;text-underline-offset:3px;text-decoration-color:var(--xl)}
+.c-pan{grid-column:2;grid-row:3;padding:12px 0 6px}
+.c-pan .x-soft{position:static!important}
+.c-clk{margin-top:10px!important;font:400 14px/1.45 'Geist';color:#d6d0c6}.c-clk.up{color:#ff8a78}
+body.x14.x-mind .c-pan .x-btns{margin:16px 0 0!important;border-top:0}
+body.x14.x-mind .c-pan .x-btns .x-btn{min-height:56px!important;font-size:17px!important}
+body.x14.x-mind .c-pan .x-btns .x-btn:first-child{flex:1 1 auto;gap:12px!important}body.x14.x-mind .c-pan .x-btns .x-btn:first-child::before{width:40px;height:40px}
+.c-form{display:grid;gap:14px;margin-top:16px}.c-form h4{font:400 14px/1.3 'Geist'!important;color:var(--xj)!important}
+.c-how{display:grid;grid-template-columns:repeat(3,1fr);border:1px solid var(--xl)}
+.c-how button{display:grid;justify-items:center;gap:10px;min-height:76px;padding:14px 4px 10px;border:0;border-left:1px solid var(--xl);background:none;color:#d6d0c6;font:400 14px/1.2 'Geist';cursor:pointer}.c-how button:first-child{border-left:0}
+.c-how button[aria-pressed=true]{background:rgba(236,231,221,.12);color:var(--xi);box-shadow:inset 0 -2px 0 #e2452f}
+.c-form .s-step{margin:0;position:relative}.c-form .s-step .x-btn{width:52px;min-height:52px!important;padding:0!important;font:300 26px/1 'Geist'!important;border:1px solid var(--xl)!important}
+.c-u{position:absolute;right:74px;color:var(--xj);font:400 14px/1 'Geist';pointer-events:none}
+.c-form>input[type=text]{width:100%;min-height:52px;padding:0 12px;border:1px solid var(--xl);border-radius:0;background:none;color:var(--xi);font:400 16px/1.3 'Geist'}
+body.x14.x-mind .c-save{min-height:52px;background:var(--xi)!important;color:#09090a!important;font:500 17px/1 'Geist'!important;border-radius:0}.c-save:disabled{opacity:.35}
+.c-ses{list-style:none;margin:0;padding:0;counter-reset:s}.c-ses li{counter-increment:s;display:grid;grid-template-columns:26px minmax(0,1fr) auto;align-items:baseline;min-height:36px;padding:7px 0;font:400 15px/1.4 'Geist';color:#d6d0c6;border-top:1px solid var(--xl)}.c-ses li:first-child{border-top:0}.c-ses li::before{content:counter(s);color:var(--xj)}.c-ses span{color:var(--xj);font-size:14px}
+/* the switch */
+.c-seg{display:grid;grid-template-columns:repeat(3,1fr);margin:0 0 34px;border-bottom:1px solid var(--xl)}
+.c-seg button{position:relative;min-height:52px;padding:0;border:0;background:none;color:var(--xj);font:400 17px/1 'Geist';letter-spacing:-.01em;cursor:pointer;transition:color .2s}
+.c-seg button:first-of-type{text-align:left}.c-seg button:last-of-type{text-align:right}
+.c-seg [aria-selected=true]{color:var(--xi)}
+.c-seg{position:relative}.c-bar{position:absolute;left:0;bottom:-1px;width:33.334%;height:1px;background:var(--xi);transform:translateX(calc(var(--i)*100%))}
+.c-seg button::before{content:"";position:absolute;left:50%;top:5px;width:4px;height:4px;margin-left:-2px;border-radius:50%;background:#e2452f;opacity:0}.c-seg [aria-selected=true]::before{opacity:1}
+.c-seg button:first-of-type::before{left:27px}.c-seg button:last-of-type::before{left:auto;right:21px}
+/* the stone board */
+.c-go{display:block;width:100%;height:auto;margin:18px 0 0;touch-action:manipulation;cursor:pointer}
+.c-go .l path{stroke:rgba(236,231,221,.2);stroke-width:1;vector-effect:non-scaling-stroke}
+.c-go .b{fill:#97928a}.c-go .s circle,.c-go .u circle{fill:url(#w16g)}.c-go .h circle{fill:#09090a;stroke:#ece7dd;stroke-width:1.6}
+.c-go .n{fill:#e2452f}.c-go .g{fill:none;stroke:#e2452f;stroke-opacity:.75}.c-go .on circle{stroke:#e2452f;stroke-width:2.5}
+.c-cap{margin:12px 0 0!important;min-height:20px}
+.c-key{display:flex;gap:20px;margin:8px 0 22px;color:var(--xj);font:400 14px/1.3 'Geist'}.c-key span{display:inline-flex;align-items:center;gap:8px}.c-key .c-st{width:14px;height:14px}
+body.x14[data-xt=study] .x-paper.c-gate{grid-template-columns:auto minmax(0,1fr) auto!important;gap:12px;min-height:66px!important}body.x14[data-xt=study] .x-paper.c-gate b{font:300 30px/1 'Noto Serif Display'!important;font-stretch:90%}
+body.x14[data-xt=study] .x-paper.c-gate em{font:400 16px/1 'Geist'!important;color:var(--xj)}body.x14[data-xt=study] .x-paper.c-gate::before{background:linear-gradient(var(--xl),var(--xl)) 0 50%/100% 1px no-repeat,linear-gradient(#e2452f,#e2452f) 100% 0/1px 9px no-repeat}
+/* level */
+.c-lv{display:grid;grid-template-columns:auto minmax(0,1fr);gap:18px;align-items:center}.c-lv b{font:300 64px/1 'Noto Serif Display';font-stretch:90%;letter-spacing:-.03em}.c-lv p{color:var(--xj);font:400 14px/1.45 'Geist'}
+.c-rul{position:relative;height:26px;margin:18px 0 68px;background:repeating-linear-gradient(90deg,rgba(236,231,221,.42) 0 1px,transparent 1px calc((100% - 1px)/38)) 0 100%/100% 10px no-repeat}
+.c-rul>i{position:absolute;left:var(--x);bottom:0;width:2px;height:26px;margin-left:-1px;background:#e2452f}
+.c-rul>b{position:absolute;left:var(--x);bottom:0;width:1px;height:20px;background:var(--xi);font-weight:400}.c-rul>b span{position:absolute;top:26px;right:-1px;text-align:right;white-space:nowrap;font:400 14px/1.25 'Geist'}.c-rul small{display:block;color:var(--xj);font-size:13px}
+.c-line{display:block;width:100%;margin:0 0 10px;overflow:visible}.c-line path{fill:none;stroke:#ece7dd;stroke-width:1.5;stroke-linejoin:round}.c-line .g{stroke:#e2452f;stroke-width:1}.c-line circle{fill:#ece7dd}
+.c-top{grid-template-columns:minmax(0,1fr) 72px 4.4rem!important}.c-top.t-shaky em{color:#ff8a78;opacity:1}.c-top.t-solid em{color:var(--xi);opacity:1}
+body.x14[data-xt=study] .x-paper.c-con{grid-template-columns:72px minmax(0,1fr) auto!important;min-height:64px!important;padding:0;border-top:1px solid var(--xl)!important}body.x14[data-xt=study] .x-paper.c-con::before,body.x14[data-xt=study] .x-paper.c-con::after{content:none}.c-con span{display:flex;gap:9px}
+.c-days>div{display:grid;grid-template-columns:62px minmax(0,1fr) auto;gap:10px;align-items:baseline;min-height:52px;padding:14px 0;border-top:1px solid var(--xl);font:400 16px/1.45 'Geist'}.c-days b{font-weight:400;color:var(--xj);font-size:14px}.c-days span{color:var(--xj);font-size:14px}.c-days .off p{color:var(--xj)}.c-days .c-st{width:12px;height:12px;margin-right:9px;vertical-align:-1px}.c-days .c-st.n::after{inset:3.5px}
+.c-docs{margin-top:18px}
+/* the drone */
+.c-dr{display:block;width:min(100%,340px);margin:14px auto 6px;overflow:visible}.c-dr g{fill:none;stroke:#ece7dd;stroke-width:1.1;stroke-opacity:.2;stroke-linecap:round;stroke-linejoin:round}
+.c-dr .ax{stroke-opacity:.09}.c-dr .d{stroke-dasharray:3 7}.c-dr .on{stroke-opacity:1;stroke-width:1.5;filter:drop-shadow(0 0 3px rgba(236,231,221,.45))}
+.c-dr .nx{stroke:#e2452f;stroke-opacity:1}
+.c-ml{text-align:left;font:400 20px/1.35 'Geist';letter-spacing:-.015em;margin:14px 0 0!important}.c-ml small{display:block;margin-bottom:4px;font:400 14px/1.3 'Geist';letter-spacing:0;color:var(--xj)}
+.c-nt{font:400 18px/1.4 'Geist';margin-bottom:8px!important}
+.c-ms .w-row:not(.got) .tx{color:#b9b3a8}
+.c-way{list-style:none;margin:14px 0 0;padding:0;position:relative;display:grid;gap:0}.c-way li{position:relative;padding:9px 0 9px 30px;color:var(--xj);font:400 16px/1.4 'Geist'}
+.c-way li::before{content:"";position:absolute;left:3px;top:15px;width:9px;height:9px;border-radius:50%;box-shadow:inset 0 0 0 1px var(--xj);background:var(--xg);z-index:1}.c-way li:not(:last-child)::after{content:"";position:absolute;left:7px;top:24px;bottom:-15px;width:1px;background:var(--xl)}
+.c-way .now{color:var(--xi)}.c-way .now::before{background:#e2452f;box-shadow:none}.c-way .got::before{background:var(--xi)}
+@media (max-width:380px){.c-key{gap:14px}.c-lv b{font-size:54px}.c-seg button{font-size:16px}}
+/* motion: each move once, each for something he did. The doubled id and !important, because body[data-still] freezes everything else in Mind two seconds after a tab opens */
+@media (prefers-reduced-motion:no-preference){
+body #mind-body#mind-body .c-st.land,body #mind-body#mind-body .c-go .land circle{transform-box:fill-box;transform-origin:50% 50%;animation:cLand .42s cubic-bezier(.3,0,.2,1) var(--dl) both!important}
+body #mind-body#mind-body .c-dr .draw{animation:cGlow 1.6s ease-out var(--d) both!important}
+body #mind-body#mind-body .c-dr .draw>*{stroke-dasharray:1;animation:cDraw .9s ease-in-out var(--d) both!important}body #mind-body#mind-body .c-dr .draw>.d{stroke-dasharray:3 7;animation:mF .9s ease var(--d) both!important}
+body #mind-body#mind-body .c-bar.go{animation:cBar .36s cubic-bezier(.6,0,.2,1) var(--dl) both!important}
+body #mind-body#mind-body .c-pan[data-in]{animation:mF .35s ease var(--dl) both!important}
+body #mind-body#mind-body .c-xp{animation:cUp 1.5s cubic-bezier(.2,.7,.3,1) var(--dl) both!important}
+body #mind-body#mind-body .c-go .won path{animation:cLit 1.5s ease calc(var(--dl) + var(--k)*70ms) both!important}
+body #mind-body#mind-body .c-cr[data-see] .mv,body #mind-body#mind-body .c-line[data-see] .mv{opacity:0}body #mind-body#mind-body .c-rul[data-see] .mv{left:var(--f)}
+body #mind-body#mind-body .c-cr[data-on] .mv{animation:cLand .42s cubic-bezier(.3,0,.2,1) calc(var(--dl) + var(--k)*160ms) both!important}
+body #mind-body#mind-body .c-rul[data-on] .mv{animation:cSlide .9s cubic-bezier(.5,0,.15,1) var(--dl) both!important}
+body #mind-body#mind-body .c-line[data-on] path.mv{stroke-dasharray:1;animation:cDraw .8s ease-in-out var(--dl) both!important}body #mind-body#mind-body .c-line[data-on] circle.mv{transform-box:fill-box;transform-origin:50% 50%;animation:cLand .42s cubic-bezier(.3,0,.2,1) calc(var(--dl) + 700ms) both!important}}
+@keyframes cUp{0%{opacity:0;transform:translateY(14px)}22%{opacity:1}65%{opacity:1}100%{opacity:0;transform:translateY(-4px)}}@keyframes cLit{35%{stroke:rgba(236,231,221,.95)}}@keyframes cSlide{from{left:var(--f)}}
+@keyframes cLand{0%{transform:scale(1.9);opacity:0}55%{transform:scale(.94);opacity:1}100%{transform:none}}
+@keyframes cDraw{from{stroke-dashoffset:1;stroke-opacity:0}8%{stroke-opacity:1}to{stroke-dashoffset:0}}@keyframes cGlow{40%{filter:drop-shadow(0 0 9px rgba(236,231,221,.9))}}@keyframes cBar{from{transform:translateX(calc(var(--f)*100%))}}
+.c-soon{margin-top:34px!important}
+
+#v-mind [role=tabpanel] .x-h+.x-soft{margin-bottom:12px}
+.c-cr{display:grid;grid-template-columns:72px auto minmax(0,1fr);gap:14px;align-items:center;min-height:64px;padding:12px 0;border-top:1px solid var(--xl)}.c-cr b{font:400 16px/1.3 'Geist'}.c-cr>span{display:inline-flex;gap:7px;align-items:center}.c-cr .c-st{width:14px;height:14px}.c-cr small{font:400 14px/1.4 'Geist';color:var(--xj)}.c-low{color:#ff8a78!important;margin-top:12px!important}
+.c-cr .c-st.z{opacity:.32}
+.c-xp{position:absolute;right:0;top:62px;z-index:3;white-space:nowrap;opacity:0;font:300 24px/1 'Noto Serif Display';font-stretch:90%;letter-spacing:-.02em;color:var(--xi);pointer-events:none}

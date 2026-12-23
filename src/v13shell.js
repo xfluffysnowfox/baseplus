@@ -28,6 +28,7 @@ const X13IC={ // 24 x 24, stroke only
  rust:'<path d="M3 6l6 6 4-3.5L21 17M21 11.5V17h-5.5"/>',
  stats:'<path d="M12 3.5l8.3 6-3.2 9.8H6.9L3.7 9.5zM12 8.5l3.6 2.6-1.4 4.2H9.8l-1.4-4.2z"/>',
  flow:'<path d="M3 9c3-3.5 6-3.5 9 0s6 3.5 9 0M3 16c3-3.5 6-3.5 9 0s6 3.5 9 0"/>',
+ drone:'<circle cx="6" cy="6" r="3.2"/><circle cx="18" cy="6" r="3.2"/><circle cx="6" cy="18" r="3.2"/><circle cx="18" cy="18" r="3.2"/><path d="M8.4 8.4l1.6 1.6M15.6 8.4L14 10M8.4 15.6L10 14M15.6 15.6L14 14"/><rect x="10" y="10" width="4" height="4"/>',
  gear:'<circle cx="12" cy="12" r="3.2"/><path d="M12 2.5v3M12 18.5v3M2.5 12h3M18.5 12h3M5.3 5.3l2.1 2.1M16.6 16.6l2.1 2.1M18.7 5.3l-2.1 2.1M7.4 16.6l-2.1 2.1"/>',
  lock:'<rect x="5" y="11" width="14" height="9.5" rx="1.5"/><path d="M8 11V7.8a4 4 0 018 0V11"/>'};
 const x13ic=n=>`<svg class="x-i" viewBox="0 0 24 24" aria-hidden="true">${X13IC[n]}</svg>`;
@@ -45,6 +46,7 @@ function x13Theme(){const A=X13A[view];if(!A)return view==='sunday'?'x-prog':'x-
 function x13Parse(){const p=location.hash.slice(1).split('/').filter(Boolean);let v=p[0];
   if(v==='sunday')return{v,t:null,q:[]};if(!X13A[v]||(v==='quests'&&!qOn()))return{v:'today',t:null,q:[]};
   if(v==='quests'){if(p[1]==='pick')return{v,t:'cast',q:['pick']};if(p[1]&&/^\d+$/.test(p[1]))return{v,t:'lines',q:p.slice(1)}}
+  if(v==='mind'){const s=p[1]==='study'&&W16S.some(x=>x[0]===p[2])?p[2]:'study';if(s!==w16sub){w16sub=s;w16pick=null}}
   const A=X13A[v];return{v,t:A.tabs.some(x=>x[0]===p[1])?p[1]:A.tabs[0][0],q:[]}}
 
 /* ---- where we are ---- */

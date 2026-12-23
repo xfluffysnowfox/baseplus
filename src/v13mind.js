@@ -7,9 +7,10 @@ function renderMind(){const C=pc(),body=$('#mind-body');if(!C){body.innerHTML='<
   pHero('mind');const t=todayKey(),M2=C.mind;if(socD())socNow();wfEnsure(t); /* today's Social pick and flow-run days are saved from every tab */
   /* a half-filled 'How did it go?' form keeps its answers when something else redraws the page */
   const pick=body.querySelector('[data-socur] [data-sost][aria-pressed="true"]'),form=pick&&pick.closest('[data-socur]');
-  body.innerHTML=x13tab==='study'?(mqOn()?brdHTML(M2):x13Study(M2)):x13tab==='social'?(winOn()?(winHTML()||socAssignHTML())+winSkillsHTML()+x13Fold('w-tree','Skill tree and ratings',dosHTML()):socAssignHTML()+dosHTML()):x13tab==='room'?wrHTML():x13MindDay();if(form){const n=[...body.querySelectorAll('[data-socur]')].find(x=>x.dataset.socur===form.dataset.socur);if(n)n.replaceWith(form)}pHydrate(body);
+  const ae=document.activeElement,aid=ae&&/^w16-/.test(ae.id||'')&&body.contains(ae)?ae.id:'',mv=aid==='w16-m'?ae.value:null,sel=aid==='w16-n'?ae.selectionStart:null;
+  body.innerHTML=x13tab==='study'?(mqOn()?w16Board(M2):x13Study(M2)):x13tab==='social'?(winOn()?(winHTML()||socAssignHTML())+winSkillsHTML()+x13Fold('w-tree','Skill tree and ratings',dosHTML()):socAssignHTML()+dosHTML()):x13tab==='room'?wrHTML():x13MindDay();if(form){const n=[...body.querySelectorAll('[data-socur]')].find(x=>x.dataset.socur===form.dataset.socur);if(n)n.replaceWith(form)}if(aid){const n=$('#'+aid);if(n){if(mv!=null)n.value=mv;n.focus({preventScroll:true});if(sel!=null)n.setSelectionRange(sel,sel)}}pHydrate(body);
   const v=(logOf(t).lv||{}).mind||0;if(mPrev&&mPrev.d===t&&v>mPrev.v)SFX.play(v===1?'base':'hit');mPrev={d:t,v};x14Seal(Math.min(3,v));
-  socNotice();ambScroll()}
+  socNotice();ambScroll();w16Watch(body)}
 
 /* the seal on the cover: a light walks it once each time Mind opens, and each finished rung lights a third of it. Study and Social say which room they belong to */
 let x14sl=false;
@@ -29,7 +30,7 @@ function x13Calm(tr,o){const{t,i,L}=o,v=i.lv[tr.id]||0,nx=planFor(add(t,1)).trac
 function x13Pz(id){const pz=rPZone().filter(x=>x===id);if(!pz.length)return '';rTone('pz'+id[0],'pzone');return `<div class="x-ban pz pen" role="alert">[ Penalty Zone ] ${esc(rPZText(pz))}</div>`}
 function x13Day(){const k=todayKey(),i=info(k);return{k,t:k,P:planFor(k),i,L:i.L,c:cfg(),ed:editable(k)}}
 function x13MindDay(){const o=x13Day();if(mqOn()&&mqGoals(o.k))return mqDay(o);const tr=T.find(x=>x.id==='mind'),pt=o.P.tracks.mind||{},J=x13Job(tr,o);
-  return x13Pz('mind')+(J.html||x13Calm(tr,o))+`<div class="x-rows">${LV.map((lk,ix)=>ix===J.ix?'':x13Row(tr,lk,ix,o)).join('')}${x13SocRow()}</div>${pt.fb?'<p class="x-soft">+1 and +2 are not loaded for this day.</p>':''}${x13Skip('mind',o)}${tipFor('mind').replace('class="tip"','class="x-soft"')}${focusHTML()}${o.c.cue.mind?`<p class="x-soft x-cue">${esc(o.c.cue.mind)}</p>`:''}`}
+  return x13Pz('mind')+(J.html||x13Calm(tr,o))+`<div class="x-rows">${LV.map((lk,ix)=>ix===J.ix?'':x13Row(tr,lk,ix,o)).join('')}${w16Rows()}${x13SocRow()}</div>${pt.fb?'<p class="x-soft">+1 and +2 are not loaded for this day.</p>':''}${x13Skip('mind',o)}${tipFor('mind').replace('class="tip"','class="x-soft"')}${focusHTML()}${o.c.cue.mind?`<p class="x-soft x-cue">${esc(o.c.cue.mind)}</p>`:''}`}
 function x13SocRow(){if(!socD())return'';const t=todayKey(),N=socNow(),c=N.cur;let a='Social',b=N.paper?'Paper day, no challenge':'No challenge open today';
   if(c){const late=pDays(c.d,t),due=socDue(c.d,SOC());a=(socSk()[c.sk]||{}).n||'Social';b=late>0?(due===t?'Social challenge, last day to log it':'Social challenge, log it by '+fmtDM(due)):"Today's Social challenge"}
   return `<a class="x-row x-go" href="#mind/social"><span class="lv">${x13ic('social')}</span><span class="tx">${esc(a)}<small>${esc(b)}</small></span><span class="x-soft">Open</span></a>`}

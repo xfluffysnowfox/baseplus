@@ -8,7 +8,7 @@
 const QN_SLOTS=[['morning','Morning'],['breakfast','After breakfast'],['day','Day'],['evening','Evening'],['night','Night']];
 const QN_SI=Object.fromEntries(QN_SLOTS.map((s,i)=>[s[0],i]));
 const QN_DEF={mind:{b:'breakfast',p1:'day',p2:'day'},body:{b:'morning',p1:'evening',p2:'evening'},look:{b:'night',p1:'night',p2:'all'}};
-const QN_TN={mind:'Mind',body:'Body',look:'Look',soc:'Social',wr:'White Room',quest:'Quest',eq:'Emergency'};
+const QN_TN={mind:'Mind',body:'Body',look:'Look',soc:'Social',wr:'White Room',quest:'Quest',eq:'Emergency',cod:'Coding',drone:'Drone'};
 let qnOpen=false;
 function qnSlot(at,txt,def){if(at&&(QN_SI[at]!=null||at==='all'))return at;const s=String(txt||'').trim();
   if(/^(morning|before breakfast|on waking|right after waking)\b/i.test(s))return 'morning';if(/^(after breakfast)\b/i.test(s))return 'breakfast';
@@ -38,6 +38,8 @@ function qnItems(P,i,L){const t=todayKey(),out=[],strip=[];let ord=0;const qa=o=
   try{const N=socNow(),SK=socSk(),c=N.cur,lg=logOf(t).soc||{};
     if(c&&c.d<=t){const B=socBankMap?socBankMap():{},b=B[c.bid]||{};qa({id:'s-'+c.id,kind:'soc',track:'soc',slot:qnSlot(c.at||b.at,'', 'day'),pr:1,min:+c.min||+b.min||10,title:(SK[c.sk]||{}).n||'Social challenge',sub:c.t||b.t||'',done:false})}
     else{const k=Object.keys(lg)[0];if(k){const cc=socChAll().find(z=>z.id===k)||{};qa({id:'s-'+k,kind:'soc',track:'soc',slot:'day',pr:1,min:0,title:(SK[cc.sk]||{}).n||'Social challenge',sub:'Logged today',done:true})}}}catch(e){}
+  /* v61: coding and the drone */
+  try{for(const q of w16Q(t,L))qa(q)}catch(e){}
   /* v40: emergency quests from last night's diary (eq/<date>.json); live ones go to the front */
   try{for(const q of eqItems(t,L))if(!q.live)qa(q)}catch(e){}
   /* v41: scouted contests he accepted: registration deadline and round days only */
