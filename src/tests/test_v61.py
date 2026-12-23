@@ -63,6 +63,14 @@ with sync_playwright() as p:
     pg.locator('[data-w16save=dr]').click(); pg.wait_for_timeout(300)
     r = pg.evaluate(LOG)['dr']; assert (r['ms'], r['note']) == (1, 'Port was wrong') and r['min'] == 270, r; assert pg.evaluate('w16Debug().cx') == 4
     go(pg, 'mind/study/drone'); ready(); assert pg.locator('.c-dr .on').count() == 1
+    # opened straight from Main, a new part waits behind Mind's opening, then draws from its start
+    pg.goto('about:blank'); pg.goto(f'http://127.0.0.1:{PORT}/index.html#today'); pg.wait_for_timeout(2500); pg.evaluate("()=>{localStorage.setItem('w16.seen.ms','0');location.hash='#mind/study/drone'}")
+    ST = "()=>{const e=document.querySelector('.c-dr .draw');if(!e)return null;const a=e.getAnimations({subtree:true});return [document.body.classList.contains('v8op'),a.every(x=>x.playState==='paused'),Math.max(...a.map(x=>x.currentTime))]}"
+    pg.wait_for_selector('.c-dr .draw', state='attached', timeout=10000); s = pg.evaluate(ST); assert s[0], 'no opening played, so this checks nothing'; assert s[1] and s[2] < 60, s
+    pg.evaluate('w16Fn.render()'); pg.wait_for_timeout(200); s = pg.evaluate(ST); assert not s[0] or s[1] and s[2] < 60, ('a redraw lets it run on', s)
+    pg.wait_for_function("!document.body.classList.contains('v8op')", timeout=15000); pg.wait_for_timeout(300); s = pg.evaluate(ST); assert not s[1] and s[2] < 700, s
+    pg.wait_for_timeout(400); AT = "()=>Math.max(...document.querySelector('.c-dr .draw').getAnimations({subtree:true}).map(x=>x.currentTime-x.effect.getTiming().delay))"; a = pg.evaluate(AT); pg.evaluate('w16Fn.render()'); assert a - 60 < pg.evaluate(AT) < a + 600, 'a redraw after the opening starts it over'
+    pg.wait_for_timeout(3000)
     # Phase 2 counts its milestones from 1 again
     assert pg.evaluate("()=>{const p=w16Fn.S.dro.phase,o={...p};p.n=2;p.from='2027-01-10';const r=[w16Debug().ms,w16Fn.craft().drone];Object.assign(p,o);return r}") == [0, 3]
     # the night run knew more solves than the log, and one he then called his own: the board is never behind the gate, his word wins

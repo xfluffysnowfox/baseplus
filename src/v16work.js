@@ -9,9 +9,11 @@ const W16S=[['study','Studies'],['code','Coding'],['drone','Drone']],W16N={lc:'L
 const cod=()=>S.cod&&Array.isArray(S.cod.week)?S.cod:null,dro=()=>S.dro&&Array.isArray(S.dro.ms)?S.dro:null;
 /* Motion: each move is played once and only for something he did. The page is rebuilt on every redraw, so a move is a start time:
    a redraw in the middle carries on from where it was (negative delay) and one after the end draws the still picture. */
-const w16fx={},w16On=(k,ms)=>{const f=w16fx[k];return f&&!PCALM()&&Date.now()-f.at<ms?f:null},w16Dl=(f,d=0)=>`--dl:${Math.round(d-(Date.now()-f.at))}ms`;
+const w16fx={},w16On=(k,ms)=>{const f=w16fx[k];if(f&&f.hold)f.at=Date.now();return f&&!PCALM()&&Date.now()-f.at<ms?f:null},w16Dl=(f,d=0)=>`--dl:${Math.round(d-(Date.now()-f.at))}ms`;
 /* what the board and the drawing showed last time, on this phone: only what is new since then moves */
-function w16New(k,n){let v=null;try{v=localStorage.getItem('w16.seen.'+k);localStorage.setItem('w16.seen.'+k,n)}catch(e){}if(v!=null&&n>+v)w16fx[k]={at:Date.now(),from:+v}}
+function w16New(k,n){let v=null;try{v=localStorage.getItem('w16.seen.'+k);localStorage.setItem('w16.seen.'+k,n)}catch(e){}if(v!=null&&n>+v){const f=w16fx[k]={at:Date.now(),from:+v},op=()=>document.body.classList.contains('v8op');
+  /* v62: behind Mind's opening the move is held at its first frame (v16.css) and starts when the opening clears */
+  if(op()){f.hold=1;const iv=setInterval(()=>{if(op())return;clearInterval(iv);f.at=Date.now();f.hold=0},40)}}}
 /* the same for things further down the page: they wait, and move when he scrolls to them. n is what is true now, v what he last saw here */
 function w16Due(k,n,ms){const f=w16On(k,ms);if(f)return{from:f.from,at:` data-on style="${w16Dl(f,250)}"`};let v=null;try{v=localStorage.getItem('w16.seen.'+k);if(v==null||PCALM())localStorage.setItem('w16.seen.'+k,n)}catch(e){}return v==null||PCALM()||+v===n?{from:n,at:''}:{from:+v,at:` data-see="${k}" data-n="${n}" data-f="${+v}"`}}
 function w16Watch(b){if(w16io)w16io.disconnect();const L=b.querySelectorAll('[data-see]');if(!L.length)return;const go=el=>{if(!el.isConnected||!el.dataset.see)return;if(OP){setTimeout(()=>go(el),300);return}const k=el.dataset.see;w16fx[k]={at:Date.now(),from:+el.dataset.f};try{localStorage.setItem('w16.seen.'+k,el.dataset.n)}catch(e){}delete el.dataset.see;el.dataset.on='';el.style.setProperty('--dl','250ms')};

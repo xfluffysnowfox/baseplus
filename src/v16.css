@@ -76,6 +76,7 @@ body #mind-body#mind-body .c-cr[data-see] .mv,body #mind-body#mind-body .c-line[
 body #mind-body#mind-body .c-cr[data-on] .mv{animation:cLand .42s cubic-bezier(.3,0,.2,1) calc(var(--dl) + var(--k)*160ms) both!important}
 body #mind-body#mind-body .c-rul[data-on] .mv{animation:cSlide .9s cubic-bezier(.5,0,.15,1) var(--dl) both!important}
 body #mind-body#mind-body .c-line[data-on] path.mv{stroke-dasharray:1;animation:cDraw .8s ease-in-out var(--dl) both!important}body #mind-body#mind-body .c-line[data-on] circle.mv{transform-box:fill-box;transform-origin:50% 50%;animation:cLand .42s cubic-bezier(.3,0,.2,1) calc(var(--dl) + 700ms) both!important}}
+body.v8op #mind-body#mind-body :is(.land,.land circle,.won path,.draw,.draw>*){animation-play-state:paused!important}
 @keyframes cUp{0%{opacity:0;transform:translateY(14px)}22%{opacity:1}65%{opacity:1}100%{opacity:0;transform:translateY(-4px)}}@keyframes cLit{35%{stroke:rgba(236,231,221,.95)}}@keyframes cSlide{from{left:var(--f)}}
 @keyframes cLand{0%{transform:scale(1.9);opacity:0}55%{transform:scale(.94);opacity:1}100%{transform:none}}
 @keyframes cDraw{from{stroke-dashoffset:1;stroke-opacity:0}8%{stroke-opacity:1}to{stroke-dashoffset:0}}@keyframes cGlow{40%{filter:drop-shadow(0 0 9px rgba(236,231,221,.9))}}@keyframes cBar{from{transform:translateX(calc(var(--f)*100%))}}
