@@ -1,0 +1,20 @@
+{
+ "date": "2026-12-25",
+ "items": [
+  {
+   "id": "eq1225-timetable@33776d91-335f-466d-908b-b079874b1a54",
+   "drop": "2026-12-25T17:30:00+05:30",
+   "until": "2026-12-25T21:00:00+05:30",
+   "endpoint": "https://fcm.googleapis.com/fcm/send/dGIIZGGU1rM:APA91bEzSYJBAZgIV9nJjklomwmMx1wZdilluuZwNoudNrIikI9rJ873dvRpT0tRfnh5cj4VC8cKsRiJB5NcM22-GezFLbRFrqQkKOfG4zLubujGF-xIuEYMpUAkeL7zyAM8Csnnyi9y",
+   "headers": {
+    "Content-Encoding": "aes128gcm",
+    "Content-Type": "application/octet-stream",
+    "TTL": "12600",
+    "Urgency": "high",
+    "Topic": "eqeq1225-timetable",
+    "Authorization": "vapid t=eyJ0eXAiOiJKV1QiLCJhbGciOiJFUzI1NiJ9.eyJhdWQiOiJodHRwczovL2ZjbS5nb29nbGVhcGlzLmNvbSIsImV4cCI6MTc5ODIxNDQwMCwic3ViIjoiaHR0cHM6Ly94Zmx1ZmZ5c25vd2ZveC5naXRodWIuaW8vYmFzZXBsdXMvIn0.bfd0mnnVnBXIBPy0X_oioa-ZVyQBP1_gHiBEdrE-egtoIwr1WOHH6RYE-1dugytZxp0Lh1DUQ9l5eO813XeanQ, k=BNIZWbbDVLexbLU6Q8aQtJipDciwXR6KcGiUJxZhG3lDnn9Hyr0lhCk6gGTpwAqDJ8gCZpx3SA6C2VWSdS0QKYg"
+   },
+   "body": "55RjjtGV5aykIYXBY/v2IwAAEABBBOUOThQe+x9smTFuEaD/Js9SNemFBXIAQ+UJIASUghik/QHxbvqScQfMCLq4KJu1F7WRRayx+dW302OB8bO2M9LMtq+Iv9EvJLhlbBGlLGGXyoSP+zwH6SnuOkjM8KKgv6Y2liHHeay1Qc/t5eyyNrYmuKzHFU5XTnvvno0AWPwIpcs4Mc7SLPK+MogSIK8lZXbRN1DpR8zjwDl5eACVTHYWOM+mSWnC92kpR0mOMrcXssdVXpGyoVo/I0sDDr4GekxqoTVRNWfhT8Obtiw6ybh4Az75QddLPU59CH80VpjIFNHlSiFC4zGUQYPR5Q=="
+  }
+ ]
+}
