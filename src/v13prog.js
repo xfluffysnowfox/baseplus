@@ -6,7 +6,7 @@ const pgR1=v=>Math.round(v*10)/10,pgS=(n,w)=>n+' '+w+(n===1?'':'s');
 const pgSec=(t,side,body,cls)=>`<section class="x-sec ${cls||''}"><h2 class="x-h">${t}${side?`<span>${side}</span>`:''}</h2>${body}</section>`;
 const pgTile=(b,l,s)=>`<div><b>${b}</b><span>${l}</span>${s?`<small>${s}</small>`:''}</div>`;
 function renderProgress(){const o=$('#v-progress'),X=rust();o.innerHTML={rank:pgRank,rust:rProgHTML,stats:pgStats,flow:flowSection}[x13tab]();
-  x14Blade();if(x13tab==='rank')animateBase();const am=$('#amb');if(am)am.style.setProperty('--rkc',RANKS[X.rank][2])}
+  d18Prog(o);x14Blade();if(x13tab==='rank')animateBase();const am=$('#amb');if(am)am.style.setProperty('--rkc',RANKS[X.rank][2])}
 /* what the next rank opens in Quests */
 function pgUnlock(letter){const C=qc();if(!C||!C.rules)return '';const R=C.rules,cur=rust().peakL,o=[];
   const at=(tab,rk)=>{let v=1;for(const k in tab||{})if(QR.indexOf(k)<=QR.indexOf(rk))v=Math.max(v,tab[k]);return v},ord=n=>n+(n===2?'nd':n===3?'rd':'th');

@@ -188,7 +188,7 @@ function droFig(n){const on=i=>i<=n?'on':i===n+1?'nx':'',fx=w16On('ms',9000),g=(
    ${g(2,'<circle cx="160" cy="160" r="6"/><path d="M160 151v-1M169 160h1M160 169v1M151 160h-1"/>')}
    ${g(6,'<path d="M160 134C160 112 150 106 160 88S172 62 160 44"/>')}
    ${g(10,'<circle cx="262" cy="160" r="5"/><path class="d" d="M186 160H254"/>')}
-   ${g(11,'<path d="M262 178v22M254 186h16M262 200l-7 14M262 200l7 14"/>')}</svg>`}
+   ${g(11,'<path d="M262 178v22M254 186h16M262 200l-7 14M262 200l7 14"/>')}${n>=3?`<g class="pr">${A.map(([x,y])=>`<path d="M${x-26} ${y}H${x+26}"/>`).join('')}</g>`:''}</svg>`}
 function droBoard(){const d=dro();if(!d)return'<p class="x-soft">The drone plan hasn’t synced yet. Pull to sync.</p>';const t=todayKey(),n=droMs(),N=d.ms.length,P=d.phase||{},hold=droWait();w16New('ms',n);const nx=(d.days||[]).find(x=>x.d>=t&&!logOf(x.d).dr),W=d.wait;
   let h=`<section><h2 class="x-h">${esc(P.t)} <span>Phase ${P.n}, ${esc(fmtDM(P.from))} to ${esc(fmtDM(P.to))}</span></h2><p class="x-soft">${n} of ${N} milestones. Each one lights a part of the drone.</p>${droFig(n)}<p class="c-ml"><small>${n>=N?'Phase done':'Next, milestone '+(n+1)}</small>${esc(n>=N?P.boss:d.ms[n].t)}</p>
    ${hold?`<p class="s-load"><b>Waiting on: ${esc(W.t.replace(/^The /,'the '))}</b>${W.by?(W.by>=t?'Due by '+esc(fmtDM(W.by))+'. Tell a chat when it lands and the drone days start.':'It was due '+esc(fmtDM(W.by))+'. Chase it, then tell a chat the new date.'):''}</p>`:''}</section>`;

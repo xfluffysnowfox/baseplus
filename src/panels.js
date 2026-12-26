@@ -71,7 +71,7 @@ function opPlay(which,then){const C=pc();if(!C)return false;const list=C[which].
   const show=()=>{if(o.shown)return;o.shown=true;then()};
   if(calm){m.style.clipPath='none';m.animate([{opacity:0},{opacity:1}],{duration:200,fill:'forwards'}).finished.then(()=>{show();o.t2=setTimeout(()=>opOut(400),250)});return true}
   const go=()=>{if(OP!==o||o.go)return;o.go=true;
-  m.animate([{clipPath:'circle(0% at 50% 50%)',opacity:0,transform:'scale(1.12)'},{clipPath:'circle(76% at 50% 50%)',opacity:1,transform:'scale(1.07)'}],{duration:600,easing:'cubic-bezier(.22,1,.36,1)',fill:'forwards'})
+  d18Op(op,which);m.animate([{clipPath:d18band(58,58),opacity:1,transform:'scale(1.12)'},{clipPath:d18band(0,116),opacity:1,transform:'scale(1.07)'}],{duration:520,delay:130,easing:D18E,fill:'both'})
    .finished.then(()=>{if(OP!==o)return;m.style.clipPath='none';m.style.opacity='1';m.getAnimations().forEach(a=>a.cancel());show();m.animate([{transform:'scale(1.07) translateX(0)'},{transform:'scale(1.0) translateX(-1.5%)'}],{duration:1900,easing:'linear',fill:'forwards'});
      sw.animate([{transform:'translateX(-110%)',opacity:0},{opacity:1,offset:.3},{transform:'translateX(260%)',opacity:0}],{duration:1300,easing:'cubic-bezier(.4,0,.2,1)',fill:'forwards'});tap.classList.add('on')},()=>{});
   o.t1=setTimeout(()=>{if(OP===o){show();opOut(700)}},1850)};
@@ -161,7 +161,7 @@ function shCheck(){if(view!=='shadow'||OP||document.getElementById('ax'))return;
   if(HRANK.indexOf(st.rank)>HRANK.indexOf(sn.rank||'E')){sn.rank=st.rank;put('panels/state',ps);shRank(st.rank,st.job);return}
   const gc=Object.keys(st.gates||{}).find(k=>st.gates[k].cleared&&!(sn.gates||[]).includes(k));
   if(gc){sn.gates=(sn.gates||[]).concat(gc);put('panels/state',ps);const g=(Sh.gates||[]).find(x=>x.id===gc);shGate(g)}}
-function shScene(cls,html,ed){const x=document.createElement('div');x.id='ax';x.className=cls;x.setAttribute('role','dialog');x.setAttribute('aria-modal','true');x.innerHTML=html+'<div class="axtap">Tap to continue</div>';document.body.appendChild(x);
+function shScene(cls,html,ed){const x=document.createElement('div');x.id='ax';x.className=cls;x.setAttribute('role','dialog');x.setAttribute('aria-modal','true');x.innerHTML=html+'<div class="axtap">Tap to continue</div>';document.body.appendChild(x);d18Scene(x);
   let gone=false;const close=()=>{if(gone)return;gone=true;x.classList.add('out');setTimeout(()=>x.remove(),450)};
   const go=()=>{if(gone)return;const e=ed&&qCanEdit()&&!PCALM()?ed:null;if(e){gone=true;qPlay(e,x.querySelector('.axc')||x).then(()=>{x.classList.add('out');setTimeout(()=>x.remove(),450)})}else close()};
   x.addEventListener('click',go);setTimeout(()=>x.querySelector('.axtap').classList.add('on'),1400);setTimeout(go,PCALM()?1500:3200);try{navigator.vibrate&&navigator.vibrate([20,60,30])}catch(e){}}

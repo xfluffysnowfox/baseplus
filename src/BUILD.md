@@ -41,6 +41,7 @@ Before every release, raise `CACHE` in `src/inject.py` (one number: it sets both
 | `v15study.js` | Sets and the Board (v60): counted Mind rungs (`q` in the plan), receipts from `sets/<date>.json`, the day's number by hand (`L.mq`), part-done and unconfirmed days, question types and coverage, the run's pace and load, the Today set card (`mqDay`), the Board (`brdHTML`), quest levels that fill from normal work (`qAuto`). Later `function` declarations here replace earlier ones of the same name (`trackXP`, `mCover`) on purpose. Numbers: settings `mind2`; rules: data README, "Sets, receipts and the Board" |
 | `v15.css` | Styles for both |
 | `v17day.js`, `v17.css` | The day list on Main (v63, Dec 26, 2026, his "Build"): the level bar, "Earned today X of Y" with one piece per XP (`d17Pot`), what the day opens (`d17Rew`), then every task once as a row (`d17List`, `d17Row`), Must do (Bases, emergency quests; it reddens from 3 pm, `--heat`) and Bonus. The next task's card (`qnCard`) stands open in the list. Rows are the queue's own items, so ticks and logs are unchanged. Motion after a tick: `d17After` (cut, `d17Fly`, `d17Hud`), Day clear and Level up (`d17Show`). Part-done work: `d17Form` inline, `ptOpen` as a sheet; log `pt`, rules in `v15study.js` (`ptC`: half pays 30%), a White Room run pays day by what it added (`wrXpDay`). Drone days log each session (`droForm`, `dr.ses`, `droPay`, `droUn` in `v16work.js`). He wants nothing on a screen taken away when it changes: add to it. Test: `test_v63.py` |
+| `v18move.js`, `v18.css` | Motion between and inside the worlds (v64, Dec 26, 2026). Only adds; the opening videos, loops, wheel, window unfold, card deal and sword stay. `d18Cut` (called by `v8Swap`): Quests, Progress and going back open and shut along a 16% slash in the world's colour, with a soft hum (`SFX.play('cut',semitones)`); `d18Op` does the same for `opPlay`'s video. `d18Scene`: ARISE, Hunter Rank and Gate cleared cut in two. `Enter the gate` folds the window and calls Round 1, Fight (tap skips). `d18Drone`: the drone drawing on Mind Today on a drone day. `d18Week`, `d18Built`: the week and what he built, on Rank; `--d18h` moves the sword down by the week's height. `d18Emb`: embers over Must do late in the day |
 
 ## Notification image
 
@@ -66,5 +67,7 @@ The rust tests: `test_rust_parity.py` replays 91 days through the app and throug
 `test_eq14.py` drives the emergency quest banner with made-up quests: clock, tape, ticks, Done, Skip, a drop while the app rests, 360 to 1280 px.
 
 `test_v63.py` drives the day list, part-done work, the drone form, Day clear, and checks that every older part of Main is still there.
+
+`test_v64.py` drives the slash, the stone, the drone on Mind, the fight call, the cut scenes, the week on Progress and the embers.
 
 `test_v60.py` drives counted days, receipts, part-done and unconfirmed days, a win logged from its card, one skill's whole life (learning to mastered, a failed return and back), the rehearsal, and 360 px. It needs `DATA` pointing at a data repo from Dec 23, 2026 or later.

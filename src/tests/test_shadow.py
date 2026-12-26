@@ -18,7 +18,7 @@ with sync_playwright() as p:
     check('Fight holds only the fight',n('[data-dose],#x-stat,.x-army')==0 and n('.x-win')==1 and n('[data-rt-open]')==1)
     check('the HUD shows the time left',':' in txt('.x-hud time'))
     B=J("sessionBlocks("+json.dumps(steps)+")"); k=len(B['blocks'])
-    pg.locator('.x-win [data-run]').click(); pg.wait_for_timeout(300); t=txt('#run')
+    pg.locator('.x-win [data-run]').click(); pg.locator('#d18rd').click(); pg.wait_for_timeout(300); t=txt('#run') # v64: 'Round 1, Fight' stands in between, a tap skips it
     check('the start screen lists every block',n('.x-blk li')==k and n('[data-chk]')==0,n('.x-blk li'))
     check('it shows every note and stop line in full',all(' '.join(x.split()) in ' '.join(t.split()) for x in B['notes']+B['stop']))
     pg.click('#r-go'); pg.wait_for_timeout(500); check('block 1 runs',f'Block 1 of {k}' in txt('#run') and n('#r-set')==0,txt('#run')[:60])

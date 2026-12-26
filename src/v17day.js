@@ -93,7 +93,7 @@ function d17HTML(P,i,L,c){try{const t=todayKey(),ed=editable(t),D=d17List(P,i,L)
      <div class="er"><b>Earned today</b><span aria-live="polite"><em>${d17n(pot.e)}</em> of ${d17n(pot.tot)} XP</span></div>${segs.length?`<div class="sgs" aria-hidden="true">${segs.join('')}</div>`:''}${d17Rew(D,c,st,i)}</section>`;
     let m='';const ask=mqAskHTML();
     if(!D.items.length)m+=ask+`<section class="d17 qn"><div class="d17e"><h2>Nothing is loaded for today</h2><p class="x-soft">Ask Claude to load the week.</p></div></section>`;
-    else{m+=`<section class="d17 qn" style="--heat:${heat.toFixed(3)}" aria-label="Today's tasks">${D.must.length?`<div class="must${pz.length?' pz':''}"><div class="gh"><b>Must do</b><span>${q?`${q} left, day ends in ${d17Left()}`:'All in'}</span></div>${rows(D.must)}</div>`:''}${ask}
+    else{m+=`<section class="d17 qn" style="--heat:${heat.toFixed(3)}" aria-label="Today's tasks">${D.must.length?`<div class="must${pz.length?' pz':''}">${d18Emb(heat)}<div class="gh"><b>Must do</b><span>${q?`${q} left, day ends in ${d17Left()}`:'All in'}</span></div>${rows(D.must)}</div>`:''}${ask}
       ${D.bonus.length?`<div class="bon"><div class="gh"><b>Bonus</b><span>${off>.05?d17n(Math.round(off*10)/10)+' XP on offer':D.bonus.every(x=>x.done||x.skip)?'All done':'Extra practice'}</span></div>${rows(D.bonus)}</div>`:''}
       <button class="x-all" data-qnall aria-expanded="${qnOpen}">${qnOpen?'Hide the day by hours':'The day by hours'}<span>${dn} of ${cnt.length} done</span></button>`;
       if(qnOpen){m+='<div class="x-then">';for(const[s,lab]of QN_SLOTS){const xs=D.items.filter(x=>x.slot===s);if(xs.length)m+=`<h3>${esc(lab)}</h3>`+xs.map(x=>x13Then(x,(x.done?' done':'')+(x===nx?' cur':'')+(x.skip||x.rest?' off':''))).join('')}

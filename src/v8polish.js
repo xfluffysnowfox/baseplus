@@ -5,10 +5,10 @@ function v8Swap(nv,fn){
   const from=view,can=document.startViewTransition&&!PCALM()&&from&&from!==nv&&!document.hidden&&!OP&&!document.querySelector('.zoomer,#op:not([hidden])'),
     tp=x13tap&&Date.now()-x13tap.at<1500&&x13tap.el&&x13tap.el.isConnected?x13tap.el:null;x13tap=null;
   if(!can){fn();return}
-  let cv=null;if(tp)tp.style.viewTransitionName='x-cover';
-  const swap=()=>{if(tp)tp.style.viewTransitionName='';fn();if(tp&&!OP&&(cv=x13Cover()))cv.style.viewTransitionName='x-cover'};
-  try{const t=document.startViewTransition(swap),end=()=>{if(cv)cv.style.viewTransitionName=''};t.ready.catch(()=>{});t.updateCallbackDone.catch(()=>{});t.finished.then(end,end)}
-  catch(x){fn()}}
+  let cv=null;if(tp)tp.style.viewTransitionName='x-cover';const ct=tp?null:d18Cut(from,nv); /* v64: the slash opens and shuts a world; a tapped tile still grows into its cover */
+  const swap=()=>{if(tp)tp.style.viewTransitionName='';fn();if(ct)ct.put();if(tp&&!OP&&(cv=x13Cover()))cv.style.viewTransitionName='x-cover'};
+  try{const t=document.startViewTransition(swap),end=()=>{if(cv)cv.style.viewTransitionName='';if(ct)ct.end()};t.ready.then(()=>ct&&ct.go(),()=>{});t.updateCallbackDone.catch(()=>{});t.finished.then(end,end)}
+  catch(x){if(ct)ct.end();fn()}}
 /* render() calls this at the end */
 function v8After(){
   const p=v8Prev;
