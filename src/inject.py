@@ -7,14 +7,19 @@ subprocess.run(['git', '-C', REPO, 'show', '068c2ae:index.html'], check=True, st
 subprocess.run(['git', '-C', REPO, 'show', '068c2ae:sw.js'], check=True, stdout=open(REPO+'/sw.js','w'))
 s = open(P).read()
 V14 = ['', 'base', 'main', 'shadow', 'mind', 'quests', 'prog', 'sunday', 'pop', 'eq']  # the new look, page by page
-css = open(SRC+'/panels.css').read() + '\n' + open(SRC+'/v3.css').read() + '\n' + open(SRC+'/v4.css').read() + '\n' + open(SRC+'/v5.css').read() + '\n' + open(SRC+'/v6.css').read() + '\n' + open(SRC+'/v7.css').read() + '\n' + open(SRC+'/v8.css').read() + '\n' + open(SRC+'/v9.css').read() + '\n' + open(SRC+'/v10.css').read() + '\n' + open(SRC+'/v11.css').read() + '\n' + open(SRC+'/v12.css').read() + '\n' + open(SRC+'/v13.css').read() + ''.join('\n' + open(SRC+f'/v14{x}.css').read() for x in V14) + '\n' + open(SRC+'/v15.css').read() + '\n' + open(SRC+'/v16.css').read()
-js = open(SRC+'/panels_v3.js').read() + '\n' + open(SRC+'/v3.js').read() + '\n' + open(SRC+'/v4mind.js').read() + '\n' + open(SRC+'/v5rust.js').read() + '\n' + open(SRC+'/v6social.js').read() + '\n' + open(SRC+'/v7queue.js').read() + '\n' + open(SRC+'/v8polish.js').read() + '\n' + open(SRC+'/v9flow.js').read() + '\n' + open(SRC+'/v10diary.js').read() + '\n' + open(SRC+'/v11scout.js').read() + '\n' + open(SRC+'/v12eq.js').read() + '\n' + open(SRC+'/v13shell.js').read() + '\n' + open(SRC+'/v13screens.js').read() + '\n' + open(SRC+'/v13mind.js').read() + '\n' + open(SRC+'/v13shadow.js').read() + '\n' + open(SRC+'/v13session.js').read() + '\n' + open(SRC+'/v13quests.js').read() + '\n' + open(SRC+'/v13prog.js').read() + '\n' + open(SRC+'/v14sunday.js').read() + '\n' + open(SRC+'/v15wins.js').read() + '\n' + open(SRC+'/v15study.js').read() + '\n' + open(SRC+'/v16work.js').read()
+css = open(SRC+'/panels.css').read() + '\n' + open(SRC+'/v3.css').read() + '\n' + open(SRC+'/v4.css').read() + '\n' + open(SRC+'/v5.css').read() + '\n' + open(SRC+'/v6.css').read() + '\n' + open(SRC+'/v7.css').read() + '\n' + open(SRC+'/v8.css').read() + '\n' + open(SRC+'/v9.css').read() + '\n' + open(SRC+'/v10.css').read() + '\n' + open(SRC+'/v11.css').read() + '\n' + open(SRC+'/v12.css').read() + '\n' + open(SRC+'/v13.css').read() + ''.join('\n' + open(SRC+f'/v14{x}.css').read() for x in V14) + '\n' + open(SRC+'/v15.css').read() + '\n' + open(SRC+'/v16.css').read() + '\n' + open(SRC+'/v17.css').read()
+js = open(SRC+'/panels_v3.js').read() + '\n' + open(SRC+'/v3.js').read() + '\n' + open(SRC+'/v4mind.js').read() + '\n' + open(SRC+'/v5rust.js').read() + '\n' + open(SRC+'/v6social.js').read() + '\n' + open(SRC+'/v7queue.js').read() + '\n' + open(SRC+'/v8polish.js').read() + '\n' + open(SRC+'/v9flow.js').read() + '\n' + open(SRC+'/v10diary.js').read() + '\n' + open(SRC+'/v11scout.js').read() + '\n' + open(SRC+'/v12eq.js').read() + '\n' + open(SRC+'/v13shell.js').read() + '\n' + open(SRC+'/v13screens.js').read() + '\n' + open(SRC+'/v13mind.js').read() + '\n' + open(SRC+'/v13shadow.js').read() + '\n' + open(SRC+'/v13session.js').read() + '\n' + open(SRC+'/v13quests.js').read() + '\n' + open(SRC+'/v13prog.js').read() + '\n' + open(SRC+'/v14sunday.js').read() + '\n' + open(SRC+'/v15wins.js').read() + '\n' + open(SRC+'/v15study.js').read() + '\n' + open(SRC+'/v16work.js').read() + '\n' + open(SRC+'/v17day.js').read()
 
 def rep(old, new, count=1):
     global s
     n = s.count(old)
     assert n == count, (n, old[:90])
     s = s.replace(old, new)
+
+# 0b. v63: this repo is public, so the plan it falls back to names no medicine; the real names come from the private data repo
+s = s.replace("Morning: sunscreen and the first minoxidil · Night: second minoxidil and finasteride, then the +1", "Morning: sunscreen and the first dose · Night: the other doses, then the +1")
+s = s.replace("Minoxidil morning and night, finasteride once, as prescribed.", "Your doses, as prescribed.").replace("'Minoxidil, morning','Minoxidil, night','Finasteride'", "'Morning dose','Night dose','Once-a-day dose'")
+assert not re.search('minoxidil|finasteride', s, re.I)
 
 # 0. v56: a sync that ends, or a field that closes, never redraws the page under a finger that is down; a fold's state is kept
 # at the tap itself (the toggle event comes later, and a redraw in between closed the fold again)
@@ -129,7 +134,7 @@ rep("""function baseTotals(){const c=cfg(),t=todayKey(),daily=[],by={mind:0,body
 const xpOfLv=(lv,ix)=>ix===0?1:Math.max(1,Math.min(4,Math.round(+(lv&&lv.xp)||1)));
 function trackXP(k,id,v){if(v<2)return Math.max(0,v);const pt=planFor(k).tracks[id]||{};let x=0;for(let j=0;j<Math.min(3,v);j++)x+=xpOfLv(pt[LV[j]],j);return x}
 function baseTotals(){const c=cfg(),t=todayKey(),daily=[],by={mind:0,body:0,look:0};let tot=0;
-  for(let k=c.start;k<=t;k=add(k,1)){const lv=logOf(k).lv||{},dt={};let n=0,r=0;for(const tr of T){const v=Math.max(0,Math.min(3,lv[tr.id]||0)),x=trackXP(k,tr.id,v)+(tr.id==='mind'?Object.values(logOf(k).wr||{}).reduce((a,y)=>a+Math.max(0,Math.min(4,+y||0)),0)+eqXP(logOf(k))+scoXP(logOf(k)):0);by[tr.id]+=x;dt[tr.id]=x;n+=x;r+=v}tot+=n;daily.push([k,n,tot,r,dt])}
+  for(let k=c.start;k<=t;k=add(k,1)){const lv=logOf(k).lv||{},dt={};let n=0,r=0;for(const tr of T){const v=Math.max(0,Math.min(3,lv[tr.id]||0)),x=trackXP(k,tr.id,v)+(tr.id==='mind'?wrXpDay(k,logOf(k))+eqXP(logOf(k))+scoXP(logOf(k)):0);by[tr.id]+=x;dt[tr.id]=x;n+=x;r+=v}tot+=n;daily.push([k,n,tot,r,dt])}
   return{tot,daily,by}}""")
 rep("today=daily.length?daily[daily.length-1][1]:0,i=info(t);", "today=daily.length?daily[daily.length-1][1]:0,todayR=daily.length?daily[daily.length-1][3]:0,i=info(t);")
 rep('stroke-dasharray="${ringDash(tFrom)}" style="stroke-opacity:${tFrom?1:0}"', 'stroke-dasharray="${ringDash(from<tot?Math.max(0,todayR-1):todayR)}" style="stroke-opacity:${(from<tot?todayR-1:todayR)>0?1:0}"')
@@ -176,8 +181,8 @@ rep("<dt>INT, STR, CHA</dt><dd>Rungs ticked in Mind, Body and Look.</dd>",
     "<dt>INT, STR, CHA</dt><dd>XP you keep in Mind, Body and Look, shown as kept of earned. Earned is every XP that track has ever given you. Each track's rust and missed Bases come off its own stat, and sun marks come off CHA; the lost part shows in red, and no stat goes below 0. Together they make your Rank XP.</dd>")
 
 # 10b. version you can see, and an open app that reloads itself when a new version lands
-CACHE = 62  # raise with every release: sw.js and Settings both show it
-APPV = f'v{CACHE} · 23 Dec'
+CACHE = 63  # raise with every release: sw.js and Settings both show it
+APPV = f'v{CACHE} · 26 Dec'
 rep("<p class=\"fb\">Data repo: ", "<p class=\"fb\">App version " + APPV + "</p>\n  <p class=\"fb\">Data repo: ")
 rep("if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});",
     "if('serviceWorker' in navigator){const had=!!navigator.serviceWorker.controller;let rl=false;navigator.serviceWorker.addEventListener('controllerchange',()=>{if(had&&!rl){rl=true;location.reload()}});navigator.serviceWorker.register('sw.js').then(r=>{r.update().catch(()=>{});document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')r.update().catch(()=>{})})}).catch(()=>{})}")

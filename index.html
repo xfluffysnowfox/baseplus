@@ -3022,6 +3022,132 @@ body.v8op #mind-body#mind-body :is(.land,.land circle,.won path,.draw,.draw>*){a
 .c-cr .c-st.z{opacity:.32}
 .c-xp{position:absolute;right:0;top:62px;z-index:3;white-space:nowrap;opacity:0;font:300 24px/1 'Noto Serif Display';font-stretch:90%;letter-spacing:-.02em;color:var(--xi);pointer-events:none}
 
+/* ===================== v63 the day list on Main ===================== */
+.x14{--dm:#ff4b37;--db:#9a55ff;--dl:#d3adff;--dw:#f4f4f5;--dq:#8fdcff;--de:#ffcf5a;--f-tight:"Saira XC","Arial Narrow",sans-serif}
+.d17{position:relative;margin:0 -16px;background:rgba(5,5,8,.8);color:#f3f1ec;font-family:var(--f-tight)}
+.d17 em{font-style:normal}
+.x14 #arena:not([hidden])~#tbody>.d17:first-child{margin-top:0}
+/* the arena: one hit when XP lands, whoever earned it steps in */
+.x14 #v-today .arena{height:286px!important}
+.x14 .arena .shard .im{transition:transform .45s cubic-bezier(.2,.8,.2,1)}
+.x14 .arena.hit .hm .im{transform:translateX(-7px) scale(1.03)}.x14 .arena.hit .hs .im{transform:translateX(7px) scale(1.03)}
+.x14 .arena .cut u{position:absolute;inset:0;overflow:hidden;clip-path:polygon(calc(var(--x) + var(--k) - 1px) 0,calc(var(--x) + var(--k) + 4px) 0,calc(var(--x) - var(--k) + 1px) 100%,calc(var(--x) - var(--k) - 1px) 100%)}
+.x14 .arena .cut u::after{content:"";position:absolute;left:0;right:0;top:-46%;height:44%;background:linear-gradient(180deg,transparent,#fff 45%,#ffd9d2 60%,transparent);filter:drop-shadow(0 0 10px #fff);animation:d17run 5.2s 1.6s cubic-bezier(.5,0,.4,1) infinite}
+@keyframes d17run{0%{transform:none}26%,100%{transform:translateY(340%)}}
+.x14 .arena .shard.hm .im::after{animation:d17eye 6.4s 2s infinite}
+@keyframes d17eye{0%,86%,100%{opacity:1}88%{opacity:.35}90%{opacity:1}92%{opacity:.5}95%{opacity:1.0;filter:brightness(1.6)}}
+.x14 .shard.hm .sl b{font-size:var(--nf,34px)!important}
+/* level, today's XP, what it opens */
+.x14 .d17 .x-lvl{display:flex!important;gap:10px!important;align-items:baseline;padding:14px 16px 9px!important;font:500 18px/1 var(--f-tight)!important;color:#cfcdc8}
+.x14 .d17 .x-lvl b{font:700 24px/1 var(--f-tight)!important;color:#fff}.x14 .d17 .x-lvl span{margin-left:auto}
+.d17 .lb{height:6px;background:repeating-linear-gradient(115deg,#8b8994 0 3px,#3a3a44 3px 7px)}.d17 .lb i{display:block;height:100%;width:var(--p);background:#fff;box-shadow:0 0 12px #fff9;transition:width .5s cubic-bezier(.2,.8,.2,1)}
+.d17 .er{display:flex;justify-content:space-between;align-items:baseline;padding:15px 16px 0}.d17 .er b{font-weight:700;font-size:22px;line-height:1}.d17 .er span{font-weight:500;font-size:20px;line-height:1;color:#cfcdc8}
+.d17 .er em{display:inline-block;font-weight:700;font-size:38px;line-height:.8;color:#fff}.d17 .er em.jmp{animation:d17p .28s}@keyframes d17p{40%{transform:scale(1.35)}}
+.d17 .sgs{display:flex;gap:3px;height:22px;margin:11px 20px 0}
+.d17 .sgs i{flex:1;transform:skewX(-16deg);background:color-mix(in srgb,var(--c) 15%,#101015);box-shadow:inset 0 -2px 0 color-mix(in srgb,var(--c) 52%,#101015)}
+.d17 .sgs i.pt{background:linear-gradient(90deg,var(--c) var(--p),color-mix(in srgb,var(--c) 15%,#101015) 0)}
+.d17 .sgs i.on{background:var(--c);box-shadow:0 0 14px color-mix(in srgb,var(--c) 60%,transparent)}
+.d17 .sgs i.on.wt{background:color-mix(in srgb,var(--c) 15%,#101015);box-shadow:none}.d17 .sgs i.nw{animation:d17l .4s}@keyframes d17l{0%{background:#fff;transform:skewX(-16deg) scaleY(1.7)}}
+.d17 .tr{display:grid;grid-template-columns:1.4fr .8fr .95fr;gap:4px;padding:14px 16px 15px}.d17 .tr[style*="--n:2"]{grid-template-columns:1.3fr 1fr}
+.d17 .tr div{min-width:0;background:linear-gradient(101deg,#33323c var(--f,0%),#17171d calc(var(--f,0%) + .5%));padding:9px 11px 8px;clip-path:polygon(7px 0,100% 0,calc(100% - 7px) 100%,0 100%)}
+.d17 .tr b,.d17 .tr span{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.d17 .tr b{font-weight:700;font-size:18px;line-height:1.05}.d17 .tr span{font-weight:500;font-size:16px;line-height:1.1;color:#b3b1ac;margin-top:3px}
+.d17 .tr .got{background:#f3f1ec}.d17 .tr .got b{color:#050508}.d17 .tr .got span{color:#3c3b38}
+/* the tasks */
+.d17.qn{padding:0!important;border:0!important}
+.d17 .must{position:relative;border:0!important;border-radius:0!important;margin:0!important;padding:0!important;background:linear-gradient(180deg,rgba(255,40,22,calc(.07 + var(--heat)*.4)),rgba(255,40,22,calc(var(--heat)*.12)) 70%,transparent);box-shadow:inset 0 2px 0 rgba(255,75,55,calc(.25 + var(--heat)*.75)),0 -10px 34px -8px rgba(255,50,30,calc(var(--heat)*.75))}
+.d17 .must.pz{animation:d17pz 2.6s ease-in-out infinite}@keyframes d17pz{50%{box-shadow:inset 0 2px 0 #ff4b37,0 -10px 44px -4px rgba(255,50,30,.7)}}
+.d17 .gh{display:flex;justify-content:space-between;align-items:baseline;gap:12px;padding:15px 16px 9px}.d17 .gh b{font-weight:700;font-size:24px;line-height:1}.d17 .gh span{font-weight:500;font-size:18px;line-height:1;color:#c3c1bd}
+.d17 .must .gh span{color:color-mix(in srgb,#ffd2ca calc(var(--heat)*100%),#c3c1bd)}
+.d17r{--c:#fff;position:relative;display:grid;grid-template-columns:52px minmax(0,1fr) auto;align-items:center;min-height:62px;border-top:1px solid #26262e;overflow:hidden;font-family:var(--f-tight)}
+.d17r .mk{display:grid;place-items:center;width:52px;min-height:62px;padding:0;margin:0;border:0;border-radius:0;background:none;box-shadow:none;align-self:stretch;cursor:pointer}
+.x14 .d17r .mk .tick{display:block;width:22px;height:22px;margin:0;border:2px solid var(--c)!important;border-radius:50%!important;background:none!important;box-shadow:none!important;transition:background .2s,box-shadow .2s,transform .2s}.d17r .mk .tick::after,.d17r .mk .tick::before{content:none!important;display:none!important}
+.x14 .d17r.k-d .mk .tick{width:18px;height:18px;border-radius:0!important;transform:rotate(45deg)}.x14 .d17r.k-s .mk .tick{width:19px;height:19px;border-radius:0!important}.x14 .d17r.k-b .mk .tick{width:14px;height:22px;border-radius:0!important}
+.d17r .mk:active .tick{background:var(--c)!important}.d17r .mk:disabled{cursor:default}
+.d17r .tb{min-width:0;padding:10px 0;margin:0;border:0;background:none;color:inherit;text-align:left;cursor:pointer;align-self:stretch;display:flex;flex-direction:column;justify-content:center}
+.d17r .tt{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;font:400 17px/1.22 "Geist",system-ui,sans-serif;color:#f3f1ec;text-wrap:pretty}
+.d17r .sb{display:block;margin-top:4px;font-weight:500;font-size:17px;line-height:1.15;color:#b3b1ac}
+.d17 .must .d17r:not(.dn) .sb{color:color-mix(in srgb,#ffc2b8 calc(var(--heat)*100%),#b3b1ac)}
+.d17r .xp{padding:0 16px 0 12px;font-weight:700;font-size:27px;line-height:1;color:var(--c);white-space:nowrap}.d17r .xp small{margin-left:2px;font-weight:500;font-size:16px}.d17r .xp.s{font-weight:500;font-size:18px}
+.d17r.nx{background:linear-gradient(90deg,color-mix(in srgb,var(--c) 20%,transparent),transparent 90%)}.d17r.nx .tt{font-weight:500;font-size:19px}
+.d17r.nx::before{content:"";position:absolute;left:0;top:0;bottom:0;width:4px;background:var(--c);box-shadow:0 0 16px var(--c)}
+.x14 .d17r.dn .mk .tick{background:var(--c)!important;box-shadow:0 0 14px var(--c)!important}.d17r.dn .tt,.d17r.dn .sb,.d17r.sk .tt,.d17r.sk .sb{color:#96948f!important}.d17r.dn .xp{opacity:.55}.d17r.wt .mk .tick{opacity:.45}.d17r.wt .tt{color:#c3c1bd}
+.d17r.eq{background:linear-gradient(90deg,rgba(255,207,90,.16),transparent)}
+.d17r .pf{position:absolute;left:0;bottom:0;height:3px;width:var(--pf);background:var(--c);box-shadow:0 0 10px var(--c)}
+.d17r .ct{position:absolute;left:-10%;right:-10%;top:31px;height:4px;background:linear-gradient(90deg,var(--c),#fff 50%,var(--c));box-shadow:0 0 18px var(--c);transform:rotate(-5deg) scaleX(0);transform-origin:0 50%;opacity:0;pointer-events:none}
+.d17r.go .ct{animation:d17c .46s cubic-bezier(.1,.8,.2,1)}@keyframes d17c{0%{transform:rotate(-5deg) scaleX(0);opacity:1}45%{transform:rotate(-5deg) scaleX(1);opacity:1}100%{transform:rotate(-5deg) scaleX(1) scaleY(.2);opacity:0}}
+.d17r.go .mk .tick{animation:d17k .5s cubic-bezier(.2,.9,.2,1)}@keyframes d17k{30%{scale:1.7}}
+.d17r .dz{grid-column:2/4;display:flex;flex-wrap:wrap;gap:8px;padding:0 16px 12px 0}
+.d17r .dz button{display:flex;align-items:center;gap:9px;min-height:44px;padding:0 14px 0 12px;border:0;border-radius:0;background:#1d1a26;color:#efe6ff;font:500 18px/1 var(--f-tight);cursor:pointer;clip-path:polygon(7px 0,100% 0,calc(100% - 7px) 100%,0 100%)}
+.d17r .dz i{width:11px;height:11px;border:2px solid var(--c);transform:rotate(45deg)}.d17r .dz [aria-pressed=true]{background:var(--c);color:#0a0315}.d17r .dz [aria-pressed=true] i{background:#0a0315;border-color:#0a0315}
+/* the next task's own buttons */
+.d17r .ac{grid-column:1/4;display:flex;gap:4px;padding:0 16px 14px}
+.x14 .d17r .ac .x-btn{flex:1 1 0!important;min-width:0;min-height:52px!important;height:auto;padding:0 8px!important;margin:0;border:0;border-radius:0!important;justify-content:center!important;background:#262530!important;color:#f3f1ec!important;font:700 20px/1 var(--f-tight)!important;clip-path:polygon(8px 0,100% 0,calc(100% - 8px) 100%,0 100%)!important;box-shadow:none!important;white-space:nowrap}
+.x14 .d17r .ac .x-btn:first-child{flex:1.35 1 0!important;background:var(--c)!important;color:#08050b!important}
+.x14 .d17r .ac .x-btn:active{filter:brightness(1.3)}
+/* the opened card, in the voice of its app */
+.d17r .pn{grid-column:1/4;padding:4px 16px 18px;animation:d17o .28s cubic-bezier(.2,.8,.2,1)}@keyframes d17o{from{opacity:0;clip-path:inset(0 0 100% 0)}to{clip-path:inset(0)}}
+[data-still] .d17r .pn{animation:none}
+.x14 .d17r .x-one h2{font-size:32px!important}.x14 .d17r .v-shadow h2{font-size:25px!important}
+.x14 .d17r .x-one .x-btns{flex-wrap:wrap!important;gap:10px!important}.x14 .d17r .v-mind .x-btns{gap:8px 18px!important;flex-wrap:nowrap!important}.x14 .d17r .v-mind .x-btns .x-btn:first-child{min-width:96px;padding:0 26px!important}.x14 .d17r .v-mind .x-btns .x-btn.q{font-size:17px!important;padding:0!important}
+.d17r.op .tb .tt{display:none}.d17r.op .tb .sb{margin:0;font-size:18px}.x14 .d17r .x-one>.x-who{display:none}.x14 .d17r .x-one>.x-who+h2{margin-top:0!important}#ptsh .tt{display:block}
+.x14 .d17r .x-one .x-btns .x-btn{min-height:54px!important;margin:0}
+.x14 .d17r .v-shadow .x-btns .x-btn.q{flex:1 1 84px!important}
+.d17st{margin:14px 0 0;padding:0 0 0 22px;font:400 16px/1.5 "Geist",system-ui,sans-serif;color:#d8d6d1}.d17st li{margin:0 0 6px}
+.d17r .x-doses{margin-top:14px}
+/* how far did you get */
+.x14 .d17f h4{margin:8px 0 12px!important;font:700 23px/1.1 var(--f-tight)!important;color:#fff!important}
+.d17f .ps{display:grid;grid-template-columns:repeat(4,1fr);gap:4px}
+.d17f .ps button{min-height:82px;padding:0 4px;border:0;border-radius:0;background:#1a1a21;color:#d8d6d1;font:500 17px/1.05 var(--f-tight);cursor:pointer;transform:skewX(-8deg);display:flex;flex-direction:column;justify-content:flex-end;gap:9px;padding-bottom:10px;align-items:center}
+.d17f .ps i{display:block;width:calc(100% - 8px);height:20px;background:color-mix(in srgb,var(--c) 18%,#101015);transition:background .2s}.d17f .ps .on i{background:var(--c);box-shadow:0 0 14px color-mix(in srgb,var(--c) 60%,transparent)}.d17f .ps [aria-pressed=true]{background:#f3f1ec;color:#050508}
+.d17f .pgs{display:grid;grid-template-columns:1.2fr 1fr;gap:8px}.d17f .pgs label{font:500 17px/1.2 var(--f-tight);color:#c3c1bd}.d17f .pgs input{display:block;width:100%;min-height:58px;margin-top:6px;padding:0 14px;border:0;border-radius:0;border-bottom:3px solid var(--c);background:#1a1a21;color:#fff;font:700 30px/1 var(--f-tight)}
+.d17f .py{margin:14px 0 0;font:500 18px/1.25 var(--f-tight);color:#c3c1bd;min-height:24px}.d17f .py b{font-weight:700;font-size:24px;color:var(--c)}
+.x14 .d17f .x-check{margin-top:12px;font:400 15px/1.35 "Geist",system-ui,sans-serif;color:#d8d6d1}
+.d17f .fb{display:flex;gap:4px;margin-top:14px}
+.d17f .fbb,#tbody .d17f .c-form .c-save.c-save,#ptsh#ptsh .c-form .c-save{flex:1 1 0;min-width:0;min-height:54px!important;margin:0;padding:0 12px!important;border:0!important;border-radius:0!important;background:#262530!important;color:#f3f1ec!important;font:700 21px/1 var(--f-tight)!important;clip-path:polygon(8px 0,100% 0,calc(100% - 8px) 100%,0 100%);cursor:pointer;box-shadow:none!important}
+.d17f .fbb:first-child{flex-grow:1.6;background:var(--c)!important;color:#08050b!important}#tbody .d17f .c-form .c-save.c-save,#ptsh#ptsh .c-form .c-save{background:#ff4b37!important;color:#120302!important}.d17f .fbb:disabled{opacity:.4;cursor:default}
+.d17f .ps [aria-pressed=true] i{background:#050508!important;box-shadow:none!important}
+.c-sx{display:grid;gap:2px}.c-sx>div{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:10px;padding:9px 0;border-top:1px solid var(--xl,#26262e)}.c-sx>div:first-child{border-top:0}
+.c-sx p{margin:0;font:400 16px/1.25 "Geist",system-ui,sans-serif;color:#f3f1ec}.c-sx small{display:block;margin-top:2px;font-size:14px;color:#b3b1ac}
+.c-sx span{display:flex;gap:2px}.c-sx button{min-height:46px;padding:0 10px;border:0;border-radius:0;background:#1a1a21;color:#d8d6d1;font:600 17px/1 var(--f-tight);cursor:pointer}
+.c-sx [aria-pressed=true]{background:#f3f1ec;color:#050508}.c-sx [data-w16ses$="|y"][aria-pressed=true]{background:#ff4b37;color:#120302}
+.d17f .c-form{margin-top:0}.d17f .c-form>input[type=text]{border:0;border-bottom:3px solid var(--c);background:#1a1a21;color:#fff}.d17f .c-form .s-step .x-btn{border:0!important;background:#262530!important;color:#fff!important;box-shadow:none!important;border-radius:0}.d17f .c-form .s-step input{background:#1a1a21;color:#fff;border:0;border-radius:0;min-height:52px;font:700 26px/1 var(--f-tight);text-align:center}
+.d17f .c-form .s-step{display:flex;align-items:center;gap:4px}.d17f .c-form .x-soft{margin:0;font:400 15px/1.35 "Geist",system-ui,sans-serif;color:#c3c1bd}.x14 .d17f .c-form h4{margin:4px 0 -4px!important}
+#ptsh{position:fixed;inset:0;z-index:70;display:flex;align-items:flex-end;background:rgba(3,3,6,.72);animation:d17f .2s}@keyframes d17f{from{opacity:0}}
+#ptsh .d17r{display:block;width:100%;max-width:560px;margin:0 auto;max-height:88vh;overflow:auto;padding:18px 0 calc(10px + env(safe-area-inset-bottom));background:#0b0b10;border-top:4px solid var(--c);color:#f3f1ec;animation:d17u .32s cubic-bezier(.2,.9,.2,1)}@keyframes d17u{from{transform:translateY(60%)}}
+#ptsh .d17r>.x-soft{margin:0;padding:0 16px;font:400 15px/1.35 "Geist",system-ui,sans-serif;color:#c3c1bd}#ptsh .x-link{margin:0 16px}
+.d17ch{margin-top:10px}.d17pl{margin-top:4px}
+/* day by hours, day done */
+.x14 .d17 .x-all{display:flex;justify-content:space-between;width:100%;min-height:58px;padding:0 16px!important;margin:0;border:0;border-top:1px solid #26262e;border-radius:0;background:none;font:700 21px/1 var(--f-tight)!important;color:#f3f1ec;align-items:center}.d17 .x-all span{font-weight:500;font-size:18px;color:#c3c1bd}
+.x14 .d17 .x-then{margin:0;padding:0 16px 14px}
+.d17e{padding:26px 16px 24px}.d17e h2{margin:0;font:700 34px/1.02 var(--f-tight)}
+.x14 #tbody>.x-ban,.x14 #tbody>.ban{margin-top:16px}
+.x14 #tbody .d17 .s-ask,.x14 #tbody>.s-ask{margin:0!important;padding:16px!important;border:0!important;border-top:1px solid #26262e!important;border-radius:0!important;background:#121218!important}.x14 #tbody>.s-ask{margin:0 -16px!important}
+.x14 #tbody .s-ask h3{margin:0!important;font:700 22px/1.12 var(--f-tight)!important}.x14 #tbody .s-ask .x-soft{margin:5px 0 0!important;font:400 15px/1.3 "Geist",system-ui,sans-serif!important}
+.x14 #tbody .s-ask .s-step,.x14 #tbody .s-ask .x-btns{display:flex!important;gap:4px!important;margin:12px 0 0!important}.x14 #tbody .s-ask input{flex:1.4 1 0;min-width:0;min-height:52px!important;border:0!important;border-bottom:3px solid #ff4b37!important;border-radius:0!important;background:#1d1d25!important;font:500 20px/1 var(--f-tight)!important}
+.x14 #tbody .s-ask .x-btn{flex:1 1 0!important;min-width:0;min-height:52px!important;padding:0 8px!important;justify-content:center!important;font:700 20px/1 var(--f-tight)!important;clip-path:polygon(8px 0,100% 0,calc(100% - 8px) 100%,0 100%)!important}.x14 #tbody .s-ask .x-btn.q{background:#262530!important;color:#f3f1ec!important}
+/* flying XP, and the strip that drops in when the bar is off screen */
+.d17x{position:fixed;z-index:80;left:0;top:0;width:22px;height:18px;pointer-events:none;box-shadow:0 0 18px currentColor}
+#d17hud{position:fixed;z-index:79;left:0;right:0;top:0;display:flex;justify-content:space-between;align-items:baseline;padding:calc(14px + env(safe-area-inset-top)) 16px 14px;background:#050508;color:#f3f1ec;transform:translateY(-110%);transition:transform .32s cubic-bezier(.2,.9,.2,1);pointer-events:none;font-family:"Saira XC","Arial Narrow",sans-serif}#d17hud.on{transform:none}
+#d17hud b{font-weight:700;font-size:28px;line-height:1}#d17hud span{font-weight:500;font-size:19px;color:#cfcdc8}#d17hud i{position:absolute;left:0;bottom:0;height:5px;width:var(--p);background:linear-gradient(90deg,#ff4b37,#9a55ff);box-shadow:0 0 14px #ff4b37}
+/* Day clear and Level up */
+#d17ov{position:fixed;inset:0;z-index:90;width:100%;margin:0;padding:0;border:0;border-radius:0;background:#050508;color:#f3f1ec;text-align:left;overflow:hidden;cursor:pointer;font-family:"Saira XC","Arial Narrow",sans-serif}
+#d17ov .pic{position:absolute;inset:0;overflow:hidden}#d17ov .pic img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+#d17ov .t1{clip-path:polygon(0 0,100% 0,100% 46%,0 58%)}#d17ov .t2{clip-path:polygon(0 58%,100% 46%,100% 100%,0 100%)}
+#d17ov .pic::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,#050508 10%,rgba(5,5,8,.8) 34%,rgba(5,5,8,.06) 62%,rgba(5,5,8,.3))}
+#d17ov .sl{position:absolute;left:-10%;right:-10%;top:52%;height:9px;margin-top:-4px;background:linear-gradient(90deg,#ff4b37 0 42%,#fff 44% 84%,#d3adff);box-shadow:0 0 34px rgba(255,90,70,.75);transform:rotate(calc(-1deg*var(--ra,14)));transform-origin:50% 50%}
+#d17ov.lvl .sl{background:linear-gradient(90deg,#9a55ff,#fff 45% 80%,#d3adff);box-shadow:0 0 40px #9a55ff}
+#d17ov .big{position:absolute;right:16px;top:25%;font-weight:700;font-size:min(96vw,400px);line-height:.76;text-shadow:0 0 70px #9a55ffcc}#d17ov .was{position:absolute;left:18px;top:42%;font-weight:700;font-size:120px;line-height:.76;color:transparent;-webkit-text-stroke:2px #d3adff}
+#d17ov .w1{clip-path:polygon(0 0,100% 0,100% 40%,0 62%);transform:translate(-5px,-7px)}#d17ov .w2{clip-path:polygon(0 66%,100% 44%,100% 100%,0 100%);transform:translate(6px,7px)}
+#d17ov .tx{position:absolute;left:16px;right:16px;bottom:calc(34px + env(safe-area-inset-bottom))}#d17ov .tx b{display:block;font-weight:700;font-size:min(24vw,100px);line-height:.84}#d17ov .tx>span{display:flex;justify-content:space-between;gap:12px;margin-top:14px;font-weight:500;font-size:22px;line-height:1.2;color:#dcdad5}
+#d17ov u{display:block;margin-top:20px;padding:16px 18px 15px;background:#f3f1ec;color:#050508;font-weight:700;font-size:23px;line-height:1;text-decoration:none;clip-path:polygon(9px 0,100% 0,calc(100% - 9px) 100%,0 100%)}
+#d17ov.in .t1{animation:d17t1 .62s .26s cubic-bezier(.2,.9,.2,1) backwards}#d17ov.in .t2{animation:d17t2 .62s .26s cubic-bezier(.2,.9,.2,1) backwards}
+@keyframes d17t1{0%{transform:translate(-26px,-22px);filter:brightness(2.6)}}@keyframes d17t2{0%{transform:translate(26px,22px);filter:brightness(2.6)}}
+#d17ov.in .sl{animation:d17sl .34s .06s cubic-bezier(.1,.8,.2,1) backwards}@keyframes d17sl{from{clip-path:inset(-40px 100% -40px 0)}to{clip-path:inset(-40px 0 -40px 0)}}
+#d17ov.in .big,#d17ov.in .tx b{animation:d17bg .5s .34s cubic-bezier(.1,.9,.2,1) backwards}@keyframes d17bg{from{transform:translateX(70px);opacity:0}}
+#d17ov.in .was,#d17ov.in .tx>span,#d17ov.in u{animation:d17f .5s .62s backwards}
+@media (max-width:379px){.d17r .xp{padding-left:8px;font-size:24px}.d17 .tr b{font-size:16.5px}.d17 .tr span{font-size:15px}.c-sx button{padding:0 7px}.x14 .d17r .ac .x-btn{font-size:18px!important}}
+@media (prefers-reduced-motion:reduce){.d17,.d17 *,.d17r *,.d17r::before,#ptsh,#ptsh *,#d17ov,#d17ov *,#d17hud,.x14 .arena .im,.x14 .arena .im::after,.x14 .arena .cut u::after{animation:none!important;transition:none!important}.x14 .arena .cut u{display:none}}
+
 .rung .tag .rx{display:block;font:600 9.5px/1 var(--fd);font-style:normal;letter-spacing:.02em;opacity:.8;margin-top:4px;color:var(--ink)}
 .rung.on .tag .rx{opacity:.5}
 </style>
@@ -3089,8 +3215,8 @@ const LV=['b','p1','p2'],LN=['Base','+1','+2'];
 const DEF={start:'2026-12-07',skips:2,
   treat:'One chapter of Lord of the Mysteries or one episode, guilt-free (before 11 pm)',
   skipCost:"Write one line on why, and tomorrow that track's Base comes first, before your phone",
-  cue:{mind:'After breakfast, before the phone',body:'Exam days: right after waking · gap days: your gym slot',look:'Morning: sunscreen and the first minoxidil · Night: second minoxidil and finasteride, then the +1'},
-  look:{b:{t:'Minoxidil morning and night, finasteride once, as prescribed. Morning: wash your face, sunscreen on face and neck. Tick Base once all three doses are in',in:'doses',doses:['Minoxidil, morning','Minoxidil, night','Finasteride']},p1:{t:'Night: Yoga, then wash your face and moisturise; brush and floss'},p2:{t:'+1, plus about 110 g protein (protein first at every meal) and 3 portions of fruit or veg'}}};
+  cue:{mind:'After breakfast, before the phone',body:'Exam days: right after waking · gap days: your gym slot',look:'Morning: sunscreen and the first dose · Night: the other doses, then the +1'},
+  look:{b:{t:'Your doses, as prescribed. Morning: wash your face, sunscreen on face and neck. Tick Base once all three doses are in',in:'doses',doses:['Morning dose','Night dose','Once-a-day dose']},p1:{t:'Night: Yoga, then wash your face and moisturise; brush and floss'},p2:{t:'+1, plus about 110 g protein (protein first at every meal) and 3 portions of fruit or veg'}}};
 const S={plan:{},log:{},set:{},sun:{},park:{items:[]},chg:{items:[]},runs:{},hlib:{on:true,items:[],hist:[]},hfind:{items:[]},hadd:{items:[]},hwhy:{},hsrc:{},qc:{},qs:{},pc:{},ps:{},sh:{},mpsy:{},mres:{},mwr:{},msoc:{},eq:{},sets:{},mbd:{},cod:{},dro:{},dia:{},sco:null,scm:{},push:{}};
 const LS='baseplus.v1';
 try{const c=JSON.parse(localStorage.getItem(LS)||'null');if(c)for(const k in S)if(c[k])S[k]=c[k]}catch(e){}
@@ -3260,7 +3386,7 @@ async function connect(){
 function syncBox(){
   const standalone=matchMedia('(display-mode: standalone)').matches;
   return `<div class="box"><h2>Sync</h2><p class="fb" style="margin-top:0">${esc(statusText()||'Not connected')}</p>
-  <p class="fb">App version v62 · 23 Dec</p>
+  <p class="fb">App version v63 · 26 Dec</p>
   <p class="fb">Data repo: ${esc(G.owner+'/'+G.repo)}${G.exp?' · token expires '+esc(fmtLong(G.exp)):''}</p>
   <div class="row"><button class="btn" id="sy-now" ${G.token?'':'disabled'}>Sync now</button><button class="btn ghost" id="sy-token">${G.token?'Change token':'Connect'}</button>${installEvt?'<button class="btn ghost" id="sy-install">Install app</button>':''}</div>
   ${standalone||installEvt?'':'<p class="fb">To install: Chrome menu ⋮ → Install app (or Add to Home screen).</p>'}</div>`+sndBox()+pushBox()+diaryBox()}
@@ -3509,7 +3635,7 @@ let shownXP=null;
 const xpOfLv=(lv,ix)=>ix===0?1:Math.max(1,Math.min(4,Math.round(+(lv&&lv.xp)||1)));
 function trackXP(k,id,v){if(v<2)return Math.max(0,v);const pt=planFor(k).tracks[id]||{};let x=0;for(let j=0;j<Math.min(3,v);j++)x+=xpOfLv(pt[LV[j]],j);return x}
 function baseTotals(){const c=cfg(),t=todayKey(),daily=[],by={mind:0,body:0,look:0};let tot=0;
-  for(let k=c.start;k<=t;k=add(k,1)){const lv=logOf(k).lv||{},dt={};let n=0,r=0;for(const tr of T){const v=Math.max(0,Math.min(3,lv[tr.id]||0)),x=trackXP(k,tr.id,v)+(tr.id==='mind'?Object.values(logOf(k).wr||{}).reduce((a,y)=>a+Math.max(0,Math.min(4,+y||0)),0)+eqXP(logOf(k))+scoXP(logOf(k)):0);by[tr.id]+=x;dt[tr.id]=x;n+=x;r+=v}tot+=n;daily.push([k,n,tot,r,dt])}
+  for(let k=c.start;k<=t;k=add(k,1)){const lv=logOf(k).lv||{},dt={};let n=0,r=0;for(const tr of T){const v=Math.max(0,Math.min(3,lv[tr.id]||0)),x=trackXP(k,tr.id,v)+(tr.id==='mind'?wrXpDay(k,logOf(k))+eqXP(logOf(k))+scoXP(logOf(k)):0);by[tr.id]+=x;dt[tr.id]=x;n+=x;r+=v}tot+=n;daily.push([k,n,tot,r,dt])}
   return{tot,daily,by}}
 const RING=2*Math.PI*46,ringDash=n=>(RING*Math.min(9,n)/9).toFixed(1)+' '+RING.toFixed(1);
 const pctIn=(xp,L)=>Math.max(0,Math.min(100,100*(xp-L.at)/(L.next-L.at)));
@@ -4096,12 +4222,13 @@ const CRACK='<svg class="ck" viewBox="0 0 100 300" preserveAspectRatio="none" ar
 const X14EY={alastor:['-50%','-28%','170%'],lelouch:['-48%','-68%','205%'],jinwoo:['-47%','-40%','210%']};
 function renderArena(show){const el=$('#arena');if(!el)return;const R=arenaRoster();el.hidden=!show||!R.length;if(el.hidden)return;
   const sc=arenaScores(),m=R.find(a=>a.go==='mind'),s=R.find(a=>a.go==='shadow'),W=R.filter(a=>a.quest),a=sc[(m||{}).id]||0,b=sc[(s||{}).id]||0,
-    key=R.map(r=>r.id+':'+(sc[r.id]||0).toFixed(2)).join('|');if(key===arenaKey&&el.childElementCount)return;arenaKey=key;
-  const x=50+Math.max(-9,Math.min(9,(a-b)*30)),lead=a>b?m:s;
+    key=R.map(r=>r.id+':'+(sc[r.id]||0).toFixed(2)).join('|'),td=rust().days,d1=(td[td.length-1]||{}).xt||{mind:0,body:0,look:0},
+    x=50+Math.max(-9,Math.min(9,Math.max(-9,Math.min(9,(a-b)*30))+1.6*(d1.mind-d1.body-d1.look))),lead=a>b?m:s;el.style.setProperty('--x',x.toFixed(1)+'%');el.style.setProperty('--nf',Math.min(34,(x/100*Math.min(innerWidth,560)-52)/4.15).toFixed(1)+'px'); /* v63: whoever earned more today pushes the slash */
+  if(key===arenaKey&&el.childElementCount)return;arenaKey=key;
   const half=(r,c)=>r?`<button class="shard ${c}${r===lead?' lead':''}" data-go="${r.go}" data-id="${r.id}" style="--c:${r.c}" aria-label="${esc(r.name)}, ${esc(r.role)}${r===lead?', leads':''}"><div class="im">${pImg(r.img,'',r.pos)}</div><span class="sl"><span>${r===lead?'Leads this week':''}</span><b>${esc(r.name)}</b></span></button>`:'';
-  el.style.setProperty('--x',x.toFixed(1)+'%');el.style.setProperty('--lc',(lead||R[0]).c+'44');
+  el.style.setProperty('--lc',(lead||R[0]).c+'44');
   const intro=!arenaPlayed&&!PCALM();el.classList.toggle('intro',intro);
-  el.innerHTML=half(m,'hm')+half(s,'hs')+'<div class="cut" aria-hidden="true"><i></i></div>'+(W.length?`<div class="eyes" style="--n:${W.length}">${W.map((r,i)=>{const l=qLoop(r.id),e=X14EY[r.id]||['0','-40%','100%'];return `<button data-go="${r.go}" data-id="${r.id}" aria-label="${esc(r.name)}, Quests" style="--i:${i};--ex:${e[0]};--ey:${e[1]};--ew:${e[2]}"><div class="im">${pImg(l?l+'.webp':r.img)}</div></button>`}).join('')}</div>`:'');pHydrate(el);
+  el.innerHTML=half(m,'hm')+half(s,'hs')+'<div class="cut" aria-hidden="true"><i></i><u></u></div>'+(W.length?`<div class="eyes" style="--n:${W.length}">${W.map((r,i)=>{const l=qLoop(r.id),e=X14EY[r.id]||['0','-40%','100%'];return `<button data-go="${r.go}" data-id="${r.id}" aria-label="${esc(r.name)}, Quests" style="--i:${i};--ex:${e[0]};--ey:${e[1]};--ew:${e[2]}"><div class="im">${pImg(l?l+'.webp':r.img)}</div></button>`}).join('')}</div>`:'');pHydrate(el);
   if(intro){arenaPlayed=true;setTimeout(()=>el.classList.remove('intro'),1700)}}
 function arenaGo(btn){const go=btn.dataset.go,img=btn.querySelector('img');
   if(PCALM()||!img||!img.src){location.hash=go;return}
@@ -4202,6 +4329,7 @@ const SFX=(()=>{let ctx=null,out=null,idle=0;
     osc.connect(g);g.connect(out);osc.start(t0);osc.stop(t0+dur+.05)}
   const P={
     hit:t=>{tone([520,780],t,.16,{v:.05,glide:.05});tone(1560,t+.025,.1,{v:.012})},
+    xp:(t,i)=>{tone(523.3*Math.pow(2,[0,2,4,7,9,12,14,16,19,21,24][Math.max(0,i||0)%11]/12),t,.26,{v:.045,a:.03})}, /* one step higher for each XP */
     base:t=>{tone(660,t,.2,{v:.05});tone(990,t+.07,.32,{v:.04})},
     sys:t=>{tone(880,t,.16,{v:.045});tone(1318.5,t+.09,.3,{v:.038})},
     ko:t=>{[523.3,659.3,784,1046.5].forEach((f,i)=>tone(f,t+i*.085,.55,{v:.045,type:i===3?'triangle':'sine'}));tone(261.6,t,.8,{v:.035,a:.04})},
@@ -4217,7 +4345,7 @@ const SFX=(()=>{let ctx=null,out=null,idle=0;
     hold:t=>{[392,329.6,261.6].forEach((f,i)=>tone(f,t+i*.2,.6,{v:.026,a:.05}))},
     drop:t=>{tone(174.6,t,1.4,{v:.03,a:.12})},
     clear:t=>{[523.3,659.3,784].forEach((f,i)=>tone(f,t+i*.12,.6,{v:.026,a:.04}))}};
-  function play(n){if(!on()||!P[n])return;const c=init();if(!c)return;if(c.state==='suspended')c.resume().catch(()=>{});try{P[n](c.currentTime+.03)}catch(e){}
+  function play(n,a){if(!on()||!P[n])return;const c=init();if(!c)return;if(c.state==='suspended')c.resume().catch(()=>{});try{P[n](c.currentTime+.03,a)}catch(e){}
     clearTimeout(idle);idle=setTimeout(()=>{if(ctx&&ctx.state==='running')ctx.suspend().catch(()=>{})},5000)}
   return{play,on,set:v=>{try{localStorage.setItem('baseplus.snd',v?'1':'0')}catch(e){}}}})();
 function v3Once(key){try{const k='baseplus.once.'+key;if(localStorage.getItem(k))return false;localStorage.setItem(k,'1');return true}catch(e){return true}}
@@ -4530,8 +4658,9 @@ function rDay(k,papers,Lo){const L=Lo||logOf(k),P=planFor(k),lv=L.lv||{},sk=L.sk
     LV.forEach((lk,ix)=>{const r=pt[lk];if(r&&!r.rest&&!(L.rough&&ix>0)){const x=mqXpOf(tr.id,k,r,ix),tg=rTags(tr.id,ix,r);plan[tr.id]+=x;if(r.t)for(const g of tg)off[g]=(off[g]||0)+x/tg.length}});
     xt[tr.id]=trackXP(k,tr.id,v); // the same XP the level bar has always counted
     for(let ix=0;ix<v;ix++){const r=pt[LV[ix]]||{},x=ix===0?mqXpOf(tr.id,k,r,0):(v<2?0:mqXpOf(tr.id,k,r,ix)),tg=rTags(tr.id,ix,r);if(!x)continue;for(const g of tg)cr[g]=(cr[g]||0)+x/tg.length}
-    if(tr.id==='mind'&&v===0&&xt.mind>0)for(const g of rTags('mind',0,pt.b||{}))cr[g]=(cr[g]||0)+xt.mind/rTags('mind',0,pt.b||{}).length} // v60: a part-done Base
-  let wx=0;for(const y of Object.values(L.wr||{})){const x=Math.max(0,Math.min(4,+y||0));wx+=x}
+    if(tr.id==='mind'&&v===0&&xt.mind>0)for(const g of rTags('mind',0,pt.b||{}))cr[g]=(cr[g]||0)+xt.mind/rTags('mind',0,pt.b||{}).length // v60: a part-done Base
+    else{const p=ptRung(k,tr.id,v);if(p){const g0=rTags(tr.id,v,pt[LV[v]]||{});for(const g of g0)cr[g]=(cr[g]||0)+p/g0.length}}} // v63: any part-done rung
+  const wx=wrXpDay(k,L); // v63: part-done runs too
   if(wx){xt.mind+=wx;cr.wr=(cr.wr||0)+wx}
   {const ex=(typeof eqXP==='function'?eqXP(L):0)+(typeof scoXP==='function'?scoXP(L):0);if(ex)xt.mind+=ex} // v40: emergency quests passed count toward Mind XP
   const cx=craDay(k,L,{code:cr.code||0,build:cr.build||0});if(cx.xp){xt.mind+=cx.xp;for(const g of['code','build'])if(cx[g])cr[g]=(cr[g]||0)+cx[g]} // v61: coding and the drone (CRAFT in v16work.js)
@@ -4598,7 +4727,7 @@ function rRun(days,opt){opt=opt||{};const c=cfg(),R=RC(),P=R.pools,si=rIdx(R.sta
     life+=d.earn;for(const id in eT)eT[id]+=d.xt[id]||0;
     // missed-Base cost, per track and calendar week: 2 (comes back with that track's next XP), 4, 6
     for(const tr of T){const id=tr.id;if(act&&d.xt[id]>0&&bdebt[id]>0){rep+=bdebt[id];bdebt[id]=0}}
-    if(act&&done)for(const tr of T){const id=tr.id;if(rCovered(d,id))continue;const w=monday(d.k)+'|'+id;wk[w]=(wk[w]||0)+1;const n=wk[w],x=(R.miss[n-1]||0)*(id==='mind'&&d.mq?1-d.mq.f:1);
+    if(act&&done)for(const tr of T){const id=tr.id;if(rCovered(d,id))continue;const w=monday(d.k)+'|'+id;wk[w]=(wk[w]||0)+1;const n=wk[w],x=(R.miss[n-1]||0)*(id==='mind'&&d.mq?1-d.mq.f:1-ptOf(logOf(d.k),id));
       if(!x)continue;missC+=x;if(n===1)bdebt[id]+=x;else{blost+=x;blT[id]+=x}}
     // sun mark: a day without sunscreen, except sick days
     if(act&&done&&!d.sun&&d.sick!=='fever'){sun++;sunC=R.sun}
@@ -4699,7 +4828,7 @@ function stats(){
 /* level up, rank up, rank adjusted (the rank badge follows the hold, levels follow Rank XP) */
 /* the best rank reached, saved once when it rises: the nightly planner's rank watch reads panels/state.json xrank */
 function rPeakSave(X){try{if(!(M.last||G.skip))return;const ps=pst(),o=ps.xrank||{},have=o.r?RANKS.findIndex(r=>r[0]===o.r):-1;if(X.peak<=have)return;ps.xrank={r:RANKS[X.peak][0],at:todayKey()};put('panels/state',ps)}catch(e){}}
-function checkLevel(tot,delay){
+function checkLevel(tot,delay){if(!Object.keys(S.log||{}).length)return; /* v63: before the first sync there is no level to compare with */
   const X=rust(),L=levelOf(tot),ri=X.rank;let seen=null;rPeakSave(X);try{seen=JSON.parse(localStorage.getItem(LVK)||'null')}catch(e){}
   try{localStorage.setItem(LVK,JSON.stringify({l:L.l,r:ri}))}catch(e){}
   if(X.holdLeft>0)rTone('hold','hold');
@@ -4708,7 +4837,7 @@ function checkLevel(tot,delay){
   setTimeout(()=>{
     if(ri>sr)rankUp(L,{i:ri,n:R[0],c:R[2],next:RANKS[ri+1]||null},tot);
     else if(ri<sr){toast(`[ Rank adjusted ] ${RANKS[sr][0]} → <b>${R[0]}</b>. Everything you unlocked stays unlocked.`);try{SFX.play('drop')}catch(e){}}
-    else if(L.l>sl){toast(`Level up <b>${L.l}</b>`);try{navigator.vibrate&&navigator.vibrate([15,40,15])}catch(x){}}},delay)}
+    else if(L.l>sl){d17q.push(['lvl',{L}]);d17Next()}},delay)}
 function weekBase(ws,sk){const X=rust(),{daily}=baseTotals(),w=daily.filter(d=>d[0]>=ws&&d[0]<=sk).reduce((s,d)=>s+d[1],0),rx=Math.round(X.rx),L=levelOf(rx);
   return `Rank XP ${rx} (lifetime ${Math.round(X.life)}, +${w} this week) · level ${L.l}, rank ${RANKS[X.rank][0]}`}
 /* quests: a line untouched for 21 days opens with a retention check of its highest passed level */
@@ -5886,10 +6015,10 @@ function renderToday(){
   if(!P.has&&k>=c.start)b.push(['note','Only Base is loaded for this day. Ask Claude to load Base+ for the week.']);
   const ban=b.map(x=>`<div class="x-ban ${x[0]}">${esc(x[1])}</div>`).join('')+(now&&st.miss>=1&&S.hwhy&&S.hwhy.letter?'<button class="x-link" id="read-why">Read your why</button>':'');
   const o={k,t,P,i,L,c,ed};
-  let h=now?mqAskHTML()+qnHTML(P,i,L,c)+ban+mainTiles(P,i,L,c):ban+T.map(tr=>x13Track(tr,o)).join('');
+  let h=now?d17HTML(P,i,L,c)+ban+mainTiles(P,i,L,c):ban+T.map(tr=>x13Track(tr,o)).join('');
   if(k<=t)h+=`<label class="x-check"><input type="checkbox" id="rough" ${L.rough?'checked':''} ${ed?'':'disabled'}><span>Slept under 5 h: rough day, Base only</span></label>
    <section class="x-sec"><h2 class="x-h"><label for="nx">${now?"Tomorrow's first step":"Next day's first step"}</label></h2><input id="nx" type="text" value="${esc(L.next||'')}" placeholder="Name where to restart, e.g. EMT Q7" ${ed?'':'disabled'}></section>`;
-  $('#tbody').innerHTML=h;$('#eqtopw').innerHTML=now?eqTopHTML(L):'';renderArena(now);pHydrate($('#tbody'));if(now)x13Level()}
+  $('#tbody').innerHTML=h;$('#eqtopw').innerHTML=now?eqTopHTML(L):'';renderArena(now);pHydrate($('#tbody'));if(now){x13Level();d17After()}}
 /* the level card lives in Progress now: Main still notices level-ups, and shows the XP you just earned */
 let x13xp=null;
 function x13Level(){const tot=Math.round(rust().rx),was=x13xp,grew=was!=null&&tot>was&&!PCALM();x13xp=tot;
@@ -5901,7 +6030,7 @@ function x13Level(){const tot=Math.round(rust().rx),was=x13xp,grew=was!=null&&to
 const x14V=x=>({mind:'mind',body:'shadow',look:'shadow',soc:'room',wr:'room',quest:'quests'}[x.track]||(x.kind==='quest'?'quests':x.kind==='eq'?'eq':'mind'));
 const X13C={mind:'var(--mind)',body:'var(--body)',look:'var(--look)',soc:'#e9f2ff',wr:'#e9f2ff',quest:'var(--gold)',eq:'var(--miss)',cod:'var(--mind)',drone:'var(--mind)'};
 function x13Who(x){return (QN_TN[x.track]||'')+(x.kind==='rung'?' '+LN[x.ix]:'')}
-function qnCard(x,ed,L){const Q=qnLogQ(),sd=(Q.st||{})[x.id]||0,steps=x.steps||[],left=steps.length&&sd<steps.length,dis=ed?'':'disabled';
+function qnCard(x,ed,L,only){const Q=qnLogQ(),sd=(Q.st||{})[x.id]||0,steps=x.steps||[],left=steps.length&&sd<steps.length,dis=ed?'':'disabled';
   let body='',act='',low='',sub=x.sub||'';
   if(x.kind==='rung'){const lv=x.lv,run=ed&&!lv.rest&&(x.track==='mind'||(x.track==='body'&&x.ix>0));
     if(x.ix===0&&lv.in&&lv.in!=='doses')body=x13In(x.track,lv,L,ed);
@@ -5913,6 +6042,7 @@ function qnCard(x,ed,L){const Q=qnLogQ(),sd=(Q.st||{})[x.id]||0,steps=x.steps||[
   else if(x.kind==='sco')act=scoQAct(x);
   else if(x.kind==='cod'||x.kind==='codc'||x.kind==='drone')act=w16QAct(x);
   else if(x.kind==='quest')act=x.plus?`<button class="x-btn" data-qlog="${x.n}|${x.ix}">Log today</button><a class="x-btn q" href="#quests/${x.n}/${x.ix}">Open</a>`:`<a class="x-btn" href="#quests/${x.n}/${x.ix}">Open the level</a>`;
+  if(only)return act;
   if(x.more)low=`<details class="x-fold" id="qnm-${esc(x.id)}" ${openDet.has('qnm-'+x.id)?'open':''}><summary>Full task</summary><div>${esc(x.more)}</div></details>`+low;
   return `<div class="x-one v-${x14V(x)}" data-qnid="${esc(x.id)}"><div class="x-who" style="--tc:${X13C[x.track]||'var(--xa)'}"><i></i>${esc(x13Who(x))}${x.min?', about '+qnFmt(x.min):''}</div>
    <h2>${esc(x.title).replace(/(\d)–(\d)/g,'$1\u2060–\u2060$2')}</h2>${sub?`<p class="x-soft x-clip">${esc(sub)}</p>`:''}${body}
@@ -5984,7 +6114,7 @@ function x14Fin(m){const d=new Date(Date.now()+m*6e4);return d.getHours()+':'+St
 function x13Job(tr,o){const{k,t,P,i,L,ed}=o,pt=P.tracks[tr.id]||{},v=i.lv[tr.id]||0,ix=i.sk[tr.id]?-1:LV.findIndex((lk,j)=>pt[lk]&&!pt[lk].rest&&j>=v&&!(L.rough&&j>0));if(ix<0)return{ix,html:''};
   const lk=LV[ix],lv=pt[lk],[ti,more]=qnSplit(lv.t),d=lv.d||[],id='det-'+tr.id+lk,open=openDet.has(id),run=k===t&&ed&&(tr.id==='mind'||(tr.id==='body'&&ix>0)),dis=ed?'':'disabled';
   return{ix,html:`<article class="x-task"><div class="m"><span>${LN[ix]}, ${mqXpOf(tr.id,k,lv,ix)} XP</span>${lv.min?`<span>about ${qnFmt(lv.min)}</span>`:''}</div><h3>${esc(ti).replace(/(\d)–(\d)/g,'$1\u2060–\u2060$2')}</h3>${more?`<p class="x-soft">${esc(more)}</p>`:''}${run&&tr.id==='body'&&sessionBlocks(d).blocks.length?`<p class="x-soft">${sessionBlocks(d).blocks.length} blocks. No typing until the end.</p>`:''}${ix===0&&lv.in&&lv.in!=='doses'?x13In(tr.id,lv,L,ed,'in-'+tr.id):''}
-   <div class="x-btns">${run?`<button class="x-btn runb" data-run="${tr.id}|${lk}|${ix}"${tr.id==='mind'&&lv.min?' data-fin="1"':''}>${tr.id==='body'?'Enter the gate':lv.min?`<span>Start focus<span class="fin">Now, and done by ${x14Fin(lv.min)}</span></span>`:'Start focus'}</button>`:''}<button class="x-btn rung${run?' q':''}" data-t="${tr.id}" data-l="${ix+1}" ${dis}>Tick it</button></div>
+   <div class="x-btns">${run?`<button class="x-btn runb" data-run="${tr.id}|${lk}|${ix}"${tr.id==='mind'&&lv.min?' data-fin="1"':''}>${tr.id==='body'?'Enter the gate':lv.min?`<span>Start focus<span class="fin">Now, and done by ${x14Fin(lv.min)}</span></span>`:'Start focus'}</button>`:''}<button class="x-btn rung${run?' q':''}" data-t="${tr.id}" data-l="${ix+1}" ${dis}>Tick it</button></div>${ptLink(tr.id,lk,lv,ix,k)}
    ${d.length?`<button type="button" class="x-link" data-x13det="${id}" aria-expanded="${open}" aria-controls="${id}">${d.length} step${d.length===1?'':'s'}</button><div class="x-steps" id="${id}"${open?'':' hidden'}><ol>${d.map(x=>`<li>${esc(x)}</li>`).join('')}</ol></div>`:''}</article>`}}
 /* nothing left to tick: say so, and what tomorrow opens with */
 function x13Calm(tr,o){const{t,i,L}=o,v=i.lv[tr.id]||0,nx=planFor(add(t,1)).tracks[tr.id]||{},f=(tr.id==='mind'&&(L.next||'').trim())||(nx.b&&!nx.b.rest?qnTitle(nx.b.t):'');
@@ -6085,7 +6215,7 @@ function socIntHTML(){const c=socIntPick();if(!c||!editable(todayKey()))return''
 const x13Cap=s=>s.charAt(0).toUpperCase()+s.slice(1);
 /* "Run 1: Book Ch 1: the idea" reads better as the idea, with the chapters under it */
 function x13RunT(r){const s=String(r.t||'').replace(/^run\s*\d+\s*:\s*/i,''),m=s.match(/^(.{3,}?):\s+(.{8,})$/);return m?[x13Cap(m[2]),m[1]]:[x13Cap(s)||'Flow run','']}
-function wrTask(id,xp,o){const d=wrDone(id),x=Math.max(1,Math.min(4,Math.round(+xp||1)));return o.btn?`<button class="x-btn${o.q?' q':''}" data-wr="${esc(id)}|${x}" aria-pressed="${!!d}" ${o.ed?'':'disabled'}>Tick it, ${x} XP</button>`
+function wrTask(id,xp,o){const d=wrDone(id),x=Math.max(1,Math.min(4,Math.round(+xp||1)));return o.btn?`<button class="x-btn${o.q?' q':''}" data-wr="${esc(id)}|${x}" aria-pressed="${!!d}" ${o.ed?'':'disabled'}>Tick it, ${x} XP</button>${d||!o.ed?'':`<button type="button" class="x-btn q" data-ptsheet="wr|${esc(id)}">Part done</button>`}`
   :`<button class="x-tick${o.note?' mini':''}" data-wr="${esc(id)}|${x}" aria-pressed="${!!d}" aria-label="${esc(o.n)}: ${d?'done, untick it':'tick it, '+x+' XP'}" ${o.ed?'':'disabled'}><span class="tick"></span></button>`}
 function wrNote(c,d){if(!d||!c.id)return'';const nt=((logOf(d).wrn)||{})[c.id]||'';
   if(nt&&wrEdit!==c.id)return `<button class="x-note" data-wrne="${esc(c.id)}"><small>Outcome and feedback</small>${esc(nt)}</button>`;
@@ -6259,8 +6389,8 @@ function drawRun(){const o=$('#run .rb');if(!R||!o)return;const box=$('#run'),S2
     o.innerHTML=`<p class="x-soft">${who}, ${m} min${a!=null?', '+a+'% right':''}</p><h2>How was it?</h2>
     <section class="x-sec"><h3 class="x-h">How absorbed were you?</h3>${x13Chips([1,2,3,4,5].map(v=>[v,v]),'abs',R.abs)}</section>
     <section class="x-sec"><h3 class="x-h">The challenge felt</h3>${x13Chips([['easy','Too easy'],['right','Just right'],['hard','Too hard']],'ch',R.ch)}</section>
-    <section class="x-sec"><h3 class="x-h">Finished the task?</h3>${x13Chips([['y','Yes, tick it'],['n','Not yet']],'fin',R.fin)}</section>
-    <div class="x-btns"><button class="x-btn" id="r-save" ${R.abs&&R.ch&&R.fin?'':'disabled'}>Save ${body?'session':'run'}</button></div>${S2?'<button class="x-link" id="x-back">Ended by mistake? Back to the session</button>':''}`;return}
+    <section class="x-sec"><h3 class="x-h">Finished the task?</h3>${x13Chips([['y','Yes, tick it'],['p','Part of it'],['n','Not yet']],'fin',R.fin)}${R.fin==='p'&&!(R.t==='mind'&&droNums((planFor(todayKey()).tracks.mind||{})[LV[R.ix||0]]).length)?`<div class="d17ch">${x13Chips([['.25','A quarter'],['.5','Half'],['.75','Three quarters']],'pf',R.pf)}</div>`:''}</section>
+    <div class="x-btns"><button class="x-btn" id="r-save" ${R.abs&&R.ch&&R.fin&&(R.fin!=='p'||R.pf||(R.t==='mind'&&droNums((planFor(todayKey()).tracks.mind||{})[LV[R.ix||0]]).length))?'':'disabled'}>Save ${body?'session':'run'}</button></div>${S2?'<button class="x-link" id="x-back">Ended by mistake? Back to the session</button>':''}`;return}
   if(R.phase==='break'){const rp=S2?S2.notes.concat(S2.blocks.flatMap(b=>b.cues)).filter(x=>/^(numbers? to|report|log |send )/i.test(x)):[];
     o.innerHTML=body?`<p class="x-soft">${who}</p><h2>Session saved</h2>${rp.length?`<section class="x-sec"><h3 class="x-h">To report</h3>${rp.map(x=>`<p class="x-soft">${esc(x)}</p>`).join('')}</section>`:''}<div class="x-btns"><button class="x-btn" id="r-done">Done</button></div>`
     :`<p class="x-soft">Run saved</p><h2>Break: 5 to 10 minutes</h2><p>Walk, water, look far away. No feed: it leaves part of your attention behind.</p>
@@ -6668,17 +6798,27 @@ function setsOf(k){const o=(S.sets||{})[k];return o&&Array.isArray(o.sets)?o.set
 /* this day's question goals from its plan, or null on a day that isn't counted in questions */
 function mqGoals(k){const m=planFor(k).tracks.mind||{};return m.b&&+m.b.q>0?LV.map(l=>+((m[l]||{}).q)||0):null}
 function mqN(k,Lo){const L=Lo||logOf(k),a=setsOf(k).reduce((x,s)=>x+((s.kind||'set')==='set'||s.kind==='test'?+s.n||0:0),0);return Math.max(a,L.mq&&L.mq.n!=null?+L.mq.n||0:0)}
+/* v63: part-done work (his word, Dec 26, 2026: "only 30% XP should be assigned for half the work but there should be some reward").
+   log/<day>.json `pt` = {key: {f, pg, of, full, xp, at}}. key = a track for its Base, track.p1 or track.p2 for a bonus rung, or a White Room run's id.
+   f = the share done; a page he reached (pg of `of`) gives f; full = he put in the whole planned time, so the Base is ticked but the work is not finished.
+   Half the work pays 30%: share ^ 1.737. A part-done Base still counts as missed if it stays that way; its cost shrinks by the share. */
+const PTFROM='2026-12-26',PTK=/^(mind|body|look)(\.p[12])?$/,ptOf=(L,id)=>{const x=((L||{}).pt||{})[id];return x&&+x.f>0?Math.min(.99,+x.f):0},ptC=f=>f>=1?1:f>0?Math.pow(f,Math.log(.3)/Math.log(.5)):0,ptR=x=>Math.round(10*x)/10;
+/* the XP of the rung he is in the middle of */
+function ptRung(k,id,v){if(v>=3)return 0;const f=ptOf(logOf(k),v<1?id:id+'.'+LV[v]);if(!f)return 0;const lv=(planFor(k).tracks[id]||{})[LV[v]];return lv&&!lv.rest?ptR(mqXpOf(id,k,lv,v)*ptC(f)):0}
+/* a White Room run over several days: each day pays what it added, the last one the rest */
+function ptBefore(k,id){let m=0;for(let j=1;j<=13;j++)m=Math.max(m,ptC(ptOf(logOf(add(k,-j)),id)));return m}
+function wrXpDay(k,L){const c=y=>Math.max(0,Math.min(4,+y||0)),W=(L||{}).wr||{},Q=(L||{}).pt||{};let a=0;for(const id in W)a+=c(W[id])*(1-ptBefore(k,id));for(const id in Q)if(!PTK.test(id)&&W[id]==null)a+=c(Q[id].xp||1)*Math.max(0,ptC(ptOf(L,id))-ptBefore(k,id));return ptR(a)}
 /* f = the share of the Base done (1 = done); unc = nobody has said yet */
 function mqState(k,Lo){const s=MQ();if(!s||k<s.ask)return{n:0,f:0,unc:false};const L=Lo||logOf(k),v=(L.lv||{}).mind||0,g=mqGoals(k),n=mqN(k,L),b=planFor(k).tracks.mind||{};
-  if(v>=1)return{n,f:1,unc:false};const f=g?Math.min(1,n/g[0]):L.mq&&L.mq.y?1:0;
-  const known=!!L.mq||setsOf(k).length>0||!!(L.skip||{}).mind||!!((b.b||{}).rest)||(L.sick&&L.sick.k==='fever');return{n,f,unc:k<todayKey()&&!known}}
+  if(v>=1)return{n,f:1,unc:false};const f=Math.max(ptOf(L,'mind'),g?Math.min(1,n/g[0]):L.mq&&L.mq.y?1:0);
+  const known=ptOf(L,'mind')>0||!!L.mq||setsOf(k).length>0||!!(L.skip||{}).mind||!!((b.b||{}).rest)||(L.sick&&L.sick.k==='fever');return{n,f,unc:k<todayKey()&&!known}}
 function mqMissed(k){const s=MQ();if(!s||k<s.ask)return false;const x=mqState(k),L=logOf(k),b=(planFor(k).tracks.mind||{}).b||{};return !x.unc&&x.f<1&&!(L.skip||{}).mind&&!b.rest&&!(L.sick&&L.sick.k==='fever')}
 /* what a rung is worth: Mind pays 3, 2, 2 from v60; everything else by its stakes, as before */
 function mqXpOf(id,k,lv,ix){const s=MQ();return id==='mind'&&s&&k>=s.from?s.xp[ix]:xpOfLv(lv,ix)}
 function trackXP(k,id,v){const pt=planFor(k).tracks[id]||{};
-  if(id==='mind'&&mqOn(k)){const s=MQ();if(v<1){const x=mqState(k);return x.f>0?Math.round(10*s.xp[0]*x.f)/10:0}
-    let x=0;for(let j=0;j<Math.min(3,v);j++)x+=s.xp[j];return x+(mqMissed(add(k,-1))?1:0)} /* +1 for the first Base after a miss */
-  if(v<2)return Math.max(0,v);let x=0;for(let j=0;j<Math.min(3,v);j++)x+=xpOfLv(pt[LV[j]],j);return x}
+  if(id==='mind'&&mqOn(k)){const s=MQ();if(v<1){const x=mqState(k);return x.f>0?ptR(s.xp[0]*(k>=PTFROM?ptC(x.f):x.f)):0}
+    let x=0;for(let j=0;j<Math.min(3,v);j++)x+=s.xp[j];return x+(mqMissed(add(k,-1))?1:0)+ptRung(k,id,v)} /* +1 for the first Base after a miss */
+  if(v<2)return Math.max(0,v)+ptRung(k,id,v);let x=0;for(let j=0;j<Math.min(3,v);j++)x+=xpOfLv(pt[LV[j]],j);return x+ptRung(k,id,v)}
 /* receipts tick the rungs they have reached, as if he had tapped them */
 function mqSync(){try{if(!(M.last||G.skip)||!MQ())return;const t=todayKey();for(let j=0;j<8;j++){const k=add(t,-j);if(k<MQ().ask)break;const g=mqGoals(k);if(!g)continue;const n=mqN(k);if(!n)continue;
       let v=0;g.forEach((q,i)=>{if(q&&n>=q&&v===i)v=i+1});const L=logOf(k);if(v>((L.lv||{}).mind||0)){const N=clone(S.log[k]);N.lv=N.lv||{};N.lv.mind=v;N.at=new Date().toISOString();S.log[k]=N;put('log/'+k,N)}}}catch(e){console.error(e)}}
@@ -6725,7 +6865,7 @@ function mqSub(q){const n=mqN(todayKey()),B=brdRun(),nx=B&&B.next;return `${n} o
 /* the one morning question */
 function mqAskDay(){const s=MQ();if(!s)return null;const t=todayKey();for(let j=7;j>=1;j--){const k=add(t,-j);if(k<s.ask||k<cfg().start)continue;if(mqState(k).unc)return k}return null}
 function mqAskHTML(){const k=mqAskDay();if(!k)return'';const g=mqGoals(k);
-  return `<article class="x-card s-ask" data-mqask="${k}"><h3>${esc(fmtLong(k))}: ${g?'how many questions did you do?':'did you finish the Mind Base?'}</h3><p class="x-soft">Nothing was logged, so it costs nothing until you answer.</p>${g?`<div class="s-step"><input type="number" inputmode="numeric" id="mqa-n" min="0" max="200" placeholder="How many?" aria-label="Questions on ${esc(fmtLong(k))}"><button class="x-btn" data-mqans="${k}">Save</button><button class="x-btn q" data-mqzero="${k}">None</button></div>`:`<div class="x-btns"><button class="x-btn" data-mqyes="${k}">Yes</button><button class="x-btn q" data-mqzero="${k}">No</button></div>`}</article>`}
+  return `<article class="x-card s-ask" data-mqask="${k}"><h3>${esc(fmtLong(k))}: ${g?'how many questions did you do?':'did you finish the Mind Base?'}</h3><p class="x-soft">Nothing was logged, so it costs nothing until you answer.</p>${g?`<div class="s-step"><input type="number" inputmode="numeric" id="mqa-n" min="0" max="200" placeholder="How many?" aria-label="Questions on ${esc(fmtLong(k))}"><button class="x-btn" data-mqans="${k}">Save</button><button class="x-btn q" data-mqzero="${k}">None</button></div>`:`<div class="x-btns"><button class="x-btn" data-mqyes="${k}">Yes</button><button class="x-btn q" data-ptsheet="mind|b|${k}">Part of it</button><button class="x-btn q" data-mqzero="${k}">No</button></div>`}</article>`}
 function mqSet(k,n,y){setLog(k,L=>{L.mq={n,at:new Date().toISOString()};if(y)L.mq.y=1;const g=mqGoals(k);let v=0;if(g)g.forEach((q,i)=>{if(q&&n>=q&&v===i)v=i+1});else if(y)v=1;const c=((L.lv||{}).mind)||0;if(v>c){L.lv=L.lv||{};L.lv.mind=v}},false);RUST=null;MRC=null}
 document.addEventListener('click',e=>{const q=s=>e.target.closest&&e.target.closest(s);let b;
   if(b=q('[data-mqform]')){mqForm=!mqForm;SFX.play('hit');render();if(mqForm)setTimeout(()=>{const i=$('#mq-n');if(i)i.scrollIntoView({block:'center',behavior:'smooth'})},50);return}
@@ -6779,6 +6919,7 @@ function w16Watch(b){if(w16io)w16io.disconnect();const L=b.querySelectorAll('[da
   w16io=new IntersectionObserver(E=>{for(const e of E)if(e.isIntersecting){w16io.unobserve(e.target);go(e.target)}},{rootMargin:'0px 0px -14% 0px',threshold:.6});L.forEach(x=>w16io.observe(x))}
 let w16io=null;
 const w16Quiet=()=>x14Still(1); /* the app's own switch: a tap inside a row never fades the list in again */
+const w16E=s=>{const a=[...document.querySelectorAll(s)];return a.find(e=>e.offsetParent)||null};
 let w16dr=null; /* the drone form while he fills it, so a sync in the middle loses nothing */
 const w16St=(h,c,s)=>`<i class="c-st ${h||'o'}${c?' '+c:''}"${s?` style="${s}"`:''} aria-hidden="true"></i>`,w16Nm=x=>/^\d/.test(x.id)?`${W16N[x.s]} ${x.id}`:W16N[x.s];
 /* ---- what he did: the nightly file, plus anything tapped since ---- */
@@ -6867,10 +7008,25 @@ const w16Nb=m=>qnFmt(m).replace(/ /g,'\u00a0');
 function droRow(ed){const t=todayKey(),D=droDay(t),d=dro();if(!D)return'';const r=logOf(t).dr,op=w16open==='dr'&&!r,j=d.days.indexOf(D)+1,f=w16dr||{},n=f.ms!=null?f.ms:droMs();
   return `<div class="x-row x-go c-row${r?' done':''}" id="dr"><span class="lv">${x13ic('drone')}</span><button type="button" class="tx" data-w16="dr" aria-expanded="${op}" ${r?'disabled':''}>${esc(D.t)}<small>Drone day ${j} of ${d.days.length}, ${r?`milestone ${r.ms}`+(r.min?', '+w16Nb(r.min):''):w16Nb(D.min)}</small></button>${r?w16Up('dr')+(ed?'<button type="button" class="x-soft c-un" data-w16un="dr">Undo</button>':''):`<span class="x-soft">${op?'Close':'Open'}</span>`}
    ${op?`<div class="c-pan"${w16Pan()}><ol class="c-ses">${D.s.map(s=>`<li>${esc((d.ses[s]||{}).t||'Session '+s)}<span>${(d.ses[s]||{}).min||''} min</span></li>`).join('')}</ol>
-    ${w16how!=null?`<div class="c-form"><h4><label for="w16-ms">Last milestone that passed</label></h4><div class="s-step"><button type="button" class="x-btn q" data-w16ms="-1" aria-label="One less">−</button><input type="number" inputmode="numeric" id="w16-ms" min="0" max="${d.ms.length}" value="${n}"><button type="button" class="x-btn q" data-w16ms="1" aria-label="One more">+</button></div><p class="x-soft" id="w16-mt">${esc(droMt(n))}</p>
-      <h4><label for="w16-m">Minutes</label></h4><div class="s-step"><button type="button" class="x-btn q" data-w16add="-15" aria-label="15 minutes less">−</button><input type="number" inputmode="numeric" id="w16-m" min="5" max="600" value="${f.min!=null?f.min:D.min}"><button type="button" class="x-btn q" data-w16add="15" aria-label="15 minutes more">+</button></div>
-      <input type="text" id="w16-n" maxlength="140" placeholder="What broke, and what’s next?" aria-label="What broke, and what’s next?" value="${esc(f.note||'')}"><button type="button" class="x-btn c-save" data-w16save="dr">Save</button></div>`
+    ${w16how!=null?droForm()
     :`<div class="x-btns"><button type="button" class="x-btn" data-wincopy="${esc(`Drone day ${j}, sessions ${D.s.join(', ')}. Give me the first one in full, then wait for my report.`)}">Copy for Claude</button><button type="button" class="x-btn q" data-w16log="dr">Log it</button></div>`}</div>`:''}</div>`}
+/* v63: which session is finished, which is half done. drone.json `st` {session:'y'|'p'|'n'} is what the planner knows; the log's dr.ses wins, day by day */
+const DROV={y:1,p:.5,n:0};
+function droSt(k){const d=dro();if(!d)return{};const o=Object.assign({},d.st);for(const j of Object.keys(S.log||{}).sort())if(j>=droFrom()&&(!k||j<k))Object.assign(o,(logOf(j).dr||{}).ses);return o}
+/* what he can log on day k: sessions left open before it, then the day's own */
+function droOpen(k,nums){const d=dro();if(!d)return[];const st=droSt(k),D=droDay(k),own=(D?D.s:[]).concat(nums||[]).map(String),ses=Object.keys((logOf(k).dr||{}).ses||{}),past=[];for(const x of d.days||[])if(x.d<k)for(const s of x.s)past.push(String(s));
+  const carry=Object.keys(d.ses||{}).filter(s=>(st[s]==='p'||st[s]==='n')&&(past.includes(s)||st[s]==='p'));return[...new Set(carry.concat(own,ses))].filter(s=>d.ses[s]&&(st[s]!=='y'||ses.includes(s)))}
+function droForm(k,nums){k=k||todayKey();const d=dro();if(!d)return'';const D=droDay(k)||{min:90,s:nums||[]},r=logOf(k).dr||{},f=w16dr||{},n=f.ms!=null?f.ms:r.ms!=null?+r.ms:droMs(),se=Object.assign({},r.ses,f.ses),Q=droOpen(k,nums);
+  return `<div class="c-form"><h4>How far did you get?</h4><div class="c-sx">${Q.map(s=>`<div role="group" aria-label="${esc(d.ses[s].t)}"><p>${esc(d.ses[s].t)}<small>Session ${s}, ${w16Nb(d.ses[s].min)}</small></p><span>${[['y','Done'],['p','Part'],['n','Not yet']].map(x=>`<button type="button" data-w16ses="${s}|${x[0]}" aria-pressed="${se[s]===x[0]}">${x[1]}</button>`).join('')}</span></div>`).join('')}</div>
+      <h4><label for="w16-ms">Last milestone that passed its test</label></h4><div class="s-step"><button type="button" class="x-btn q" data-w16ms="-1" aria-label="One less">−</button><input type="number" inputmode="numeric" id="w16-ms" min="0" max="${d.ms.length}" value="${n}"><button type="button" class="x-btn q" data-w16ms="1" aria-label="One more">+</button></div><p class="x-soft" id="w16-mt">${esc(droMt(n))}</p>
+      <h4><label for="w16-m">Minutes</label></h4><div class="s-step"><button type="button" class="x-btn q" data-w16add="-15" aria-label="15 minutes less">−</button><input type="number" inputmode="numeric" id="w16-m" min="5" max="600" value="${f.min!=null?f.min:r.min||D.min}"><button type="button" class="x-btn q" data-w16add="15" aria-label="15 minutes more">+</button></div>
+      <input type="text" id="w16-n" maxlength="140" placeholder="What broke, and what’s next?" aria-label="What broke, and what’s next?" value="${esc(f.note!=null?f.note:r.note||'')}"><button type="button" class="x-btn c-save" data-w16save="dr" data-k="${k}">Save</button></div>`}
+/* the drone day ticks the rungs that name its sessions: finished work first fills the Base, then the next one. The planned minutes put in count as the whole Base; a part pays its share */
+function droPay(k,L){const d=dro(),r=L.dr,M0=planFor(k).tracks.mind||{};if(!r||!r.ses)return;let c=0;for(const s in r.ses)if(d.ses[s])c+=d.ses[s].min*DROV[r.ses[s]];let v=(L.lv||{}).mind||0,from=v;const keys=[];
+  LV.forEach((l,ix)=>{const n=droNums(M0[l]);if(!n.length)return;const need=n.reduce((a,s)=>a+((d.ses[s]||{}).min||45),0),key=ix?'mind.'+l:'mind';let f=Math.min(1,c/need);const full=ix===0&&f<1&&f>0&&r.min>=need;c=Math.max(0,c-need);if(v>ix)return;
+    if((f>=.995||full)&&v===ix)v=ix+1;if(f>0&&(f<.995||v<=ix)){L.pt=L.pt||{};L.pt[key]={f:Math.min(.99,Math.round(100*f)/100),at:r.at,dr:1};if(full)L.pt[key].full=1;keys.push(key)}});
+  if(v>from){L.lv=L.lv||{};L.lv.mind=v;r.up=[from,v]}if(keys.length)r.pt=keys}
+function droUn(L){const r=L.dr;if(!r)return;if(r.up&&((L.lv||{}).mind||0)===r.up[1]){if(r.up[0])L.lv.mind=r.up[0];else delete L.lv.mind}for(const q of r.pt||[])if(((L.pt||{})[q]||{}).dr)delete L.pt[q];if(L.pt&&!Object.keys(L.pt).length)delete L.pt;delete L.dr}
 const droMt=n=>{const d=dro();return n?d.ms[n-1].t:'None yet'};
 function w16Rows(){const o=x13Day();return codRows(o.ed)+droRow(o.ed)}
 
@@ -6957,25 +7113,205 @@ document.addEventListener('click',e=>{const q=s=>e.target.closest&&e.target.clos
   if(b=q('[data-w16]')){const id=b.dataset.w16;w16open=w16open===id?null:id;w16how=null;w16dr=null;w16Quiet();if(w16open)w16fx.pan={at:Date.now()};SFX.play('hit');render();return}
   if(b=q('[data-w16go]')){const x=w16Item(b.dataset.w16go);if(x&&!codMin(x))try{localStorage.setItem(w16Key(x),Date.now())}catch(z){}w16open=b.dataset.w16go;setTimeout(render,400);return}
   if(b=q('[data-w16log]')){w16open=b.dataset.w16log;w16how='';w16Quiet();render();return}
-  if(b=q('[data-w16how]')){const i=$('#w16-m'),v=i&&i.value;w16how=b.dataset.w16how;w16Quiet();SFX.play('hit');render();const n=$('#w16-m');if(n&&v)n.value=v;const p=$(`[data-w16how="${w16how}"]`);if(p)p.focus({preventScroll:true});return}
-  if(b=q('[data-w16add]')){const i=$('#w16-m');if(i)i.value=Math.max(+i.min,Math.min(+i.max,(+i.value||0)+(+b.dataset.w16add)));w16Keep();SFX.play('hit');return}
-  if(b=q('[data-w16ms]')){const i=$('#w16-ms');if(i){i.value=Math.max(0,Math.min(+i.max,(+i.value||0)+(+b.dataset.w16ms)));$('#w16-mt').textContent=droMt(+i.value);w16Keep()}SFX.play('hit');return}
-  if(b=q('[data-w16save]')){const id=b.dataset.w16save,t=todayKey(),i=$('#w16-m'),m=Math.round(+((i||{}).value));if(!(m>=1&&m<=600)){toast('Enter the minutes');return}
-    if(id==='dr'){const ms=Math.max(0,Math.min(dro().ms.length,Math.round(+($('#w16-ms')||{}).value)||0)),note=($('#w16-n')||{}).value.trim(),was=droMs(),x0=craToday();w16open=w16how=w16dr=null;w16Quiet();w16fx.row={at:Date.now(),id,x0};setLog(t,L=>{L.dr={ms,min:m,at:new Date().toISOString()};if(note)L.dr.note=note});SFX.play(ms>was?'base':'sys');const gx=craToday()-x0;toast((ms>was?`Milestone ${ms} lit.`:'Drone day logged.')+(gx>0?` +${gx} XP`:''));return}
+  if(b=q('[data-w16how]')){const i=w16E('#w16-m'),v=i&&i.value;w16how=b.dataset.w16how;w16Quiet();SFX.play('hit');render();const n=w16E('#w16-m');if(n&&v)n.value=v;const p=$(`[data-w16how="${w16how}"]`);if(p)p.focus({preventScroll:true});return}
+  if(b=q('[data-w16add]')){const i=w16E('#w16-m');if(i)i.value=Math.max(+i.min,Math.min(+i.max,(+i.value||0)+(+b.dataset.w16add)));w16Keep();SFX.play('hit');return}
+  if(b=q('[data-w16ses]')){const[n,v]=b.dataset.w16ses.split('|');w16Keep();w16dr=w16dr||{};w16dr.ses=Object.assign({},w16dr.ses,{[n]:v});b.parentElement.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));SFX.play(v==='y'?'xp':'hit',3);return}
+  if(b=q('[data-w16ms]')){const i=w16E('#w16-ms');if(i){i.value=Math.max(0,Math.min(+i.max,(+i.value||0)+(+b.dataset.w16ms)));w16E('#w16-mt').textContent=droMt(+i.value);w16Keep()}SFX.play('hit');return}
+  if(b=q('[data-w16save]')){const id=b.dataset.w16save,t=todayKey(),i=w16E('#w16-m'),m=Math.round(+((i||{}).value));if(!(m>=1&&m<=600)){toast('Enter the minutes');return}
+    if(id==='dr'){const dk=b.dataset.k||t,ses=Object.assign({},(logOf(dk).dr||{}).ses,(w16dr||{}).ses),ms=Math.max(0,Math.min(dro().ms.length,Math.round(+(w16E('#w16-ms')||{}).value)||0)),note=(w16E('#w16-n')||{}).value.trim(),was=droMs(),x0=craToday();w16open=w16how=w16dr=null;d17pt=null;ptClose();w16Quiet();w16fx.row={at:Date.now(),id,x0};setLog(dk,L=>{droUn(L);L.dr={ms,min:m,at:new Date().toISOString()};if(note)L.dr.note=note;if(Object.keys(ses).length){L.dr.ses=ses;droPay(dk,L)}});SFX.play(ms>was?'base':'sys');const gx=craToday()-x0;toast((ms>was?`Milestone ${ms} lit.`:'Drone day logged.')+(gx>0?` +${gx} XP`:''));return}
     const x=w16Item(id),h=w16how;if(!x||!h)return;const x0=craToday();w16open=w16how=null;w16Quiet();w16fx.row={at:Date.now(),id,x0};try{localStorage.removeItem(w16Key(x))}catch(z){}
     setLog(t,L=>{L.cod=(Array.isArray(L.cod)?L.cod:[]).filter(c=>!(c.s===x.s&&String(c.id)===String(x.id)));const e={s:x.s,id:String(x.id),how:h,min:m,t:x.t,f:x.f,at:new Date().toISOString()},l=+(((cod()||{}).level)||{})[x.s];if(x.r)e.r=x.r;if(l)e.l=l;if(x.k==='back')e.b=1;L.cod.push(e)});const gx=craToday()-x0;
     SFX.play(h==='s'?'base':'sys');toast((h==='s'?'Alone. A full stone.':h==='h'?'Logged. It comes back in 3 days.':'Logged. An easier one comes first.')+(gx>0?` +${gx} XP`:''));return}
-  if(b=q('[data-w16un]')){const id=b.dataset.w16un;w16Quiet();setLog(todayKey(),L=>{if(id==='dr')delete L.dr;else{L.cod=(L.cod||[]).filter(c=>'c-'+c.s+c.id!==id);if(!L.cod.length)delete L.cod}});SFX.play('hit');return}
+  if(b=q('[data-w16un]')){const id=b.dataset.w16un;w16Quiet();setLog(todayKey(),L=>{if(id==='dr')droUn(L);else{L.cod=(L.cod||[]).filter(c=>'c-'+c.s+c.id!==id);if(!L.cod.length)delete L.cod}});SFX.play('hit');return}
   if(b=q('[data-w16main]')){const id=b.dataset.w16main;w16open=id;w16how=id==='dr'?null:'';x13Go('mind/today');let n=0;const iv=setInterval(()=>{const el=document.getElementById(id);if(el&&el.offsetParent&&!OP){el.scrollIntoView({block:'center',behavior:PCALM()?'auto':'smooth'});clearInterval(iv)}if(++n>60)clearInterval(iv)},150);return}
   if(b=q('#w16go')){const r=b.getBoundingClientRect(),c=+b.dataset.c,u=r.width/c,i=Math.floor((e.clientY-r.top)/u)*c+Math.floor((e.clientX-r.left)/u);w16pick=i<+b.dataset.n&&i!==w16pick?i:null;w16Quiet();SFX.play('hit');render();return}});
 document.addEventListener('keydown',e=>{const b=e.target.closest&&e.target.closest('[data-w16sub]');if(!b||!['ArrowLeft','ArrowRight'].includes(e.key))return;e.preventDefault();const i=W16S.findIndex(x=>x[0]===w16sub),k=W16S[(i+(e.key==='ArrowRight'?1:2))%3][0];w16To(k);$('#w16t-'+k).focus({preventScroll:true})});
-function w16Keep(){const v=s=>{const i=$(s);return i?i.value:null};if($('#w16-ms'))w16dr={ms:+v('#w16-ms')||0,min:v('#w16-m'),note:v('#w16-n')}}
+function w16Keep(){const v=s=>{const i=$(s);return i?i.value:null};if(w16E('#w16-ms'))w16dr={ses:(w16dr||{}).ses,ms:+v('#w16-ms')||0,min:v('#w16-m'),note:v('#w16-n')}}
 document.addEventListener('input',e=>{if(/^w16-/.test(e.target.id||''))w16Keep()});
 /* coming back from LeetCode refreshes the clock line */
 document.addEventListener('visibilitychange',()=>{if(!document.hidden&&w16open&&view==='mind'&&w16how==null)render()});
 /* for src/tests/test_v61.py */
 window.w16Debug=()=>{const t=todayKey(),L=logOf(t);return{sub:w16sub,ms:droMs(),items:codItems(t).map(x=>({s:x.s,id:x.id,t:x.t})),base:+(((cod()||{}).start)||{}).solved||0,log:{lv:L.lv,cod:L.cod,dr:L.dr},craft:craft(),cx:craToday(),need:['D','C','B','A','S'].map(craNeed),life:rust().life,xp:JSON.stringify([rust().rx,trackXP(t,'mind',((L.lv||{}).mind)||0)])}};
 window.w16Fn={rust,rRun,craft,craNeed,craDay,craPts,monday,add,craMsBefore,codLog,render:()=>render(),get S(){return S}};
+
+/* ===================== THE DAY LIST (v63, Dec 26, 2026, his "Build") =====================
+   Main shows the whole day at once: level, what he earned today out of what the day holds, then every task as one row with its XP and minutes,
+   split into Must do (the Bases and emergency quests) and Bonus. A row is the Next queue's own item (qnItems), so ticks, runs, Later and logs are the
+   same as before; a tap on its text opens the same card in the voice of its app (qnCard). Each task stands here once: doses sit inside their Base,
+   a drone or coding rung stands for its sessions or problems, and White Room runs join on the day they are due.
+   Part done: "How far did you get?" (d17Form) writes log `pt` (rules in v15study.js) or, for a drone day, `dr.ses` {session: 'y'|'p'|'n'} (v16work.js).
+   Motion: a tick cuts the row, then each XP flies into the bar. Nothing here changes a rule. Test: src/tests/test_v63.py */
+let d17shut=null,d17open=null,d17pt=null,d17was=null,d17q=[],d17busy=0;
+const D17C={mind:'var(--dm)',body:'var(--db)',look:'var(--dl)',wr:'var(--dw)',soc:'var(--dw)',quest:'var(--dq)',eq:'var(--de)',cod:'var(--dm)',drone:'var(--dm)'},
+  D17N=['No','One','Two','Three','Four','Five','Six','Seven','Eight','Nine','Ten'],d17n=x=>String(Math.round(10*x)/10);
+/* which drone sessions a rung stands for: "Drone: Build the body (session 7, 90 min)" */
+const droNums=lv=>/^(?:also:\s*)?drone\b/i.test((lv&&lv.t)||'')?[...String(lv.t).matchAll(/\bsession\s+(\d+)/gi)].map(m=>m[1]):[];
+function droRungs(k){const m=planFor(k).tracks.mind||{};return LV.map(l=>droNums(m[l]))}
+/* a short name for a row; what it leaves out goes under it */
+function d17T(x){let t=String(x.title||'').replace(/ · /g,', '),s='';let m=t.match(/^Coding, \d+ min: (.+)$/i);if(m){const n=(m[1].match(/\d+/g)||[]).length;if(n>1)return[`${D17N[n]||n} LeetCode problems`,'']}
+  m=t.match(/^(.{6,}?)\s*\(([^()]{3,40})\)\s*$/);if(m){t=m[1];s=m[2].replace(/,?\s*\d+\s*min\b/i,'');s=s.charAt(0).toUpperCase()+s.slice(1)}
+  return[t,s]}
+/* ---- today's tasks, once each ---- */
+function d17List(P,i,L){const t=todayKey(),{items,strip}=qnItems(P,i,L),must=[],bonus=[],dose={},droR=droRungs(t).some(a=>a.length),yd=mqMissed(add(t,-1));let cap=null;
+  for(const x of items)if(x.kind==='dose')(dose[x.track]=dose[x.track]||[]).push(x);
+  for(const x of items){if(x.kind==='dose'||x.rest||(x.kind==='drone'&&droR))continue;x.xp=0;
+    if(x.kind==='rung'){x.xp=mqXpOf(x.track,t,x.lv,x.ix)+(x.track==='mind'&&x.ix===0&&yd?1:0);x.key=x.ix?x.track+'.'+x.lk:x.track;x.nums=x.track==='mind'?droNums(x.lv):[];if(x.ix===0&&dose[x.track]){x.doses=dose[x.track];x.title=x.track==='look'?'Skin and hair':T.find(z=>z.id===x.track).n+' Base'}}
+    else if(x.kind==='eq')x.xp=Math.max(1,Math.min(4,Math.round(+(x.q||{}).xp||2)));
+    else if(x.kind==='drone')x.xp=Math.max(1,Math.round(Math.min(CRC().day,x.min/CRC().ses)));
+    else if(x.kind==='cod'&&!x.done){if(cap==null)cap=Math.max(0,CRC().day-craToday());const p=Math.min(cap,craPts({how:'s',r:x.x.r,l:+(((cod()||{}).level)||{})[x.x.s]||0,b:x.x.k==='back'}));cap-=p;x.xp=p>.15?Math.max(1,Math.round(p)):0}
+    (x.kind==='eq'||(x.kind==='rung'&&x.ix===0)?must:bonus).push(x)}
+  /* White Room: what is due today or late, and what he finished today */
+  try{const W=wrWeekItems();if(W&&!L.rough)for(const o of W.items){const dn=o.done&&wrDone(o.x.id)===t;if(o.done?!dn:o.d>t)continue;const[a,b]=x13RunT(o.x);bonus.push({id:'w-'+o.x.id,kind:'wr',track:'wr',key:o.x.id,title:a,book:b,min:+o.x.min||15,done:dn,due:o.d,ch:o.ch,pdf:(o.flow||o.x).pdf||'',o,wx:Math.max(1,Math.min(4,Math.round(+o.x.xp||1))),xp:Math.max(1,Math.min(4,Math.round(+o.x.xp||1)))*(1-ptBefore(t,o.x.id))})}}catch(e){}
+  for(const x of must.concat(bonus))x.pt=x.key&&!x.done?ptOf(L,x.key):0;
+  return{must,bonus,items,strip}}
+/* one row can stand for several queue items */
+const d17Own=(x,id)=>x.id===id||(x.doses||[]).some(d=>d.id===id);
+/* what a missed Base would cost: 2, 4, 6 in a week */
+function d17Cost(id){const X=rust(),n=(X.wk||{})[monday(todayKey())+'|'+id]||0;return RC().miss[n]||0}
+function d17Sub(x,P,i,L,op){const mn=x.min?qnFmt(x.min):'',a=[],[,ex]=d17T(x);
+  if(op&&x.kind==='rung'&&x.ix===0)a.push(x13Who(x));if(x.missed)return'Missed';if(x.skip)return'Skipped today';
+  if(x.pt){const p=(L.pt||{})[x.key]||{};a.push(p.pg?`At page ${p.pg}${p.of?' of '+p.of:''}`:Math.round(100*x.pt)+'% done')}
+  if(x.doses){const n=x.doses.filter(d=>d.done).length;if(!x.done)a.push(n?`${n} of ${x.doses.length} taken`:'');a.push(mn)}
+  else if(x.kind==='wr')a.push(mn,'White Room',x.done?'':x.due<todayKey()?'catch up':'due today');
+  else if(x.kind==='rung')a.push(op?'':ex,mn,x.ix?T.find(z=>z.id===x.track).n+' '+LN[x.ix]:'');
+  else if(x.kind==='quest')a.push('Quest',x.sub);
+  else if(x.kind==='soc')a.push(mn,'Social');
+  else if(x.kind==='cod')a.push(mn,'Coding');else if(x.kind==='drone')a.push(mn,'Drone');
+  else if(x.kind==='eq')a.push('Emergency quest',x.waitTxt);
+  else a.push(mn);
+  if(x.kind==='rung'&&x.ix===0&&!x.done){const c=d17Cost(x.track)*(1-(x.pt||0));if(c)a.push(`−${d17n(c)} XP if missed`)}
+  if(x.wait&&x.kind==='rung')a.push('after '+LN[x.ix-1]);
+  return a.filter(Boolean).join(', ')}
+/* the mark on the left finishes the task, with the same tap the panels use */
+function d17Mark(x,ed){const tk='<span class="tick"></span>',nm=esc(d17T(x)[0]),dis=ed?'':'disabled',B=(at,c)=>`<button type="button" class="mk${c?' '+c:''}" ${at}>${tk}</button>`;
+  if(x.kind==='rung'){if(x.skip)return B(`data-unskip="${x.track}" aria-label="Undo the skip: ${nm}" ${dis}`);if(x.nums&&x.nums.length&&!x.done)return B(`data-d17log="${esc(x.id)}" aria-label="Log ${nm}" ${ed&&!x.wait?'':'disabled'}`);
+    return B(`data-t="${x.track}" data-l="${x.ix+1}" aria-pressed="${!!x.done}" aria-label="${nm}: ${x.done?'done, undo it':'finish it'}" ${ed&&!x.wait?'':'disabled'}`,'rung')}
+  if(x.kind==='wr')return x.done?B(`data-d17unwr="${esc(x.key)}" aria-pressed="true" aria-label="${nm}: done, undo it" ${dis}`):B(`data-qnwr="${esc(x.key)}|${x.wx}" aria-pressed="false" aria-label="${nm}: finish it" ${dis}`);
+  if(x.done||x.skip||x.wait)return B('disabled aria-hidden="true"');
+  if(x.kind==='quest'&&x.plus)return B(`data-qlog="${x.n}|${x.ix}" aria-label="Log today: ${nm}" ${dis}`);
+  if(x.kind==='cod')return B(`data-w16main="c-${x.x.s}${esc(x.x.id)}" aria-label="Log ${nm}"`);if(x.kind==='drone')return B('data-d17log="c-drone" aria-label="Log the drone day"');
+  if(x.kind==='soc')return B(`data-qnjump="mind|#msoa" aria-label="Open ${nm}"`);
+  return B(`data-d17="${esc(x.id)}" aria-label="Open ${nm}"`)}
+/* the card a row opens: the Next card, plus White Room runs */
+function d17Card(x,ed,L,only){const part=ed&&!x.done&&!x.skip&&!x.wait&&((x.kind==='rung'&&!x.doses&&(+x.min||0)>=15&&!(x.track==='mind'&&+x.lv.q&&mqOn()))||x.kind==='wr'),
+    pb=part?`<button type="button" class="x-btn q" data-d17log="${esc(x.id)}" aria-expanded="${d17pt===x.id}">${x.nums&&x.nums.length?'Log it':x.pt?'Change':'Part done'}</button>`:'',lat=id=>`<button class="x-btn q" data-qnlater="${esc(id)}" aria-label="Later: move it to the next part of the day">Later</button>`;
+  if(x.kind==='wr'){const a=(x.pdf?`<button class="x-btn" data-wfopen="${esc(x.pdf)}|${esc(x.o.x.t||'Flow run')}">Open the run</button>`:`<a class="x-btn" href="#mind/room">Open</a>`)+(x.done||!ed?'':`<button class="x-btn q" data-qnwr="${esc(x.key)}|${x.wx}">Done</button>`)+pb;
+    return only?a:`<div class="x-one v-room"><div class="x-who">White Room, about ${qnFmt(x.min)}</div><h2>${esc(x.title)}</h2>${x.book?`<p class="x-soft">${esc(x.book)}</p>`:''}<div class="qna x-btns">${a}</div></div>`}
+  if(x.doses){const D=x.doses.map(d=>x13Dose(x.track,d.dose,d.title,d.done,ed)).join('');if(only)return'';
+    return `<div class="x-one v-shadow"><div class="x-who">${T.find(z=>z.id===x.track).n} Base</div><h2>${esc(x.title)}</h2>${x.more||x.lv.t?`<p class="x-soft">${esc(x.lv.t)}</p>`:''}<div class="x-doses" role="group" aria-label="Doses">${D}</div>${x.steps.length?`<details class="x-fold" id="qnm-${esc(x.id)}" ${openDet.has('qnm-'+x.id)?'open':''}><summary>${x.steps.length} notes</summary><ol class="d17st">${x.steps.map(s=>`<li>${esc(s)}</li>`).join('')}</ol></details>`:''}</div>`}
+  if(x.done||x.skip||(x.wait&&x.kind!=='eq')){return only?'':`<div class="x-one v-${x14V(x)}"><div class="x-who">${esc(x13Who(x))}</div><h2>${esc(x.title)}</h2>${x.sub||x.more?`<p class="x-soft">${esc(x.more||x.sub)}</p>`:''}${(x.steps||[]).length?`<ol class="d17st">${x.steps.map(s=>`<li>${esc(s)}</li>`).join('')}</ol>`:''}</div>`}
+  if(only){const a=qnCard(x,ed,L,1);return a?a+pb+lat(x.id):''}
+  return qnCard(x,ed,L).replace('<button class="x-btn q" data-qnlater',pb+'<button class="x-btn q" data-qnlater')}
+function d17Row(x,o){const{P,i,L,ed,nx}=o,fm=d17pt===x.id,is=nx&&d17Own(x,nx.id)&&!x.done,op=!fm&&(d17open===x.id||(is&&!d17open&&d17shut!==x.id)),[tt]=d17T(x),sh=x.track==='body'||x.track==='look'?' k-d':x.track==='wr'||x.track==='soc'?' k-s':x.track==='quest'?' k-b':'',
+    paid=x.done?x.xp:0,xp=x.done&&!x.xp?'':x.xp?`<span class="xp">+${d17n(x.xp)}<small>XP</small></span>`:`<span class="xp s">${x.kind==='quest'?'Quest':x.kind==='soc'?'Social':''}</span>`;
+  const ds=x.doses&&!op&&!x.done&&!x.skip?`<div class="dz">${x.doses.map(d=>{const[a]=String(d.title).split(/,\s*/);return `<button type="button" data-dose="${x.track}|${d.dose}" aria-pressed="${d.done}" ${ed?'':'disabled'}><i></i>${esc(a)}</button>`}).join('')}</div>`:'',
+    ac=is&&!op&&!fm?d17Card(x,ed,L,1):'';
+  return `<div class="d17r${sh}${is?' nx':''}${x.done?' dn':''}${x.skip?' sk':''}${x.wait?' wt':''}${op||fm?' op':''}${x.kind==='eq'?' eq':''}" data-d17id="${esc(x.id)}" style="--c:${D17C[x.track]||'#fff'}${x.pt?';--pf:'+Math.round(100*x.pt)+'%':''}">${d17Mark(x,ed)}
+   <button type="button" class="tb" data-d17="${esc(x.id)}" aria-expanded="${op}"><span class="tt">${esc(tt).replace(/(\d)–(\d)/g,'$1\u2060–\u2060$2')}</span><span class="sb">${esc(d17Sub(x,P,i,L,op))}</span></button>${xp}<span class="ct" aria-hidden="true"></span>${x.pt?'<span class="pf" aria-hidden="true"></span>':''}
+   ${ds}${ac?`<div class="ac qna">${ac}</div>`:''}${op?`<div class="pn">${d17Card(x,ed,L)}</div>`:''}${fm?d17Form(x):''}</div>`}
+/* ---- the strip: level, the day's XP piece by piece, and what the day opens ---- */
+function d17Pot(D){const X=rust(),d=X.days[X.days.length-1]||{xt:{mind:0,body:0,look:0},earn:0,cr:{}},w=wrXpDay(todayKey(),D.L),left=[];let sum=0;
+  for(const x of D.must.concat(D.bonus)){if(x.done||x.skip||!x.xp)continue;const v=Math.max(0,x.xp-(x.pt?(x.kind==='wr'?x.wx*Math.max(0,ptC(x.pt)-ptBefore(todayKey(),x.key)):ptR(x.xp*ptC(x.pt))):0));sum+=v;for(let j=0;j<Math.round(v);j++)left.push(x.track)}
+  const got=[];for(const[k,v]of[['mind',d.xt.mind-w],['wr',w],['body',d.xt.body],['look',d.xt.look]]){const n=Math.floor(v+1e-6);for(let j=0;j<n;j++)got.push(k)}
+  const e=ptR(d.earn||0);while(got.length>Math.floor(e+1e-6))got.pop();while(got.length<Math.floor(e+1e-6))got.push('mind');
+  return{e,tot:ptR(e+sum),got,left,part:e-Math.floor(e+1e-6)}}
+function d17Rew(D,c,st,i){const o=[],q=T.filter(tr=>!covered(tr.id,todayKey(),i)).length,b=q?`${q} Base${q>1?'s':''} to go`:'',X=rust(),L=levelOf(Math.round(X.rx)),y=X.rows[X.rows.length-2],was=y?levelOf(Math.round(y.rx)).l:L.l,up=T.some(tr=>(i.lv[tr.id]||0)>=2),tr=String(c.treat||''),ts=/chapter/i.test(tr)&&/episode/i.test(tr)?'One chapter or episode':tr.split(/[,(]/)[0].slice(0,26);
+  o.push(st.miss===1&&ts?[ts,!q,q?b:'Unlocked',100*(3-q)/3]:['Chain, day '+(st.run+(q?1:0)),!q,q?b:'Kept',100*(3-q)/3]);
+  if(hLib().on)o.push(['An edit',up,up?'Unlocked':'Any +1',0]);
+  o.push(L.l>was?['Level '+L.l,true,'Reached',100]:['Level '+(L.l+1),false,Math.max(1,Math.ceil(L.next-X.rx-1e-6))+' XP to go',pctIn(X.rx,L)]);
+  return `<div class="tr" style="--n:${o.length}">${o.map(x=>`<div class="${x[1]?'got':''}" style="--f:${Math.round(x[3])}%"><b>${esc(x[0])}</b><span>${esc(x[2])}</span></div>`).join('')}</div>`}
+function d17HTML(P,i,L,c){try{const t=todayKey(),ed=editable(t),D=d17List(P,i,L);D.L=L;const nx=qnNext(D.items.filter(x=>!(x.kind==='drone'&&!D.bonus.includes(x)))),X=rust(),lv=levelOf(Math.round(X.rx)),st=stats(),pot=d17Pot(D),
+      cnt=D.must.concat(D.bonus).filter(x=>!x.skip),dn=cnt.filter(x=>x.done).length,q=D.must.filter(x=>!x.done&&!x.skip&&!x.wait).length,h=new Date().getHours()+new Date().getMinutes()/60,heat=q?Math.max(0,Math.min(1,(h-15)/7)):0,o={P,i,L,ed,nx},
+      off=D.bonus.filter(x=>!x.done&&!x.skip).reduce((a,x)=>a+x.xp-(x.pt?ptR(x.xp*ptC(x.pt)):0),0),segs=pot.got.map((k,j)=>`<i class="on" style="--c:${D17C[k]}" data-j="${j}"></i>`).concat(pot.left.map((k,j)=>`<i style="--c:${D17C[k]}${j===0&&pot.part>.05?`;--p:${Math.round(100*pot.part)}%" class="pt`:''}"></i>`));
+    d17now={L:L,lit:pot.got.length,e:pot.e,all:info(t).all,lv:lv.l,done:new Set(D.must.concat(D.bonus).filter(x=>x.done).map(x=>x.id)),pt:Object.fromEntries(cnt.filter(x=>x.pt).map(x=>[x.id,x.pt]))};
+    const rows=a=>a.map(x=>d17Row(x,o)).join(''),pz=rPZone();
+    let b=`<section class="d17" style="--heat:${heat.toFixed(3)}" aria-label="Today"><div class="x-lvl"><b>Level ${lv.l}</b><em>rank ${esc(RANKS[X.rank][0])}</em><span>${Math.max(1,Math.ceil(lv.next-X.rx-1e-6))} XP to Level ${lv.l+1}</span></div><div class="lb"><i style="--p:${pctIn(X.rx,lv).toFixed(1)}%"></i></div>
+     <div class="er"><b>Earned today</b><span aria-live="polite"><em>${d17n(pot.e)}</em> of ${d17n(pot.tot)} XP</span></div>${segs.length?`<div class="sgs" aria-hidden="true">${segs.join('')}</div>`:''}${d17Rew(D,c,st,i)}</section>`;
+    let m='';const ask=mqAskHTML();
+    if(!D.items.length)m+=ask+`<section class="d17 qn"><div class="d17e"><h2>Nothing is loaded for today</h2><p class="x-soft">Ask Claude to load the week.</p></div></section>`;
+    else{m+=`<section class="d17 qn" style="--heat:${heat.toFixed(3)}" aria-label="Today's tasks">${D.must.length?`<div class="must${pz.length?' pz':''}"><div class="gh"><b>Must do</b><span>${q?`${q} left, day ends in ${d17Left()}`:'All in'}</span></div>${rows(D.must)}</div>`:''}${ask}
+      ${D.bonus.length?`<div class="bon"><div class="gh"><b>Bonus</b><span>${off>.05?d17n(Math.round(off*10)/10)+' XP on offer':D.bonus.every(x=>x.done||x.skip)?'All done':'Extra practice'}</span></div>${rows(D.bonus)}</div>`:''}
+      <button class="x-all" data-qnall aria-expanded="${qnOpen}">${qnOpen?'Hide the day by hours':'The day by hours'}<span>${dn} of ${cnt.length} done</span></button>`;
+      if(qnOpen){m+='<div class="x-then">';for(const[s,lab]of QN_SLOTS){const xs=D.items.filter(x=>x.slot===s);if(xs.length)m+=`<h3>${esc(lab)}</h3>`+xs.map(x=>x13Then(x,(x.done?' done':'')+(x===nx?' cur':'')+(x.skip||x.rest?' off':''))).join('')}
+        if(D.strip.length)m+='<h3>All day</h3>'+D.strip.map(s=>`<p class="x-soft${s.done?' done':''}">${esc(s.t)}</p>`).join('');m+='</div>'}
+      if(!nx&&dn){const tm=planFor(add(t,1)).tracks.mind||{},f=(L.next||'').trim()||(tm.b&&!tm.b.rest?qnTitle(tm.b.t):'');m+=`<div class="d17e"><h2>Everything for today is done</h2><p class="x-soft">${f?'Rest. Tomorrow starts with: '+esc(f):'Rest.'}</p></div>`}
+      m+='</section>'}
+    return b+m}catch(e){console.error(e);return qnHTML(P,i,L,c)}}
+let d17now=null;
+function d17Left(){const d=new Date(),m=24*60-(d.getHours()*60+d.getMinutes());return m<60?m+' min':m<180?Math.floor(m/60)+' h '+(m%60?m%60+' min':''):Math.round(m/60)+' h'}
+
+/* ---- how far did you get? ---- */
+const D17P=[[.25,'A quarter'],[.5,'Half'],[.75,'Three quarters'],[.9,'Nearly all']];
+function d17Meta(x){const lv=x.lv||{};return{pdf:!!(lv.pdf||lv.pages),of:+lv.pages||0,full:x.kind==='rung'&&x.ix===0&&x.track==='mind'&&(+lv.min||0)>=20?+lv.min:0,xp:x.kind==='wr'?x.xp:x.xp}}
+let d17f=null; /* what he has set in the open form, so a sync in the middle loses nothing */
+function d17Form(x){if(x.nums&&x.nums.length||x.kind==='drone')return `<div class="pn d17f">${droForm(x.k,x.nums)}</div>`;const M0=d17Meta(x),p=(logOf(x.k||todayKey()).pt||{})[x.key]||{},F=d17f&&d17f.id===x.id?d17f:(d17f={id:x.id,f:+p.f||0,pg:p.pg||'',of:p.of||M0.of||'',full:!!p.full});
+  return `<div class="pn d17f" role="group" aria-label="How far did you get?"><h4>How far did you get?</h4>
+   ${M0.pdf?`<div class="pgs"><label>Page you reached<input type="number" inputmode="numeric" id="d17pg" min="0" max="999" value="${esc(F.pg)}" placeholder="0"></label><label>of<input type="number" inputmode="numeric" id="d17of" min="1" max="999" value="${esc(F.of)}" placeholder="pages"></label></div>`
+    :`<div class="ps" style="--k:${D17P.filter(a=>F.f>=a[0]-.01).length}">${D17P.map(a=>`<button type="button" data-d17f="${a[0]}" class="${F.f>=a[0]-.01?'on':''}" aria-pressed="${Math.abs(F.f-a[0])<.01}"><i></i>${a[1]}</button>`).join('')}</div>`}
+   ${M0.full?`<label class="x-check"><input type="checkbox" id="d17full" ${F.full?'checked':''}><span>I put in the full ${qnFmt(M0.full)}. The Base counts, and the plan still carries on from here.</span></label>`:''}
+   <p class="py" aria-live="polite">${d17Pay(x)}</p><div class="fb"><button type="button" class="fbb" data-d17save="${esc(x.id)}" ${F.f>0?'':'disabled'}>Save</button><button type="button" class="fbb q" data-d17log="${esc(x.id)}">Close</button>${p.f?`<button type="button" class="fbb q" data-d17clr="${esc(x.id)}">Clear</button>`:''}</div></div>`}
+function d17Pay(x){const F=d17f||{},v=F.full?x.xp:ptR(x.xp*ptC(F.f||0));return F.f>0?`<b>+${d17n(v)} XP</b> ${F.full?'and the Base is in.':`for ${Math.round(100*F.f)}% of the work.${x.kind==='wr'?' The rest pays when you finish.':x.kind==='rung'&&x.ix===0?' The Base is still open.':''}`}`:'Half the work pays 30% of the XP.'}
+function d17Find(id){if(ptS&&ptS.id===id)return ptS;const t=todayKey(),D=d17List(planFor(t),info(t),logOf(t));return D.must.concat(D.bonus).find(x=>x.id===id)||null}
+function d17Up(x){const n=document.querySelector('.d17f');if(!n)return;const p=n.querySelector('.py');if(p)p.innerHTML=d17Pay(x);const s=n.querySelector('[data-d17save]');if(s)s.disabled=!(d17f.f>0);n.querySelectorAll('[data-d17f]').forEach(b=>{const v=+b.dataset.d17f;b.classList.toggle('on',d17f.f>=v-.01);b.setAttribute('aria-pressed',Math.abs(d17f.f-v)<.01)})}
+document.addEventListener('input',e=>{const el=e.target;if(!d17f||!/^d17(pg|of|full)$/.test(el.id||''))return;if(el.id==='d17full')d17f.full=el.checked;else{d17f[el.id==='d17pg'?'pg':'of']=el.value;const a=+d17f.pg,b=+d17f.of;d17f.f=a>0&&b>0?Math.max(.01,Math.min(.99,a/b)):0}const x=d17Find(d17f.id);if(x)d17Up(x)});
+document.addEventListener('click',e=>{const q=s=>e.target.closest&&e.target.closest(s);let b;
+  if(b=q('[data-ptsheet]')){const[a,c,k]=b.dataset.ptsheet.split('|');ptOpen(a,c,k);return}
+  if(b=q('#ptsh [data-d17log]')||(e.target.id==='ptsh'?e.target:null)){ptClose();SFX.play('hit');return}
+  if(b=q('[data-d17log]')){const id=b.dataset.d17log;if(d17pt===id){d17pt=null;d17f=null}else{d17pt=id;d17f=null;w16dr=null;const x=d17Find(id);if(x&&(x.nums&&x.nums.length||x.kind==='drone')){w16open='dr';w16how='';if(x.nums&&x.nums.length&&b.classList.contains('mk'))w16dr={ses:Object.fromEntries(x.nums.map(n=>[n,'y']))}}}SFX.play('hit');render();if(d17pt)setTimeout(()=>{const n=document.querySelector('.d17f');if(n){const r=n.getBoundingClientRect();if(r.bottom>innerHeight-90)scrollBy({top:Math.min(r.top-120,r.bottom-innerHeight+100),behavior:PCALM()?'auto':'smooth'})}},60);return}
+  if(b=q('[data-d17f]')){const v=+b.dataset.d17f;d17f.f=Math.abs((d17f.f||0)-v)<.01?0:v;SFX.play('xp',Math.round(v*4));const x=d17Find(d17f.id);if(x)d17Up(x);return}
+  if(b=q('[data-d17save]')){const x=d17Find(b.dataset.d17save),F=d17f;if(!x||!F||!(F.f>0))return;const k=x.k||todayKey();d17pt=null;d17f=null;ptClose();if(document.activeElement&&document.activeElement.blur)document.activeElement.blur();
+    setLog(k,L=>{L.pt=L.pt||{};const p={f:Math.round(100*F.f)/100,at:new Date().toISOString()};if(+F.pg){p.pg=+F.pg;if(+F.of)p.of=+F.of}if(F.full)p.full=1;if(x.kind==='wr')p.xp=x.wx;L.pt[x.key]=p;if(F.full&&x.kind==='rung'&&x.ix===0){L.lv=L.lv||{};L.lv[x.track]=Math.max(1,L.lv[x.track]||0)}});SFX.play(F.full?'base':'sys');return}
+  if(b=q('[data-d17clr]')){const x=d17Find(b.dataset.d17clr);if(!x)return;d17pt=null;d17f=null;ptClose();setLog(x.k||todayKey(),L=>{if(L.pt){delete L.pt[x.key];if(!Object.keys(L.pt).length)delete L.pt}});SFX.play('hit');return}
+  if(b=q('[data-d17unwr]')){const id=b.dataset.d17unwr;setLog(todayKey(),L=>{if(L.wr){delete L.wr[id];if(!Object.keys(L.wr).length)delete L.wr}});SFX.play('hit');return}
+  if(b=q('[data-d17]')){const id=b.dataset.d17,on=b.getAttribute('aria-expanded')==='true';if(on){d17shut=id;if(d17open===id)d17open=null}else{d17open=id;if(d17shut===id)d17shut=null}d17pt=null;d17f=null;SFX.play('hit');render();return}});
+
+/* the same form as a sheet, for Mind, Shadow, the White Room, the end of a session and the morning question: ptOpen('mind','b','2026-12-25'), ptOpen('wr',runId) */
+let ptS=null;
+function ptOpen(a,c,k){k=k||todayKey();let x;if(a==='wr'){const o=((wrWeekItems()||{}).items||[]).find(y=>y.x.id===c);if(!o)return;const w=Math.max(1,Math.min(4,Math.round(+o.x.xp||1)));x={id:'s-'+c,k,kind:'wr',track:'wr',key:c,title:x13RunT(o.x)[0],wx:w,xp:ptR(w*(1-ptBefore(k,c)))}}
+  else{const lv=(planFor(k).tracks[a]||{})[c],ix=LV.indexOf(c);if(!lv)return;x={id:'s-'+a+c,k,kind:'rung',track:a,lk:c,ix,lv,key:ix?a+'.'+c:a,title:qnTitle(lv.t),xp:mqXpOf(a,k,lv,ix),nums:a==='mind'?droNums(lv):[]}}
+  ptClose();ptS=x;d17f=null;w16dr=null;const s=document.createElement('div');s.id='ptsh';s.innerHTML=`<div class="d17r op" role="dialog" aria-modal="true" aria-label="How far did you get?" style="--c:${D17C[x.track]}"><p class="x-soft">${k===todayKey()?'':esc(fmtLong(k))+', '}${esc(d17T(x)[0])}</p>${d17Form(x)}${x.nums&&x.nums.length?`<button type="button" class="x-link" data-d17log="${esc(x.id)}">Close</button>`:''}</div>`;document.body.append(s);document.body.classList.add('noscroll');SFX.play('hit')}
+function ptClose(){const s=$('#ptsh');if(s)s.remove();if(ptS){ptS=null;d17f=null;document.body.classList.toggle('noscroll',!!R)}}
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&ptS)ptClose()});
+/* "Part done" on a rung's own page; question days count their questions instead */
+const ptLink=(a,lk,lv,ix,k)=>k!==todayKey()||!editable(k)||(+lv.min||0)<15||lv.in==='doses'||(a==='mind'&&+lv.q&&mqOn())?'':`<button type="button" class="x-link d17pl" data-ptsheet="${a}|${lk}">${droNums(lv).length&&a==='mind'?'Log how far you got':'Part done?'}${ptOf(logOf(k),ix?a+'.'+lk:a)?`, ${Math.round(100*ptOf(logOf(k),ix?a+'.'+lk:a))}% so far`:''}</button>`;
+/* the end of a session: "Part of it" */
+$('#run').addEventListener('click',e=>{const pf=R&&e.target.closest('[data-pf]');if(pf){R.pf=pf.dataset.pf;saveR();drawRun();return}const b=e.target.closest('#r-save');if(!b||!R||R.fin!=='p')return;const k=todayKey(),lv=(planFor(k).tracks[R.t]||{})[R.lk||LV[R.ix||0]]||{},ix=R.ix||0,f=+R.pf||0,key=ix?R.t+'.'+LV[ix]:R.t;if(droNums(lv).length&&R.t==='mind'){setTimeout(()=>ptOpen('mind',LV[ix],k),500);return}if(f)setLog(k,L=>{L.pt=L.pt||{};L.pt[key]={f,at:new Date().toISOString()}})},true);
+
+/* ---- after each render of Main: the cut through the row, then the XP flies ---- */
+let d17tap=null,d17ta=0; /* only his own tap sets anything flying: a sync or a reload never does */
+for(const e of ['pointerdown','keydown'])document.addEventListener(e,()=>{d17ta=Date.now()},true);
+document.addEventListener('pointerdown',e=>{const r=e.target.closest&&e.target.closest('.d17r');d17tap=r?{id:r.dataset.d17id,at:Date.now(),y:e.clientY}:null},true);
+function d17After(){const n=d17now,w=d17was,t=todayKey();d17now=null;if(!n)return;d17was={t,lit:n.lit,e:n.e,done:n.done,all:n.all,lv:n.lv,pt:n.pt};if(!w||w.t!==t||Date.now()-d17ta>8000)return;const V=$('#v-today');
+  const fresh=[...n.done].filter(id=>!w.done.has(id)),part=Object.keys(n.pt).filter(id=>(n.pt[id]||0)>(w.pt[id]||0));
+  for(const id of fresh){const r=V.querySelector(`.d17r[data-d17id="${CSS.escape(id)}"]`);if(r)r.classList.add('go')}
+  const gain=n.lit-w.lit;if(n.e>w.e+.04)d17Fly(fresh[0]||part[0]||(d17tap||{}).id,w.lit,gain,w.e,n.e);
+  if(n.all&&!w.all&&v3Once('dayclear.'+t))d17q.push(['clr',{xp:n.e,lv:n.lv}]);
+  if(d17q.length)setTimeout(d17Next,PCALM()?200:900+Math.max(0,gain)*110)}
+function d17Fly(id,from,n,e0,e1){const V=$('#v-today'),box=V.querySelector('.sgs'),em=V.querySelector('.er em'),calm=PCALM();if(!box||!em)return;const R=id&&V.querySelector(`.d17r[data-d17id="${CSS.escape(id)}"] .xp`),br=box.getBoundingClientRect(),seen=br.top>60&&br.bottom<innerHeight-80;
+  if(!seen)d17Hud(e0,e1);if(calm||n<1){if(n<1&&!calm){em.classList.add('jmp')}return}
+  const a=R?R.getBoundingClientRect():{left:innerWidth/2,top:(d17tap||{}).y||innerHeight/2,width:20},SG=[...box.children],ar=$('#arena');em.textContent=d17n(e0);
+  if(ar&&!ar.hidden){ar.classList.add('hit');setTimeout(()=>ar.classList.remove('hit'),190)}
+  /* the new pieces are the ones whose colour he just earned: mark the last n lit of that colour */
+  const col=R?getComputedStyle(R).color:'#fff',lit=SG.filter(x=>x.classList.contains('on')),mine=lit.filter(x=>x.style.getPropertyValue('--c')===(R?R.closest('.d17r').style.getPropertyValue('--c'):'')),N=(mine.length>=n?mine:lit).slice(-n);N.forEach(x=>x.classList.add('wt'));
+  N.forEach((s,i)=>{const f=document.createElement('span');f.className='d17x';f.style.background=col;f.style.color=col;document.body.append(f);const r=s.getBoundingClientRect(),x0=a.left+i*7,y0=a.top+4,x1=seen?r.left+r.width/2-11:innerWidth/2-11,y1=seen?r.top+2:70;
+    f.animate([{transform:`translate(${x0}px,${y0}px) skewX(-16deg) scale(.6)`,opacity:0},{transform:`translate(${x0-26-i*12}px,${y0+18}px) skewX(-16deg) scale(1.25)`,opacity:1,offset:.28,easing:'cubic-bezier(.6,0,.9,.4)'},{transform:`translate(${x1}px,${y1}px) skewX(-16deg) scale(1)`,opacity:1}],{duration:560,delay:120+i*110,fill:'both'}).finished.then(()=>{f.remove();s.classList.remove('wt');s.classList.add('nw');SFX.play('xp',from+i);try{navigator.vibrate&&navigator.vibrate(12)}catch(z){}
+      const m=$('#v-today .er em');if(m){m.textContent=d17n(i===n-1?e1:Math.min(e1,Math.floor(e0)+i+1));m.classList.remove('jmp');void m.offsetWidth;m.classList.add('jmp')}},()=>f.remove())})}
+/* when the bar is off screen, a small copy drops in from the top */
+let d17ht=0;function d17Hud(a,b){let h=$('#d17hud');if(!h){h=document.createElement('div');h.id='d17hud';h.setAttribute('aria-hidden','true');document.body.append(h)}const tot=$('#v-today .er span'),m=tot&&/of ([\d.]+)/.exec(tot.textContent);h.innerHTML=`<b>+${d17n(b-a)} XP</b><span>${d17n(b)}${m?' of '+m[1]:''} today</span><i style="--p:${m?Math.min(100,100*b/m[1]).toFixed(0):0}%"></i>`;h.classList.remove('on');void h.offsetWidth;h.classList.add('on');clearTimeout(d17ht);d17ht=setTimeout(()=>h.classList.remove('on'),2300)}
+
+/* ---- Day clear and Level up, full screen, cut in two along the slash ---- */
+function d17Free(){return !OP&&!R&&document.body.dataset.d17ov!=='1'&&$('#sheet').hidden&&$('#promo').hidden&&!document.querySelector('#hype:not([hidden]),#d17ov')}
+function d17Next(){if(!d17q.length)return;if(document.hidden||!d17Free()){setTimeout(d17Next,700);return}const[k,d]=d17q.shift();d17Show(k,d)}
+function d17Show(k,d){const C=pc();if(!C)return;const o=document.createElement('button');o.type='button';o.id='d17ov';o.className=k;const imgs=k==='clr'?((C.mind||{}).opening||[])[0]+'.webp':(C.shadow||{}).photo,L=d.L||levelOf(Math.round(rust().rx)),nr=RANKS[rust().rank+1],st=stats(),c=cfg(),tr=String(c.treat||'');
+  const pic=n=>`<span class="pic t${n}">${pImg(imgs,'',k==='clr'?'50% 12%':'50% 8%')}</span>`;
+  o.innerHTML=k==='clr'?`${pic(1)}${pic(2)}<span class="sl"></span><span class="tx"><b>Day clear</b><span><span>${d17n(d.xp)} XP earned today</span><span>Level ${d.lv}</span></span><u>${st.status[add(todayKey(),-1)]==='rep'&&/chapter|episode/i.test(tr)?'One chapter or episode, unlocked':`Chain, day ${st.run}`}</u></span>`
+    :`${pic(1)}${pic(2)}<span class="was w1">${L.l-1}</span><span class="was w2">${L.l-1}</span><span class="big">${L.l}</span><span class="sl"></span><span class="tx"><b>Level up</b><span><span>${Math.max(1,Math.ceil(L.next-rust().rx-1e-6))} XP to Level ${L.l+1}</span><span>${nr?`Rank ${nr[0]} at Level ${nr[1]}`:'Top rank'}</span></span><u>Continue</u></span>`;
+  o.setAttribute('aria-label',k==='clr'?`Day clear. ${d17n(d.xp)} XP earned today. Tap to close`:`Level up. Level ${L.l}. Tap to close`);document.body.append(o);pHydrate(o);document.body.dataset.d17ov='1';document.body.classList.add('noscroll');o.classList.add('in');SFX.play(k==='clr'?'perfect':'rank');try{(!navigator.userActivation||navigator.userActivation.hasBeenActive)&&navigator.vibrate&&navigator.vibrate([20,40,60])}catch(e){}
+  const t0=Date.now(),end=()=>{if(Date.now()-t0<450)return;o.onclick=null;delete document.body.dataset.d17ov;document.body.classList.toggle('noscroll',!!R);const f=()=>{o.remove();setTimeout(d17Next,160)};PCALM()?f():o.animate([{opacity:1},{opacity:0,transform:'scale(1.04)'}],{duration:240,easing:'ease-out',fill:'forwards'}).finished.then(f,f)};
+  o.onclick=end;o.onkeydown=e=>{if(e.key==='Escape')end()};setTimeout(()=>o.focus({preventScroll:true}),60)}
+/* for src/tests/test_v63.py */
+window.d17Debug=()=>{const t=todayKey(),P=planFor(t),i=info(t),L=logOf(t),D=d17List(P,i,L),f=x=>({id:x.id,k:x.kind,t:d17T(x)[0],xp:x.xp,pt:x.pt,d:!!x.done,w:!!x.wait,s:!!x.skip});D.L=L;const p=d17Pot(D);return{must:D.must.map(f),bonus:D.bonus.map(f),earned:p.e,total:p.tot,lit:p.got.length,log:{lv:L.lv,pt:L.pt,dr:L.dr,wr:L.wr,dose:L.dose},rx:rust().rx,life:rust().life,open:d17open}};
+window.d17Fn={trackXP,mqState,ptC,wrXpDay,rDay:k=>rDay(k,new Set()),rust,setLog,monday,add,info,show:d17Show,levelOf,craDay};
 
 mergeAdds();
 

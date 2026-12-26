@@ -5,7 +5,7 @@ from harness import *
 D=lambda s:datetime.date.fromisoformat(s)
 def K(d0,n): return (D(d0)+datetime.timedelta(days=n)).isoformat()
 FULL={'mind':1,'body':1,'look':1}
-LOOK={'b':{'t':'Doses and sunscreen','in':'doses','doses':['Minoxidil, morning','Minoxidil, night','Finasteride','Sunscreen, morning']},'p1':{'t':'Night routine','xp':1},'p2':{'t':'Food','xp':2}}
+LOOK={'b':{'t':'Doses and sunscreen','in':'doses','doses':['Morning dose','Night dose','Once-a-day dose','Sunscreen, morning']},'p1':{'t':'Night routine','xp':1},'p2':{'t':'Food','xp':2}}
 def build(start,logs,plans=None,rust=None,exams=None,shadow=None,look=LOOK):
     OUT='/tmp/rdata2'; shutil.rmtree(OUT,ignore_errors=True); shutil.copytree(DATA,OUT,ignore=shutil.ignore_patterns('.git'))
     for sub in ('plan','log','runs','sunday'):

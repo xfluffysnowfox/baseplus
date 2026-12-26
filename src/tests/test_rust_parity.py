@@ -36,7 +36,7 @@ for sub in ('plan','log','runs','sunday'):
     for f in os.listdir(os.path.join(OUT,sub)) if os.path.isdir(os.path.join(OUT,sub)) else []: os.remove(os.path.join(OUT,sub,f))
 S=json.load(open(OUT+'/meta/settings.json')); S['start']=dk(-55)
 S['rust']={'start':dk(-55),'miss':[0,0,0]}
-S['look']={'b':{'t':'Look Base','in':'doses','doses':['Minoxidil, morning']},'p1':{'t':'Night routine','xp':1},'p2':{'t':'+1 and food','xp':2}}
+S['look']={'b':{'t':'Look Base','in':'doses','doses':['Morning dose']},'p1':{'t':'Night routine','xp':1},'p2':{'t':'+1 and food','xp':2}}
 json.dump(S,open(OUT+'/meta/settings.json','w'))
 C=json.load(open(OUT+'/panels/content.json')); C['mind']['exams']=[{'n':'X','d':dk(d),'k':'compre','sem':'t'} for d in (9,11,13)]; C['mind']['syllabus']=[]
 json.dump(C,open(OUT+'/panels/content.json','w'))

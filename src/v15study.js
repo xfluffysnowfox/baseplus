@@ -14,17 +14,27 @@ function setsOf(k){const o=(S.sets||{})[k];return o&&Array.isArray(o.sets)?o.set
 /* this day's question goals from its plan, or null on a day that isn't counted in questions */
 function mqGoals(k){const m=planFor(k).tracks.mind||{};return m.b&&+m.b.q>0?LV.map(l=>+((m[l]||{}).q)||0):null}
 function mqN(k,Lo){const L=Lo||logOf(k),a=setsOf(k).reduce((x,s)=>x+((s.kind||'set')==='set'||s.kind==='test'?+s.n||0:0),0);return Math.max(a,L.mq&&L.mq.n!=null?+L.mq.n||0:0)}
+/* v63: part-done work (his word, Dec 26, 2026: "only 30% XP should be assigned for half the work but there should be some reward").
+   log/<day>.json `pt` = {key: {f, pg, of, full, xp, at}}. key = a track for its Base, track.p1 or track.p2 for a bonus rung, or a White Room run's id.
+   f = the share done; a page he reached (pg of `of`) gives f; full = he put in the whole planned time, so the Base is ticked but the work is not finished.
+   Half the work pays 30%: share ^ 1.737. A part-done Base still counts as missed if it stays that way; its cost shrinks by the share. */
+const PTFROM='2026-12-26',PTK=/^(mind|body|look)(\.p[12])?$/,ptOf=(L,id)=>{const x=((L||{}).pt||{})[id];return x&&+x.f>0?Math.min(.99,+x.f):0},ptC=f=>f>=1?1:f>0?Math.pow(f,Math.log(.3)/Math.log(.5)):0,ptR=x=>Math.round(10*x)/10;
+/* the XP of the rung he is in the middle of */
+function ptRung(k,id,v){if(v>=3)return 0;const f=ptOf(logOf(k),v<1?id:id+'.'+LV[v]);if(!f)return 0;const lv=(planFor(k).tracks[id]||{})[LV[v]];return lv&&!lv.rest?ptR(mqXpOf(id,k,lv,v)*ptC(f)):0}
+/* a White Room run over several days: each day pays what it added, the last one the rest */
+function ptBefore(k,id){let m=0;for(let j=1;j<=13;j++)m=Math.max(m,ptC(ptOf(logOf(add(k,-j)),id)));return m}
+function wrXpDay(k,L){const c=y=>Math.max(0,Math.min(4,+y||0)),W=(L||{}).wr||{},Q=(L||{}).pt||{};let a=0;for(const id in W)a+=c(W[id])*(1-ptBefore(k,id));for(const id in Q)if(!PTK.test(id)&&W[id]==null)a+=c(Q[id].xp||1)*Math.max(0,ptC(ptOf(L,id))-ptBefore(k,id));return ptR(a)}
 /* f = the share of the Base done (1 = done); unc = nobody has said yet */
 function mqState(k,Lo){const s=MQ();if(!s||k<s.ask)return{n:0,f:0,unc:false};const L=Lo||logOf(k),v=(L.lv||{}).mind||0,g=mqGoals(k),n=mqN(k,L),b=planFor(k).tracks.mind||{};
-  if(v>=1)return{n,f:1,unc:false};const f=g?Math.min(1,n/g[0]):L.mq&&L.mq.y?1:0;
-  const known=!!L.mq||setsOf(k).length>0||!!(L.skip||{}).mind||!!((b.b||{}).rest)||(L.sick&&L.sick.k==='fever');return{n,f,unc:k<todayKey()&&!known}}
+  if(v>=1)return{n,f:1,unc:false};const f=Math.max(ptOf(L,'mind'),g?Math.min(1,n/g[0]):L.mq&&L.mq.y?1:0);
+  const known=ptOf(L,'mind')>0||!!L.mq||setsOf(k).length>0||!!(L.skip||{}).mind||!!((b.b||{}).rest)||(L.sick&&L.sick.k==='fever');return{n,f,unc:k<todayKey()&&!known}}
 function mqMissed(k){const s=MQ();if(!s||k<s.ask)return false;const x=mqState(k),L=logOf(k),b=(planFor(k).tracks.mind||{}).b||{};return !x.unc&&x.f<1&&!(L.skip||{}).mind&&!b.rest&&!(L.sick&&L.sick.k==='fever')}
 /* what a rung is worth: Mind pays 3, 2, 2 from v60; everything else by its stakes, as before */
 function mqXpOf(id,k,lv,ix){const s=MQ();return id==='mind'&&s&&k>=s.from?s.xp[ix]:xpOfLv(lv,ix)}
 function trackXP(k,id,v){const pt=planFor(k).tracks[id]||{};
-  if(id==='mind'&&mqOn(k)){const s=MQ();if(v<1){const x=mqState(k);return x.f>0?Math.round(10*s.xp[0]*x.f)/10:0}
-    let x=0;for(let j=0;j<Math.min(3,v);j++)x+=s.xp[j];return x+(mqMissed(add(k,-1))?1:0)} /* +1 for the first Base after a miss */
-  if(v<2)return Math.max(0,v);let x=0;for(let j=0;j<Math.min(3,v);j++)x+=xpOfLv(pt[LV[j]],j);return x}
+  if(id==='mind'&&mqOn(k)){const s=MQ();if(v<1){const x=mqState(k);return x.f>0?ptR(s.xp[0]*(k>=PTFROM?ptC(x.f):x.f)):0}
+    let x=0;for(let j=0;j<Math.min(3,v);j++)x+=s.xp[j];return x+(mqMissed(add(k,-1))?1:0)+ptRung(k,id,v)} /* +1 for the first Base after a miss */
+  if(v<2)return Math.max(0,v)+ptRung(k,id,v);let x=0;for(let j=0;j<Math.min(3,v);j++)x+=xpOfLv(pt[LV[j]],j);return x+ptRung(k,id,v)}
 /* receipts tick the rungs they have reached, as if he had tapped them */
 function mqSync(){try{if(!(M.last||G.skip)||!MQ())return;const t=todayKey();for(let j=0;j<8;j++){const k=add(t,-j);if(k<MQ().ask)break;const g=mqGoals(k);if(!g)continue;const n=mqN(k);if(!n)continue;
       let v=0;g.forEach((q,i)=>{if(q&&n>=q&&v===i)v=i+1});const L=logOf(k);if(v>((L.lv||{}).mind||0)){const N=clone(S.log[k]);N.lv=N.lv||{};N.lv.mind=v;N.at=new Date().toISOString();S.log[k]=N;put('log/'+k,N)}}}catch(e){console.error(e)}}
@@ -71,7 +81,7 @@ function mqSub(q){const n=mqN(todayKey()),B=brdRun(),nx=B&&B.next;return `${n} o
 /* the one morning question */
 function mqAskDay(){const s=MQ();if(!s)return null;const t=todayKey();for(let j=7;j>=1;j--){const k=add(t,-j);if(k<s.ask||k<cfg().start)continue;if(mqState(k).unc)return k}return null}
 function mqAskHTML(){const k=mqAskDay();if(!k)return'';const g=mqGoals(k);
-  return `<article class="x-card s-ask" data-mqask="${k}"><h3>${esc(fmtLong(k))}: ${g?'how many questions did you do?':'did you finish the Mind Base?'}</h3><p class="x-soft">Nothing was logged, so it costs nothing until you answer.</p>${g?`<div class="s-step"><input type="number" inputmode="numeric" id="mqa-n" min="0" max="200" placeholder="How many?" aria-label="Questions on ${esc(fmtLong(k))}"><button class="x-btn" data-mqans="${k}">Save</button><button class="x-btn q" data-mqzero="${k}">None</button></div>`:`<div class="x-btns"><button class="x-btn" data-mqyes="${k}">Yes</button><button class="x-btn q" data-mqzero="${k}">No</button></div>`}</article>`}
+  return `<article class="x-card s-ask" data-mqask="${k}"><h3>${esc(fmtLong(k))}: ${g?'how many questions did you do?':'did you finish the Mind Base?'}</h3><p class="x-soft">Nothing was logged, so it costs nothing until you answer.</p>${g?`<div class="s-step"><input type="number" inputmode="numeric" id="mqa-n" min="0" max="200" placeholder="How many?" aria-label="Questions on ${esc(fmtLong(k))}"><button class="x-btn" data-mqans="${k}">Save</button><button class="x-btn q" data-mqzero="${k}">None</button></div>`:`<div class="x-btns"><button class="x-btn" data-mqyes="${k}">Yes</button><button class="x-btn q" data-ptsheet="mind|b|${k}">Part of it</button><button class="x-btn q" data-mqzero="${k}">No</button></div>`}</article>`}
 function mqSet(k,n,y){setLog(k,L=>{L.mq={n,at:new Date().toISOString()};if(y)L.mq.y=1;const g=mqGoals(k);let v=0;if(g)g.forEach((q,i)=>{if(q&&n>=q&&v===i)v=i+1});else if(y)v=1;const c=((L.lv||{}).mind)||0;if(v>c){L.lv=L.lv||{};L.lv.mind=v}},false);RUST=null;MRC=null}
 document.addEventListener('click',e=>{const q=s=>e.target.closest&&e.target.closest(s);let b;
   if(b=q('[data-mqform]')){mqForm=!mqForm;SFX.play('hit');render();if(mqForm)setTimeout(()=>{const i=$('#mq-n');if(i)i.scrollIntoView({block:'center',behavior:'smooth'})},50);return}

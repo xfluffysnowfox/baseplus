@@ -39,12 +39,13 @@ const CRACK='<svg class="ck" viewBox="0 0 100 300" preserveAspectRatio="none" ar
 const X14EY={alastor:['-50%','-28%','170%'],lelouch:['-48%','-68%','205%'],jinwoo:['-47%','-40%','210%']};
 function renderArena(show){const el=$('#arena');if(!el)return;const R=arenaRoster();el.hidden=!show||!R.length;if(el.hidden)return;
   const sc=arenaScores(),m=R.find(a=>a.go==='mind'),s=R.find(a=>a.go==='shadow'),W=R.filter(a=>a.quest),a=sc[(m||{}).id]||0,b=sc[(s||{}).id]||0,
-    key=R.map(r=>r.id+':'+(sc[r.id]||0).toFixed(2)).join('|');if(key===arenaKey&&el.childElementCount)return;arenaKey=key;
-  const x=50+Math.max(-9,Math.min(9,(a-b)*30)),lead=a>b?m:s;
+    key=R.map(r=>r.id+':'+(sc[r.id]||0).toFixed(2)).join('|'),td=rust().days,d1=(td[td.length-1]||{}).xt||{mind:0,body:0,look:0},
+    x=50+Math.max(-9,Math.min(9,Math.max(-9,Math.min(9,(a-b)*30))+1.6*(d1.mind-d1.body-d1.look))),lead=a>b?m:s;el.style.setProperty('--x',x.toFixed(1)+'%');el.style.setProperty('--nf',Math.min(34,(x/100*Math.min(innerWidth,560)-52)/4.15).toFixed(1)+'px'); /* v63: whoever earned more today pushes the slash */
+  if(key===arenaKey&&el.childElementCount)return;arenaKey=key;
   const half=(r,c)=>r?`<button class="shard ${c}${r===lead?' lead':''}" data-go="${r.go}" data-id="${r.id}" style="--c:${r.c}" aria-label="${esc(r.name)}, ${esc(r.role)}${r===lead?', leads':''}"><div class="im">${pImg(r.img,'',r.pos)}</div><span class="sl"><span>${r===lead?'Leads this week':''}</span><b>${esc(r.name)}</b></span></button>`:'';
-  el.style.setProperty('--x',x.toFixed(1)+'%');el.style.setProperty('--lc',(lead||R[0]).c+'44');
+  el.style.setProperty('--lc',(lead||R[0]).c+'44');
   const intro=!arenaPlayed&&!PCALM();el.classList.toggle('intro',intro);
-  el.innerHTML=half(m,'hm')+half(s,'hs')+'<div class="cut" aria-hidden="true"><i></i></div>'+(W.length?`<div class="eyes" style="--n:${W.length}">${W.map((r,i)=>{const l=qLoop(r.id),e=X14EY[r.id]||['0','-40%','100%'];return `<button data-go="${r.go}" data-id="${r.id}" aria-label="${esc(r.name)}, Quests" style="--i:${i};--ex:${e[0]};--ey:${e[1]};--ew:${e[2]}"><div class="im">${pImg(l?l+'.webp':r.img)}</div></button>`}).join('')}</div>`:'');pHydrate(el);
+  el.innerHTML=half(m,'hm')+half(s,'hs')+'<div class="cut" aria-hidden="true"><i></i><u></u></div>'+(W.length?`<div class="eyes" style="--n:${W.length}">${W.map((r,i)=>{const l=qLoop(r.id),e=X14EY[r.id]||['0','-40%','100%'];return `<button data-go="${r.go}" data-id="${r.id}" aria-label="${esc(r.name)}, Quests" style="--i:${i};--ex:${e[0]};--ey:${e[1]};--ew:${e[2]}"><div class="im">${pImg(l?l+'.webp':r.img)}</div></button>`}).join('')}</div>`:'');pHydrate(el);
   if(intro){arenaPlayed=true;setTimeout(()=>el.classList.remove('intro'),1700)}}
 function arenaGo(btn){const go=btn.dataset.go,img=btn.querySelector('img');
   if(PCALM()||!img||!img.src){location.hash=go;return}

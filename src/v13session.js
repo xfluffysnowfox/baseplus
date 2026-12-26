@@ -59,8 +59,8 @@ function drawRun(){const o=$('#run .rb');if(!R||!o)return;const box=$('#run'),S2
     o.innerHTML=`<p class="x-soft">${who}, ${m} min${a!=null?', '+a+'% right':''}</p><h2>How was it?</h2>
     <section class="x-sec"><h3 class="x-h">How absorbed were you?</h3>${x13Chips([1,2,3,4,5].map(v=>[v,v]),'abs',R.abs)}</section>
     <section class="x-sec"><h3 class="x-h">The challenge felt</h3>${x13Chips([['easy','Too easy'],['right','Just right'],['hard','Too hard']],'ch',R.ch)}</section>
-    <section class="x-sec"><h3 class="x-h">Finished the task?</h3>${x13Chips([['y','Yes, tick it'],['n','Not yet']],'fin',R.fin)}</section>
-    <div class="x-btns"><button class="x-btn" id="r-save" ${R.abs&&R.ch&&R.fin?'':'disabled'}>Save ${body?'session':'run'}</button></div>${S2?'<button class="x-link" id="x-back">Ended by mistake? Back to the session</button>':''}`;return}
+    <section class="x-sec"><h3 class="x-h">Finished the task?</h3>${x13Chips([['y','Yes, tick it'],['p','Part of it'],['n','Not yet']],'fin',R.fin)}${R.fin==='p'&&!(R.t==='mind'&&droNums((planFor(todayKey()).tracks.mind||{})[LV[R.ix||0]]).length)?`<div class="d17ch">${x13Chips([['.25','A quarter'],['.5','Half'],['.75','Three quarters']],'pf',R.pf)}</div>`:''}</section>
+    <div class="x-btns"><button class="x-btn" id="r-save" ${R.abs&&R.ch&&R.fin&&(R.fin!=='p'||R.pf||(R.t==='mind'&&droNums((planFor(todayKey()).tracks.mind||{})[LV[R.ix||0]]).length))?'':'disabled'}>Save ${body?'session':'run'}</button></div>${S2?'<button class="x-link" id="x-back">Ended by mistake? Back to the session</button>':''}`;return}
   if(R.phase==='break'){const rp=S2?S2.notes.concat(S2.blocks.flatMap(b=>b.cues)).filter(x=>/^(numbers? to|report|log |send )/i.test(x)):[];
     o.innerHTML=body?`<p class="x-soft">${who}</p><h2>Session saved</h2>${rp.length?`<section class="x-sec"><h3 class="x-h">To report</h3>${rp.map(x=>`<p class="x-soft">${esc(x)}</p>`).join('')}</section>`:''}<div class="x-btns"><button class="x-btn" id="r-done">Done</button></div>`
     :`<p class="x-soft">Run saved</p><h2>Break: 5 to 10 minutes</h2><p>Walk, water, look far away. No feed: it leaves part of your attention behind.</p>

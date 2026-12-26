@@ -16,6 +16,7 @@ const SFX=(()=>{let ctx=null,out=null,idle=0;
     osc.connect(g);g.connect(out);osc.start(t0);osc.stop(t0+dur+.05)}
   const P={
     hit:t=>{tone([520,780],t,.16,{v:.05,glide:.05});tone(1560,t+.025,.1,{v:.012})},
+    xp:(t,i)=>{tone(523.3*Math.pow(2,[0,2,4,7,9,12,14,16,19,21,24][Math.max(0,i||0)%11]/12),t,.26,{v:.045,a:.03})}, /* one step higher for each XP */
     base:t=>{tone(660,t,.2,{v:.05});tone(990,t+.07,.32,{v:.04})},
     sys:t=>{tone(880,t,.16,{v:.045});tone(1318.5,t+.09,.3,{v:.038})},
     ko:t=>{[523.3,659.3,784,1046.5].forEach((f,i)=>tone(f,t+i*.085,.55,{v:.045,type:i===3?'triangle':'sine'}));tone(261.6,t,.8,{v:.035,a:.04})},
@@ -31,7 +32,7 @@ const SFX=(()=>{let ctx=null,out=null,idle=0;
     hold:t=>{[392,329.6,261.6].forEach((f,i)=>tone(f,t+i*.2,.6,{v:.026,a:.05}))},
     drop:t=>{tone(174.6,t,1.4,{v:.03,a:.12})},
     clear:t=>{[523.3,659.3,784].forEach((f,i)=>tone(f,t+i*.12,.6,{v:.026,a:.04}))}};
-  function play(n){if(!on()||!P[n])return;const c=init();if(!c)return;if(c.state==='suspended')c.resume().catch(()=>{});try{P[n](c.currentTime+.03)}catch(e){}
+  function play(n,a){if(!on()||!P[n])return;const c=init();if(!c)return;if(c.state==='suspended')c.resume().catch(()=>{});try{P[n](c.currentTime+.03,a)}catch(e){}
     clearTimeout(idle);idle=setTimeout(()=>{if(ctx&&ctx.state==='running')ctx.suspend().catch(()=>{})},5000)}
   return{play,on,set:v=>{try{localStorage.setItem('baseplus.snd',v?'1':'0')}catch(e){}}}})();
 function v3Once(key){try{const k='baseplus.once.'+key;if(localStorage.getItem(k))return false;localStorage.setItem(k,'1');return true}catch(e){return true}}

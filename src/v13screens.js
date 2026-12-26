@@ -47,10 +47,10 @@ function renderToday(){
   if(!P.has&&k>=c.start)b.push(['note','Only Base is loaded for this day. Ask Claude to load Base+ for the week.']);
   const ban=b.map(x=>`<div class="x-ban ${x[0]}">${esc(x[1])}</div>`).join('')+(now&&st.miss>=1&&S.hwhy&&S.hwhy.letter?'<button class="x-link" id="read-why">Read your why</button>':'');
   const o={k,t,P,i,L,c,ed};
-  let h=now?mqAskHTML()+qnHTML(P,i,L,c)+ban+mainTiles(P,i,L,c):ban+T.map(tr=>x13Track(tr,o)).join('');
+  let h=now?d17HTML(P,i,L,c)+ban+mainTiles(P,i,L,c):ban+T.map(tr=>x13Track(tr,o)).join('');
   if(k<=t)h+=`<label class="x-check"><input type="checkbox" id="rough" ${L.rough?'checked':''} ${ed?'':'disabled'}><span>Slept under 5 h: rough day, Base only</span></label>
    <section class="x-sec"><h2 class="x-h"><label for="nx">${now?"Tomorrow's first step":"Next day's first step"}</label></h2><input id="nx" type="text" value="${esc(L.next||'')}" placeholder="Name where to restart, e.g. EMT Q7" ${ed?'':'disabled'}></section>`;
-  $('#tbody').innerHTML=h;$('#eqtopw').innerHTML=now?eqTopHTML(L):'';renderArena(now);pHydrate($('#tbody'));if(now)x13Level()}
+  $('#tbody').innerHTML=h;$('#eqtopw').innerHTML=now?eqTopHTML(L):'';renderArena(now);pHydrate($('#tbody'));if(now){x13Level();d17After()}}
 /* the level card lives in Progress now: Main still notices level-ups, and shows the XP you just earned */
 let x13xp=null;
 function x13Level(){const tot=Math.round(rust().rx),was=x13xp,grew=was!=null&&tot>was&&!PCALM();x13xp=tot;
@@ -62,7 +62,7 @@ function x13Level(){const tot=Math.round(rust().rx),was=x13xp,grew=was!=null&&to
 const x14V=x=>({mind:'mind',body:'shadow',look:'shadow',soc:'room',wr:'room',quest:'quests'}[x.track]||(x.kind==='quest'?'quests':x.kind==='eq'?'eq':'mind'));
 const X13C={mind:'var(--mind)',body:'var(--body)',look:'var(--look)',soc:'#e9f2ff',wr:'#e9f2ff',quest:'var(--gold)',eq:'var(--miss)',cod:'var(--mind)',drone:'var(--mind)'};
 function x13Who(x){return (QN_TN[x.track]||'')+(x.kind==='rung'?' '+LN[x.ix]:'')}
-function qnCard(x,ed,L){const Q=qnLogQ(),sd=(Q.st||{})[x.id]||0,steps=x.steps||[],left=steps.length&&sd<steps.length,dis=ed?'':'disabled';
+function qnCard(x,ed,L,only){const Q=qnLogQ(),sd=(Q.st||{})[x.id]||0,steps=x.steps||[],left=steps.length&&sd<steps.length,dis=ed?'':'disabled';
   let body='',act='',low='',sub=x.sub||'';
   if(x.kind==='rung'){const lv=x.lv,run=ed&&!lv.rest&&(x.track==='mind'||(x.track==='body'&&x.ix>0));
     if(x.ix===0&&lv.in&&lv.in!=='doses')body=x13In(x.track,lv,L,ed);
@@ -74,6 +74,7 @@ function qnCard(x,ed,L){const Q=qnLogQ(),sd=(Q.st||{})[x.id]||0,steps=x.steps||[
   else if(x.kind==='sco')act=scoQAct(x);
   else if(x.kind==='cod'||x.kind==='codc'||x.kind==='drone')act=w16QAct(x);
   else if(x.kind==='quest')act=x.plus?`<button class="x-btn" data-qlog="${x.n}|${x.ix}">Log today</button><a class="x-btn q" href="#quests/${x.n}/${x.ix}">Open</a>`:`<a class="x-btn" href="#quests/${x.n}/${x.ix}">Open the level</a>`;
+  if(only)return act;
   if(x.more)low=`<details class="x-fold" id="qnm-${esc(x.id)}" ${openDet.has('qnm-'+x.id)?'open':''}><summary>Full task</summary><div>${esc(x.more)}</div></details>`+low;
   return `<div class="x-one v-${x14V(x)}" data-qnid="${esc(x.id)}"><div class="x-who" style="--tc:${X13C[x.track]||'var(--xa)'}"><i></i>${esc(x13Who(x))}${x.min?', about '+qnFmt(x.min):''}</div>
    <h2>${esc(x.title).replace(/(\d)–(\d)/g,'$1\u2060–\u2060$2')}</h2>${sub?`<p class="x-soft x-clip">${esc(sub)}</p>`:''}${body}

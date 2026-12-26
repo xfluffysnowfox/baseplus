@@ -50,8 +50,9 @@ function rDay(k,papers,Lo){const L=Lo||logOf(k),P=planFor(k),lv=L.lv||{},sk=L.sk
     LV.forEach((lk,ix)=>{const r=pt[lk];if(r&&!r.rest&&!(L.rough&&ix>0)){const x=mqXpOf(tr.id,k,r,ix),tg=rTags(tr.id,ix,r);plan[tr.id]+=x;if(r.t)for(const g of tg)off[g]=(off[g]||0)+x/tg.length}});
     xt[tr.id]=trackXP(k,tr.id,v); // the same XP the level bar has always counted
     for(let ix=0;ix<v;ix++){const r=pt[LV[ix]]||{},x=ix===0?mqXpOf(tr.id,k,r,0):(v<2?0:mqXpOf(tr.id,k,r,ix)),tg=rTags(tr.id,ix,r);if(!x)continue;for(const g of tg)cr[g]=(cr[g]||0)+x/tg.length}
-    if(tr.id==='mind'&&v===0&&xt.mind>0)for(const g of rTags('mind',0,pt.b||{}))cr[g]=(cr[g]||0)+xt.mind/rTags('mind',0,pt.b||{}).length} // v60: a part-done Base
-  let wx=0;for(const y of Object.values(L.wr||{})){const x=Math.max(0,Math.min(4,+y||0));wx+=x}
+    if(tr.id==='mind'&&v===0&&xt.mind>0)for(const g of rTags('mind',0,pt.b||{}))cr[g]=(cr[g]||0)+xt.mind/rTags('mind',0,pt.b||{}).length // v60: a part-done Base
+    else{const p=ptRung(k,tr.id,v);if(p){const g0=rTags(tr.id,v,pt[LV[v]]||{});for(const g of g0)cr[g]=(cr[g]||0)+p/g0.length}}} // v63: any part-done rung
+  const wx=wrXpDay(k,L); // v63: part-done runs too
   if(wx){xt.mind+=wx;cr.wr=(cr.wr||0)+wx}
   {const ex=(typeof eqXP==='function'?eqXP(L):0)+(typeof scoXP==='function'?scoXP(L):0);if(ex)xt.mind+=ex} // v40: emergency quests passed count toward Mind XP
   const cx=craDay(k,L,{code:cr.code||0,build:cr.build||0});if(cx.xp){xt.mind+=cx.xp;for(const g of['code','build'])if(cx[g])cr[g]=(cr[g]||0)+cx[g]} // v61: coding and the drone (CRAFT in v16work.js)
@@ -118,7 +119,7 @@ function rRun(days,opt){opt=opt||{};const c=cfg(),R=RC(),P=R.pools,si=rIdx(R.sta
     life+=d.earn;for(const id in eT)eT[id]+=d.xt[id]||0;
     // missed-Base cost, per track and calendar week: 2 (comes back with that track's next XP), 4, 6
     for(const tr of T){const id=tr.id;if(act&&d.xt[id]>0&&bdebt[id]>0){rep+=bdebt[id];bdebt[id]=0}}
-    if(act&&done)for(const tr of T){const id=tr.id;if(rCovered(d,id))continue;const w=monday(d.k)+'|'+id;wk[w]=(wk[w]||0)+1;const n=wk[w],x=(R.miss[n-1]||0)*(id==='mind'&&d.mq?1-d.mq.f:1);
+    if(act&&done)for(const tr of T){const id=tr.id;if(rCovered(d,id))continue;const w=monday(d.k)+'|'+id;wk[w]=(wk[w]||0)+1;const n=wk[w],x=(R.miss[n-1]||0)*(id==='mind'&&d.mq?1-d.mq.f:1-ptOf(logOf(d.k),id));
       if(!x)continue;missC+=x;if(n===1)bdebt[id]+=x;else{blost+=x;blT[id]+=x}}
     // sun mark: a day without sunscreen, except sick days
     if(act&&done&&!d.sun&&d.sick!=='fever'){sun++;sunC=R.sun}
@@ -219,7 +220,7 @@ function stats(){
 /* level up, rank up, rank adjusted (the rank badge follows the hold, levels follow Rank XP) */
 /* the best rank reached, saved once when it rises: the nightly planner's rank watch reads panels/state.json xrank */
 function rPeakSave(X){try{if(!(M.last||G.skip))return;const ps=pst(),o=ps.xrank||{},have=o.r?RANKS.findIndex(r=>r[0]===o.r):-1;if(X.peak<=have)return;ps.xrank={r:RANKS[X.peak][0],at:todayKey()};put('panels/state',ps)}catch(e){}}
-function checkLevel(tot,delay){
+function checkLevel(tot,delay){if(!Object.keys(S.log||{}).length)return; /* v63: before the first sync there is no level to compare with */
   const X=rust(),L=levelOf(tot),ri=X.rank;let seen=null;rPeakSave(X);try{seen=JSON.parse(localStorage.getItem(LVK)||'null')}catch(e){}
   try{localStorage.setItem(LVK,JSON.stringify({l:L.l,r:ri}))}catch(e){}
   if(X.holdLeft>0)rTone('hold','hold');
@@ -228,7 +229,7 @@ function checkLevel(tot,delay){
   setTimeout(()=>{
     if(ri>sr)rankUp(L,{i:ri,n:R[0],c:R[2],next:RANKS[ri+1]||null},tot);
     else if(ri<sr){toast(`[ Rank adjusted ] ${RANKS[sr][0]} → <b>${R[0]}</b>. Everything you unlocked stays unlocked.`);try{SFX.play('drop')}catch(e){}}
-    else if(L.l>sl){toast(`Level up <b>${L.l}</b>`);try{navigator.vibrate&&navigator.vibrate([15,40,15])}catch(x){}}},delay)}
+    else if(L.l>sl){d17q.push(['lvl',{L}]);d17Next()}},delay)}
 function weekBase(ws,sk){const X=rust(),{daily}=baseTotals(),w=daily.filter(d=>d[0]>=ws&&d[0]<=sk).reduce((s,d)=>s+d[1],0),rx=Math.round(X.rx),L=levelOf(rx);
   return `Rank XP ${rx} (lifetime ${Math.round(X.life)}, +${w} this week) · level ${L.l}, rank ${RANKS[X.rank][0]}`}
 /* quests: a line untouched for 21 days opens with a retention check of its highest passed level */

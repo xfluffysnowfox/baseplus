@@ -18,6 +18,7 @@ with sync_playwright() as p:
     assert th['20']==837 and th['30']==1407 and th['50']==2547, th
     shot=lambda n,full=False: pg.screenshot(path=f'{OUT}/{n}.png',full_page=full)
     shot('main')
+    pg.add_locator_handler(pg.locator('#d17ov'),lambda l:(pg.wait_for_timeout(500),l.click(force=True),pg.wait_for_timeout(500)))  # v63: Day clear and Level up are tapped away
     pg.click('#t-mind'); pg.wait_for_timeout(5000)
     print('mind rung xp', J(pg,"[...document.querySelectorAll('#mind-body .x-row .rx')].map(e=>e.textContent)"))
     r=pg.locator('#mind-body .x-task').first; r.scroll_into_view_if_needed(); pg.wait_for_timeout(600)
