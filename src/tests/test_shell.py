@@ -41,7 +41,7 @@ with sync_playwright() as p:
     pg.click('#x13sw a:has-text("Quests")'); w(900); check('switcher goes straight to the app',at('quests','active') and pg.locator('#x13sw').is_hidden(),D())
     pg.mouse.move(cx,cy); pg.mouse.down(); w(150); pg.mouse.up(); w(900); check('a short press is a tap: Main',D()['view']=='today',D())
     # old links and direct entry
-    for h,v,t in [('mind','mind','today'),('shadow','shadow','fight'),('quests','quests','active'),('quests/pick','quests','cast'),('quests/8','quests','lines'),('quests/8/0','quests','lines'),('progress','progress','rank'),('sunday','sunday',None),('nonsense','today',None)]:
+    for h,v,t in [('mind','mind','today'),('shadow','shadow','fight'),('quests','quests','active'),('quests/pick','quests','cast'),('quests/8','quests','lines'),('quests/8/0','quests','lines'),('progress','progress','rank'),('sunday/check','sunday','check'),('sunday/settings','sunday','settings'),('nonsense','today',None)]:
         pg.goto(URL+'?x='+h.replace('/','-')+'#'+h); w(3300 if v in('mind','shadow') else 1500)
         if D()['op']: pg.click('#op'); w(900)
         check('link #'+h,at(v,t),D())

@@ -144,7 +144,7 @@ function renderShadow(){const C=pc();const body=$('#shadow-body');if(!C){body.in
   const vt=ls&&ls.waist&&ls.chest?(ls.waist/ls.chest).toFixed(2):'–',dl=(a,b,u)=>a!=null&&b!=null&&a!==''&&b!==''?`<em class="${+a<=+b?'dn':'up'}">${(+a-+b>0?'+':'')+(+a-+b).toFixed(1)}${u}</em>`:'';
   h+=shWin('Body',`<div class="bst"><div><b>${ls&&ls.w?esc(ls.w):'–'}</b><span>kg ${ps?dl(ls.w,ps.w,''):''}</span></div><div><b>${ls&&ls.waist?esc(ls.waist):'–'}</b><span>waist cm ${ps?dl(ls.waist,ps.waist,''):''}</span></div><div><b>${vt}</b><span>V-taper</span></div></div>
     <div class="goal"><span>${esc(g.t||'Goal')} by March 2027</span><b>${g.d?pDays(t,g.d):'–'} days</b></div>
-    <a class="btn ${isSun?'':'ghost'} bchk" href="#sunday">${isSun?'Sunday check is due today':'Sunday check'}</a>`);
+    <a class="btn ${isSun?'':'ghost'} bchk" href="#sunday/check">${isSun?'Sunday check is due today':'Sunday check'}</a>`);
   // Why
   const w=(S.hwhy&&S.hwhy.letter)||'';
   h+=`<details class="why" id="sh-why" ${openDet.has('sh-why')?'open':''}><summary><small>Why you train in the shadows</small><span>${(Sh.motives||[]).map(esc).join(' ')}</span></summary>${w?`<p class="let">${esc(w)}</p>`:'<p class="let">Your letter appears here once it is written (Sunday page → Edits).</p>'}</details>`;

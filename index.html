@@ -3265,6 +3265,15 @@ body.x14[data-xt=study] .x-paper:has(em.n) b{grid-column:1;line-height:1.2!impor
 .x14 .pgbars .look{fill:#d3adff}
 body.x14[data-xt=look] #shadow-body .x-ban+section{margin-top:24px!important}
 
+/* v66: the Sunday check and Settings, two pages with one switch; the white slab slides like the cut between worlds */
+#v-sunday .d20x{display:none!important}
+.d20s{position:relative;display:grid;grid-template-columns:1fr 1fr;margin:4px 0 26px;background:#1a1917;clip-path:polygon(10px 0,100% 0,calc(100% - 10px) 100%,0 100%)}
+.d20s i{position:absolute;inset:0 50% 0 0;background:#f3f1ec;clip-path:polygon(10px 0,100% 0,calc(100% - 10px) 100%,0 100%);transition:transform .34s cubic-bezier(.2,.9,.2,1)}.d20s[data-at=settings] i{transform:translateX(100%)}
+.d20s button{position:relative;min-height:52px;border:0;border-radius:0;background:none;color:#b9b5ad;font:700 23px/1 "Saira XC","Arial Narrow",sans-serif;cursor:pointer;transition:color .2s}.d20s button[aria-current=page]{color:#060609}.d20s button:focus-visible{outline:2px solid #d9682f;outline-offset:-5px}
+.d20n{display:flex;align-items:baseline;justify-content:space-between;gap:14px;width:100%;min-height:60px;margin:0 0 30px;padding:14px 0;border:0;border-top:1px solid rgba(243,241,236,.18);border-bottom:1px solid rgba(243,241,236,.18);border-radius:0;background:none;color:#f3f1ec;text-align:left;cursor:pointer}.d20n b{font:700 28px/1 "Saira XC","Arial Narrow",sans-serif}.d20n span{font:500 19px/1.2 "Saira XC","Arial Narrow",sans-serif;text-decoration:underline;text-underline-offset:4px}
+@media(min-width:700px){#d17ov.w19 .d19bd{width:min(100%,592px);margin-inline:auto}#d17ov.w19 .t1{clip-path:polygon(0 0,70% 0,56% 100%,0 100%)}#d17ov.w19 .t2{clip-path:polygon(72% 0,100% 0,100% 100%,58% 100%)}#d17ov.w19 .d19ct{transform:translateX(14%)}}
+@media(prefers-reduced-motion:reduce){.d20s i,.d20s button{transition:none}}
+
 .rung .tag .rx{display:block;font:600 9.5px/1 var(--fd);font-style:normal;letter-spacing:.02em;opacity:.8;margin-top:4px;color:var(--ink)}
 .rung.on .tag .rx{opacity:.5}
 </style>
@@ -3273,7 +3282,7 @@ body.x14[data-xt=look] #shadow-body .x-ban+section{margin-top:24px!important}
 <div id="amb" aria-hidden="true"></div>
 <div class="wrap">
   <header class="top" id="top">
-    <div class="hd g3"><button class="mid" id="mid" aria-label="Jump to today"><h1 id="dname">Today</h1><div class="sub" id="dlabel"></div></button><span class="chainc" id="chain" hidden></span><a href="#sunday" class="gear" id="gear" aria-label="Sunday check, rules and edits"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3.2"/><path d="M19.4 13.5a7.6 7.6 0 000-3l2-1.6-2-3.4-2.4 1a7.7 7.7 0 00-2.6-1.5L14 2.5h-4l-.4 2.5A7.7 7.7 0 007 6.5l-2.4-1-2 3.4 2 1.6a7.6 7.6 0 000 3l-2 1.6 2 3.4 2.4-1a7.7 7.7 0 002.6 1.5l.4 2.5h4l.4-2.5a7.7 7.7 0 002.6-1.5l2.4 1 2-3.4z"/></svg></a></div>
+    <div class="hd g3"><button class="mid" id="mid" aria-label="Jump to today"><h1 id="dname">Today</h1><div class="sub" id="dlabel"></div></button><span class="chainc" id="chain" hidden></span><a href="#sunday" class="gear" id="gear" aria-label="Sunday check and settings"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3.2"/><path d="M19.4 13.5a7.6 7.6 0 000-3l2-1.6-2-3.4-2.4 1a7.7 7.7 0 00-2.6-1.5L14 2.5h-4l-.4 2.5A7.7 7.7 0 007 6.5l-2.4-1-2 3.4 2 1.6a7.6 7.6 0 000 3l-2 1.6 2 3.4 2.4-1a7.7 7.7 0 002.6 1.5l.4 2.5h4l.4-2.5a7.7 7.7 0 002.6-1.5l2.4 1 2-3.4z"/></svg></a></div>
     <div class="wk" id="wk"><button id="prev" aria-label="Previous day">‹</button><div class="wkd" id="wkd"></div><button id="next" aria-label="Next day">›</button></div>
   </header>
   <header class="x-bar" id="x13bar" hidden></header>
@@ -3478,11 +3487,11 @@ async function sync(){
 function ago(iso){if(!iso)return 'never';const m=Math.round((Date.now()-new Date(iso))/6e4);return m<1?'just now':m<60?m+' min ago':m<1440?Math.round(m/60)+' h ago':fmtDM(key(new Date(iso)))}
 function statusText(){
   const np=Object.keys(M.pend).length;
-  if(!G.token)return G.skip?'Not connected: saved on this phone only. Connect in Sunday → Sync.':'';
+  if(!G.token)return G.skip?'Not connected: saved on this phone only. Connect in Settings → Sync.':'';
   if(sst==='saving')return 'Syncing…';
   if(sst==='offline')return 'Offline: saved on this phone'+(np?' ('+np+' to sync)':'');
-  if(sst==='auth')return 'Token rejected or expired. Paste a new one in Sunday → Sync.';
-  if(sst==='norepo')return "Can't find "+G.owner+'/'+G.repo+'. Check it in Sunday → Sync.';
+  if(sst==='auth')return 'Token rejected or expired. Paste a new one in Settings → Sync.';
+  if(sst==='norepo')return "Can't find "+G.owner+'/'+G.repo+'. Check it in Settings → Sync.';
   if(sst==='error')return "Couldn't sync. Saved on this phone; retrying"+(np?' ('+np+' waiting)':'')+'.';
   let s=M.last?'Synced '+ago(M.last):'Not synced yet';
   if(np)s+=' · '+np+' waiting';
@@ -3503,7 +3512,7 @@ async function connect(){
 function syncBox(){
   const standalone=matchMedia('(display-mode: standalone)').matches;
   return `<div class="box"><h2>Sync</h2><p class="fb" style="margin-top:0">${esc(statusText()||'Not connected')}</p>
-  <p class="fb">App version v65 · 26 Dec</p>
+  <p class="fb">App version v66 · 26 Dec</p>
   <p class="fb">Data repo: ${esc(G.owner+'/'+G.repo)}${G.exp?' · token expires '+esc(fmtLong(G.exp)):''}</p>
   <div class="row"><button class="btn" id="sy-now" ${G.token?'':'disabled'}>Sync now</button><button class="btn ghost" id="sy-token">${G.token?'Change token':'Connect'}</button>${installEvt?'<button class="btn ghost" id="sy-install">Install app</button>':''}</div>
   ${standalone||installEvt?'':'<p class="fb">To install: Chrome menu ⋮ → Install app (or Add to Home screen).</p>'}</div>`+sndBox()+pushBox()+diaryBox()}
@@ -3920,7 +3929,7 @@ function loadYT(){if(window.YT&&YT.Player)return Promise.resolve();if(ytLoad)ret
     setTimeout(()=>{if(!(window.YT&&YT.Player)){ytLoad=null;rej(new Error('timeout'))}},12000)});
   return ytLoad}
 function startHype(track,lv,peak,note){const it=pickEdit(track,peak);
-  if(!it){toast('No edits yet. Add some in <b>Sunday → Edits</b>');return}
+  if(!it){toast('No edits yet. Add some in <b>Settings → Edits</b>');return}
   H={it,track,lv,peak,note,k:todayKey(),tries:0,phase:'play',tall:!!it.tall||it.src==='ig'};drawHype();loadPlayer()}
 function drawHype(){const o=$('#hype');o.hidden=!H;document.body.classList.toggle('noscroll',!!(H||R));if(!H)return;
   const it=H.it,tn=((T.find(x=>x.id===H.track)||{}).n||'')+' '+LN[H.lv-1];
@@ -3959,7 +3968,7 @@ $('#hype').addEventListener('click',e=>{if(!H)return;const b=e.target.closest('b
 /* before a skip on today: his letter, then four lines (wish, outcome, obstacle, plan) */
 function whyGate(t,k){return new Promise(res=>{const o=$('#why'),w=(S.hwhy&&S.hwhy.letter)||'',n=(T.find(x=>x.id===t)||{}).n,c=cfg(),left=skipsLeft(k);
   o.querySelector('.wyb').innerHTML=`<p class="rk">Before you skip ${esc(n)}</p><h2 id="wy-t">Read this first.</h2>
-   ${w?`<div class="wl">${esc(w).replace(/\n/g,'<br>')}</div>`:'<p class="fb">Your letter isn’t written yet. Send Claude your 5 answers, or write it in Sunday → Edits.</p>'}
+   ${w?`<div class="wl">${esc(w).replace(/\n/g,'<br>')}</div>`:'<p class="fb">Your letter isn’t written yet. Send Claude your 5 answers, or write it in Settings → Edits.</p>'}
    <h3 class="h3">Four lines, 60 seconds</h3>
    ${WQ.map((q,i)=>`<label class="fl" for="wq${i}">${esc(q)}</label><input id="wq${i}" type="text" autocomplete="off">`).join('')}
    <p class="fb">${left} of ${c.skips} skips left this week. A skip costs: ${esc(c.skipCost)}.</p>
@@ -4003,7 +4012,7 @@ $('#v-sunday').addEventListener('change',e=>{if(e.target.id==='ed-on'){hLib().on
 {const q=new URLSearchParams(location.search);
  if(q.has('su')||q.has('sx')||q.has('st')){const m=[q.get('su'),q.get('sx'),q.get('st')].filter(Boolean).join(' ').match(/https?:\/\/\S+/);
   if(m){shareUrl=m[0];const tt=(q.get('st')||'').trim();shareTitle=/^https?:/.test(tt)?'':tt.slice(0,140);openDet.add('d-ed')}
-  history.replaceState(null,'',location.pathname+'#sunday')}}
+  history.replaceState(null,'',location.pathname+'#sunday/settings')}}
 /* QUESTS: levelled side quest lines from the Side Quests doc.
    quests/content.json (Claude-owned) holds characters, lines, levels, Pass rules and edits; quests/state.json (app-owned) holds his progress.
    Slots grow with rank (1 character and 1 line at E). A level opens only when the one before it is passed. */
@@ -5992,7 +6001,7 @@ const x13apps=()=>Object.keys(X13A).filter(k=>k!=='quests'||qOn());
 const x13First=(v,t)=>!!X13A[v]&&X13A[v].tabs[0][0]===t;
 function x13Theme(){const A=X13A[view];if(!A)return view==='sunday'?'x-prog':'x-main';const t=A.tabs.find(x=>x[0]===x13tab);return(t&&t[2])||A.th}
 function x13Parse(){const p=location.hash.slice(1).split('/').filter(Boolean);let v=p[0];
-  if(v==='sunday')return{v,t:null,q:[]};if(!X13A[v]||(v==='quests'&&!qOn()))return{v:'today',t:null,q:[]};
+  if(v==='sunday')return{v,t:p[1]==='settings'||p[1]!=='check'&&parse(todayKey()).getDay()?'settings':'check',q:[]};if(!X13A[v]||(v==='quests'&&!qOn()))return{v:'today',t:null,q:[]};
   if(v==='quests'){if(p[1]==='pick')return{v,t:'cast',q:['pick']};if(p[1]&&/^\d+$/.test(p[1]))return{v,t:'lines',q:p.slice(1)}}
   if(v==='mind'){const s=p[1]==='study'&&W16S.some(x=>x[0]===p[2])?p[2]:'study';if(s!==w16sub){w16sub=s;w16pick=null}}
   const A=X13A[v];return{v,t:A.tabs.some(x=>x[0]===p[1])?p[1]:A.tabs[0][0],q:[]}}
@@ -6071,7 +6080,7 @@ function x13Badge(){const b=(l,r,at)=>`<button type="button" class="x-badge" ${a
     if(view==='mind')return x13tab==='social'?b('Contribution',grade(Math.round(socCalc().v)),'data-x13me'):x13tab==='room'?'':b('Mind rank',mindRank().r,'data-x13me');
     if(view==='shadow')return x13tab==='look'?b('Kept',String(rKept('look').k),'data-x13to="progress/rust"'):x13tab==='army'?`<span class="x-badge"><span>Risen</span><b>${Object.keys(shS().arise||{}).length}</b></span>`:b('Hunter',shS().rank||'E','data-x13to="shadow/status"')}catch(e){}return ''}
 function x13Bar(){const h=$('#x13bar'),A=X13A[view];h.hidden=view==='today';if(h.hidden)return;
-  const T2=X13T[view]||{},t=A?T2[x13tab]||A.tabs.find(x=>x[0]===x13tab)[1]:'Sunday and settings',L=view==='quests'&&qc()&&qPath[0]?qLine(qPath[0]):null, /* a line or level page: the title leads one step up */
+  const T2=X13T[view]||{},t=A?T2[x13tab]||A.tabs.find(x=>x[0]===x13tab)[1]:x13tab==='settings'?'Settings':'Sunday',L=view==='quests'&&qc()&&qPath[0]?qLine(qPath[0]):null, /* a line or level page: the title leads one step up */
     x=(L?`<h1><a href="#quests/${qPath[1]!=null?L.n:'lines'}">${esc(qPath[1]!=null?L.name:t)}</a></h1>`:`<h1>${esc(t)}</h1>`)+x13Badge();
   if(h.dataset.x!==x){h.dataset.x=x;h.innerHTML=x}}
 /* his profile: ability card, what the next Mind rank needs, the five skills */
@@ -6435,7 +6444,7 @@ function x13Status(Sh,st){const t=todayKey(),streak=bodyStreak(),ri=HRANK.indexO
   const bl=bodyLoad(),sk=Object.keys(S.sun||{}).filter(k=>S.sun[k]&&(S.sun[k].w||S.sun[k].waist)).sort(),ls=sk.length?S.sun[sk[sk.length-1]]:null,ps=sk.length>1?S.sun[sk[sk.length-2]]:null,g=Sh.goal||{},sun=parse(t).getDay()===0;
   const dl=(a,b)=>a!=null&&b!=null&&a!==''&&b!==''?` <small class="${+a<=+b?'dn':'up'}">${(+a-+b>0?'+':'')+(+a-+b).toFixed(1)}</small>`:'',v=x=>x?esc(x):'–';
   h+=`<section class="x-sec"><h2 class="x-h">Trained this week</h2>${bodyMap(bl.sum)}${bl.days.length?bl.days.map(d=>`<div class="x-day"><span>${DN[parse(d[0]).getDay()]}</span>${esc(d[1])}</div>`).join(''):'<p class="x-soft x-under">No +1 session logged in the last 7 days. Each one lights up what it trained.</p>'}</section>`;
-  h+=`<section class="x-sec"><h2 class="x-h">Physique <span>${esc(g.t||'Goal')}, ${g.d?pDays(t,g.d)+' days left':'no date'}</span></h2><div class="x-stats three">${stat(v(ls&&ls.w)+(ps?dl(ls.w,ps.w):''),'kg')+stat(v(ls&&ls.waist)+(ps?dl(ls.waist,ps.waist):''),'waist, cm')+stat(ls&&ls.waist&&ls.chest?(ls.waist/ls.chest).toFixed(2):'–','V-taper')}</div><div class="x-btns"><a class="x-btn${sun?'':' q'}" href="#sunday">${sun?'Sunday check is due today':'Sunday check'}</a></div></section>`;
+  h+=`<section class="x-sec"><h2 class="x-h">Physique <span>${esc(g.t||'Goal')}, ${g.d?pDays(t,g.d)+' days left':'no date'}</span></h2><div class="x-stats three">${stat(v(ls&&ls.w)+(ps?dl(ls.w,ps.w):''),'kg')+stat(v(ls&&ls.waist)+(ps?dl(ls.waist,ps.waist):''),'waist, cm')+stat(ls&&ls.waist&&ls.chest?(ls.waist/ls.chest).toFixed(2):'–','V-taper')}</div><div class="x-btns"><a class="x-btn${sun?'':' q'}" href="#sunday/check">${sun?'Sunday check is due today':'Sunday check'}</a></div></section>`;
   return h+rSickFix()+`<div class="x-sec">${x13Fold('x-lic','Licence and sick days',`<p>Licence. ${esc(lt)}.</p>${rSickHTML()}`)}</div>`}
 
 /* ---- Army ---- */
@@ -7506,7 +7515,7 @@ const d19Ready=()=>!G.token||!(syncing||sst==='idle'||sst==='saving');
 function d19After(){const at=view+'/'+(x13tab||''),fresh=at!==d19was;d19was=at;
   if(at==='mind/room'&&fresh&&!PCALM())d19Lamps();
   if(view==='shadow'&&x13tab==='fight')d19Rest();else document.body.classList.remove('d19rest');
-  d19Tilt(view==='quests');if(view==='sunday')d19Btn();d19Auto()}
+  d19Tilt(view==='quests');if(view==='sunday'){x14Sun();d19Btn();d20Sun(fresh)}d19Auto()}
 /* ---- White Room: the lamps come on from the back of the room to the front, and the picture with them ---- */
 function d19Lamps(){const h=document.querySelector('#mwr .x-hero');if(!h||h.querySelector('.d19lp'))return;h.insertAdjacentHTML('beforeend','<div class="d19lp" aria-hidden="true"><i></i><i></i><i></i><i></i></div>');h.classList.add('d19on');
   if(d18Act())[0,1,2,3].forEach(i=>setTimeout(()=>view==='mind'&&x13tab==='room'&&SFX.play('lamp',i),500+i*210));setTimeout(()=>{h.classList.remove('d19on');const l=h.querySelector('.d19lp');if(l)l.remove()},3000)}
@@ -7540,6 +7549,19 @@ function d19Week(){const C=pc();if(!C||document.querySelector('#d17ov'))return;c
   o.onclick=end;o.onkeydown=e=>{if(e.key==='Escape')end()};setTimeout(()=>o.focus({preventScroll:true}),60)}
 function d19Btn(){const o=$('#v-sunday');if(!o||o.hidden||o.querySelector('[data-d19wk]'))return;const c=o.querySelector('.s-chk')||o.firstElementChild;if(c)c.insertAdjacentHTML('afterend',`<button type="button" class="d19wb" data-d19wk><b>${d18WeekSum(monday(todayKey()),todayKey())} XP</b><span>See your week on one screen</span></button>`)}
 document.addEventListener('click',e=>{if(e.target.closest&&e.target.closest('[data-d19wk]'))d19Week()});
+/* ---- v66: the Sunday check and Settings are two pages with one switch. Every box stays; each is shown on its own page ---- */
+const D20C='.box:has(#s-w),.d19wb,.sys,.box:has(#sum)';
+function d20Sun(fresh){const o=$('#v-sunday');if(!o||o.hidden||!o.firstElementChild)return;const set=x13tab==='settings',sun=!parse(todayKey()).getDay();
+  for(const e of o.children)if(!e.matches('.d20s,.d20n'))e.classList.toggle('d20x',e.matches(D20C)===set);
+  if(!o.querySelector('.d20s')){o.insertAdjacentHTML('afterbegin',`<nav class="d20s" aria-label="Sunday and settings"><i aria-hidden="true"></i><button type="button" data-d20="check">Sunday check</button><button type="button" data-d20="settings">Settings</button></nav>`);
+    if(sun){const l=[...o.querySelectorAll(D20C)].pop();if(l)l.insertAdjacentHTML('afterend','<button type="button" class="d20n" data-d20="settings"><b>Rules and tasks</b><span>Open today only</span></button>')}}
+  const n=o.querySelector('.d20n');if(n)n.classList.toggle('d20x',set);
+  o.querySelectorAll('.d20s button').forEach(b=>b.setAttribute('aria-current',b.dataset.d20===x13tab?'page':'false'));const s=o.querySelector('.d20s');
+  if(fresh&&d20was&&d20was!==x13tab&&!PCALM()){s.dataset.at=d20was;void s.offsetWidth;const w=[...o.children].filter(e=>e!==s&&!e.classList.contains('d20x')).slice(0,7);w.forEach((e,i)=>e.animate([{opacity:0,transform:`translateX(${set?26:-26}px)`},{opacity:1,transform:'none'}],{duration:260,delay:i*35,easing:'cubic-bezier(.2,.8,.2,1)',fill:'backwards'}))}
+  s.dataset.at=d20was=x13tab}
+let d20was='';
+document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-d20]');if(!b||b.dataset.d20===x13tab)return;if(d18Act())SFX.play('cut',b.dataset.d20==='settings'?4:7);history.replaceState(history.state,'','#sunday/'+b.dataset.d20);
+  x13tab=b.dataset.d20;document.body.dataset.xt=x13tab;x13Bar();d19was=view+'/'+x13tab;d20Sun(true);scrollTo(0,0)}); /* no redraw: what he typed and has not saved yet stays */
 /* on Sunday from 6 pm it opens by itself, once */
 function d19Auto(){const d=new Date(),ws=monday(todayKey());if(!d19Ready()||d.getDay()!==0||d.getHours()<18||view!=='today'||cur!==todayKey()||!S||d19LS('wk')===ws)return;setTimeout(()=>{if(view==='today'&&d19LS('wk')!==ws&&d17Free()&&d18WeekSum(ws,todayKey())>0){d19LS('wk',ws);d19Week()}},1400)}
 window.d19Fn={week:d19Week,next:d19Next,tilt:(b,g)=>{d19Or({beta:b,gamma:g})}};

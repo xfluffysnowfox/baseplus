@@ -42,7 +42,7 @@ rep('<section id="v-today"></section>',
     '    <section id="v-shadow" class="pv" hidden><div class="hero" id="hero-shadow"></div><div id="shadow-body"></div>' + open(SRC+'/v14shadow.html').read().strip() + '</section>')
 # 4. header gear
 rep('<span class="chainc" id="chain" hidden></span></div>',
-    '<span class="chainc" id="chain" hidden></span><a href="#sunday" class="gear" id="gear" aria-label="Sunday check, rules and edits"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3.2"/><path d="M19.4 13.5a7.6 7.6 0 000-3l2-1.6-2-3.4-2.4 1a7.7 7.7 0 00-2.6-1.5L14 2.5h-4l-.4 2.5A7.7 7.7 0 007 6.5l-2.4-1-2 3.4 2 1.6a7.6 7.6 0 000 3l-2 1.6 2 3.4 2.4-1a7.7 7.7 0 002.6 1.5l.4 2.5h4l.4-2.5a7.7 7.7 0 002.6-1.5l2.4 1 2-3.4z"/></svg></a></div>')
+    '<span class="chainc" id="chain" hidden></span><a href="#sunday" class="gear" id="gear" aria-label="Sunday check and settings"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3.2"/><path d="M19.4 13.5a7.6 7.6 0 000-3l2-1.6-2-3.4-2.4 1a7.7 7.7 0 00-2.6-1.5L14 2.5h-4l-.4 2.5A7.7 7.7 0 007 6.5l-2.4-1-2 3.4 2 1.6a7.6 7.6 0 000 3l-2 1.6 2 3.4 2.4-1a7.7 7.7 0 002.6 1.5l.4 2.5h4l.4-2.5a7.7 7.7 0 002.6-1.5l2.4 1 2-3.4z"/></svg></a></div>')
 rep('<div class="hd">', '<div class="hd g3">')
 # 5. tab bar: Mind, Shadow, Main, Quests, Progress
 m = re.search(r'<nav class="tabs" aria-label="Sections"><div>.*?</div></nav>', s, re.S)
@@ -181,7 +181,12 @@ rep("<dt>INT, STR, CHA</dt><dd>Rungs ticked in Mind, Body and Look.</dd>",
     "<dt>INT, STR, CHA</dt><dd>XP you keep in Mind, Body and Look, shown as kept of earned. Earned is every XP that track has ever given you. Each track's rust and missed Bases come off its own stat, and sun marks come off CHA; the lost part shows in red, and no stat goes below 0. Together they make your Rank XP.</dd>")
 
 # 10b. version you can see, and an open app that reloads itself when a new version lands
-CACHE = 65  # raise with every release: sw.js and Settings both show it
+# v66: the Sunday check and Settings are two pages; hints and shared links point at the right one
+rep("in Sunday → Sync", "in Settings → Sync", 3)
+rep("in Sunday → Edits", "in Settings → Edits")
+rep("<b>Sunday → Edits</b>", "<b>Settings → Edits</b>")
+rep("location.pathname+'#sunday'", "location.pathname+'#sunday/settings'")
+CACHE = 66  # raise with every release: sw.js and Settings both show it
 APPV = f'v{CACHE} · 26 Dec'
 rep("<p class=\"fb\">Data repo: ", "<p class=\"fb\">App version " + APPV + "</p>\n  <p class=\"fb\">Data repo: ")
 rep("if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});",

@@ -9,7 +9,7 @@ const d19Ready=()=>!G.token||!(syncing||sst==='idle'||sst==='saving');
 function d19After(){const at=view+'/'+(x13tab||''),fresh=at!==d19was;d19was=at;
   if(at==='mind/room'&&fresh&&!PCALM())d19Lamps();
   if(view==='shadow'&&x13tab==='fight')d19Rest();else document.body.classList.remove('d19rest');
-  d19Tilt(view==='quests');if(view==='sunday')d19Btn();d19Auto()}
+  d19Tilt(view==='quests');if(view==='sunday'){x14Sun();d19Btn();d20Sun(fresh)}d19Auto()}
 /* ---- White Room: the lamps come on from the back of the room to the front, and the picture with them ---- */
 function d19Lamps(){const h=document.querySelector('#mwr .x-hero');if(!h||h.querySelector('.d19lp'))return;h.insertAdjacentHTML('beforeend','<div class="d19lp" aria-hidden="true"><i></i><i></i><i></i><i></i></div>');h.classList.add('d19on');
   if(d18Act())[0,1,2,3].forEach(i=>setTimeout(()=>view==='mind'&&x13tab==='room'&&SFX.play('lamp',i),500+i*210));setTimeout(()=>{h.classList.remove('d19on');const l=h.querySelector('.d19lp');if(l)l.remove()},3000)}
@@ -43,6 +43,19 @@ function d19Week(){const C=pc();if(!C||document.querySelector('#d17ov'))return;c
   o.onclick=end;o.onkeydown=e=>{if(e.key==='Escape')end()};setTimeout(()=>o.focus({preventScroll:true}),60)}
 function d19Btn(){const o=$('#v-sunday');if(!o||o.hidden||o.querySelector('[data-d19wk]'))return;const c=o.querySelector('.s-chk')||o.firstElementChild;if(c)c.insertAdjacentHTML('afterend',`<button type="button" class="d19wb" data-d19wk><b>${d18WeekSum(monday(todayKey()),todayKey())} XP</b><span>See your week on one screen</span></button>`)}
 document.addEventListener('click',e=>{if(e.target.closest&&e.target.closest('[data-d19wk]'))d19Week()});
+/* ---- v66: the Sunday check and Settings are two pages with one switch. Every box stays; each is shown on its own page ---- */
+const D20C='.box:has(#s-w),.d19wb,.sys,.box:has(#sum)';
+function d20Sun(fresh){const o=$('#v-sunday');if(!o||o.hidden||!o.firstElementChild)return;const set=x13tab==='settings',sun=!parse(todayKey()).getDay();
+  for(const e of o.children)if(!e.matches('.d20s,.d20n'))e.classList.toggle('d20x',e.matches(D20C)===set);
+  if(!o.querySelector('.d20s')){o.insertAdjacentHTML('afterbegin',`<nav class="d20s" aria-label="Sunday and settings"><i aria-hidden="true"></i><button type="button" data-d20="check">Sunday check</button><button type="button" data-d20="settings">Settings</button></nav>`);
+    if(sun){const l=[...o.querySelectorAll(D20C)].pop();if(l)l.insertAdjacentHTML('afterend','<button type="button" class="d20n" data-d20="settings"><b>Rules and tasks</b><span>Open today only</span></button>')}}
+  const n=o.querySelector('.d20n');if(n)n.classList.toggle('d20x',set);
+  o.querySelectorAll('.d20s button').forEach(b=>b.setAttribute('aria-current',b.dataset.d20===x13tab?'page':'false'));const s=o.querySelector('.d20s');
+  if(fresh&&d20was&&d20was!==x13tab&&!PCALM()){s.dataset.at=d20was;void s.offsetWidth;const w=[...o.children].filter(e=>e!==s&&!e.classList.contains('d20x')).slice(0,7);w.forEach((e,i)=>e.animate([{opacity:0,transform:`translateX(${set?26:-26}px)`},{opacity:1,transform:'none'}],{duration:260,delay:i*35,easing:'cubic-bezier(.2,.8,.2,1)',fill:'backwards'}))}
+  s.dataset.at=d20was=x13tab}
+let d20was='';
+document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-d20]');if(!b||b.dataset.d20===x13tab)return;if(d18Act())SFX.play('cut',b.dataset.d20==='settings'?4:7);history.replaceState(history.state,'','#sunday/'+b.dataset.d20);
+  x13tab=b.dataset.d20;document.body.dataset.xt=x13tab;x13Bar();d19was=view+'/'+x13tab;d20Sun(true);scrollTo(0,0)}); /* no redraw: what he typed and has not saved yet stays */
 /* on Sunday from 6 pm it opens by itself, once */
 function d19Auto(){const d=new Date(),ws=monday(todayKey());if(!d19Ready()||d.getDay()!==0||d.getHours()<18||view!=='today'||cur!==todayKey()||!S||d19LS('wk')===ws)return;setTimeout(()=>{if(view==='today'&&d19LS('wk')!==ws&&d17Free()&&d18WeekSum(ws,todayKey())>0){d19LS('wk',ws);d19Week()}},1400)}
 window.d19Fn={week:d19Week,next:d19Next,tilt:(b,g)=>{d19Or({beta:b,gamma:g})}};

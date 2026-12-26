@@ -42,3 +42,12 @@ body.x14[data-xt=study] .x-paper:has(em.n) b{grid-column:1;line-height:1.2!impor
 /* one colour for Look everywhere, and air between the Penalty Zone and the doses */
 .x14 .pgbars .look{fill:#d3adff}
 body.x14[data-xt=look] #shadow-body .x-ban+section{margin-top:24px!important}
+
+/* v66: the Sunday check and Settings, two pages with one switch; the white slab slides like the cut between worlds */
+#v-sunday .d20x{display:none!important}
+.d20s{position:relative;display:grid;grid-template-columns:1fr 1fr;margin:4px 0 26px;background:#1a1917;clip-path:polygon(10px 0,100% 0,calc(100% - 10px) 100%,0 100%)}
+.d20s i{position:absolute;inset:0 50% 0 0;background:#f3f1ec;clip-path:polygon(10px 0,100% 0,calc(100% - 10px) 100%,0 100%);transition:transform .34s cubic-bezier(.2,.9,.2,1)}.d20s[data-at=settings] i{transform:translateX(100%)}
+.d20s button{position:relative;min-height:52px;border:0;border-radius:0;background:none;color:#b9b5ad;font:700 23px/1 "Saira XC","Arial Narrow",sans-serif;cursor:pointer;transition:color .2s}.d20s button[aria-current=page]{color:#060609}.d20s button:focus-visible{outline:2px solid #d9682f;outline-offset:-5px}
+.d20n{display:flex;align-items:baseline;justify-content:space-between;gap:14px;width:100%;min-height:60px;margin:0 0 30px;padding:14px 0;border:0;border-top:1px solid rgba(243,241,236,.18);border-bottom:1px solid rgba(243,241,236,.18);border-radius:0;background:none;color:#f3f1ec;text-align:left;cursor:pointer}.d20n b{font:700 28px/1 "Saira XC","Arial Narrow",sans-serif}.d20n span{font:500 19px/1.2 "Saira XC","Arial Narrow",sans-serif;text-decoration:underline;text-underline-offset:4px}
+@media(min-width:700px){#d17ov.w19 .d19bd{width:min(100%,592px);margin-inline:auto}#d17ov.w19 .t1{clip-path:polygon(0 0,70% 0,56% 100%,0 100%)}#d17ov.w19 .t2{clip-path:polygon(72% 0,100% 0,100% 100%,58% 100%)}#d17ov.w19 .d19ct{transform:translateX(14%)}}
+@media(prefers-reduced-motion:reduce){.d20s i,.d20s button{transition:none}}

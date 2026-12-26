@@ -44,7 +44,7 @@ const x13apps=()=>Object.keys(X13A).filter(k=>k!=='quests'||qOn());
 const x13First=(v,t)=>!!X13A[v]&&X13A[v].tabs[0][0]===t;
 function x13Theme(){const A=X13A[view];if(!A)return view==='sunday'?'x-prog':'x-main';const t=A.tabs.find(x=>x[0]===x13tab);return(t&&t[2])||A.th}
 function x13Parse(){const p=location.hash.slice(1).split('/').filter(Boolean);let v=p[0];
-  if(v==='sunday')return{v,t:null,q:[]};if(!X13A[v]||(v==='quests'&&!qOn()))return{v:'today',t:null,q:[]};
+  if(v==='sunday')return{v,t:p[1]==='settings'||p[1]!=='check'&&parse(todayKey()).getDay()?'settings':'check',q:[]};if(!X13A[v]||(v==='quests'&&!qOn()))return{v:'today',t:null,q:[]};
   if(v==='quests'){if(p[1]==='pick')return{v,t:'cast',q:['pick']};if(p[1]&&/^\d+$/.test(p[1]))return{v,t:'lines',q:p.slice(1)}}
   if(v==='mind'){const s=p[1]==='study'&&W16S.some(x=>x[0]===p[2])?p[2]:'study';if(s!==w16sub){w16sub=s;w16pick=null}}
   const A=X13A[v];return{v,t:A.tabs.some(x=>x[0]===p[1])?p[1]:A.tabs[0][0],q:[]}}
@@ -123,7 +123,7 @@ function x13Badge(){const b=(l,r,at)=>`<button type="button" class="x-badge" ${a
     if(view==='mind')return x13tab==='social'?b('Contribution',grade(Math.round(socCalc().v)),'data-x13me'):x13tab==='room'?'':b('Mind rank',mindRank().r,'data-x13me');
     if(view==='shadow')return x13tab==='look'?b('Kept',String(rKept('look').k),'data-x13to="progress/rust"'):x13tab==='army'?`<span class="x-badge"><span>Risen</span><b>${Object.keys(shS().arise||{}).length}</b></span>`:b('Hunter',shS().rank||'E','data-x13to="shadow/status"')}catch(e){}return ''}
 function x13Bar(){const h=$('#x13bar'),A=X13A[view];h.hidden=view==='today';if(h.hidden)return;
-  const T2=X13T[view]||{},t=A?T2[x13tab]||A.tabs.find(x=>x[0]===x13tab)[1]:'Sunday and settings',L=view==='quests'&&qc()&&qPath[0]?qLine(qPath[0]):null, /* a line or level page: the title leads one step up */
+  const T2=X13T[view]||{},t=A?T2[x13tab]||A.tabs.find(x=>x[0]===x13tab)[1]:x13tab==='settings'?'Settings':'Sunday',L=view==='quests'&&qc()&&qPath[0]?qLine(qPath[0]):null, /* a line or level page: the title leads one step up */
     x=(L?`<h1><a href="#quests/${qPath[1]!=null?L.n:'lines'}">${esc(qPath[1]!=null?L.name:t)}</a></h1>`:`<h1>${esc(t)}</h1>`)+x13Badge();
   if(h.dataset.x!==x){h.dataset.x=x;h.innerHTML=x}}
 /* his profile: ability card, what the next Mind rank needs, the five skills */
