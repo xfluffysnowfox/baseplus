@@ -119,5 +119,5 @@ const X14ON=['today','shadow','mind','quests','progress','sunday'];
 let x14tk='',x14st=0;
 function x14Still(now){clearTimeout(x14st);const b=document.body;if(now){b.dataset.still=1;return}delete b.dataset.still;const w=()=>{x14st=OP?setTimeout(w,300):setTimeout(()=>{b.dataset.still=1},2000)};w()}
 /* render() calls this just before the background and the end-of-render hooks */
-function x13After(){const th=x13Theme(),b=document.body.classList;for(const c of X13TH)b.toggle(c,c===th);b.toggle('x-plain',view==='today'&&cur!==todayKey());b.toggle('x14',X14ON.includes(view));document.body.dataset.xt=x13tab||'';x14Blade();if(view==='sunday')x14Sun();if(x14tk!==view+x13tab){x14tk=view+x13tab;if(view!=='mind')x14sl=false;x14Still()}
+function x13After(){const th=x13Theme(),b=document.body.classList;for(const c of X13TH)b.toggle(c,c===th);b.toggle('x-plain',view==='today'&&cur!==todayKey());b.toggle('x14',X14ON.includes(view));document.body.dataset.xt=x13tab||'';x14Blade();d19After();if(view==='sunday')x14Sun();if(x14tk!==view+x13tab){x14tk=view+x13tab;if(view!=='mind')x14sl=false;x14Still()}
   const h=$('#x13bar');h.classList.toggle('over',(view==='mind'&&(x13tab==='room'||x13Hero()))||(view==='shadow'&&(x13tab==='army'||x13Hero()))||(view==='quests'&&x13tab==='active'&&!!$('#v-quests .x-qh')));x13Bar();x13Tabs();x13Dock()}

@@ -63,7 +63,7 @@ body[data-pt=rank] #pblade{top:var(--d18h,0px)}
 .d17 .must .d18em{position:absolute;inset:-120px 0 auto;height:150px;pointer-events:none;overflow:hidden}.d18em i{position:absolute;left:var(--l);bottom:0;width:var(--z);height:calc(var(--z)*1.4);background:#ff6a4a;box-shadow:0 0 8px #ff4b37;transform:skewX(-20deg);opacity:0;animation:d18em var(--d) var(--w) linear infinite}
 @keyframes d18em{0%{opacity:0;transform:skewX(-20deg)}18%{opacity:.95}100%{opacity:0;transform:translate(var(--m),-140px) skewX(-20deg) scale(.4)}}
 /* small clashes between words and pictures */
-.x14 .p-stage .bar{width:192px}.x14 .p-stage dl{grid-template-columns:96px 76px}
+.x14 .p-stage .bar{width:192px}.x14 .p-stage dl{grid-template-columns:96px 84px}
 .x14 #mtour{left:206px}
 body.x14.x-room #mwr .x-btns .x-btn{white-space:nowrap}body.x14.x-room #mwr .x-btns .x-btn.q{font-size:15px!important;padding-left:0!important;padding-right:0!important}body.x14.x-room #mwr .x-btns .x-btn+.x-btn{margin-left:10px}
 @media (min-width:393px) and (max-width:430px){html body.x14.x-shadow[data-xt] #x13bar h1{font-size:86px!important}}

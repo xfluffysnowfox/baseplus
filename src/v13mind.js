@@ -42,8 +42,8 @@ function x13Study(M2){return `<div class="x-hero slim">${pImg(M2.photo,'','50% 4
 function examHTML(){const C=pc(),t=todayKey(),A=C.mind.exams||[],E=A.filter(e=>e.d>=t),P=A.filter(e=>e.d<t&&e.d>=add(t,-30)).sort((a,b)=>a.d<b.d?1:-1),R=mResults(),D=sylDone(),SY=C.mind.syllabus||[];
   const cov=e=>{const s=SY.find(x=>x.n===e.n&&x.exam===e.d)||SY.find(x=>x.n===e.n);return s&&s.exam>=t?[s.u.filter(u=>(D[s.id]||{})[u[0]]).length,s.u.length]:null},kd=e=>e.k==='compre'?'compre':e.k||'';
   let h='<section><h2 class="x-h">Next paper</h2>';
-  if(E.length){const e=E[0],dl=pDays(t,e.d),c=cov(e);h+=`<div class="x-exam"><div><b>${esc(e.n)}</b><span>${esc(fmtLong(e.d))}${kd(e)?', '+esc(kd(e)):''}</span></div><em>${dl}<small>${dl===1?'day':'days'}</small></em></div>${c?`<div class="x-meter" style="--p:${Math.round(100*c[0]/c[1])}%"><i></i></div><p class="x-soft x-under">${c[0]} of ${c[1]} covered</p>`:''}`;
-    h+=E.slice(1).map(e=>{const c=cov(e);return `<div class="x-paper"><b>${esc(e.n)}</b><span>${esc(fmtDM(e.d))}${c?`, ${c[0]} of ${c[1]} covered`:''}</span><em class="n">${pDays(t,e.d)} days</em></div>`}).join('')}
+  if(E.length){const e=E[0],dl=pDays(t,e.d),c=cov(e);h+=`<div class="x-exam"><div><b>${esc(e.n)}</b><span>${esc(fmtLong(e.d))}${kd(e)?', '+esc(kd(e)):''}</span></div><em>${dl}<small>${dl===1?'day':'days'}</small></em></div><div class="d19ln" style="${d19Ln(dl)}" aria-hidden="true"></div>${c?`<div class="x-meter" style="--p:${Math.round(100*c[0]/c[1])}%"><i></i></div><p class="x-soft x-under">${c[0]} of ${c[1]} covered</p>`:''}`;
+    h+=E.slice(1).map(e=>{const c=cov(e);return `<div class="x-paper" style="${d19Ln(pDays(t,e.d))}"><b>${esc(e.n)}</b><span>${esc(fmtDM(e.d))}${c?`, ${c[0]} of ${c[1]} covered`:''}</span><em class="n">${pDays(t,e.d)} days</em></div>`}).join('')}
   else h+='<p class="x-soft">No papers are scheduled. Send your exam dates in any chat and they show up here.</p>';
   h+='</section>';
   if(SY.some(s=>s.exam>=t))h+=`<section class="x-sec"><h2 class="x-h">Syllabus</h2><div id="msyl">${sylHTML()}</div></section>`;

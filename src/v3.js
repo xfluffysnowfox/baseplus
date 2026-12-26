@@ -18,6 +18,7 @@ const SFX=(()=>{let ctx=null,out=null,idle=0;
     hit:t=>{tone([520,780],t,.16,{v:.05,glide:.05});tone(1560,t+.025,.1,{v:.012})},
     xp:(t,i)=>{tone(523.3*Math.pow(2,[0,2,4,7,9,12,14,16,19,21,24][Math.max(0,i||0)%11]/12),t,.26,{v:.045,a:.03})}, /* one step higher for each XP */
     cut:(t,n)=>{const f=196*Math.pow(2,(n||0)/12);tone(f,t,.8,{v:.05,a:.09});tone(f*2.005,t,.8,{v:.018,a:.09});tone(f*1.498,t+.12,.7,{v:.03,a:.09})}, /* v64: a soft hum when a world opens, each in its own key */
+    lamp:(t,n)=>{const f=[392,440,494,587][n||0];tone(f,t,.35,{v:.03,a:.02});tone(f*2,t,.25,{v:.008,a:.02})}, /* v65: a White Room lamp comes on */
     base:t=>{tone(660,t,.2,{v:.05});tone(990,t+.07,.32,{v:.04})},
     sys:t=>{tone(880,t,.16,{v:.045});tone(1318.5,t+.09,.3,{v:.038})},
     ko:t=>{[523.3,659.3,784,1046.5].forEach((f,i)=>tone(f,t+i*.085,.55,{v:.045,type:i===3?'triangle':'sine'}));tone(261.6,t,.8,{v:.035,a:.04})},

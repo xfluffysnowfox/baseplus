@@ -42,14 +42,14 @@ function d18Week(ws){const t=todayKey(),D={};for(const d of baseTotals().daily)D
     return `<div class="${k===t?'now':k>t?'fut':''}">${tot[j]?`<em>${tot[j]}</em>`:''}<u>${o.map(c=>`<i class="${c}" style="--n:${n++}"></i>`).join('')}</u><small>${DN[(j+1)%7][0]}</small></div>`}).join('')}</div></section>`}
 function d18Built(ws){const t=todayKey(),o=[],d=dro(),W=(typeof wrWeekItems==='function'&&wrWeekItems())||{items:[]},ttl=(P,a,v)=>{const lk=LV[v-1],lv=((P.tracks||{})[a]||{})[lk];return lv&&lv.t&&!lv.rest?d17T({title:qnTitle(lv.t)})[0]:''};
   for(let k=ws;k<=t&&k<=add(ws,6);k=add(k,1)){const L=logOf(k),lv=L.lv||{},P=planFor(k),at=o.length;
-    if(d){const ms=d.ms.filter(m=>m.d===k).map(m=>m.t);if(ms.length)ms.forEach(m=>o.push([k,'mind',m]));else{const s=Object.keys((L.dr||{}).ses||{}).filter(s=>L.dr.ses[s]==='y'&&d.ses[s]).map(s=>d.ses[s].t);if(s.length)o.push([k,'mind','Drone: '+s.join(', ')])}}
-    const cs=codTap(k).filter(c=>'shu'.includes(c.h||c.how||'-'));if(cs.length)o.push([k,'mind',`${cs.length} coding problem${cs.length>1?'s':''} solved`]);
-    if(o.length===at&&(lv.mind||0)>=1){const s=ttl(P,'mind',lv.mind);if(s)o.push([k,'mind',s])}
-    if((lv.body||0)>=1){const s=ttl(P,'body',lv.body>1?2:1);if(s)o.push([k,'body',s])}
-    for(const x of W.items)if(x.done&&wrDone(x.x.id)===k)o.push([k,'wr','White Room: '+x13RunT(x.x)[0]])}
-  try{for(const n of qActiveLines())qLine(n).levels.forEach((l,i)=>{const v=qV(n,i);if(v.ok&&v.ok>=ws&&v.ok<=t)o.push([v.ok,'qu','Quest level passed: '+l.name])})}catch(e){}
+    if(d){const ms=d.ms.filter(m=>m.d===k).map(m=>m.t);if(ms.length)ms.forEach(m=>o.push([k,'mind',m,5]));else{const s=Object.keys((L.dr||{}).ses||{}).filter(s=>L.dr.ses[s]==='y'&&d.ses[s]).map(s=>d.ses[s].t);if(s.length)o.push([k,'mind','Drone: '+s.join(', '),4])}}
+    const cs=codTap(k).filter(c=>'shu'.includes(c.h||c.how||'-'));if(cs.length)o.push([k,'mind',`${cs.length} coding problem${cs.length>1?'s':''} solved`,4]);
+    if(o.length===at&&(lv.mind||0)>=1){const s=ttl(P,'mind',lv.mind);if(s)o.push([k,'mind',s,2])}
+    if((lv.body||0)>=1){const s=ttl(P,'body',lv.body>1?2:1);if(s)o.push([k,'body',s,lv.body>1?3:1])}
+    for(const x of W.items)if(x.done&&wrDone(x.x.id)===k)o.push([k,'wr','White Room: '+x13RunT(x.x)[0],4])}
+  try{for(const n of qActiveLines())qLine(n).levels.forEach((l,i)=>{const v=qV(n,i);if(v.ok&&v.ok>=ws&&v.ok<=t)o.push([v.ok,'qu','Quest level passed: '+l.name,5])})}catch(e){}
   return o.sort((a,b)=>a[0]<b[0]?-1:a[0]>b[0]?1:0)}
-function d18BuiltHTML(ws,max){const o=d18Built(ws),cut=o.slice(0,max||7);let p='';
+function d18BuiltHTML(ws,max){const o=d18Built(ws),big=o.map((x,i)=>[x[3],i]).sort((a,b)=>b[0]-a[0]||b[1]-a[1]).slice(0,max||7).map(x=>x[1]),cut=o.filter((_,i)=>big.includes(i));let p=''; /* short of room, the bigger things stay */
   return `<section class="x-sec d18b"><h2 class="x-h">What you built</h2>${cut.length?cut.map(([k,c,s])=>{const f=k!==p;p=k;return `<div class="li ${c}"><b>${f?DN[parse(k).getDay()]:''}</b><span>${esc(s)}</span></div>`}).join(''):'<p class="x-soft">Nothing yet this week. The first Base you finish lands here.</p>'}${o.length>cut.length?`<p class="x-soft">And ${o.length-cut.length} more.</p>`:''}</section>`}
 let d18wk='';
 function d18Prog(o){if(x13tab!=='rank')return;const ws=monday(todayKey()),st=o.querySelector('.p-stage');if(!st)return;st.insertAdjacentHTML('beforebegin',d18Week(ws));st.insertAdjacentHTML('afterend',d18BuiltHTML(ws));
