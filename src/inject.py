@@ -180,13 +180,13 @@ rep("<dt>Lifetime XP</dt>", "<dt>Social Contribution</dt><dd>Rises only from rea
 rep("<dt>INT, STR, CHA</dt><dd>Rungs ticked in Mind, Body and Look.</dd>",
     "<dt>INT, STR, CHA</dt><dd>XP you keep in Mind, Body and Look, shown as kept of earned. Earned is every XP that track has ever given you. Each track's rust and missed Bases come off its own stat, and sun marks come off CHA; the lost part shows in red, and no stat goes below 0. Together they make your Rank XP.</dd>")
 
-# v67 (his ask, Dec 27): +1 and +2 wait for the Base on every panel, as they already did on Main (baseFirst is in v13session.js)
-# v67: a tap that would take a tick off asks first (tapping the Base with +1 in used to drop the +1 without a word)
+# v68 (his ask, Dec 27): +1 and +2 wait for the Base on every panel, as they already did on Main (baseFirst is in v13session.js)
+# v68: a tap that would take a tick off asks first (tapping the Base with +1 in used to drop the +1 without a word)
 rep("nv=cv===l?l-1:l;\n", """nv=cv===l?l-1:l;
     if(l>1&&baseFirst(t,k,LN[l-1]))return;
     if(nv<cv){const off=LN.slice(nv,cv).join(' and ');if(!await ask({title:'Untick '+T.find(x=>x.id===t).n+' '+off+'?',text:nv?LN.slice(0,nv).join(' and ')+(nv>1?' stay':' stays')+' ticked.':'Its XP comes off this day.',yes:'Untick '+off,no:'Keep it'})||((logOf(k).lv||{})[t]||0)!==cv)return}
 """)
-# v67: right after a save GitHub can still answer with the copy from before it. For two minutes the phone's own copy of a file
+# v68: right after a save GitHub can still answer with the copy from before it. For two minutes the phone's own copy of a file
 # it just saved wins, and a tick made while a sync is running is never overwritten by that sync
 rep("M.shas[p]=await blobSha(snap[p]);", "M.shas[p]=await blobSha(snap[p]);(M.own=M.own||{})[p]=Date.now();")
 rep("async function pull(){\n", """async function pull(){

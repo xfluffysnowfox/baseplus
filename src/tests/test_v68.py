@@ -1,4 +1,4 @@
-"""v67: +1 waits for the Base and says so, taking a tick off asks first, and a late answer from GitHub never wipes a tick that was just saved, and a sync never makes the Shadow tasks vanish. Run: python3 test_v67.py"""
+"""v68: +1 waits for the Base and says so, taking a tick off asks first, and a late answer from GitHub never wipes a tick that was just saved, and a sync never makes the Shadow tasks vanish. Run: python3 test_v68.py"""
 import json, sys
 from harness import *
 OUT = []; LOG = 'log/2026-12-27.json'
@@ -30,7 +30,7 @@ with sync_playwright() as p:
         ok(f'a sync redraws {tab} and no task vanishes', low[0] > 0 and low[1] > .99, low)
     pg.evaluate("location.hash='#shadow'"); pg.wait_for_timeout(1500)
     box(2).click(); pg.wait_for_timeout(400); ok('+1 before the Base says what to do first', sheet() == 'Do the Base first Body +1 opens once the Base is ticked. Base: Rest day: toe touch.' and pg.locator('#sh-no').is_hidden(), sheet())
-    pg.screenshot(path='/tmp/v67base.png'); pg.locator('#sh-yes').click(); pg.wait_for_timeout(400); ok('and nothing is ticked', lv() == 0 and not sheet(), lv())
+    pg.screenshot(path='/tmp/v68base.png'); pg.locator('#sh-yes').click(); pg.wait_for_timeout(400); ok('and nothing is ticked', lv() == 0 and not sheet(), lv())
     pg.locator('#v-shadow [data-x13det="det-bodyp1"]').click(); pg.wait_for_timeout(300); pg.locator('#v-shadow .runb[data-run^="body|p1"]').click(); pg.wait_for_timeout(400); ok('a +1 session waits for it too', sheet().startswith('Do the Base first') and pg.evaluate("()=>document.querySelector('#run').hidden"), sheet()); pg.locator('#sh-yes').click(); pg.wait_for_timeout(300)
     pg.evaluate("location.hash='#mind/today'"); pg.wait_for_timeout(3200); m = pg.locator('#v-mind .x-row .rung[data-l="2"]')
     if m.count(): m.first.click(); pg.wait_for_timeout(400); ok('Mind says it too', sheet().startswith('Do the Base first Mind +1'), sheet()); pg.locator('#sh-yes').click()

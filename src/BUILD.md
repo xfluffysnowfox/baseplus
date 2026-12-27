@@ -73,6 +73,6 @@ The rust tests: `test_rust_parity.py` replays 91 days through the app and throug
 
 `test_v65.py` drives the lamps, the exam lines, the rest day, the leaning card, the sword and the Sunday screen.
 `test_v66.py` drives the switch between the Sunday check and Settings.
-`test_v67.py` taps +1 before the Base (it says to do the Base first), ticks both, taps Base and +1 again (both ask before anything comes off), and saves against a GitHub that answers with the copy from before the save. It also checks that a sync on Fight and Look never hides a task row.
+`test_v68.py` taps +1 before the Base (it says to do the Base first), ticks both, taps Base and +1 again (both ask before anything comes off), and saves against a GitHub that answers with the copy from before the save. It also checks that a sync on Fight and Look never hides a task row.
 
 `test_v60.py` drives counted days, receipts, part-done and unconfirmed days, a win logged from its card, one skill's whole life (learning to mastered, a failed return and back), the rehearsal, and 360 px. It needs `DATA` pointing at a data repo from Dec 23, 2026 or later.
