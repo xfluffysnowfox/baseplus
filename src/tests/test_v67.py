@@ -1,4 +1,4 @@
-"""v67: taking a tick off asks first, and a late answer from GitHub never wipes a tick that was just saved, and a sync never makes the Shadow tasks vanish. Run: python3 test_v67.py"""
+"""v67: +1 waits for the Base and says so, taking a tick off asks first, and a late answer from GitHub never wipes a tick that was just saved, and a sync never makes the Shadow tasks vanish. Run: python3 test_v67.py"""
 import json, sys
 from harness import *
 OUT = []; LOG = 'log/2026-12-27.json'
@@ -15,7 +15,7 @@ class Late:
         return self.r.handle(route, req)
 serve(); repo = Repo(DATA); late = Late(repo)
 rung = lambda t, **k: dict({'t': t, 'd': ['One', 'Two'], 'min': 20}, **k)
-repo.files['plan/2026-12-27.json'] = json.dumps({'label': 'Rest day', 'mind': {'b': rung('Read')}, 'body': {'b': rung('Rest day: toe touch'), 'p1': rung('Easy walk'), 'p2': {'t': 'Rest', 'rest': True}}, 'look': {'b': rung('Face wash')}}).encode()
+repo.files['plan/2026-12-27.json'] = json.dumps({'label': 'Rest day', 'mind': {'b': rung('Read'), 'p1': rung('Sheet')}, 'body': {'b': rung('Rest day: toe touch'), 'p1': rung('Easy walk'), 'p2': {'t': 'Rest', 'rest': True}}, 'look': {'b': rung('Face wash')}}).encode()
 for f in (LOG, 'runs/2026-12-27.json'): repo.files.pop(f, None)
 with sync_playwright() as p:
     b, ctx, pg, errs = open_app(p, late, w=393, h=852, fixed='2026-12-27T04:49:00Z')
@@ -29,6 +29,12 @@ with sync_playwright() as p:
           while(performance.now()-t<2200){await new Promise(requestAnimationFrame);for(const e of document.querySelectorAll('#shadow-body .x-row'))m=Math.min(m,+getComputedStyle(e).opacity)}o.disconnect();return[n,m]}''')
         ok(f'a sync redraws {tab} and no task vanishes', low[0] > 0 and low[1] > .99, low)
     pg.evaluate("location.hash='#shadow'"); pg.wait_for_timeout(1500)
+    box(2).click(); pg.wait_for_timeout(400); ok('+1 before the Base says what to do first', sheet() == 'Do the Base first Body +1 opens once the Base is ticked. Base: Rest day: toe touch.' and pg.locator('#sh-no').is_hidden(), sheet())
+    pg.screenshot(path='/tmp/v67base.png'); pg.locator('#sh-yes').click(); pg.wait_for_timeout(400); ok('and nothing is ticked', lv() == 0 and not sheet(), lv())
+    pg.locator('#v-shadow [data-x13det="det-bodyp1"]').click(); pg.wait_for_timeout(300); pg.locator('#v-shadow .runb[data-run^="body|p1"]').click(); pg.wait_for_timeout(400); ok('a +1 session waits for it too', sheet().startswith('Do the Base first') and pg.evaluate("()=>document.querySelector('#run').hidden"), sheet()); pg.locator('#sh-yes').click(); pg.wait_for_timeout(300)
+    pg.evaluate("location.hash='#mind/today'"); pg.wait_for_timeout(3200); m = pg.locator('#v-mind .x-row .rung[data-l="2"]')
+    if m.count(): m.first.click(); pg.wait_for_timeout(400); ok('Mind says it too', sheet().startswith('Do the Base first Mind +1'), sheet()); pg.locator('#sh-yes').click()
+    pg.evaluate("location.hash='#shadow'"); pg.wait_for_timeout(3000); box(1).click(); pg.wait_for_timeout(700); ok('the Base ticks', lv() == 1, lv())
     box(2).click(); pg.wait_for_timeout(500); pg.locator('#sh-no').click(); pg.wait_for_timeout(500); ok('+1 is ticked, with no question about unticking', lv() == 2 and not sheet(), (lv(), sheet()))
     pg.wait_for_timeout(4500); ok('GitHub answered with the old copy', late.used >= 1 and srv() == 2, (late.used, srv())); ok('the tick stays', lv() == 2 and box(2).get_attribute('aria-pressed') == 'true', lv())
     box(1).click(); pg.wait_for_timeout(400); ok('tapping Base asks before +1 goes', sheet() == 'Untick Body +1? Base stays ticked.', sheet()); pg.locator('#sh-no').click(); pg.wait_for_timeout(400); ok('Keep it keeps both', lv() == 2, lv())

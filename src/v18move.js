@@ -19,7 +19,7 @@ function d18Op(op,which){d18Hum(which);d18Lines(op,D18C[which],[58,58],[-2,118],
 /* ---- Shadow: entering the fight folds the window, spins the wheel and calls the round ---- */
 function d18Whirl(r,ms){const g=document.querySelectorAll('#sring g');g.forEach(e=>e.getAnimations().forEach(a=>{const f=a.playbackRate,t0=performance.now(),go=t=>{const p=Math.min(1,(t-t0)/ms);a.playbackRate=f+(r-f)*p;if(p<1)requestAnimationFrame(go)};requestAnimationFrame(go)}))}
 let d18go=false;
-document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('#v-shadow [data-run^="body"]');if(!b||d18go||R||PCALM())return;e.preventDefault();e.stopImmediatePropagation();
+document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('#v-shadow [data-run^="body"]');if(!b||d18go||R||PCALM()||(!/\|0$/.test(b.dataset.run)&&baseWaits('body',todayKey())))return;e.preventDefault();e.stopImmediatePropagation();
   const key=b.dataset.run,w=b.closest('.x-win'),o=document.createElement('div');o.id='d18rd';o.innerHTML='<b>Round 1</b><b>Fight</b>';o.setAttribute('role','status');document.body.append(o);if(w)w.classList.add('d18fold');d18Whirl(18,350);SFX.play('cut',-8);try{navigator.vibrate&&navigator.vibrate([10,60,30])}catch(x){}
   let done=false;const end=()=>{if(done)return;done=true;d18Whirl(1,500);if(w)w.classList.remove('d18fold');o.classList.add('out');setTimeout(()=>o.remove(),260);const q=b.isConnected?b:document.querySelector(`#v-shadow [data-run="${key}"]`);if(q){d18go=true;try{q.click()}finally{d18go=false}}};
   o.onclick=end;setTimeout(end,1500)},true);

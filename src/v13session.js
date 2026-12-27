@@ -22,7 +22,12 @@ let x13bk=null,x13stop=false;
 function x13Ses(){if(!R||R.t!=='body')return null;const d=R.d||[],k=d.join('\n');if(!x13bk||x13bk.k!==k)x13bk={k,v:sessionBlocks(d)};return x13bk.v.blocks.length?x13bk.v:null}
 /* "8 rounds of 2 min work and 30 s rest" fills the round timer */
 function x13Rounds(b){const x=b.t+' '+b.b,m=x.match(/(\d{1,2})\s*(?:rounds? of|[×x])\s*\(?\s*(\d+(?:\.\d+)?)\s*min\b/i);if(!m||+m[1]<2||+m[1]>12)return null;const r=x.match(/(\d+)\s*(s|min)\s*(?:of\s*)?rest/i);return{r:+m[1],w:Math.round(m[2]*60),b:r?+r[1]*(r[2]==='min'?60:1):60}}
+/* +1 and +2 open once the Base is in: say so and name it. A Base that is a plain rest can't be ticked, so it holds nothing back */
+function baseWaits(t,k){return((logOf(k).lv||{})[t]||0)<1&&!((planFor(k).tracks[t]||{}).b||{}).rest}
+function baseFirst(t,k,n){if(!baseWaits(t,k))return false;const b=(planFor(k).tracks[t]||{}).b||{};
+  ask({title:'Do the Base first',text:T.find(x=>x.id===t).n+' '+n+' opens once the Base is ticked. Base: '+(b.in==='doses'?'every dose for the day':qnTitle(b.t||''))+'.',yes:'OK',no:null});return true}
 function openPre(t,lk,ix){const lv=(planFor(todayKey()).tracks[t]||{})[lk];if(!lv)return;
+  if(ix>0&&baseFirst(t,todayKey(),LN[ix]))return;
   if(ix===2&&new Date().getHours()>=22){ask({title:"+2 can't start after 10 pm",text:'Sleep is the +2 now. A Base or +1 run is still fine.',yes:'OK',no:null});return}
   const body=t==='body';x13stop=false;R={phase:'pre',t,lk,ix,task:lv.t,min:body?Math.max(1,Math.round(+lv.min||50)):ix===0?25:50,chk:[0,0,0,0]};if(body)R.d=lv.d||[];saveR();showRun()}
 const x13Chips=(l,at,on)=>`<div class="x-chips">${l.map(c=>`<button class="x-chip" data-${at}="${c[0]}" aria-pressed="${on===c[0]}">${c[1]}</button>`).join('')}</div>`;

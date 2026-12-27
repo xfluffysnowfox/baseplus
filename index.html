@@ -3683,6 +3683,7 @@ const onTrackClick=async e=>{
   if(rb){const p=rb.dataset.run.split('|');openPre(p[0],p[1],+p[2]);return}
   const r=e.target.closest('.rung');
   if(r&&!r.disabled){const t=r.dataset.t,l=+r.dataset.l,k=cur,cv=(logOf(k).lv||{})[t]||0,nv=cv===l?l-1:l;
+    if(l>1&&baseFirst(t,k,LN[l-1]))return;
     if(nv<cv){const off=LN.slice(nv,cv).join(' and ');if(!await ask({title:'Untick '+T.find(x=>x.id===t).n+' '+off+'?',text:nv?LN.slice(0,nv).join(' and ')+(nv>1?' stay':' stays')+' ticked.':'Its XP comes off this day.',yes:'Untick '+off,no:'Keep it'})||((logOf(k).lv||{})[t]||0)!==cv)return}
     if(nv===3&&cv<3&&k===todayKey()&&new Date().getHours()>=22){
       const ok=await ask({title:"+2 can't start after 10 pm",text:'Log it only if you finished it before 10. If not, it waits for tomorrow; sleep is the +2 now.',yes:'Finished before 10',no:'Not yet'});if(!ok)return}
@@ -6482,7 +6483,12 @@ let x13bk=null,x13stop=false;
 function x13Ses(){if(!R||R.t!=='body')return null;const d=R.d||[],k=d.join('\n');if(!x13bk||x13bk.k!==k)x13bk={k,v:sessionBlocks(d)};return x13bk.v.blocks.length?x13bk.v:null}
 /* "8 rounds of 2 min work and 30 s rest" fills the round timer */
 function x13Rounds(b){const x=b.t+' '+b.b,m=x.match(/(\d{1,2})\s*(?:rounds? of|[×x])\s*\(?\s*(\d+(?:\.\d+)?)\s*min\b/i);if(!m||+m[1]<2||+m[1]>12)return null;const r=x.match(/(\d+)\s*(s|min)\s*(?:of\s*)?rest/i);return{r:+m[1],w:Math.round(m[2]*60),b:r?+r[1]*(r[2]==='min'?60:1):60}}
+/* +1 and +2 open once the Base is in: say so and name it. A Base that is a plain rest can't be ticked, so it holds nothing back */
+function baseWaits(t,k){return((logOf(k).lv||{})[t]||0)<1&&!((planFor(k).tracks[t]||{}).b||{}).rest}
+function baseFirst(t,k,n){if(!baseWaits(t,k))return false;const b=(planFor(k).tracks[t]||{}).b||{};
+  ask({title:'Do the Base first',text:T.find(x=>x.id===t).n+' '+n+' opens once the Base is ticked. Base: '+(b.in==='doses'?'every dose for the day':qnTitle(b.t||''))+'.',yes:'OK',no:null});return true}
 function openPre(t,lk,ix){const lv=(planFor(todayKey()).tracks[t]||{})[lk];if(!lv)return;
+  if(ix>0&&baseFirst(t,todayKey(),LN[ix]))return;
   if(ix===2&&new Date().getHours()>=22){ask({title:"+2 can't start after 10 pm",text:'Sleep is the +2 now. A Base or +1 run is still fine.',yes:'OK',no:null});return}
   const body=t==='body';x13stop=false;R={phase:'pre',t,lk,ix,task:lv.t,min:body?Math.max(1,Math.round(+lv.min||50)):ix===0?25:50,chk:[0,0,0,0]};if(body)R.d=lv.d||[];saveR();showRun()}
 const x13Chips=(l,at,on)=>`<div class="x-chips">${l.map(c=>`<button class="x-chip" data-${at}="${c[0]}" aria-pressed="${on===c[0]}">${c[1]}</button>`).join('')}</div>`;
@@ -7464,7 +7470,7 @@ function d18Op(op,which){d18Hum(which);d18Lines(op,D18C[which],[58,58],[-2,118],
 /* ---- Shadow: entering the fight folds the window, spins the wheel and calls the round ---- */
 function d18Whirl(r,ms){const g=document.querySelectorAll('#sring g');g.forEach(e=>e.getAnimations().forEach(a=>{const f=a.playbackRate,t0=performance.now(),go=t=>{const p=Math.min(1,(t-t0)/ms);a.playbackRate=f+(r-f)*p;if(p<1)requestAnimationFrame(go)};requestAnimationFrame(go)}))}
 let d18go=false;
-document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('#v-shadow [data-run^="body"]');if(!b||d18go||R||PCALM())return;e.preventDefault();e.stopImmediatePropagation();
+document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('#v-shadow [data-run^="body"]');if(!b||d18go||R||PCALM()||(!/\|0$/.test(b.dataset.run)&&baseWaits('body',todayKey())))return;e.preventDefault();e.stopImmediatePropagation();
   const key=b.dataset.run,w=b.closest('.x-win'),o=document.createElement('div');o.id='d18rd';o.innerHTML='<b>Round 1</b><b>Fight</b>';o.setAttribute('role','status');document.body.append(o);if(w)w.classList.add('d18fold');d18Whirl(18,350);SFX.play('cut',-8);try{navigator.vibrate&&navigator.vibrate([10,60,30])}catch(x){}
   let done=false;const end=()=>{if(done)return;done=true;d18Whirl(1,500);if(w)w.classList.remove('d18fold');o.classList.add('out');setTimeout(()=>o.remove(),260);const q=b.isConnected?b:document.querySelector(`#v-shadow [data-run="${key}"]`);if(q){d18go=true;try{q.click()}finally{d18go=false}}};
   o.onclick=end;setTimeout(end,1500)},true);
