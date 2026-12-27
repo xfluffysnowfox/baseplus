@@ -24,6 +24,7 @@ with sync_playwright() as p:
     if n('#hype:not([hidden])'): J("document.querySelector('#h-done')?.click()"); pg.wait_for_timeout(300); J("document.querySelector('#h-close')?.click()"); pg.wait_for_timeout(500)
     check('+2 brings +1 with it, and the card goes calm',txt('.x-task h3')=='All three rungs are in' and n('#mind-body .x-btn:not(.q)')==0,txt('.x-task h3'))
     pg.locator('.x-row .rung[data-l="1"]').click(); pg.wait_for_timeout(700)
+    check('going back asks first',txt('#sh-t')=='Untick Mind +1 and +2?',txt('#sh-t')); pg.locator('#sh-yes').click(); pg.wait_for_timeout(700)
     check('tapping the Base again goes back to the Base only',txt('.x-task .m').startswith('+1'),txt('.x-task .m'))
     pg.locator('a.x-go').click(); pg.wait_for_timeout(600)
     check('the Social line opens Social',J("x13Debug().tab")=='social' and n('#msoa')==1 and n('#mdos')==1 and n('.x-task,#mwr,#x-papers')==0)

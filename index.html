@@ -3460,21 +3460,22 @@ async function pushPending(){
     const nc=await gh('POST','/git/commits',{message:'Base+ app: '+(paths.length===1?paths[0]:paths.length+' files'),tree:tree.sha,parents:[base]});
     try{await gh('PATCH','/git/refs/heads/'+G.branch,{sha:nc.sha,force:false})}
     catch(e){if(e.status===422||e.status===409){await new Promise(r=>setTimeout(r,500+Math.random()*800));continue}throw e}
-    for(const p of paths){M.shas[p]=await blobSha(snap[p]);if(M.pend[p]&&fileText(M.pend[p])===snap[p])delete M.pend[p]}
+    for(const p of paths){M.shas[p]=await blobSha(snap[p]);(M.own=M.own||{})[p]=Date.now();if(M.pend[p]&&fileText(M.pend[p])===snap[p])delete M.pend[p]}
     saveMeta();return}
   const e=new Error('conflict');e.status=409;throw e}
 async function pull(){
+  const own=p=>{const a=Date.now()-((M.own||{})[p]||0);return a>=0&&a<12e4};for(const p in M.own||{})if(!own(p))delete M.own[p];
   const t=await gh('GET','/git/trees/'+G.branch+'?recursive=1');
   const files=(t.tree||[]).filter(x=>x.type==='blob'&&/^(plan|log|sunday|meta|runs|hype|quests|panels|shadow|mind|eq|scout|sets)\/[^/]+\.json$/.test(x.path));
   const seen=new Set(files.map(x=>x.path)),im={};
   for(const x of t.tree||[])if(x.type==='blob'&&/^(quests\/img\/[^/]+\.webp|panels\/(img|vid)\/.+\.(webp|mp4)|mind\/flow\/[^/]+\.pdf)$/.test(x.path))im[x.path]=x.sha;
   if(!t.truncated||Object.keys(im).length)M.img=im;
-  const todo=files.filter(x=>M.shas[x.path]!==x.sha&&!M.pend[x.path]);
+  const todo=files.filter(x=>M.shas[x.path]!==x.sha&&!M.pend[x.path]&&!own(x.path));
   let i=0;
   const worker=async()=>{while(i<todo.length){const x=todo[i++];
-    try{const b=await gh('GET','/git/blobs/'+x.sha);const o=JSON.parse(dec(b.content));if(o&&typeof o==='object'&&applyFile(x.path,o))M.shas[x.path]=x.sha}catch(e){if(e.status)throw e}}};
+    try{const b=await gh('GET','/git/blobs/'+x.sha);const o=JSON.parse(dec(b.content));if(o&&typeof o==='object'&&!M.pend[x.path]&&applyFile(x.path,o))M.shas[x.path]=x.sha}catch(e){if(e.status)throw e}}};
   await Promise.all(Array.from({length:Math.min(6,todo.length)},worker));
-  if(!t.truncated)for(const p of Object.keys(M.shas))if(!seen.has(p)&&!M.pend[p]){dropFile(p);delete M.shas[p]}
+  if(!t.truncated)for(const p of Object.keys(M.shas))if(!seen.has(p)&&!M.pend[p]&&!own(p)){dropFile(p);delete M.shas[p]}
   saveMeta();persist()}
 async function sync(){
   if(!G.token){status();return}
@@ -3512,7 +3513,7 @@ async function connect(){
 function syncBox(){
   const standalone=matchMedia('(display-mode: standalone)').matches;
   return `<div class="box"><h2>Sync</h2><p class="fb" style="margin-top:0">${esc(statusText()||'Not connected')}</p>
-  <p class="fb">App version v66 · 26 Dec</p>
+  <p class="fb">App version v67 · 27 Dec</p>
   <p class="fb">Data repo: ${esc(G.owner+'/'+G.repo)}${G.exp?' · token expires '+esc(fmtLong(G.exp)):''}</p>
   <div class="row"><button class="btn" id="sy-now" ${G.token?'':'disabled'}>Sync now</button><button class="btn ghost" id="sy-token">${G.token?'Change token':'Connect'}</button>${installEvt?'<button class="btn ghost" id="sy-install">Install app</button>':''}</div>
   ${standalone||installEvt?'':'<p class="fb">To install: Chrome menu ⋮ → Install app (or Add to Home screen).</p>'}</div>`+sndBox()+pushBox()+diaryBox()}
@@ -3682,6 +3683,7 @@ const onTrackClick=async e=>{
   if(rb){const p=rb.dataset.run.split('|');openPre(p[0],p[1],+p[2]);return}
   const r=e.target.closest('.rung');
   if(r&&!r.disabled){const t=r.dataset.t,l=+r.dataset.l,k=cur,cv=(logOf(k).lv||{})[t]||0,nv=cv===l?l-1:l;
+    if(nv<cv){const off=LN.slice(nv,cv).join(' and ');if(!await ask({title:'Untick '+T.find(x=>x.id===t).n+' '+off+'?',text:nv?LN.slice(0,nv).join(' and ')+(nv>1?' stay':' stays')+' ticked.':'Its XP comes off this day.',yes:'Untick '+off,no:'Keep it'})||((logOf(k).lv||{})[t]||0)!==cv)return}
     if(nv===3&&cv<3&&k===todayKey()&&new Date().getHours()>=22){
       const ok=await ask({title:"+2 can't start after 10 pm",text:'Log it only if you finished it before 10. If not, it waits for tomorrow; sleep is the +2 now.',yes:'Finished before 10',no:'Not yet'});if(!ok)return}
     const hy=logOf(k).hy||{},fresh=[];for(let x=Math.max(2,cv+1);x<=nv;x++)if(!hy[t+'.'+x])fresh.push(x);
