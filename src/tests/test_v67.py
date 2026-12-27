@@ -1,4 +1,4 @@
-"""v67: taking a tick off asks first, and a late answer from GitHub never wipes a tick that was just saved. Run: python3 test_v67.py"""
+"""v67: taking a tick off asks first, and a late answer from GitHub never wipes a tick that was just saved, and a sync never makes the Shadow tasks vanish. Run: python3 test_v67.py"""
 import json, sys
 from harness import *
 OUT = []; LOG = 'log/2026-12-27.json'
@@ -23,6 +23,12 @@ with sync_playwright() as p:
     box = lambda l, v='shadow': pg.locator(f'#v-{v} .rung[data-t=body][data-l="{l}"]').first; sheet = lambda: pg.evaluate("()=>{const s=document.querySelector('#sheet');return s.hidden?'':document.querySelector('#sh-t').textContent+' '+document.querySelector('#sh-p').textContent}")
     pg.goto(f'http://127.0.0.1:{PORT}/#today'); pg.wait_for_function("window.d19Fn&&document.querySelector('.d17r')", timeout=20000); pg.wait_for_timeout(1500)
     pg.evaluate("location.hash='#shadow'"); pg.wait_for_timeout(4200)
+    for tab in ('shadow', 'shadow/look'):
+        pg.evaluate("r=>{location.hash='#'+r}", tab); pg.wait_for_timeout(3500)
+        low = pg.evaluate('''async()=>{let n=0,m=1;const o=new MutationObserver(()=>n++);o.observe(document.querySelector('#shadow-body'),{childList:true});document.dispatchEvent(new Event('visibilitychange'));const t=performance.now();
+          while(performance.now()-t<2200){await new Promise(requestAnimationFrame);for(const e of document.querySelectorAll('#shadow-body .x-row'))m=Math.min(m,+getComputedStyle(e).opacity)}o.disconnect();return[n,m]}''')
+        ok(f'a sync redraws {tab} and no task vanishes', low[0] > 0 and low[1] > .99, low)
+    pg.evaluate("location.hash='#shadow'"); pg.wait_for_timeout(1500)
     box(2).click(); pg.wait_for_timeout(500); pg.locator('#sh-no').click(); pg.wait_for_timeout(500); ok('+1 is ticked, with no question about unticking', lv() == 2 and not sheet(), (lv(), sheet()))
     pg.wait_for_timeout(4500); ok('GitHub answered with the old copy', late.used >= 1 and srv() == 2, (late.used, srv())); ok('the tick stays', lv() == 2 and box(2).get_attribute('aria-pressed') == 'true', lv())
     box(1).click(); pg.wait_for_timeout(400); ok('tapping Base asks before +1 goes', sheet() == 'Untick Body +1? Base stays ticked.', sheet()); pg.locator('#sh-no').click(); pg.wait_for_timeout(400); ok('Keep it keeps both', lv() == 2, lv())
