@@ -36,7 +36,7 @@ function d17Sub(x,P,i,L,op){const mn=x.min?qnFmt(x.min):'',a=[],[,ex]=d17T(x);
   if(op&&x.kind==='rung'&&x.ix===0)a.push(x13Who(x));if(x.missed)return'Missed';if(x.skip)return'Skipped today';
   if(x.pt){const p=(L.pt||{})[x.key]||{};a.push(p.pg?`At page ${p.pg}${p.of?' of '+p.of:''}`:Math.round(100*x.pt)+'% done')}
   if(x.doses){const n=x.doses.filter(d=>d.done).length;if(!x.done)a.push(n?`${n} of ${x.doses.length} taken`:'');a.push(mn)}
-  else if(x.kind==='wr')a.push(mn,'White Room',x.done?'':x.due<todayKey()?'catch up':'due today');
+  else if(x.kind==='wr')a.push(x.done&&x.o.flow&&wrmRead(wrmNote(x.key))?'Took '+qnFmt(wrmRead(wrmNote(x.key))):mn,'White Room',x.done?'':x.due<todayKey()?'catch up':'due today');
   else if(x.kind==='rung')a.push(op?'':ex,mn,x.ix?T.find(z=>z.id===x.track).n+' '+LN[x.ix]:'');
   else if(x.kind==='quest')a.push('Quest',x.sub);
   else if(x.kind==='soc')a.push(mn,'Social');
@@ -69,10 +69,10 @@ function d17Card(x,ed,L,only){const part=ed&&!x.done&&!x.skip&&!x.wait&&((x.kind
 function d17Row(x,o){const{P,i,L,ed,nx}=o,fm=d17pt===x.id,is=nx&&d17Own(x,nx.id)&&!x.done,op=!fm&&(d17open===x.id||(is&&!d17open&&d17shut!==x.id)),[tt]=d17T(x),sh=x.track==='body'||x.track==='look'?' k-d':x.track==='wr'||x.track==='soc'?' k-s':x.track==='quest'?' k-b':'',
     paid=x.done?x.xp:0,xp=x.done&&!x.xp?'':x.xp?`<span class="xp">+${d17n(x.xp)}<small>XP</small></span>`:`<span class="xp s">${x.kind==='quest'?'Quest':x.kind==='soc'?'Social':''}</span>`;
   const ds=x.doses&&!op&&!x.done&&!x.skip?`<div class="dz">${x.doses.map(d=>{const[a]=String(d.title).split(/,\s*/);return `<button type="button" data-dose="${x.track}|${d.dose}" aria-pressed="${d.done}" ${ed?'':'disabled'}><i></i>${esc(a)}</button>`}).join('')}</div>`:'',
-    ac=is&&!op&&!fm?d17Card(x,ed,L,1):'';
+    ac=is&&!op&&!fm?d17Card(x,ed,L,1):'',tm=x.kind==='wr'&&x.done&&ed&&x.o.flow&&(op||wrmEdit===x.key||!wrmRead(wrmNote(x.key)))?wrmHTML(x.o.flow):'';
   return `<div class="d17r${sh}${is?' nx':''}${x.done?' dn':''}${x.skip?' sk':''}${x.wait?' wt':''}${op||fm?' op':''}${x.kind==='eq'?' eq':''}" data-d17id="${esc(x.id)}" style="--c:${D17C[x.track]||'#fff'}${x.pt?';--pf:'+Math.round(100*x.pt)+'%':''}">${d17Mark(x,ed)}
    <button type="button" class="tb" data-d17="${esc(x.id)}" aria-expanded="${op}"><span class="tt">${esc(tt).replace(/(\d)–(\d)/g,'$1\u2060–\u2060$2')}</span><span class="sb">${esc(d17Sub(x,P,i,L,op))}</span></button>${xp}<span class="ct" aria-hidden="true"></span>${x.pt?'<span class="pf" aria-hidden="true"></span>':''}
-   ${ds}${ac?`<div class="ac qna">${ac}</div>`:''}${op?`<div class="pn">${d17Card(x,ed,L)}</div>`:''}${fm?d17Form(x):''}</div>`}
+   ${ds}${tm}${ac?`<div class="ac qna">${ac}</div>`:''}${op?`<div class="pn">${d17Card(x,ed,L)}</div>`:''}${fm?d17Form(x):''}</div>`}
 /* ---- the strip: level, the day's XP piece by piece, and what the day opens ---- */
 function d17Pot(D){const X=rust(),d=X.days[X.days.length-1]||{xt:{mind:0,body:0,look:0},earn:0,cr:{}},w=wrXpDay(todayKey(),D.L),left=[];let sum=0;
   for(const x of D.must.concat(D.bonus)){if(x.done||x.skip||!x.xp)continue;const v=Math.max(0,x.xp-(x.pt?(x.kind==='wr'?x.wx*Math.max(0,ptC(x.pt)-ptBefore(todayKey(),x.key)):ptR(x.xp*ptC(x.pt))):0));sum+=v;for(let j=0;j<Math.round(v);j++)left.push(x.track)}
@@ -126,7 +126,7 @@ document.addEventListener('click',e=>{const q=s=>e.target.closest&&e.target.clos
   if(b=q('[data-d17save]')){const x=d17Find(b.dataset.d17save),F=d17f;if(!x||!F||!(F.f>0))return;const k=x.k||todayKey();d17pt=null;d17f=null;ptClose();if(document.activeElement&&document.activeElement.blur)document.activeElement.blur();
     setLog(k,L=>{L.pt=L.pt||{};const p={f:Math.round(100*F.f)/100,at:new Date().toISOString()};if(+F.pg){p.pg=+F.pg;if(+F.of)p.of=+F.of}if(F.full)p.full=1;if(x.kind==='wr')p.xp=x.wx;L.pt[x.key]=p;if(F.full&&x.kind==='rung'&&x.ix===0){L.lv=L.lv||{};L.lv[x.track]=Math.max(1,L.lv[x.track]||0)}});SFX.play(F.full?'base':'sys');return}
   if(b=q('[data-d17clr]')){const x=d17Find(b.dataset.d17clr);if(!x)return;d17pt=null;d17f=null;ptClose();setLog(x.k||todayKey(),L=>{if(L.pt){delete L.pt[x.key];if(!Object.keys(L.pt).length)delete L.pt}});SFX.play('hit');return}
-  if(b=q('[data-d17unwr]')){const id=b.dataset.d17unwr;setLog(todayKey(),L=>{if(L.wr){delete L.wr[id];if(!Object.keys(L.wr).length)delete L.wr}});SFX.play('hit');return}
+  if(b=q('[data-d17unwr]')){const id=b.dataset.d17unwr;setLog(todayKey(),L=>{if(L.wr){delete L.wr[id];if(!Object.keys(L.wr).length)delete L.wr}if(L.wrn){delete L.wrn[id];if(!Object.keys(L.wrn).length)delete L.wrn}});SFX.play('hit');return}
   if(b=q('[data-d17]')){const id=b.dataset.d17,on=b.getAttribute('aria-expanded')==='true';if(on){d17shut=id;if(d17open===id)d17open=null}else{d17open=id;if(d17shut===id)d17shut=null}d17pt=null;d17f=null;SFX.play('hit');render();return}});
 
 /* the same form as a sheet, for Mind, Shadow, the White Room, the end of a session and the morning question: ptOpen('mind','b','2026-12-25'), ptOpen('wr',runId) */

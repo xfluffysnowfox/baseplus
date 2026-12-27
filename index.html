@@ -3147,6 +3147,12 @@ body.v8op #mind-body#mind-body :is(.land,.land circle,.won path,.draw,.draw>*){a
 #d17ov.in .was,#d17ov.in .tx>span,#d17ov.in u{animation:d17f .5s .62s backwards}
 @media (max-width:379px){.d17r .xp{padding-left:8px;font-size:24px}.d17 .tr b{font-size:16.5px}.d17 .tr span{font-size:15px}.c-sx button{padding:0 7px}.x14 .d17r .ac .x-btn{font-size:18px!important}}
 @media (prefers-reduced-motion:reduce){.d17,.d17 *,.d17r *,.d17r::before,#ptsh,#ptsh *,#d17ov,#d17ov *,#d17hud,.x14 .arena .im,.x14 .arena .im::after,.x14 .arena .cut u::after{animation:none!important;transition:none!important}.x14 .arena .cut u{display:none}}
+/* v67: how many minutes a finished run took */
+.wrm{display:flex;flex-wrap:wrap;align-items:center;gap:8px}.wrm label{flex:1 0 100%;font:500 17px/1.2 var(--f-tight);color:#c3c1bd}
+.wrm input{width:96px;min-height:52px;margin:0;padding:0 14px;border:0;border-bottom:3px solid var(--c,var(--xa,#fff));border-radius:0;background:#1a1a21;color:#fff;font:700 26px/1 var(--f-tight)}.wrm input::placeholder{color:#8d8b86;font-weight:500}
+.x14 .wrm .x-btn{flex:0 0 auto;min-width:104px;min-height:52px!important;margin:0!important;justify-content:center!important}
+.wrm.got{justify-content:space-between;font:500 18px/1.2 var(--f-tight);color:#c3c1bd}.x14 .wrm.got .x-link{min-height:44px;margin:0!important}
+.d17r .wrm{grid-column:2/4;padding:0 16px 14px 0}.x-row .wrm{grid-column:2/4;padding:4px 0 2px}
 
 /* ===================== v64 motion between and inside the worlds ===================== */
 .d18l{position:absolute;inset:0;z-index:4;pointer-events:none;background:linear-gradient(90deg,var(--w1),#fff 42% 62%,var(--w2))}
@@ -3513,7 +3519,7 @@ async function connect(){
 function syncBox(){
   const standalone=matchMedia('(display-mode: standalone)').matches;
   return `<div class="box"><h2>Sync</h2><p class="fb" style="margin-top:0">${esc(statusText()||'Not connected')}</p>
-  <p class="fb">App version v67 · 27 Dec</p>
+  <p class="fb">App version v68 · 27 Dec</p>
   <p class="fb">Data repo: ${esc(G.owner+'/'+G.repo)}${G.exp?' · token expires '+esc(fmtLong(G.exp)):''}</p>
   <div class="row"><button class="btn" id="sy-now" ${G.token?'':'disabled'}>Sync now</button><button class="btn ghost" id="sy-token">${G.token?'Change token':'Connect'}</button>${installEvt?'<button class="btn ghost" id="sy-install">Install app</button>':''}</div>
   ${standalone||installEvt?'':'<p class="fb">To install: Chrome menu ⋮ → Install app (or Add to Home screen).</p>'}</div>`+sndBox()+pushBox()+diaryBox()}
@@ -5604,6 +5610,21 @@ async function wfOpen(path,name){try{const sha=(M.img||{})[path];let c=null;try{
     a.href=u;a.download=String(name||'flow-run').replace(/[^\w\- ]+/g,'').trim()+'.pdf';document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),60000);
     toast('Saved. Open it from downloads in Chrome, Drive or Xodo so its buttons work.')}catch(e){toast('Couldn’t open the PDF.')}}
 document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-wfopen]');if(!b)return;e.preventDefault();const i=b.dataset.wfopen.indexOf('|');wfOpen(b.dataset.wfopen.slice(0,i),b.dataset.wfopen.slice(i+1))});
+/* v67: how long a run took. A ticked flow run asks for its minutes, on Main and in the White Room. They go in that day's log as wrn {id: "22 min"},
+   the note scripts/wr_pace.py reads (same reading here: "22", "22 min" or "1 h 5 min", from 2 to 240). A longer note already there stays behind the minutes. */
+let wrmEdit=null;const wrmV={};
+function wrmRead(v){v=String(v||'').toLowerCase().trim();if(/^\d{1,3}$/.test(v))v+=' min';const h=v.match(/(\d+)\s*h(?:r|rs|our|ours)?\b/),m=v.match(/(\d+)\s*m(?:in|ins|inute|inutes)?\b/);if(!h&&!m)return 0;const n=(h?+h[1]*60:0)+(m?+m[1]:0);return n>=2&&n<=240?n:0}
+function wrmNote(id){const d=wrDone(id);return d?String((logOf(d).wrn||{})[id]||''):''}
+function wrmHTML(r){if(!r||!r.id||r.kind==='rehearsal'||!wrDone(r.id))return'';const id=esc(r.id),n=wrmRead(wrmNote(r.id));
+  if(n&&wrmEdit!==r.id)return `<div class="wrm got"><span>Took ${qnFmt(n)}</span><button type="button" class="x-link" data-wrme="${id}">Change</button></div>`;
+  return `<div class="wrm"><label for="wrm-${id}">How many minutes did it take?</label><input type="text" inputmode="numeric" autocomplete="off" maxlength="12" id="wrm-${id}" data-wrmin="${id}" value="${esc(wrmV[r.id]!=null?wrmV[r.id]:n||'')}" placeholder="${Math.round(+r.min)||20}"><button type="button" class="x-btn q" data-wrm="${id}">Save</button></div>`}
+function wrmSave(id){const i=document.querySelector(`[data-wrmin="${CSS.escape(id)}"]`),d=wrDone(id),n=wrmRead(i&&i.value);if(!i||!d)return;if(!n){toast('Write it in minutes, like 22. It can be 2 to 240.');i.focus();return}
+  wrmEdit=null;delete wrmV[id];i.blur();setLog(d,L=>{L.wrn=L.wrn||{};const o=String(L.wrn[id]||'').replace(/^\s*(\d{1,3}\s*h\s*)?\d{1,3}(\s*min\b\.?\s*|\s*$)/i,'').trim();L.wrn[id]=(n+' min'+(o?'. '+o:'')).slice(0,240)});try{SFX.play('sys')}catch(e){}toast((wfRuns().find(r=>r.id===id)||{}).kind==='theory'?'Saved. It sets how much fits in a week.':'Saved.')}
+document.addEventListener('input',e=>{const i=e.target;if(i&&i.dataset&&i.dataset.wrmin)wrmV[i.dataset.wrmin]=i.value});
+document.addEventListener('keydown',e=>{const i=e.target;if(e.key==='Enter'&&i&&i.dataset&&i.dataset.wrmin){e.preventDefault();wrmSave(i.dataset.wrmin)}});
+document.addEventListener('click',e=>{const q=s=>e.target.closest&&e.target.closest(s);let b;if(b=q('[data-wrm]')){wrmSave(b.dataset.wrm);return}
+  if(b=q('#mwr [data-wr]')){const id=b.dataset.wr.split('|')[0];setTimeout(()=>{const i=document.querySelector(`#mwr [data-wrmin="${CSS.escape(id)}"]`),r=i&&i.getBoundingClientRect();if(r&&(r.bottom>innerHeight-100||r.top<80))scrollBy({top:r.top-innerHeight/2,behavior:PCALM()?'auto':'smooth'})},120);return}
+  if(b=q('[data-wrme]')){const id=b.dataset.wrme;wrmEdit=id;render();setTimeout(()=>{const i=document.querySelector(`[data-wrmin="${CSS.escape(id)}"]`);if(i){i.focus({preventScroll:true});i.select()}},60)}});
 
 /* ===================== DIARY + EMERGENCY QUESTS (v40, Dec 20, 2026, his "Build") =====================
    Tablet/phone split: one install is paired as the diary tablet (Sunday tab → Diary tablet, behind his PIN). The pairing is a
@@ -6370,7 +6391,7 @@ function wrHTML(){const C=pc(),M2=C.mind,t=todayKey(),op=M2.psy.opens,dl=pDays(t
     else if(all.length&&dn===all.length)h+='<article class="x-card"><h3>Done for this week</h3><p>The next file arrives on Sunday night.</p></article>';
     const xp=x=>Math.max(1,Math.min(4,Math.round(+x.xp||1)))+' XP';
     h+='<div class="x-rows">'+R.filter(x=>x!==nx).map(x=>{const[a,b]=x13RunT(x.r),s=[x.when,qnFmt(x.r.min),xp(x.r)].filter(Boolean).join(', '),tx=`${esc(a)}<small>${esc(s)}${x.r.pdf||x.r.kind==='rehearsal'?'':', PDF being built'}</small>`;
-        return `<div class="x-row${x.dn?' done':''}"><span class="lv">${x.kind==='Retention'?'R':x.kind==='Rehearsal'?'P':x.n}</span>${x.r.pdf?`<button type="button" class="tx" data-wfopen="${esc(x.r.pdf)}|${esc(x.r.t||x.kind)}" aria-label="Open the run: ${esc(a)}">${tx}</button>`:`<span class="tx">${tx}</span>`}${wrTask(x.r.id,x.r.xp,{n:a,ed})}</div>`}).join('')
+        return `<div class="x-row${x.dn?' done':''}"><span class="lv">${x.kind==='Retention'?'R':x.kind==='Rehearsal'?'P':x.n}</span>${x.r.pdf?`<button type="button" class="tx" data-wfopen="${esc(x.r.pdf)}|${esc(x.r.t||x.kind)}" aria-label="Open the run: ${esc(a)}">${tx}</button>`:`<span class="tx">${tx}</span>`}${wrTask(x.r.id,x.r.xp,{n:a,ed})}${x.dn&&ed?wrmHTML(x.r):''}</div>`}).join('')
       +rd.filter(x=>x!==n1).map(x=>`<div class="x-row${wrDone(x.id)?' done':''}"><span class="lv">${x13ic('study')}</span><span class="tx">${esc(x.t)}<small>${esc(x.s)}, ${xp(x)}</small></span>${wrTask(x.id,x.xp,{n:x.t,ed})}</div>`).join('')+'</div>';
     if(ch.length)h+=`<section class="x-sec"><h2 class="x-h">Practice <span>${ch.filter(c=>c.id&&wrDone(c.id)).length} of ${ch.length} done</span></h2>${ch.map((c,j)=>{const d=c.id?wrDone(c.id):null,tr=wrTrait(c.trait),tl=tr?Math.max(0,Math.min(5,+tr.lv||0)):0;
         return `<div class="x-row${d?' done':''}" data-wrch><span class="lv">${j+1}</span><span class="tx">${esc(c.t)}${c.ifthen?`<small>${esc(c.ifthen)}</small>`:''}<small>${[tr?tr.t+', level '+tl+(tl<5?' to '+(tl+1):''):'',c.due?'due '+fmtDM(c.due)+', '+pWhen(pDays(t,c.due)):'',c.id?xp(c):''].filter(Boolean).map(esc).join('. ')}</small></span>${c.id?wrTask(c.id,c.xp,{n:c.t,ed,note:1}):'<span></span>'}</div>${wrNote(c,d)}`}).join('')}</section>`;
@@ -7308,7 +7329,7 @@ function d17Sub(x,P,i,L,op){const mn=x.min?qnFmt(x.min):'',a=[],[,ex]=d17T(x);
   if(op&&x.kind==='rung'&&x.ix===0)a.push(x13Who(x));if(x.missed)return'Missed';if(x.skip)return'Skipped today';
   if(x.pt){const p=(L.pt||{})[x.key]||{};a.push(p.pg?`At page ${p.pg}${p.of?' of '+p.of:''}`:Math.round(100*x.pt)+'% done')}
   if(x.doses){const n=x.doses.filter(d=>d.done).length;if(!x.done)a.push(n?`${n} of ${x.doses.length} taken`:'');a.push(mn)}
-  else if(x.kind==='wr')a.push(mn,'White Room',x.done?'':x.due<todayKey()?'catch up':'due today');
+  else if(x.kind==='wr')a.push(x.done&&x.o.flow&&wrmRead(wrmNote(x.key))?'Took '+qnFmt(wrmRead(wrmNote(x.key))):mn,'White Room',x.done?'':x.due<todayKey()?'catch up':'due today');
   else if(x.kind==='rung')a.push(op?'':ex,mn,x.ix?T.find(z=>z.id===x.track).n+' '+LN[x.ix]:'');
   else if(x.kind==='quest')a.push('Quest',x.sub);
   else if(x.kind==='soc')a.push(mn,'Social');
@@ -7341,10 +7362,10 @@ function d17Card(x,ed,L,only){const part=ed&&!x.done&&!x.skip&&!x.wait&&((x.kind
 function d17Row(x,o){const{P,i,L,ed,nx}=o,fm=d17pt===x.id,is=nx&&d17Own(x,nx.id)&&!x.done,op=!fm&&(d17open===x.id||(is&&!d17open&&d17shut!==x.id)),[tt]=d17T(x),sh=x.track==='body'||x.track==='look'?' k-d':x.track==='wr'||x.track==='soc'?' k-s':x.track==='quest'?' k-b':'',
     paid=x.done?x.xp:0,xp=x.done&&!x.xp?'':x.xp?`<span class="xp">+${d17n(x.xp)}<small>XP</small></span>`:`<span class="xp s">${x.kind==='quest'?'Quest':x.kind==='soc'?'Social':''}</span>`;
   const ds=x.doses&&!op&&!x.done&&!x.skip?`<div class="dz">${x.doses.map(d=>{const[a]=String(d.title).split(/,\s*/);return `<button type="button" data-dose="${x.track}|${d.dose}" aria-pressed="${d.done}" ${ed?'':'disabled'}><i></i>${esc(a)}</button>`}).join('')}</div>`:'',
-    ac=is&&!op&&!fm?d17Card(x,ed,L,1):'';
+    ac=is&&!op&&!fm?d17Card(x,ed,L,1):'',tm=x.kind==='wr'&&x.done&&ed&&x.o.flow&&(op||wrmEdit===x.key||!wrmRead(wrmNote(x.key)))?wrmHTML(x.o.flow):'';
   return `<div class="d17r${sh}${is?' nx':''}${x.done?' dn':''}${x.skip?' sk':''}${x.wait?' wt':''}${op||fm?' op':''}${x.kind==='eq'?' eq':''}" data-d17id="${esc(x.id)}" style="--c:${D17C[x.track]||'#fff'}${x.pt?';--pf:'+Math.round(100*x.pt)+'%':''}">${d17Mark(x,ed)}
    <button type="button" class="tb" data-d17="${esc(x.id)}" aria-expanded="${op}"><span class="tt">${esc(tt).replace(/(\d)–(\d)/g,'$1\u2060–\u2060$2')}</span><span class="sb">${esc(d17Sub(x,P,i,L,op))}</span></button>${xp}<span class="ct" aria-hidden="true"></span>${x.pt?'<span class="pf" aria-hidden="true"></span>':''}
-   ${ds}${ac?`<div class="ac qna">${ac}</div>`:''}${op?`<div class="pn">${d17Card(x,ed,L)}</div>`:''}${fm?d17Form(x):''}</div>`}
+   ${ds}${tm}${ac?`<div class="ac qna">${ac}</div>`:''}${op?`<div class="pn">${d17Card(x,ed,L)}</div>`:''}${fm?d17Form(x):''}</div>`}
 /* ---- the strip: level, the day's XP piece by piece, and what the day opens ---- */
 function d17Pot(D){const X=rust(),d=X.days[X.days.length-1]||{xt:{mind:0,body:0,look:0},earn:0,cr:{}},w=wrXpDay(todayKey(),D.L),left=[];let sum=0;
   for(const x of D.must.concat(D.bonus)){if(x.done||x.skip||!x.xp)continue;const v=Math.max(0,x.xp-(x.pt?(x.kind==='wr'?x.wx*Math.max(0,ptC(x.pt)-ptBefore(todayKey(),x.key)):ptR(x.xp*ptC(x.pt))):0));sum+=v;for(let j=0;j<Math.round(v);j++)left.push(x.track)}
@@ -7398,7 +7419,7 @@ document.addEventListener('click',e=>{const q=s=>e.target.closest&&e.target.clos
   if(b=q('[data-d17save]')){const x=d17Find(b.dataset.d17save),F=d17f;if(!x||!F||!(F.f>0))return;const k=x.k||todayKey();d17pt=null;d17f=null;ptClose();if(document.activeElement&&document.activeElement.blur)document.activeElement.blur();
     setLog(k,L=>{L.pt=L.pt||{};const p={f:Math.round(100*F.f)/100,at:new Date().toISOString()};if(+F.pg){p.pg=+F.pg;if(+F.of)p.of=+F.of}if(F.full)p.full=1;if(x.kind==='wr')p.xp=x.wx;L.pt[x.key]=p;if(F.full&&x.kind==='rung'&&x.ix===0){L.lv=L.lv||{};L.lv[x.track]=Math.max(1,L.lv[x.track]||0)}});SFX.play(F.full?'base':'sys');return}
   if(b=q('[data-d17clr]')){const x=d17Find(b.dataset.d17clr);if(!x)return;d17pt=null;d17f=null;ptClose();setLog(x.k||todayKey(),L=>{if(L.pt){delete L.pt[x.key];if(!Object.keys(L.pt).length)delete L.pt}});SFX.play('hit');return}
-  if(b=q('[data-d17unwr]')){const id=b.dataset.d17unwr;setLog(todayKey(),L=>{if(L.wr){delete L.wr[id];if(!Object.keys(L.wr).length)delete L.wr}});SFX.play('hit');return}
+  if(b=q('[data-d17unwr]')){const id=b.dataset.d17unwr;setLog(todayKey(),L=>{if(L.wr){delete L.wr[id];if(!Object.keys(L.wr).length)delete L.wr}if(L.wrn){delete L.wrn[id];if(!Object.keys(L.wrn).length)delete L.wrn}});SFX.play('hit');return}
   if(b=q('[data-d17]')){const id=b.dataset.d17,on=b.getAttribute('aria-expanded')==='true';if(on){d17shut=id;if(d17open===id)d17open=null}else{d17open=id;if(d17shut===id)d17shut=null}d17pt=null;d17f=null;SFX.play('hit');render();return}});
 
 /* the same form as a sheet, for Mind, Shadow, the White Room, the end of a session and the morning question: ptOpen('mind','b','2026-12-25'), ptOpen('wr',runId) */

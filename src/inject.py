@@ -202,7 +202,7 @@ rep("in Sunday → Sync", "in Settings → Sync", 3)
 rep("in Sunday → Edits", "in Settings → Edits")
 rep("<b>Sunday → Edits</b>", "<b>Settings → Edits</b>")
 rep("location.pathname+'#sunday'", "location.pathname+'#sunday/settings'")
-CACHE = 67  # raise with every release: sw.js and Settings both show it
+CACHE = 68  # raise with every release: sw.js and Settings both show it
 APPV = f'v{CACHE} · 27 Dec'
 rep("<p class=\"fb\">Data repo: ", "<p class=\"fb\">App version " + APPV + "</p>\n  <p class=\"fb\">Data repo: ")
 rep("if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});",

@@ -71,3 +71,18 @@ async function wfOpen(path,name){try{const sha=(M.img||{})[path];let c=null;try{
     a.href=u;a.download=String(name||'flow-run').replace(/[^\w\- ]+/g,'').trim()+'.pdf';document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),60000);
     toast('Saved. Open it from downloads in Chrome, Drive or Xodo so its buttons work.')}catch(e){toast('Couldn’t open the PDF.')}}
 document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-wfopen]');if(!b)return;e.preventDefault();const i=b.dataset.wfopen.indexOf('|');wfOpen(b.dataset.wfopen.slice(0,i),b.dataset.wfopen.slice(i+1))});
+/* v67: how long a run took. A ticked flow run asks for its minutes, on Main and in the White Room. They go in that day's log as wrn {id: "22 min"},
+   the note scripts/wr_pace.py reads (same reading here: "22", "22 min" or "1 h 5 min", from 2 to 240). A longer note already there stays behind the minutes. */
+let wrmEdit=null;const wrmV={};
+function wrmRead(v){v=String(v||'').toLowerCase().trim();if(/^\d{1,3}$/.test(v))v+=' min';const h=v.match(/(\d+)\s*h(?:r|rs|our|ours)?\b/),m=v.match(/(\d+)\s*m(?:in|ins|inute|inutes)?\b/);if(!h&&!m)return 0;const n=(h?+h[1]*60:0)+(m?+m[1]:0);return n>=2&&n<=240?n:0}
+function wrmNote(id){const d=wrDone(id);return d?String((logOf(d).wrn||{})[id]||''):''}
+function wrmHTML(r){if(!r||!r.id||r.kind==='rehearsal'||!wrDone(r.id))return'';const id=esc(r.id),n=wrmRead(wrmNote(r.id));
+  if(n&&wrmEdit!==r.id)return `<div class="wrm got"><span>Took ${qnFmt(n)}</span><button type="button" class="x-link" data-wrme="${id}">Change</button></div>`;
+  return `<div class="wrm"><label for="wrm-${id}">How many minutes did it take?</label><input type="text" inputmode="numeric" autocomplete="off" maxlength="12" id="wrm-${id}" data-wrmin="${id}" value="${esc(wrmV[r.id]!=null?wrmV[r.id]:n||'')}" placeholder="${Math.round(+r.min)||20}"><button type="button" class="x-btn q" data-wrm="${id}">Save</button></div>`}
+function wrmSave(id){const i=document.querySelector(`[data-wrmin="${CSS.escape(id)}"]`),d=wrDone(id),n=wrmRead(i&&i.value);if(!i||!d)return;if(!n){toast('Write it in minutes, like 22. It can be 2 to 240.');i.focus();return}
+  wrmEdit=null;delete wrmV[id];i.blur();setLog(d,L=>{L.wrn=L.wrn||{};const o=String(L.wrn[id]||'').replace(/^\s*(\d{1,3}\s*h\s*)?\d{1,3}(\s*min\b\.?\s*|\s*$)/i,'').trim();L.wrn[id]=(n+' min'+(o?'. '+o:'')).slice(0,240)});try{SFX.play('sys')}catch(e){}toast((wfRuns().find(r=>r.id===id)||{}).kind==='theory'?'Saved. It sets how much fits in a week.':'Saved.')}
+document.addEventListener('input',e=>{const i=e.target;if(i&&i.dataset&&i.dataset.wrmin)wrmV[i.dataset.wrmin]=i.value});
+document.addEventListener('keydown',e=>{const i=e.target;if(e.key==='Enter'&&i&&i.dataset&&i.dataset.wrmin){e.preventDefault();wrmSave(i.dataset.wrmin)}});
+document.addEventListener('click',e=>{const q=s=>e.target.closest&&e.target.closest(s);let b;if(b=q('[data-wrm]')){wrmSave(b.dataset.wrm);return}
+  if(b=q('#mwr [data-wr]')){const id=b.dataset.wr.split('|')[0];setTimeout(()=>{const i=document.querySelector(`#mwr [data-wrmin="${CSS.escape(id)}"]`),r=i&&i.getBoundingClientRect();if(r&&(r.bottom>innerHeight-100||r.top<80))scrollBy({top:r.top-innerHeight/2,behavior:PCALM()?'auto':'smooth'})},120);return}
+  if(b=q('[data-wrme]')){const id=b.dataset.wrme;wrmEdit=id;render();setTimeout(()=>{const i=document.querySelector(`[data-wrmin="${CSS.escape(id)}"]`);if(i){i.focus({preventScroll:true});i.select()}},60)}});

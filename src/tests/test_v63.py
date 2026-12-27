@@ -54,7 +54,9 @@ with sync_playwright() as p:
     pg.wait_for_selector('#d17ov.clr', timeout=6000); ok('Day clear shows', 'Day clear' in pg.inner_text('#d17ov')); pg.wait_for_timeout(1300); pg.locator('#d17ov').click(); pg.wait_for_timeout(700)
     while pg.locator('#d17ov').count(): pg.locator('#d17ov').click(); pg.wait_for_timeout(900)
     ok('the page scrolls again', not pg.evaluate("document.body.classList.contains('noscroll')"))
-    for i in (1, 2): pg.locator('[data-d17id=r-look-b] .mk').click(); pg.wait_for_timeout(700)
+    for i in (1, 2):
+        pg.locator('[data-d17id=r-look-b] .mk').click(); pg.wait_for_timeout(700)
+        if i == 1: pg.locator('#sh-yes').click(); pg.wait_for_timeout(700)  # v68: taking a tick off asks first
     pg.wait_for_timeout(1500); ok('Day clear plays once', pg.locator('#d17ov.clr').count() == 0)
     # a bonus rung part done
     pg.evaluate(f"d17Fn.setLog('{DAY}',L=>{{L.pt=Object.assign(L.pt||{{}},{{'body.p1':{{f:.5}}}})}})"); pg.wait_for_timeout(500)
