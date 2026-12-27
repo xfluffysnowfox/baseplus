@@ -123,3 +123,9 @@
 #d17ov.in .was,#d17ov.in .tx>span,#d17ov.in u{animation:d17f .5s .62s backwards}
 @media (max-width:379px){.d17r .xp{padding-left:8px;font-size:24px}.d17 .tr b{font-size:16.5px}.d17 .tr span{font-size:15px}.c-sx button{padding:0 7px}.x14 .d17r .ac .x-btn{font-size:18px!important}}
 @media (prefers-reduced-motion:reduce){.d17,.d17 *,.d17r *,.d17r::before,#ptsh,#ptsh *,#d17ov,#d17ov *,#d17hud,.x14 .arena .im,.x14 .arena .im::after,.x14 .arena .cut u::after{animation:none!important;transition:none!important}.x14 .arena .cut u{display:none}}
+/* v67: how many minutes a finished run took */
+.wrm{display:flex;flex-wrap:wrap;align-items:center;gap:8px}.wrm label{flex:1 0 100%;font:500 17px/1.2 var(--f-tight);color:#c3c1bd}
+.wrm input{width:96px;min-height:52px;margin:0;padding:0 14px;border:0;border-bottom:3px solid var(--c,var(--xa,#fff));border-radius:0;background:#1a1a21;color:#fff;font:700 26px/1 var(--f-tight)}.wrm input::placeholder{color:#8d8b86;font-weight:500}
+.x14 .wrm .x-btn{flex:0 0 auto;min-width:104px;min-height:52px!important;margin:0!important;justify-content:center!important}
+.wrm.got{justify-content:space-between;font:500 18px/1.2 var(--f-tight);color:#c3c1bd}.x14 .wrm.got .x-link{min-height:44px;margin:0!important}
+.d17r .wrm{grid-column:2/4;padding:0 16px 14px 0}.x-row .wrm{grid-column:2/4;padding:4px 0 2px}
