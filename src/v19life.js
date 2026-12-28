@@ -9,7 +9,7 @@ const d19Ready=()=>!G.token||!(syncing||sst==='idle'||sst==='saving');
 function d19After(){const at=view+'/'+(x13tab||''),fresh=at!==d19was;d19was=at;
   if(at==='mind/room'&&fresh&&!PCALM())d19Lamps();
   if(view==='shadow'&&x13tab==='fight')d19Rest();else document.body.classList.remove('d19rest');
-  d19Tilt(view==='quests');if(view==='sunday'){x14Sun();d19Btn();d20Sun(fresh)}d19Auto()}
+  d19Tilt(view==='quests');if(view==='sunday'){x14Sun();d19Btn();d20Sun(fresh)}d19Auto();c1After()}
 /* ---- White Room: the lamps come on from the back of the room to the front, and the picture with them ---- */
 function d19Lamps(){const h=document.querySelector('#mwr .x-hero');if(!h||h.querySelector('.d19lp'))return;h.insertAdjacentHTML('beforeend','<div class="d19lp" aria-hidden="true"><i></i><i></i><i></i><i></i></div>');h.classList.add('d19on');
   if(d18Act())[0,1,2,3].forEach(i=>setTimeout(()=>view==='mind'&&x13tab==='room'&&SFX.play('lamp',i),500+i*210));setTimeout(()=>{h.classList.remove('d19on');const l=h.querySelector('.d19lp');if(l)l.remove()},3000)}

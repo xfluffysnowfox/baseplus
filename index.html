@@ -3280,6 +3280,47 @@ body.x14[data-xt=look] #shadow-body .x-ban+section{margin-top:24px!important}
 @media(min-width:700px){#d17ov.w19 .d19bd{width:min(100%,592px);margin-inline:auto}#d17ov.w19 .t1{clip-path:polygon(0 0,70% 0,56% 100%,0 100%)}#d17ov.w19 .t2{clip-path:polygon(72% 0,100% 0,100% 100%,58% 100%)}#d17ov.w19 .d19ct{transform:translateX(14%)}}
 @media(prefers-reduced-motion:reduce){.d20s i,.d20s button{transition:none}}
 
+/* ===================== v69 The Mask: White Room, Chapter 1 ===================== */
+body.x14[data-xt=room] #mwr .c1h{--hh:384px;height:384px!important;background:#000}
+.c1w{position:absolute;left:50%;top:-40px;width:924px;height:520px;transform:translateX(-50%)}
+.c1h .c1w{-webkit-mask:linear-gradient(#000 66%,transparent 81%),linear-gradient(90deg,transparent 20%,#000 36%,#000 64%,transparent 80%);-webkit-mask-composite:source-in;mask:linear-gradient(#000 66%,transparent 81%) intersect,linear-gradient(90deg,transparent 20%,#000 36%,#000 64%,transparent 80%)}
+body.x14 .c1w img.c1img{position:absolute;inset:0;width:100%!important;height:100%!important;object-fit:fill!important;filter:grayscale(1) brightness(1.35) contrast(1.05)!important;-webkit-mask:none!important;mask:none!important;opacity:0;transition:opacity .5s}body.x14 .c1w img.c1img.ld{opacity:1}
+.c1svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible;filter:drop-shadow(0 8px 22px rgba(0,0,0,.75))}
+.c1p{transform-box:fill-box;transform-origin:50% 50%}
+.c1p .f{stroke:#141416;stroke-width:1;stroke-linejoin:round}.c1p .d{fill:rgba(0,0,0,var(--d))}.c1svg .h{fill:#040404}
+.c1p .k{fill:none;stroke:#08080a;stroke-width:2;stroke-linejoin:bevel;stroke-dasharray:1;stroke-dashoffset:calc(1 - var(--p)/100)}
+.c1p .sm{fill:none;stroke:#0c0c0e;stroke-width:3;stroke-linecap:round}.c1p .sc{fill:#0c0c0e}
+.c1p.lost .f{stroke:#e2452f;stroke-width:2.4}
+.c1p.hit{animation:c1hit .5s steps(5,end) 2}@keyframes c1hit{0%,100%{transform:none}30%{transform:translate(3px,-2px) rotate(1deg)}60%{transform:translate(-3px,2px) rotate(-1deg)}}
+.c1p.fall{animation:c1fall 1.5s cubic-bezier(.5,0,.85,.4) .75s both}@keyframes c1fall{0%{transform:none;opacity:1}18%{transform:translate(2px,4px) rotate(3deg)}100%{transform:translate(26px,420px) rotate(64deg);opacity:0}}
+#mwr .c1n{display:flex;flex-wrap:wrap;gap:4px 14px;align-items:baseline;margin:20px 0 24px;font:400 16px/1.4 'Geist',sans-serif;color:#fff}.c1n b{font:300 34px/1 'Geist',sans-serif;letter-spacing:-.04em}.c1n span{margin-left:auto;color:var(--xj);font-size:14px}
+body.x14[data-xt=room]:has(#mwr .c1h) #mroom{top:404px}
+#mwr .c1s{margin-top:64px}
+.c1fs{margin-top:14px;border-top:1px solid var(--xl)}
+.c1f{border-bottom:1px solid var(--xl)}
+.c1f>summary{list-style:none;cursor:pointer;display:grid;grid-template-columns:44px 1fr;gap:0 8px;align-items:start;padding:18px 0 16px;min-height:48px}.c1f>summary::-webkit-details-marker{display:none}
+.c1f>summary:focus-visible,.c1c:focus-visible{outline:2px solid #fff;outline-offset:3px}
+.c1f .n{font:300 26px/1.05 'Geist',sans-serif;letter-spacing:-.04em;color:#fff}
+.c1f .t{font:400 17px/1.35 'Geist',sans-serif;color:#fff}.c1f .t small{display:block;margin-top:2px;font:400 14px/1.4 'Geist',sans-serif;color:var(--xj)}
+.c1f.shut .n,.c1f.shut .t{color:var(--xj)}.c1f.lost .t small{color:#ff7a66}
+.c1b{grid-column:2;display:flex;gap:3px;margin-top:12px}.c1b i{flex:var(--w) 1 0;height:3px;background:linear-gradient(#fff,#fff) 0 0/var(--f) 100% no-repeat,rgba(255,255,255,.2)}.c1b i.r{background:#e2452f}
+.c1f>div{padding:2px 0 24px 52px}.c1f>div>p{margin:0 0 12px!important}
+.c1c{display:block;width:100%;box-sizing:border-box;text-align:left;margin:0 0 8px;padding:13px 14px;min-height:64px;border:0;border-radius:0;background:#e9e9ec;color:#0a0a0b;font:400 16px/1.4 'Geist',sans-serif;cursor:pointer}
+.c1c small{display:block;font:400 13px/1.4 'Geist',sans-serif;color:#55555b}.c1c.on{background:none;box-shadow:inset 0 0 0 1px var(--xl);color:#fff;cursor:auto;animation:mF .5s ease both}.c1c.on:focus{outline:0}.c1c.on small{color:var(--xj)}.c1c p{margin:0;font:400 16px/1.45 'Geist',sans-serif}
+.c1l{list-style:none;margin:18px 0 0;padding:0}.c1l li{display:grid;grid-template-columns:52px 1fr auto;gap:10px;padding:9px 0;font:400 15px/1.4 'Geist',sans-serif;color:var(--xj)}.c1l b{font-weight:400;color:#fff}.c1l em{font-style:normal}.c1l li.on span,.c1l li.on em{color:#fff}
+.c1y{padding:18px 0 4px}.c1y>div{display:flex;justify-content:space-between;align-items:baseline;font:400 16px/1.3 'Geist',sans-serif;color:#fff}.c1y b{font:200 46px/1 'Geist',sans-serif;letter-spacing:-.05em}.c1y small{font:400 14px/1.5 'Geist',sans-serif;color:var(--xj)}
+.c1m{position:relative;display:block;height:3px;margin:12px 0 10px;background:linear-gradient(#fff,#fff) 0 0/var(--v) 100% no-repeat,rgba(255,255,255,.2)}.c1m::after{content:"";position:absolute;left:var(--g);top:-5px;width:1px;height:13px;background:#fff}.c1m u{position:absolute;top:-2px;width:7px;height:7px;margin-left:-3px;border-radius:50%;background:#000;box-shadow:inset 0 0 0 1px #fff}
+.c1y.bad b{color:#ff5a43}.c1y.bad .c1m{background:linear-gradient(#e2452f,#e2452f) 0 0/var(--v) 100% no-repeat,rgba(255,255,255,.2)}
+.c1o{list-style:none;margin:14px 0 0;padding:0;border-top:1px solid var(--xl)}.c1o li{display:flex;justify-content:space-between;gap:18px;align-items:center;padding:14px 0;border-bottom:1px solid var(--xl);font:400 16px/1.35 'Geist',sans-serif;color:var(--xj)}.c1o li.on{color:#fff}.c1o small{display:block;margin-top:3px;font:400 14px/1.45 'Geist',sans-serif;color:var(--xj)}.c1o em{display:flex;gap:5px;flex:none}.c1o em i{width:8px;height:8px;border-radius:50%;box-shadow:inset 0 0 0 1px var(--xj)}.c1o em i.f{background:#fff;box-shadow:none}
+#ax.c1x{background:#000}#ax.c1x :is(.d18hf,.d18sl,h2 .b){display:none!important}#ax.c1x h2 .a{animation:none!important;clip-path:none!important;transform:none!important}
+#ax.c1x .axc{width:min(100vw,460px);height:430px;aspect-ratio:auto;border:0;border-radius:0;box-shadow:none;background:none;overflow:visible;animation:none!important}
+#ax.c1x .axc .c1w{top:-10px;-webkit-mask:linear-gradient(transparent 1%,#000 22%,#000 64%,transparent 82%),linear-gradient(90deg,transparent 27%,#000 38%,#000 63%,transparent 74%);-webkit-mask-composite:source-in;mask:linear-gradient(transparent 1%,#000 22%,#000 64%,transparent 82%) intersect,linear-gradient(90deg,transparent 27%,#000 38%,#000 63%,transparent 74%)}
+#ax.c1x h2{font:200 44px/1.1 'Geist',sans-serif!important;letter-spacing:-.045em!important;text-transform:none;padding:0;margin:0;color:#fff;animation:mF .8s ease 1.5s both}#ax.c1x p{font:400 18px/1.4 'Geist',sans-serif;color:#fff;animation:mF .8s ease 1.7s both}#ax.c1x small{font:400 14px/1.4 'Geist',sans-serif;color:#9a9a9e;animation:mF .8s ease 1.8s both}#ax.c1x .axtap{font:400 14px/1 'Geist',sans-serif;letter-spacing:0;text-transform:none}
+@media (prefers-reduced-motion:reduce){.c1p,.c1c,#ax.c1x *{animation:none!important}}
+body.x14.x-room #mwr .x-row .lv.c1d{font:300 20px/1.2 'Geist'!important;letter-spacing:-.03em}
+body.x14.x-room .c1now .x-btns{flex-wrap:wrap!important}body.x14.x-room .c1now .x-btns .x-btn:first-child:not(.q){flex:1 0 100%!important}body.x14.x-room .c1now .x-btns .x-btn.q{min-height:56px!important;margin-right:28px;padding:0!important}body.x14.x-room .c1now .x-btns .x-btn.q{padding-left:0!important;padding-right:0!important}
+.c1pic{height:200px;margin:0 -16px 6px;overflow:hidden;-webkit-mask:linear-gradient(transparent,#000 25%,#000 60%,transparent);mask:linear-gradient(transparent,#000 25%,#000 60%,transparent)}.c1pic img{display:block;width:100%;height:100%;object-fit:cover;filter:grayscale(1) contrast(1.1)}
+
 .rung .tag .rx{display:block;font:600 9.5px/1 var(--fd);font-style:normal;letter-spacing:.02em;opacity:.8;margin-top:4px;color:var(--ink)}
 .rung.on .tag .rx{opacity:.5}
 </style>
@@ -3519,7 +3560,7 @@ async function connect(){
 function syncBox(){
   const standalone=matchMedia('(display-mode: standalone)').matches;
   return `<div class="box"><h2>Sync</h2><p class="fb" style="margin-top:0">${esc(statusText()||'Not connected')}</p>
-  <p class="fb">App version v68 · 27 Dec</p>
+  <p class="fb">App version v69 · 28 Dec</p>
   <p class="fb">Data repo: ${esc(G.owner+'/'+G.repo)}${G.exp?' · token expires '+esc(fmtLong(G.exp)):''}</p>
   <div class="row"><button class="btn" id="sy-now" ${G.token?'':'disabled'}>Sync now</button><button class="btn ghost" id="sy-token">${G.token?'Change token':'Connect'}</button>${installEvt?'<button class="btn ghost" id="sy-install">Install app</button>':''}</div>
   ${standalone||installEvt?'':'<p class="fb">To install: Chrome menu ⋮ → Install app (or Add to Home screen).</p>'}</div>`+sndBox()+pushBox()+diaryBox()}
@@ -6376,23 +6417,25 @@ function wrNote(c,d){if(!d||!c.id)return'';const nt=((logOf(d).wrn)||{})[c.id]||
 function x13Runs(t){const F=wfPlace(t),L=wfRuns();return L.slice().sort((a,b)=>(F.at[a.id]||'9')<(F.at[b.id]||'9')?-1:1).map((r,j)=>{const d=F.at[r.id],dn=!!wrDone(r.id);
   return{r,dn,n:r.kind==='theory'?L.filter(y=>y.kind==='theory'&&(y.id===r.id||(F.at[y.id]||'9')<(F.at[r.id]||'9')||(F.at[y.id]===F.at[r.id]&&y.ord<r.ord))).length:0,of:L.filter(y=>y.kind==='theory').length,when:dn?'Done':F.why[r.id]==='nofit'?'No room this week, moves to next week':!d?'':d<t?'Catch up, from '+DN[parse(d).getDay()].slice(0,3):wfDayLab(d,t),kind:r.kind==='retention'?'Retention':r.kind==='rehearsal'?'Rehearsal':r.carry?'From last week':'Piece'}})}
 /* v60: the week's rehearsal: a scene played with Claude in a chat */
-function rehHTML(r){return `${r.scene?`<p>${esc(r.scene)}</p>`:''}${r.mark?`<p class="x-soft"><b>What gets marked:</b> ${esc(r.mark)}</p>`:''}<p class="x-soft">Say “rehearsal” in a chat. It opens with a 2-minute scene from an older family.</p><div class="x-links"><button class="x-link" data-wincopy="rehearsal">Copy “rehearsal”</button></div>`}
+function rehHTML(r){return `${r.scene?`<p>${esc(r.scene)}</p>`:''}${r.mark?`<p class="x-soft"><b>What gets marked:</b> ${esc(r.mark)}</p>`:''}${r.ch1?'':'<p class="x-soft">Say “rehearsal” in a chat. It opens with a 2-minute scene from an older family.</p>'}<div class="x-links"><button class="x-link" data-wincopy="rehearsal">Copy “rehearsal”</button></div>`}
 function wrHTML(){const C=pc(),M2=C.mind,t=todayKey(),op=M2.psy.opens,dl=pDays(t,op),P=S.mpsy&&(S.mpsy.book||S.mpsy.days||S.mpsy.books||S.mpsy.flow)?S.mpsy:null,ed=editable(t);
-  let h=`<section id="mwr" aria-label="White Room"><div class="x-hero">${pImg(M2.psy.img,'','50% 45%')}<h2>White Room</h2></div>`,folds='';
+  let h=`<section id="mwr" aria-label="White Room">${c1D()&&dl<=0?c1Hero():`<div class="x-hero">${pImg(M2.psy.img,'','50% 45%')}<h2>White Room</h2></div>`}`,folds='';
   if(dl>0)h+=`<article class="x-card" data-sealed><div class="m"><span>Sealed</span><span>${pWhen(dl)}</span></div><h3>Opens ${esc(fmtDM(op))}</h3><p>Each week the research picks the best book and material for your traits, a little reading a day, and two or three real challenges.</p></article>`;
   else if(!P)h+=`<article class="x-card"><h3>This week’s file</h3><p>It arrives on Sunday night.</p></article>`;
   else{const D2=P.days||{},ch=(P.challenges||[]).filter(x=>x.id||x.t),books=(P.books&&P.books.length)?P.books:(P.book?[P.book]:[]),R=x13Runs(t);
     const rd=(D2[t]||[]).filter(x=>x.id).map(x=>Object.assign({s:'Today'},x)).concat(Object.keys(D2).filter(d=>d<t).sort().flatMap(d=>(D2[d]||[]).filter(x=>x.id&&!wrDone(x.id)).map(x=>Object.assign({},x,{s:'Catch up, from '+fmtDM(d)}))));
     const all=[...Object.values(D2).flat().filter(x=>x.id),...ch.filter(x=>x.id),...wfRuns()],dn=all.filter(x=>wrDone(x.id)).length,f=String(P.focus||'Social psychology').replace(/\s*\([^()]*flow runs?\)\s*$/i,''),fm=f.match(/^(.{3,30}?):\s+(.+)$/);
-    h+=`<p class="x-lead">${fm?`<small>${esc(fm[1])}</small>${esc(x13Cap(fm[2]))}`:esc(f)}</p>`;
+    const c1=c1D();if(c1)h+=c1Lead();else h+=`<p class="x-lead">${fm?`<small>${esc(fm[1])}</small>${esc(x13Cap(fm[2]))}`:esc(f)}</p>`;
     const nx=R.find(x=>!x.dn),n1=nx?null:rd.find(x=>!wrDone(x.id));
-    if(nx){const[a,b]=x13RunT(nx.r);h+=`<article class="x-card"><div class="m"><span>${nx.kind}${nx.r.kind==='theory'?' '+nx.n+' of '+nx.of:''}, ${esc(qnFmt(nx.r.min))}</span><span>${esc(nx.when)}</span></div><h3>${esc(a)}</h3>${b?`<p class="x-soft">${esc(b)}</p>`:''}${nx.r.kind==='rehearsal'?rehHTML(nx.r):nx.r.pdf?'':'<p class="x-soft">Its PDF is still being built.</p>'}<div class="x-btns">${nx.r.pdf?`<button class="x-btn" data-wfopen="${esc(nx.r.pdf)}|${esc(nx.r.t||nx.kind)}">Open the run</button>`:''}${wrTask(nx.r.id,nx.r.xp,{btn:1,q:1,ed})}</div></article>`}
+    if(nx&&c1&&nx.r.ch1)h+=c1Card(nx,ed);
+    else if(nx){const[a,b]=x13RunT(nx.r);h+=`<article class="x-card"><div class="m"><span>${nx.kind}${nx.r.kind==='theory'?' '+nx.n+' of '+nx.of:''}, ${esc(qnFmt(nx.r.min))}</span><span>${esc(nx.when)}</span></div><h3>${esc(a)}</h3>${b?`<p class="x-soft">${esc(b)}</p>`:''}${nx.r.kind==='rehearsal'?rehHTML(nx.r):nx.r.pdf?'':'<p class="x-soft">Its PDF is still being built.</p>'}<div class="x-btns">${nx.r.pdf?`<button class="x-btn" data-wfopen="${esc(nx.r.pdf)}|${esc(nx.r.t||nx.kind)}">Open the run</button>`:''}${wrTask(nx.r.id,nx.r.xp,{btn:1,q:1,ed})}</div></article>`}
     else if(n1)h+=`<article class="x-card"><div class="m"><span>Reading</span><span>${esc(n1.s)}</span></div><h3>${esc(n1.t)}</h3><div class="x-btns">${wrTask(n1.id,n1.xp,{btn:1,ed})}</div></article>`;
     else if(all.length&&dn===all.length)h+='<article class="x-card"><h3>Done for this week</h3><p>The next file arrives on Sunday night.</p></article>';
     const xp=x=>Math.max(1,Math.min(4,Math.round(+x.xp||1)))+' XP';
     h+='<div class="x-rows">'+R.filter(x=>x!==nx).map(x=>{const[a,b]=x13RunT(x.r),s=[x.when,qnFmt(x.r.min),xp(x.r)].filter(Boolean).join(', '),tx=`${esc(a)}<small>${esc(s)}${x.r.pdf||x.r.kind==='rehearsal'?'':', PDF being built'}</small>`;
-        return `<div class="x-row${x.dn?' done':''}"><span class="lv">${x.kind==='Retention'?'R':x.kind==='Rehearsal'?'P':x.n}</span>${x.r.pdf?`<button type="button" class="tx" data-wfopen="${esc(x.r.pdf)}|${esc(x.r.t||x.kind)}" aria-label="Open the run: ${esc(a)}">${tx}</button>`:`<span class="tx">${tx}</span>`}${wrTask(x.r.id,x.r.xp,{n:a,ed})}${x.dn&&ed?wrmHTML(x.r):''}</div>`}).join('')
+        return `<div class="x-row${x.dn?' done':''}"><span class="lv${x.r.ch1?' c1d':''}">${x.r.ch1?DN[parse(x.r.from).getDay()].slice(0,3):x.kind==='Retention'?'R':x.kind==='Rehearsal'?'P':x.n}</span>${x.r.pdf?`<button type="button" class="tx" data-wfopen="${esc(x.r.pdf)}|${esc(x.r.t||x.kind)}" aria-label="Open the run: ${esc(a)}">${tx}</button>`:`<span class="tx">${tx}</span>`}${wrTask(x.r.id,x.r.xp,{n:a,ed})}${x.dn&&ed?wrmHTML(x.r):''}</div>`}).join('')
       +rd.filter(x=>x!==n1).map(x=>`<div class="x-row${wrDone(x.id)?' done':''}"><span class="lv">${x13ic('study')}</span><span class="tx">${esc(x.t)}<small>${esc(x.s)}, ${xp(x)}</small></span>${wrTask(x.id,x.xp,{n:x.t,ed})}</div>`).join('')+'</div>';
+    if(c1)h+=c1Files()+c1Eye()+c1Obs();
     if(ch.length)h+=`<section class="x-sec"><h2 class="x-h">Practice <span>${ch.filter(c=>c.id&&wrDone(c.id)).length} of ${ch.length} done</span></h2>${ch.map((c,j)=>{const d=c.id?wrDone(c.id):null,tr=wrTrait(c.trait),tl=tr?Math.max(0,Math.min(5,+tr.lv||0)):0;
         return `<div class="x-row${d?' done':''}" data-wrch><span class="lv">${j+1}</span><span class="tx">${esc(c.t)}${c.ifthen?`<small>${esc(c.ifthen)}</small>`:''}<small>${[tr?tr.t+', level '+tl+(tl<5?' to '+(tl+1):''):'',c.due?'due '+fmtDM(c.due)+', '+pWhen(pDays(t,c.due)):'',c.id?xp(c):''].filter(Boolean).map(esc).join('. ')}</small></span>${c.id?wrTask(c.id,c.xp,{n:c.t,ed,note:1}):'<span></span>'}</div>${wrNote(c,d)}`}).join('')}</section>`;
     for(const b of books)folds+=x13Fold('x-book-'+books.indexOf(b),'Book notes, '+esc(b.t||''),`${b.a?`<p>${esc(b.a)}${b.finish?`, finish by ${esc(fmtLong(b.finish))}`:''}</p>`:''}${b.why?`<p>${esc(b.why)}</p>`:''}${(b.cards||[]).length?`<ol>${b.cards.map(c=>`<li>${esc(c)}</li>`).join('')}</ol>`:''}`);
@@ -7544,7 +7587,7 @@ const d19Ready=()=>!G.token||!(syncing||sst==='idle'||sst==='saving');
 function d19After(){const at=view+'/'+(x13tab||''),fresh=at!==d19was;d19was=at;
   if(at==='mind/room'&&fresh&&!PCALM())d19Lamps();
   if(view==='shadow'&&x13tab==='fight')d19Rest();else document.body.classList.remove('d19rest');
-  d19Tilt(view==='quests');if(view==='sunday'){x14Sun();d19Btn();d20Sun(fresh)}d19Auto()}
+  d19Tilt(view==='quests');if(view==='sunday'){x14Sun();d19Btn();d20Sun(fresh)}d19Auto();c1After()}
 /* ---- White Room: the lamps come on from the back of the room to the front, and the picture with them ---- */
 function d19Lamps(){const h=document.querySelector('#mwr .x-hero');if(!h||h.querySelector('.d19lp'))return;h.insertAdjacentHTML('beforeend','<div class="d19lp" aria-hidden="true"><i></i><i></i><i></i><i></i></div>');h.classList.add('d19on');
   if(d18Act())[0,1,2,3].forEach(i=>setTimeout(()=>view==='mind'&&x13tab==='room'&&SFX.play('lamp',i),500+i*210));setTimeout(()=>{h.classList.remove('d19on');const l=h.querySelector('.d19lp');if(l)l.remove()},3000)}
@@ -7594,6 +7637,70 @@ document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest
 /* on Sunday from 6 pm it opens by itself, once */
 function d19Auto(){const d=new Date(),ws=monday(todayKey());if(!d19Ready()||d.getDay()!==0||d.getHours()<18||view!=='today'||cur!==todayKey()||!S||d19LS('wk')===ws)return;setTimeout(()=>{if(view==='today'&&d19LS('wk')!==ws&&d17Free()&&d18WeekSum(ws,todayKey())>0){d19LS('wk',ws);d19Week()}},1400)}
 window.d19Fn={week:d19Week,next:d19Next,tilt:(b,g)=>{d19Or({beta:b,gamma:g})}};
+
+/* ===================== v69 (his "Build", Dec 28, 2026): the White Room is Chapter 1, "The Mask" =====================
+   Ayanokoji wears a mask of 12 pieces, one per manipulation trick. A piece cracks with that trick's points and falls at 100, so his face shows.
+   Everything comes from `c1` in mind/psych.json (scripts/ch1.py in the data repo). Without `c1` the old Room is drawn. It celebrates seeing through tricks, never using them. */
+const c1D=()=>{const c=(S.mpsy||{}).c1;return c&&Array.isArray(c.tricks)&&c.tricks.length===12?c:null};
+/* the pieces in the order the tricks come, in the pixels of panels/vid/q-ayanokoji.webp (960 × 540): the edges go first, his eyes last. k = where its crack runs */
+const C1M=[
+  {p:'362,130 400,70 424,158 358,176',k:'360,166 378,157 392,165 418,146'},
+  {p:'596,300 556,352 486,402 484,304 536,324',k:'486,352 512,346 522,366 545,338 577,325'},
+  {p:'566,70 606,130 610,170 540,150',k:'543,139 566,151 583,145 610,163'},
+  {p:'374,300 436,326 484,304 486,402 416,354',k:'398,330 424,340 436,362 460,350 485,372'},
+  {p:'400,70 480,58 478,128 424,158',k:'425,139 445,127 461,135 479,107'},
+  {p:'606,256 596,300 536,324 484,304 520,262',k:'502,283 536,290 552,278 576,292 601,278'},
+  {p:'480,58 566,70 540,150 478,128',k:'479,104 500,115 516,106 548,129'},
+  {p:'364,258 452,262 484,304 436,326 374,300',k:'369,280 398,276 416,292 440,280 468,283'},
+  {p:'478,128 540,150 486,196 424,158',k:'452,143 470,152 484,146 512,174'},
+  {p:'486,196 520,262 484,304 452,262',k:'470,228 484,240 480,262 502,283'},
+  {p:'358,176 424,158 486,196 452,262 364,258 356,220',k:'371,172 384,186 400,176 M438,211 454,218 470,228'},
+  {p:'540,150 610,170 612,220 606,256 520,262 486,196',k:'513,173 524,190 534,186 M580,212 592,206 611,214'}];
+const C1E={10:[414,211],11:[556,210]};
+function c1Shape(i){const e=C1E[i];return 'M'+C1M[i].p.replace(/ /g,'L')+'Z'+(e?`M${e[0]-24},${e[1]}q24,-30 48,-3q-20,24 -48,3Z`:'')}
+const c1Crack=i=>C1M[i].k.split(' M').map(s=>'M'+s.replace(/^M/,'').replace(/ /g,'L')).join('');
+/* o: {fall: piece that falls now, hit: piece that cracks now} */
+function c1Mask(T,o){o=o||{};const u=o.id||'c1';
+  return `<svg class="c1svg" viewBox="0 0 960 540" aria-hidden="true"><defs><radialGradient id="${u}g" gradientUnits="userSpaceOnUse" cx="462" cy="196" r="230"><stop offset="0" stop-color="#fbfbfc"/><stop offset=".42" stop-color="#d3d3d8"/><stop offset=".72" stop-color="#85858c"/><stop offset="1" stop-color="#3a3a40"/></radialGradient>${C1M.map((m,i)=>`<clipPath id="${u}p${i}"><path d="${c1Shape(i)}" clip-rule="evenodd"/></clipPath>`).join('')}</defs>
+  ${T.map((t,i)=>{if(t.p>=100&&o.fall!==i)return'';const e=C1E[i],p=Math.max(0,Math.min(100,+t.p||0));
+    return `<g class="c1p${o.fall===i?' fall':''}${o.hit===i?' hit':''}${t.lost?' lost':''}" style="--p:${p};--i:${i}"><path class="f" d="${c1Shape(i)}" fill-rule="evenodd" fill="url(#${u}g)"/><path class="d" style="--d:${[.1,.16,.2,.04,0,.24,.1,.06,.02,.09,0,.12][i]}" d="${c1Shape(i)}" fill-rule="evenodd"/><g clip-path="url(#${u}p${i})">${i===1||i===3?'<path class="sm" d="M428,330Q484,366 542,328"/>':''}${i===11?'<path class="sc" d="M558,150L556,190L553,190ZM553,226L558,226L551,262Z"/>':''}<path class="k" pathLength="1" d="${c1Crack(i)}"/></g></g>`}).join('')}<path class="h" d="M352,52L614,52L616,176L604,122L590,160L575,108L561,148L546,102L534,150L520,92L505,80L470,79L444,94L431,152L413,102L399,160L386,110L373,168L364,130L352,176Z"/></svg>`}
+const c1Face=()=>pImg('panels/vid/q-ayanokoji.webp','c1img');
+function c1Hero(){const T=c1D().tricks,n=T.filter(t=>t.p>=100).length;
+  return `<div class="x-hero c1h" role="img" aria-label="Ayanokoji’s mask. ${n} of 12 pieces have fallen."><div class="c1w">${c1Face()}${c1Mask(T)}</div><h2>White Room</h2></div>`}
+function c1Lead(){const T=c1D().tricks,n=T.filter(t=>t.p>=100).length,s=T.reduce((a,t)=>a+(+t.p||0),0);
+  return `<p class="x-lead"><small>Chapter 1</small>Manipulation mastery</p><p class="c1n"><b>${n}</b> of 12 pieces fallen<span>${s.toLocaleString('en-IN')} of 1,200 points</span></p>`}
+/* the day's session: one main button */
+function c1Card(nx,ed){const r=nx.r,[a,b]=x13RunT(r),chat=r.kind==='rehearsal';
+  return `<article class="x-card c1now"><div class="m"><span>${chat?'In a chat':'A PDF'}, ${esc(qnFmt(r.min))}</span><span>${esc(nx.when)}</span></div><h3>${esc(a)}</h3>${b?`<p class="x-soft">${esc(b)}</p>`:''}${chat&&r.scene?`<p>${esc(r.scene)}</p>`:''}${!chat&&!r.pdf?'<p class="x-soft">Its PDF is still being built.</p>':''}<div class="x-btns">${chat?'<button type="button" class="x-btn" data-c1copy>Copy “rehearsal”</button>':r.pdf?`<button class="x-btn" data-wfopen="${esc(r.pdf)}|${esc(r.t||'White Room')}">Open the PDF</button>`:''}${wrTask(r.id,r.xp,{btn:1,q:1,ed})}</div></article>`}
+/* the levels, as wide as their points */
+const C1L=[['Know',10,t=>t.know?10:0],['Spot',25,t=>t.spot?25:0],['Hold',25,t=>(t.hold[0]?10:0)+(t.hold[1]?15:0)],['Use',20,t=>t.used?20:0],['Keep',20,t=>(t.keep[0]?12:0)+(t.keep[1]?8:0)]];
+const c1Bar=t=>`<span class="c1b" aria-hidden="true">${C1L.map(([n,w,f])=>`<i style="--w:${w};--f:${(f(t)/w*100).toFixed(0)}%"${n==='Spot'&&t.lost?' class="r"':''}></i>`).join('')}</span>`;
+const c1Show=new Set();
+function c1File(t){const id='c1-'+t.id,op=openDet.has(id),L=(n,s,p,g)=>`<li class="${g>=p?'on':''}"><b>${n}</b><span>${s}</span><em>${g} of ${p}</em></li>`;
+  const cover=(k,lab,q)=>c1Show.has(t.id+k)?`<div class="c1c on"><small>${lab}</small><p>${esc(t[k])}</p></div>`:`<button type="button" class="c1c" data-c1show="${esc(t.id+'|'+k)}"><small>${lab}</small><span>${q}</span></button>`;
+  const st=t.p>=100?'Mastered':t.lost?'Spot lost, second look coming':t.open?`${t.p} points`:t.d?'Starts '+fmtDM(t.d):'Waiting';
+  return `<details class="c1f${t.open?'':' shut'}${t.p>=100?' won':''}${t.lost?' lost':''}" id="${esc(id)}"${op?' open':''}><summary><span class="n">${String(t.n).padStart(2,'0')}</span><span class="t">${esc(t.t)}<small>${esc(st)}</small></span>${c1Bar(t)}</summary><div>
+    ${t.open?`<p class="x-soft">Say each one first. Then tap to check.</p>${cover('sign','Warning sign','What gives it away?')}${cover('look','Honest lookalike','Who looks the same and means no harm?')}${cover('counter','Your move','What do you do?')}`:'<p class="x-soft">Its warning sign stays sealed until you start it. That keeps the mixed tests fair.</p>'}
+    <ol class="c1l">${L('Know','Explain it from memory',10,t.know?10:0)}${L('Spot','Catch it in two tests',25,t.spot?25:0)}${L('Hold',t.hold[0]&&!t.hold[1]?'Named, done. Next: not named':t.hold[1]&&!t.hold[0]?'Not named, done. Next: named':'Stay steady while Claude tries it on you',25,C1L[2][2](t))}${L('Use',`Notice it in real life, ${t.use} of 3`,20,t.used?20:0)}${L('Keep',t.keep[0]&&t.keep[1]?'Still there after 3 months':t.keep[0]?'A month, done. Next: three months':'Still have it after 1 and 3 months',20,C1L[4][2](t))}</ol></div></details>`}
+/* two numbers: tricks caught, honest people flagged */
+function c1Eye(){const c=c1D(),P=c.pass||{caught:.8,false:.2},row=(lab,k,goal,up)=>{const v=(e)=>e&&e[k+1]?Math.round(e[k]/e[k+1]*100):null,a=v(c.start),b=v(c.now),x=b!=null?b:a,ok=x!=null&&(up?x>=goal:x<=goal);
+    return `<div class="c1y${!up&&x!=null&&!ok?' bad':''}"><div><span>${lab}</span><b>${x==null?'–':x+'%'}</b></div><i class="c1m" style="--v:${x||0}%;--g:${goal}%">${a!=null&&b!=null?`<u style="left:${a}%"></u>`:''}</i><small>${up?'Goal: '+goal+'% or more':'Goal: '+goal+'% or less'}${a!=null&&b!=null?`. You started at ${a}%`:''}</small></div>`};
+  return `<section class="x-sec c1s"><div class="c1pic">${pImg(pc().mind.psy.img,'','50% 45%')}</div><h2 class="x-h">His eye</h2>${c.start||c.now?'':'<p class="x-soft">Your first numbers arrive with the starting test.</p>'}${row('Tricks caught',0,Math.round(P.caught*100),true)}${row('Honest people flagged',2,Math.round(P.false*100),false)}</section>`}
+function c1Obs(){const O=c1D().obs||[],n=O.filter(o=>o.n>=3).length;if(!O.length)return'';
+  return `<section class="x-sec c1s"><h2 class="x-h">What he notices <span>${n} of ${O.length}</span></h2><p class="x-soft">A skill lights up once you show it in three different tricks.</p><ul class="c1o">${O.map(o=>`<li class="${o.n>=3?'on':''}"><span>${esc(o.t)}<small>${esc(o.m)}</small></span><em aria-label="${o.n} of 3">${[1,2,3].map(i=>`<i class="${i<=o.n?'f':''}"></i>`).join('')}</em></li>`).join('')}</ul></section>`}
+const c1Files=()=>`<section class="x-sec c1s"><h2 class="x-h">12 tricks</h2><div class="c1fs">${c1D().tricks.map(c1File).join('')}</div></section>`;
+/* once per trick: the pass of Spot cracks its piece, mastery makes it fall. What he has seen is kept in panels/state.json `c1` */
+let c1Busy=false;
+function c1After(){const c=c1D();if(!c||view!=='mind'||x13tab!=='room'||c1Busy||!d19Ready())return;const ps=pst(),seen=ps.c1||{},now={};let fall=-1,hit=-1,ch=false;
+  c.tricks.forEach((t,i)=>{const o=seen[t.id]||[0,0],n=[t.spot?1:0,t.p>=100?1:0];if(n[0]!==o[0]||n[1]!==o[1])ch=true;if(n[1]&&!o[1])fall=i;else if(n[0]&&!o[0])hit=i;now[t.id]=n});
+  if(!ch)return;ps.c1=now;put('panels/state',ps);const T=c.tricks;
+  if(fall>=0){const t=T[fall],n=T.filter(x=>x.p>=100).length;c1Busy=true;
+    if(PCALM()){toast(`Trick ${t.n} mastered. ${n} of 12 pieces fallen.`);c1Busy=false;return}
+    setTimeout(()=>{if(view!=='mind'){c1Busy=false;return}shScene('c1x',`<div class="axc"><div class="c1w">${c1Face()}${c1Mask(T,{fall,id:'c1x'})}</div></div><h2>${n===12?'No mask left':'You see it now'}</h2><p>${esc(t.t)}</p><small>${n} of 12 pieces fallen</small>`);pHydrate($('#ax'));c1Busy=false},900)}
+  else if(hit>=0){const g=document.querySelectorAll('#mwr .c1svg .c1p'),e=[...g].find(x=>x.style.getPropertyValue('--i')==hit);if(e&&!PCALM()){e.classList.add('hit');scrollTo({top:0,behavior:'smooth'});setTimeout(()=>e.classList.remove('hit'),1700)}try{SFX.play('cut',4)}catch(x){}toast(`You can spot trick ${T[hit].n} now: ${esc(T[hit].t)}`)}}
+document.addEventListener('click',e=>{const q=s=>e.target.closest&&e.target.closest(s);let b;
+  if(b=q('[data-c1show]')){const[t,k]=b.dataset.c1show.split('|'),id='c1-'+t;c1Show.add(t+k);render();const n=document.getElementById(id);if(n){const c=[...n.querySelectorAll('.c1c')][['sign','look','counter'].indexOf(k)];if(c){c.tabIndex=-1;c.focus({preventScroll:true})}}return}
+  if(q('[data-c1copy]')){try{navigator.clipboard.writeText('rehearsal').then(()=>toast('Copied. Paste it in a new Claude chat.'),()=>toast('Couldn’t copy. Type “rehearsal” in a new Claude chat.'))}catch(x){toast('Couldn’t copy. Type “rehearsal” in a new Claude chat.')}}});
 
 mergeAdds();
 
