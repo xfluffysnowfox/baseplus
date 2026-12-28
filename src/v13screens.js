@@ -100,7 +100,7 @@ function mainTiles(P,i,L,c){const C=v3C(),u=v3Urg(),t=todayKey(),pt=id=>P.tracks
   h+=tile('mind','Mind',mm?(mqOn()&&mqGoals(t)?`${mqN(t)} of ${mqGoals(t)[0]} questions`:'Base still open'):line('mind'),x13Pic('mind'),'50% 40%',mm,u);
   h+=tile('shadow','Shadow',bo&&lo?'Both Bases still open':bo?'Body Base still open':lo?'Look Base still open':v('body')>=3&&v('look')>=3?'Every rung in':'Both Bases in',x13Pic('shadow'),'50% 40%',bo||lo,u);
   if(qOn()&&qc())h+=tile('quests','Quests',x13QLine(),x13Pic('quests'),'50% 30%',false,0);
-  {const W=wrWeekItems(),psy=((C.mind||{}).psy||{}).img||'';let s='Next file Sunday night',m=false;if(W){const dn=W.items.filter(o=>o.done).length,n=W.items.length,left=pDays(t,W.end);s=n?dn===n?'Done for this week':`${dn} of ${n} this week`:'Nothing this week';m=n>dn&&left<=1;if(m)s+=left?', 1 day left':', last day'}
+  {const W=wrWeekItems(),psy=((C.mind||{}).psy||{}).img||'';let s='Next file Sunday night',m=false;if(W){const dn=W.items.filter(o=>o.done).length,n=W.items.length,left=pDays(t,W.end);s=n?dn===n?'Done for this week':`${dn} of ${n} this week`:'Nothing this week';m=n>dn&&left<=1;if(m)s+=left?', 1 day left':', last day';if(c1D()){const o=c1Due(W.items,t).filter(o=>o.flow&&o.flow.ch1&&(o.done?wrDone(o.x.id)===t:true));if(o.length)s=o.some(x=>!x.done)?'Session today':'Done for today'}}
     h+=tile('mind/room','White Room',s,psy,'50% 40%',m,.8)}
   V3.miss=(mm?1:0)+(bo?1:0)+(lo?1:0);return h+'</section>'}
 /* what the running quest needs, in a few words */
