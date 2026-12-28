@@ -39,7 +39,7 @@ const look=p=>p.evaluate(()=>{const q=s=>[...document.querySelectorAll('#mwr '+s
     V.now=await look(p);await p.waitForTimeout(1200);await snap(p,nm+'-now');for(const t of ['tricks','map','eye']){await go(p,t);await p.waitForTimeout(150);V[t]=await look(p);await snap(p,nm+'-'+t)}
     const n=V.now,T=V.tricks,E=V.eye;
     ok(Math.abs(n.lift-(k===12?88:k===5?60.05:36))<.1&&!n.svg,nm+': the mask is lifted to '+n.lift);ok(n.lead.includes('of 12')&&n.lead.trim().startsWith(''+k),nm+': lead '+n.lead);ok(T.files===12&&T.stages===5&&!T.cut,nm+': tiles '+T.files+' '+T.stages+' '+T.cut);ok(E.obs===10,nm+': skills');ok(n.btnVis&&!n.hit&&n.btn.length===3,nm+': buttons '+JSON.stringify(n.btn)+n.btnVis+n.hit);
-    ok(nm==='s5'||n.first,nm+': the main button is under the fold');
+    ok(h<800||n.first,nm+': the main button is under the fold');
     for(const t in V){const v=V[t];ok(v.over<=0,nm+' '+t+': wider than the screen by '+v.over);ok(!v.low,nm+' '+t+': '+v.low+' small tap targets');ok(!/older family|NaN|undefined|null/.test(v.text),nm+' '+t+': wrong text');ok(![...signs,'Love-bombing','Gaslighting','Silent treatment'].some(s=>v.all.includes(s)),nm+' '+t+': a sign shows before a tap')}
     ok(E.pic===1,nm+': the old picture is gone');ok(T.red===(f===5?1:0),nm+': red');ok(T.won===k,nm+': white tiles '+T.won);ok(f!==5||(E.eye[0]==='77%'&&E.eye[1]==='32%'&&E.bad===1),nm+': eye '+E.eye);ok(f>=0||E.eye[0]==='–',nm+': eye before the test');ok(E.obsOn===(f===12?10:f===5?2:0),nm+': skills lit '+E.obsOn);
     ok(!(await p.$('#ax')),nm+': a scene for something already seen');
