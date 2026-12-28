@@ -5,7 +5,7 @@ const [,,APP,DATA,SHOT]=process.argv,bad=[];let n=0;const ok=(c,m)=>{n++;if(!c)b
 const files={};(function w(d){for(const f of fs.readdirSync(d)){if(f==='.git')continue;const p=path.join(d,f);fs.statSync(p).isDirectory()?w(p):files[path.relative(DATA,p)]=fs.readFileSync(p)}})(DATA);
 const sha=b=>crypto.createHash('sha1').update('blob '+b.length+'\0').update(b).digest('hex');
 const plan=JSON.parse(files['mind/ch1/plan.json']),X=Object.fromEntries(plan.tricks.map(t=>[t.id,t]));
-/* fell: pieces fallen, -1 for the real file, null for a file without c1. seen: what the app has already celebrated */
+/* fell: tricks mastered, -1 for the real file, null for a file without c1. seen: what the app has already celebrated */
 function data(fell,seen){const F=Object.assign({},files),P=JSON.parse(F['mind/psych.json']),st=JSON.parse(F['panels/state.json']);delete st.c1;
   if(fell==null)delete P.c1;
   else if(fell>=0){P.c1.tricks.forEach((t,i)=>{const p=i<fell?100:!fell?0:i===fell?45:i===fell+1?10:0;if(!p)return;Object.assign(t,{p,know:true,spot:p===100,open:true,sign:X[t.id].sign,look:X[t.id].look,counter:X[t.id].counter,hold:[p>=35,p>=35],keep:[p===100,p===100],use:p===100?3:1,used:p===100});if(p===45)t.lost=true});
@@ -31,22 +31,22 @@ async function open(b,name,F,w,h,motion){const BY={};for(const k in F)BY[sha(F[k
 const snap=async(p,f,full)=>SHOT&&p.screenshot({path:path.join(SHOT,f+'.png'),fullPage:!!full});
 const look=p=>p.evaluate(()=>{const q=s=>[...document.querySelectorAll('#mwr '+s)],vis=e=>{const r=e.getBoundingClientRect();return r.left>=0&&r.right<=innerWidth+1&&r.width>0};
   const B=q('.c1now .x-btn'),R=B.map(e=>e.getBoundingClientRect());
-  return{left:q('.c1h .c1p').length,red:q('.c1h .c1p.lost').length,lead:(q('.c1n')[0]||{}).innerText,files:q('.c1f').length,shut:q('.c1f.shut').length,obs:q('.c1o li').length,obsOn:q('.c1o li.on').length,btn:B.map(e=>e.innerText.trim()),btnVis:B.every(vis),
+  return{lift:parseFloat((q('.c1h .c1w')[0]||document.body).style.getPropertyValue('--to')),svg:q('.c1h svg').length,red:q('.c1f .c1b.r').length,lead:(q('.c1n')[0]||{}).innerText,files:q('.c1f').length,shut:q('.c1f.shut').length,obs:q('.c1o li').length,obsOn:q('.c1o li.on').length,btn:B.map(e=>e.innerText.trim()),btnVis:B.every(vis),
    hit:R.some((a,i)=>R.some((b,j)=>j>i&&a.left<b.right-1&&b.left<a.right-1&&a.top<b.bottom-1&&b.top<a.bottom-1)),over:document.documentElement.scrollWidth-innerWidth,low:q('button,summary').filter(e=>e.offsetParent&&e.offsetHeight<40).length,eye:q('.c1y b').map(e=>e.innerText),bad:q('.c1y.bad').length,pic:q('.c1pic img').length,text:document.querySelector('#mwr').innerText}});
 (async()=>{const b=await chromium.launch();try{await Promise.all([
   ...[['p0',-1,393,852],['p5',5,393,852],['p12',12,393,852],['s5',5,360,740],['l5',5,1366,768]].map(async([nm,f,w,h])=>{const p=await open(b,nm,data(f),w,h),v=await look(p),k=Math.max(0,f);await p.waitForTimeout(1500);await snap(p,nm);
-    ok(v.left===12-k,nm+': pieces '+v.left);ok(v.lead.includes('of 12')&&v.lead.trim().startsWith(''+k),nm+': lead '+v.lead);ok(v.files===12&&v.obs===10,nm+': files');ok(v.btnVis&&!v.hit&&v.btn.length===3,nm+': buttons '+JSON.stringify(v.btn)+v.btnVis+v.hit);
+    ok(Math.abs(v.lift-(k===12?88:k===5?60.05:36))<.1&&!v.svg,nm+': the mask is lifted to '+v.lift);ok(v.lead.includes('of 12')&&v.lead.trim().startsWith(''+k),nm+': lead '+v.lead);ok(v.files===12&&v.obs===10,nm+': files');ok(v.btnVis&&!v.hit&&v.btn.length===3,nm+': buttons '+JSON.stringify(v.btn)+v.btnVis+v.hit);
     ok(v.over<=0,nm+': wider than the screen by '+v.over);ok(!v.low,nm+': '+v.low+' small tap targets');ok(v.pic===1,nm+': the old picture is gone');ok(!/older family|NaN|undefined|null/.test(v.text),nm+': wrong text');
-    ok(v.red===(f===5?1:0),nm+': red pieces');ok(f!==5||(v.eye[0]==='77%'&&v.eye[1]==='32%'&&v.bad===1),nm+': eye '+v.eye);ok(f>=0||v.eye[0]==='–',nm+': eye before the test');ok(v.obsOn===(f===12?10:f===5?2:0),nm+': skills lit '+v.obsOn);
+    ok(v.red===(f===5?1:0),nm+': red bars');ok(f!==5||(v.eye[0]==='77%'&&v.eye[1]==='32%'&&v.bad===1),nm+': eye '+v.eye);ok(f>=0||v.eye[0]==='–',nm+': eye before the test');ok(v.obsOn===(f===12?10:f===5?2:0),nm+': skills lit '+v.obsOn);
     ok(!(await p.$('#ax')),nm+': a scene for something already seen');
     const signs=plan.tricks.map(t=>t.sign);ok(!(await p.evaluate(L=>L.some(s=>document.querySelector('#mwr').textContent.includes(s)),signs)),nm+': a sign shows before a tap');
     if(f<0){ok(v.shut===12,'p0: tricks should be sealed');await p.click('#mwr .c1f summary');ok((await p.textContent('#mwr .c1f[open]')).includes('sealed'),'p0: sealed text');await p.click('#mwr [data-c1copy]');ok(await p.evaluate(()=>navigator.clipboard.readText())==='rehearsal','copy');
       await p.click('#mwr .c1now [data-wr]');await p.waitForTimeout(400);ok(await p.evaluate(()=>{const e=document.querySelector('#mwr .x-row.done');return !!e&&e.querySelector('[data-wr]').getAttribute('aria-pressed')==='true'}),'a ticked session moves to the list');ok(await p.evaluate(()=>document.querySelectorAll('#mwr .c1now').length)===1,'the next session takes its place')}
     else{await p.click('#mwr .c1f summary');await p.click('#mwr [data-c1show="t01|sign"]');const t=await p.textContent('#mwr #c1-t01');ok(t.includes(signs[0])&&!t.includes(plan.tricks[0].counter),nm+': only the tapped cover opens');ok(await p.evaluate(()=>document.querySelector('#c1-t01').open),nm+': the file stays open')}
     await snap(p,nm+'-full',1);await p.context().close()}),
-  (async()=>{const p=await open(b,'fall',data(5,'last'),393,852,1);await p.waitForSelector('#ax.c1x',{timeout:15000});const t=await p.textContent('#ax');ok(t.includes(plan.tricks[4].name)&&t.includes('5 of 12'),'scene: '+t);ok(await p.evaluate(()=>document.querySelectorAll('#ax .c1p.fall').length)===1,'one piece falls');
+  (async()=>{const p=await open(b,'fall',data(5,'last'),393,852,1);await p.waitForSelector('#ax.c1x',{timeout:15000});const t=await p.textContent('#ax');ok(t.includes(plan.tricks[4].name)&&t.includes('5 of 12'),'scene: '+t);ok(await p.evaluate(()=>document.querySelectorAll('#ax .c1w.lift img').length)===2,'the mask lifts');
     for(const s of [300,500,600,700]){await p.waitForTimeout(s);if(await p.$('#ax'))await snap(p,'fall-'+s)}
-    await p.waitForSelector('#ax',{state:'detached',timeout:9000});await p.waitForTimeout(400);await p.reload();await p.waitForSelector('#mwr .c1svg');await p.waitForTimeout(3500);ok(!(await p.$('#ax')),'the scene plays twice');await p.context().close()})(),
-  (async()=>{const p=await open(b,'old',data(null),393,852);ok(!(await p.$('#mwr .c1svg'))&&!!(await p.$('#mwr .x-hero img')),'old Room without c1');await p.context().close()})()])}
+    await p.waitForSelector('#ax',{state:'detached',timeout:9000});await p.waitForTimeout(400);await p.reload();await p.waitForSelector('#mwr .c1w');await p.waitForTimeout(3500);ok(!(await p.$('#ax')),'the scene plays twice');await p.context().close()})(),
+  (async()=>{const p=await open(b,'old',data(null),393,852);ok(!(await p.$('#mwr .c1w'))&&!!(await p.$('#mwr .x-hero img')),'old Room without c1');await p.context().close()})()])}
  catch(e){bad.push(String(e.stack||e).slice(0,900))}
  await b.close();srv.close();console.log(bad.length?'FAILED\n'+bad.join('\n'):'ALL GOOD, '+n+' checks');process.exit(bad.length?1:0)})();
