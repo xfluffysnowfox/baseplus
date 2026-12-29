@@ -1,0 +1,20 @@
+{
+ "date": "2026-12-30",
+ "items": [
+  {
+   "id": "eq1230-talk@33776d91-335f-466d-908b-b079874b1a54",
+   "drop": "2026-12-30T17:15:00+05:30",
+   "until": "2026-12-30T19:00:00+05:30",
+   "endpoint": "https://fcm.googleapis.com/fcm/send/dGIIZGGU1rM:APA91bEzSYJBAZgIV9nJjklomwmMx1wZdilluuZwNoudNrIikI9rJ873dvRpT0tRfnh5cj4VC8cKsRiJB5NcM22-GezFLbRFrqQkKOfG4zLubujGF-xIuEYMpUAkeL7zyAM8Csnnyi9y",
+   "headers": {
+    "Content-Encoding": "aes128gcm",
+    "Content-Type": "application/octet-stream",
+    "TTL": "6300",
+    "Urgency": "high",
+    "Topic": "eqeq1230-talk",
+    "Authorization": "vapid t=eyJ0eXAiOiJKV1QiLCJhbGciOiJFUzI1NiJ9.eyJhdWQiOiJodHRwczovL2ZjbS5nb29nbGVhcGlzLmNvbSIsImV4cCI6MTc5ODYzOTIwMCwic3ViIjoiaHR0cHM6Ly94Zmx1ZmZ5c25vd2ZveC5naXRodWIuaW8vYmFzZXBsdXMvIn0.2dHA3fDmBp7iUk732Zqucoy7NrGewYkWjZAYVMd6ieGGamsPEhgnOVNHxOgjm-apy1bnFIu4tC7cATA28OkpMw, k=BNIZWbbDVLexbLU6Q8aQtJipDciwXR6KcGiUJxZhG3lDnn9Hyr0lhCk6gGTpwAqDJ8gCZpx3SA6C2VWSdS0QKYg"
+   },
+   "body": "9AfGE9obSRgZ5FEdYWupeQAAEABBBFExGQh6x+TxUDEKtcLis9292uTBFJbzEVYiwBo92nsHqlrFzr5M49/MV6ySKCE+mNA+EIBPM4UOvE3yWBVj3b72t4jlxRB5eD2LgxBS+Yq9cjubSwYO4wqW50y9ENNK260T8pTDOWphiVlfuuduYiWReX0lH1BsrtI9voPt8mGFrQggQXk7PG0844tV/UQ8YNPt7ulvk5ghx8+eACO94AahlncRS9VCjFkYKgKK+Uly/etulIB0q3pXXGnMebV4L3neUHoeByMaP7x3cIlu7I1zZp+9vnU9y/4lmp9EnxrsP8vS75ufMY9/VxzA1lY37cw1"
+  }
+ ]
+}
